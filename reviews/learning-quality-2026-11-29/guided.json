@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:43:35.778652+00:00",
+  "updated_at": "2026-11-30T23:44:10.095252+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -9473,7 +9473,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 入力ファイルに列挙されたものだけ削除し、一覧元と非記載物を残す条件を明示。"
+      }
     },
     "ex-textproc-40": {
       "status": "verified",
@@ -9502,7 +9506,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: xargs -Iの行ごとの置換とコピー元/先の関係が説明される。"
+      }
     },
     "ex-textproc-41": {
       "status": "verified",
@@ -9538,7 +9546,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: CSVを表示用に整形するだけで原本を変えない課題。"
+      }
     },
     "ex-textproc-42": {
       "status": "verified",
@@ -9567,7 +9579,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: status=200・path列・頻度降順・形式・保存先を指定。"
+      }
     },
     "ex-git-01": {
       "status": "verified",
@@ -9596,7 +9612,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: gitが使えるか版表示で確認する導入課題。"
+      }
     },
     "ex-git-02": {
       "status": "verified",
@@ -9625,7 +9645,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: コミット作者名の意味、globalの適用範囲、設定項目が明確。"
+      }
     },
     "ex-git-03": {
       "status": "verified",
@@ -9681,7 +9705,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: learner@example.comという訓練アドレスとglobal scopeを明示。"
+      }
     },
     "ex-git-04": {
       "status": "verified",
@@ -9710,7 +9738,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 既定/全設定とglobal限定の違いを説明し、登録値の確認に結ぶ。"
+      }
     },
     "ex-git-05": {
       "status": "verified",
@@ -9739,7 +9771,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 設定一覧からuser.emailだけ得る課題として具体的。"
+      }
     },
     "ex-git-06": {
       "status": "verified",
@@ -9768,7 +9804,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 現在ディレクトリをリポジトリに初期化する対象が明確。"
+      }
     },
     "ex-git-07": {
       "status": "verified",
@@ -9797,7 +9837,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: notesを新設してその中で初期化する場所の指定が明確。"
+      }
     },
     "ex-git-08": {
       "status": "verified",
@@ -9826,7 +9870,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 初期ブランチ名trunkを指定してinitする意図が明確。"
+      }
     },
     "ex-git-09": {
       "status": "verified",
@@ -9855,7 +9903,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: .gitを隠し一覧で確認し直接操作しない注意も適切。"
+      }
     },
     "ex-git-10": {
       "status": "verified",
@@ -9884,7 +9936,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: statusが示す追跡状態を説明し、初期未追跡物の確認を要求。"
+      }
     },
     "ex-git-11": {
       "status": "verified",
@@ -9913,7 +9969,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: hello.txtのみ追加しnotes.txtは追加しないという境界が明確。"
+      }
     },
     "ex-git-12": {
       "status": "verified",
@@ -9949,7 +10009,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ステージ済みの対象と完全一致のコミットメッセージを示す。"
+      }
     },
     "ex-git-13": {
       "status": "verified",
@@ -9985,7 +10049,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: identity未設定のため失敗することを目的として明記。"
+      }
     },
     "ex-git-14": {
       "status": "verified",
@@ -10014,7 +10082,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 未追跡3ファイルをまとめてstageする対象数と範囲が明確。"
+      }
     },
     "ex-git-15": {
       "status": "verified",
@@ -10043,7 +10115,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: status --shortの一行形式と状態列の意味を説明。"
+      }
     },
     "ex-git-16": {
       "status": "verified",
@@ -10072,7 +10148,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: unstaged差分を行単位で読む目的と+/-の意味が一致。"
+      }
     },
     "ex-git-17": {
       "status": "verified",
@@ -13418,6 +13498,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 260,
-  "semantic_coherence_next": "guided expert ex-textproc-39〜, registry order"
+  "semantic_coherence_completed": 280,
+  "semantic_coherence_next": "guided expert ex-git-17〜, registry order"
 }
