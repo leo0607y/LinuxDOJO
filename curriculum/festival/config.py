@@ -156,7 +156,7 @@ SCENARIOS = [
     {
         "id": "fes-config-02",
         "level": 1,
-        "title": "開いて確かめ、変えずに閉じる",
+        "title": "db01 の行番号を記録する",
         "brief": 'hosts.txt を読んで、db01 の行番号を数字だけで db_line.txt に保存してください。hosts.txt は変更しません。エディタを使った場合は終了してから判定してください。',
         "initial_packages": _VIM,
         "files": {"hosts.txt": _HOSTS_LIST},

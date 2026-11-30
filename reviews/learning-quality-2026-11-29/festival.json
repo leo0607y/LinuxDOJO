@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T23:56:38.578116+00:00",
+  "updated_at": "2026-11-30T23:58:16.588663+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -19577,6 +19577,10 @@
         "status": "reviewed",
         "note": "既存内容保持のうえ、検索行を元順で末尾追記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "既存メモを保持して、app.logのERROR行を順序どおり末尾へ追記する指示。追記演算子と結果が一致。"
       }
     },
     "fes-logs-10": {
@@ -19757,6 +19761,10 @@
         "status": "reviewed",
         "note": "行頭コメント/空行除外、インライン#維持、原本保存を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "行頭コメントと空行のみを除き、途中の#を含むtheme_color設定を残す境界が明記されている。"
       }
     },
     "fes-logs-11": {
@@ -19937,6 +19945,10 @@
         "status": "reviewed",
         "note": "CSV列定義、完全一致、データ行、順序、出力先、誤一致例を除外と明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "CSV列構造と完全一致条件salesを指定。見出し・presales・メール内の部分一致を除く説明も具体的。"
       }
     },
     "fes-logs-12": {
@@ -20117,6 +20129,10 @@
         "status": "reviewed",
         "note": "3ファイル全体の合計であり内訳でない、数値のみを明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3ログにある大文字ERRORの総件数を1つの数値で保存。内訳ではないことも明示。"
       }
     },
     "fes-logs-13": {
@@ -20297,6 +20313,10 @@
         "status": "reviewed",
         "note": "集計キー・書式・昇順・空白許容を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ステータス別の集計形式と昇順、空白幅の許容が明確。入力は通常のアクセスログ形式。"
       }
     },
     "fes-logs-14": {
@@ -20477,6 +20497,10 @@
         "status": "reviewed",
         "note": "IP別件数・上位3・降順・形式・空白許容。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "IPごとのアクセス数を集計し件数順上位3件にする。形式・行数が明瞭で初期データに順位の曖昧な同数なし。"
       }
     },
     "fes-logs-15": {
@@ -20657,6 +20681,10 @@
         "status": "reviewed",
         "note": "ログ日時例から時を抽出し、集計形式と昇順を説明。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "アクセスログ日時から時を抽出し、昇順の件数表にする。日付例と出力形式を示している。"
       }
     },
     "fes-logs-16": {
@@ -20837,6 +20865,10 @@
         "status": "reviewed",
         "note": "Failed password限定、ユーザー別、件数順、成功ログ除外。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "Failed passwordだけを対象にユーザー名別件数を数え、成功ログインを除外する。上位順も指定。"
       }
     },
     "fes-logs-17": {
@@ -21017,6 +21049,10 @@
         "status": "reviewed",
         "note": "時間範囲の境界、ERROR限定、除外する9/12時台、行順を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "時刻範囲を10:00〜11:59と具体化し、ERROR限定・9時/12時除外・元順保持を明記。"
       }
     },
     "fes-logs-18": {
@@ -21197,6 +21233,10 @@
         "status": "reviewed",
         "note": "CSV列定義、見出し除外、store別行数、降順、出力形式を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "CSV見出しを除いた店舗別の取引行数ランキング。qty合計ではないと「取引行数」で区別され形式も明記。"
       }
     },
     "fes-logs-19": {
@@ -21377,6 +21417,10 @@
         "status": "reviewed",
         "note": "対象5xx全体、パス列、重複除外、昇順を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "500番台すべての行からパスを取り、重複排除して並べる。対象コード範囲と出力順が明確。"
       }
     },
     "fes-logs-20": {
@@ -21816,6 +21860,10 @@
         "status": "reviewed",
         "note": "複合レポートを番号順に定義し、見出し/データ各行の形式を具体化。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "見出し、総件数、コード別、上位IPの順と各項目の形式を指定し、日報の完成形を一意にできる。"
       }
     },
     "fes-logs-21": {
@@ -22067,6 +22115,10 @@
         "status": "reviewed",
         "note": "対象ログ2つ、除外IPと似た別IPを明記。成果物2つの内容と順序。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "2日分のFailed passwordから送信元を抽出し、監視IPを除外。192.0.2.100を別扱いする注意もあり、リストと上位件数の両方を明記。"
       }
     },
     "fes-logs-22": {
@@ -22358,6 +22410,10 @@
         "status": "reviewed",
         "note": "CSV3つの結合順/見出し1行、item別件数/降順、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3 CSVをファイル名順で連結し見出しを1回だけにする。商品別取引行数を別に集計し、元ファイル保持も指定。"
       }
     },
     "fes-logs-23": {
@@ -22726,6 +22782,10 @@
         "status": "reviewed",
         "note": "対象2ログ、ERROR時系列、集計順、INFOの小文字除外を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "2サーバーのERROR行を時刻順に記録し、エラー種類の頻度表を付ける。小文字errorのINFO行を除く条件も明示。"
       }
     },
     "fes-logs-24": {
@@ -23140,6 +23200,10 @@
         "status": "reviewed",
         "note": "ログ2日分、時別集計、最大値、5xx集計、見出しの順序を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "2日分のアクセス数を時別集計し、最大時間帯と5xx時間帯を別掲する。見出しと並び方を指定。初期データで最大時が一意。"
       }
     },
     "fes-config-01": {
@@ -23575,6 +23639,10 @@
         "status": "reviewed",
         "note": "作るファイルと2行の内容/順序、エディタ導入任意を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "新しいメモの2行と順序を指定し、エディタを使う場合の導入方法を案内。作成方法を限定しない点も明確。"
       }
     },
     "fes-config-02": {
@@ -24005,6 +24073,10 @@
         "status": "reviewed",
         "note": "検索対象・行番号だけ・保存先・原本不変・エディタ終了を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "本文はdb01の行番号を記録する課題だが、旧題名はエディタ操作を必須のように読ませる。題名を成果中心に変更。"
       }
     },
     "fes-config-03": {
@@ -24343,6 +24415,10 @@
         "status": "reviewed",
         "note": "置換対象を正確に指定し、類似行の保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "log_levelのみdebugからinfoへ変え、似た名前のdebug_toolbarを含む他行を保持する条件が明確。"
       }
     },
     "fes-config-04": {
@@ -24743,6 +24819,10 @@
         "status": "reviewed",
         "note": "事前バックアップ・末尾追加・既存行維持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "変更前バックアップを先に取り、既存行を保ったまま末尾にtimeout設定を1行追加する順序が明確。"
       }
     },
     "fes-config-05": {
@@ -76666,6 +76746,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 80,
-  "semantic_coherence_next": "festival logs-09〜20, then next pack"
+  "semantic_coherence_completed": 100,
+  "semantic_coherence_next": "festival config-05〜12, then next pack"
 }
