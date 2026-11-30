@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:46:47.220401+00:00",
+  "updated_at": "2026-11-30T23:47:23.573672+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -13095,7 +13095,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 未登録状態の確認が目的で、空状態表示は異常でないと明記。"
+      }
     },
     "ex-services-32": {
       "status": "verified",
@@ -13131,7 +13135,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: cron書式の各欄を説明し、事前作成済みmycronを登録する課題。"
+      }
     },
     "ex-services-33": {
       "status": "verified",
@@ -13160,7 +13168,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前に登録した内容を読み、毎日2:30の解釈を確かめる流れ。"
+      }
     },
     "ex-services-34": {
       "status": "verified",
@@ -13234,7 +13246,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 不正な分を含む予定表が拒否されることを学ぶと明示。"
+      }
     },
     "ex-services-35": {
       "status": "reviewed",
@@ -13271,7 +13287,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 全件削除の危険、事前確認と代替編集を説明。"
+      }
     },
     "ex-services-36": {
       "status": "verified",
@@ -13307,7 +13327,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: apt-get updateは一覧だけ更新し、本体は変えないと区別。"
+      }
     },
     "ex-services-37": {
       "status": "verified",
@@ -13343,7 +13367,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: -sによる予定確認だけを要求し、実更新禁止を明記。"
+      }
     },
     "ex-services-38": {
       "status": "verified",
@@ -13379,7 +13407,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 更新済み一覧からinstalled packagesをupgradeする条件が明記。"
+      }
     },
     "ex-services-39": {
       "status": "verified",
@@ -13415,7 +13447,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: htopをキーワード検索する目的と次の詳細確認へつながる。"
+      }
     },
     "ex-services-40": {
       "status": "verified",
@@ -13451,7 +13487,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: htopの版と説明という確認項目が明確。"
+      }
     },
     "ex-services-41": {
       "status": "verified",
@@ -13480,7 +13520,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 管理者権限でhtop導入を求め、事前update済みの前提を説明。"
+      }
     },
     "ex-services-42": {
       "status": "verified",
@@ -13509,7 +13553,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: dpkg -lの導入済み一覧を読み、iiの意味も示す。"
+      }
     },
     "ex-services-43": {
       "status": "verified",
@@ -13538,7 +13586,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: installed listからsshを含むものを探し、remote packageとの違いに触れる。"
+      }
     },
     "ex-services-44": {
       "status": "verified",
@@ -13567,7 +13619,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: openssh-serverの導入状態と版を調べ、脆弱性情報照合の用途を示す。"
+      }
     },
     "ex-services-45": {
       "status": "verified",
@@ -13596,7 +13652,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 導入済みhtopをremoveしpurgeとの違いも説明。"
+      }
     },
     "ex-services-46": {
       "status": "verified",
@@ -13625,7 +13685,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: topを継続更新させず一度出す要件とオプションの説明が一致。"
+      }
     },
     "ex-services-47": {
       "status": "verified",
@@ -13654,7 +13718,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: CPU異常使用者を特定するが本人の所有と明記し、広範な誤停止を避ける。"
+      }
     },
     "ex-services-48": {
       "status": "reviewed",
@@ -13691,7 +13759,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: htop導入済みの前提、画面更新しない模擬表示、実画面の終了操作を区別。"
+      }
     },
     "ex-services-49": {
       "status": "verified",
@@ -13727,7 +13799,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 非管理者のlsofで何も見えないことを観察し、真の該当なしと断定しない注意。"
+      }
     },
     "ex-services-50": {
       "status": "verified",
@@ -13756,7 +13832,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 同じ調査を管理者権限で行い、LISTENとプロセスの意味を示す。"
+      }
     },
     "ex-services-51": {
       "status": "verified",
@@ -13818,6 +13898,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 360,
-  "semantic_coherence_next": "guided expert ex-services-31〜, registry order"
+  "semantic_coherence_completed": 380,
+  "semantic_coherence_next": "guided expert final 2 IDs; then audit festival"
 }
