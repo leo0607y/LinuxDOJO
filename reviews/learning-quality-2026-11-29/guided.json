@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:36:19.230236+00:00",
+  "updated_at": "2026-11-30T23:37:11.552873+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -2246,7 +2246,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 事前確認した指紋と接続時の表示を比べて承認する、明確な一連の練習。"
+      }
     },
     "basic-38": {
       "status": "reviewed",
@@ -2283,7 +2287,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 同じ値を確認して承認する段階。接続相手の指紋確認とユーザー認証を区別して説明。"
+      }
     },
     "basic-39": {
       "status": "verified",
@@ -2319,7 +2327,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: SSH接続後に接続先のhostnameを見る目的が明確。"
+      }
     },
     "basic-40": {
       "status": "verified",
@@ -2348,7 +2360,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 接続先と手元側のパスが独立であることを示す課題で、目標パスも明示。"
+      }
     },
     "basic-41": {
       "status": "verified",
@@ -2377,7 +2393,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: リモート側のファイルを読む課題で、接続先・利用者・ファイルが指定される。"
+      }
     },
     "basic-42": {
       "status": "reviewed",
@@ -2414,7 +2434,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 接続先でexitし手元側へ戻る。模擬端末のメニュー終了と区別する説明が適切。"
+      }
     },
     "basic-43": {
       "status": "verified",
@@ -2470,7 +2494,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ポートと秘密鍵の指定位置、教材鍵の安全性、接続先が明示。"
+      }
     },
     "basic-44": {
       "status": "reviewed",
@@ -2507,7 +2535,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ポート指定接続を終了するという文脈でbasic-43と連続し、場所も指定。"
+      }
     },
     "basic-45": {
       "status": "verified",
@@ -2563,7 +2595,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 転送元/先の順序とローカル→リモート方向、出力名、ポートを指定。"
+      }
     },
     "basic-46": {
       "status": "verified",
@@ -2619,7 +2655,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 今度は逆方向のリモート→ローカルで、scpのポート表記差も説明。"
+      }
     },
     "basic-47": {
       "status": "verified",
@@ -2655,7 +2695,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 認証拒否を意図的に観察する課題で、接続不良との区別や秘密情報保護も明記。"
+      }
     },
     "basic-48": {
       "status": "verified",
@@ -2711,7 +2755,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 開いていないポートでの接続拒否を再現し、認証エラーと分ける目的が明確。"
+      }
     },
     "basic-49": {
       "status": "verified",
@@ -2740,7 +2788,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: vim未導入状態を確かめることが課題で、エラーが出る理由と次のインストール手順へつながる。"
+      }
     },
     "basic-50": {
       "status": "verified",
@@ -2769,7 +2821,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: vimの導入前にapt情報を更新する順序が、直前の未導入検出と自然につながる。"
+      }
     },
     "basic-51": {
       "status": "verified",
@@ -2805,7 +2861,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 導入前に対象ソフトの説明を確認する安全な順序。"
+      }
     },
     "basic-52": {
       "status": "verified",
@@ -2834,7 +2894,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 説明確認済みのvimを模擬インストールする課題。確認応答の扱いも説明。"
+      }
     },
     "basic-53": {
       "status": "verified",
@@ -2863,7 +2927,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: インストール後の確認という目的に複数の証明方法が示される。"
+      }
     },
     "basic-54": {
       "status": "verified",
@@ -2892,7 +2960,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: vimで既存memo.txtを開いてノーマルモードを確認する。モード表示も説明。"
+      }
     },
     "basic-55": {
       "status": "verified",
@@ -2921,7 +2993,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: Vimの入力モードへの切替だけを行う段階として成立。"
+      }
     },
     "basic-56": {
       "status": "verified",
@@ -2950,7 +3026,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 入力モードで文章を書く課題。シェルコマンドを文章と誤認しない制約を明示。"
+      }
     },
     "basic-57": {
       "status": "verified",
@@ -12618,6 +12698,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 60,
-  "semantic_coherence_next": "guided basic-37〜66、続けてadvanced"
+  "semantic_coherence_completed": 80,
+  "semantic_coherence_next": "guided basic-57〜66、続けてadvanced-01以降"
 }
