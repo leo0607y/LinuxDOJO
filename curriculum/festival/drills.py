@@ -373,7 +373,7 @@ SCENARIOS = [
            ["3-1"], env={"DEBUG": "1", "LANG": "ja_JP.UTF-8"}, expected_env={"DEBUG": None, "LANG": "ja_JP.UTF-8"}),
     _drill(33, 2, "APP_ の設定だけをファイルに残す",
            "いま設定されている環境変数のうち、名前が APP_ で始まるものだけを appenv.txt に保存してください。",
-           ["env | grep APP_ > appenv.txt"],
+           ["env | grep ^APP_ > appenv.txt"],
            [["printenv | grep APP_ > appenv.txt"], ["env | grep ^APP_ > appenv.txt"]],
            [["env > appenv.txt"], ["env | grep APP > appenv.txt"], ["env | grep APP_"]],
            ["環境変数の一覧を出し、そこから絞り込みます。", "env の出力を grep に渡し、> で保存します。"],

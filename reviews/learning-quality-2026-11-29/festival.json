@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T23:50:03.418007+00:00",
+  "updated_at": "2026-11-30T23:53:32.723786+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -7947,6 +7947,10 @@
         "status": "reviewed",
         "note": "現在設定済み、接頭辞APP_、保存先を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "課題文の対象は環境変数名の接頭辞で明確。標準解のgrep APP_は値に含まれるAPP_も拾うため、grep ^APP_ に修正。"
       }
     },
     "fes-drills-34": {
@@ -8225,6 +8229,10 @@
         "status": "reviewed",
         "note": "CPU負荷プロセス停止と保護するpostgres/nginxを指定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "高負荷のcrawlerを止め、postgres/nginxを除外する指示は具体的。通常終了を試みてから強制終了する解も段階的で、PIDは初期状態に対応。"
       }
     },
     "fes-drills-35": {
@@ -8475,6 +8483,10 @@
         "status": "reviewed",
         "note": "batchプロセスを停止しpostgresを保護。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "workerだけを通常の終了要求で止める内容。postgresを除外する指示とプロセス状態が一致。"
       }
     },
     "fes-drills-36": {
@@ -8739,6 +8751,10 @@
         "status": "reviewed",
         "note": "2つの負荷試験プロセス両方停止と確認、postgres保護。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "対象が負荷プロセス2つと明示され、postgresを除外し停止確認まで求める。初期状態と解答のPIDが一致。"
       }
     },
     "fes-drills-37": {
@@ -9008,6 +9024,10 @@
         "status": "reviewed",
         "note": "対象logsの最大サイズ.log 1件、確認してから削除、他ログ保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "logs内の.logのうち最大の1件を事前にサイズ確認して削除する条件が明確。初期ファイル間で最大が一意。"
       }
     },
     "fes-drills-38": {
@@ -9267,6 +9287,10 @@
         "status": "reviewed",
         "note": "対象設定値と変更後、他行維持、編集手段自由、エディタ終了条件。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "port値だけを8080から9090へ変え、他行を保持する成果が明示。編集手段と判定時点も指定。"
       }
     },
     "fes-drills-39": {
@@ -9586,6 +9610,10 @@
         "status": "reviewed",
         "note": "既存内容を保持し末尾に追加する文と保存を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "既存2項目を保ち、末尾に指定文を1行追加する要件が具体的。エディタ終了後に確認する条件も自然。"
       }
     },
     "fes-drills-40": {
@@ -9870,6 +9898,10 @@
         "status": "reviewed",
         "note": "削除対象の行頭条件と他行保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "old_で始まる2行だけを削除する対象が明確で、残り行の保持も指定。初期状態の該当行は2行。"
       }
     },
     "fes-files-01": {
@@ -10213,6 +10245,10 @@
         "status": "reviewed",
         "note": "作成場所・ファイル名・各行の内容と順序・行数を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "フォルダ未作成から指定の2行だけを順序どおり作る内容で、上書きと追記の解説も課題に直結。"
       }
     },
     "fes-files-02": {
@@ -10500,6 +10536,10 @@
         "status": "reviewed",
         "note": "作る3つの完全パス・空ファイル・親フォルダ未作成を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3つのパスと空ファイルという成果が明確。未作成の親フォルダを含み、mkdir -p/touchの解と整合。"
       }
     },
     "fes-files-03": {
@@ -10732,6 +10772,10 @@
         "status": "reviewed",
         "note": "誤記ファイル名と正しい変更後名、誤名を残さない条件。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "誤記ファイルを指定名へ改名し、内容維持と旧名消失を求める。mvと代替のコピー後削除が成立。"
       }
     },
     "fes-files-04": {
@@ -11007,6 +11051,10 @@
         "status": "reviewed",
         "note": "対象ディレクトリ、0バイト限定、内容ありを保持する条件。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "0バイトだけ削除し内容のある注文ファイルを保持する条件が明確。初期状態にも該当ファイルが2つ。"
       }
     },
     "fes-files-05": {
@@ -11266,6 +11314,10 @@
         "status": "reviewed",
         "note": "作成先と移動対象、shopping.txt保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "現在地の.jpgを作成したphotosへ移し、shopping.txtを残す要件が具体的。初期状態の対象も一意。"
       }
     },
     "fes-files-06": {
@@ -11601,6 +11653,10 @@
         "status": "reviewed",
         "note": "バックアップ時点/保存名、追記内容、既存行保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "変更前のバックアップを先に作り、既存2行を保ったまま末尾に1行追加する順序が明瞭。"
       }
     },
     "fes-files-07": {
@@ -11834,6 +11890,10 @@
         "status": "reviewed",
         "note": "削除対象の先頭/末尾条件と保持する類似ファイルを列挙。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "work内のcache_で始まり.tmpで終わる名前だけを削除する条件。保持すべき似た名前も列挙され、境界が明確。"
       }
     },
     "fes-files-08": {
@@ -12087,6 +12147,10 @@
         "status": "reviewed",
         "note": "再帰的に探す場所、移動先、元から消すこと、index保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "clients以下のorder.txtをarchiveへ移し、元を消して目録を保持する要件が明確。解は絶対パスで移動。"
       }
     },
     "fes-files-09": {
@@ -12327,6 +12391,10 @@
         "status": "reviewed",
         "note": "検索範囲、対象名、同名コピー、原本/他ファイル保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "shared以下で指定名の請求書を探し、deskへ同名コピーする。原本と他ファイルの保全条件も一致。"
       }
     },
     "fes-files-10": {
@@ -12630,6 +12698,10 @@
         "status": "reviewed",
         "note": "ファイル名の順序、1行ごと、件数の末尾行、原本維持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "delivery内の3ファイル名を昇順で記録し、件数行を末尾に加える成果が明確。元ディレクトリを変更しない。"
       }
     },
     "fes-files-11": {
@@ -12901,6 +12973,10 @@
         "status": "reviewed",
         "note": "連結する3ファイルの順序、出力名、原本保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3日分を日付順に連結し、元を残す要件が明示。catの順序指定と説明が一致。"
       }
     },
     "fes-files-12": {
@@ -13200,6 +13276,10 @@
         "status": "reviewed",
         "note": "作成先階層、コピー元2ファイル、除外物、原本維持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "納品先の階層、清書2ファイル、下書き・社内メモの除外、原本保持がすべて明示され、初期ファイルと解が一致。"
       }
     },
     "fes-files-13": {
@@ -76506,6 +76586,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 40,
-  "semantic_coherence_next": "festival drills-33〜40, then files"
+  "semantic_coherence_completed": 60,
+  "semantic_coherence_next": "festival files-13〜20, then next pack"
 }
