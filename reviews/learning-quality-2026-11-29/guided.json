@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:40:11.687556+00:00",
+  "updated_at": "2026-11-30T23:41:00.413537+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -5918,7 +5918,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: TCP/listen/数値表示の条件を説明し、結果のどの欄を見るかも案内。"
+      }
     },
     "ex-network-09": {
       "status": "verified",
@@ -5947,7 +5951,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 管理者権限で待受番号とプロセスを確認する目的が明確。"
+      }
     },
     "ex-network-10": {
       "status": "verified",
@@ -5976,7 +5984,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ヘッダーのみを取得する課題で、HTTP状態の意味を説明。"
+      }
     },
     "ex-network-11": {
       "status": "verified",
@@ -6005,7 +6017,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: health URLの本文をファイル保存する具体的な作業。"
+      }
     },
     "ex-network-12": {
       "status": "verified",
@@ -6041,7 +6057,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: HTTPエラーを終了コードに反映する設定を試す意図が明示。"
+      }
     },
     "ex-network-13": {
       "status": "verified",
@@ -6097,7 +6117,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 既定ポートへの接続拒否を観察し、DNSと区別する内容。"
+      }
     },
     "ex-network-14": {
       "status": "verified",
@@ -6133,7 +6157,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 2秒という制限を具体化し、タイムアウト原因の断定を避ける適切な説明。"
+      }
     },
     "ex-network-15": {
       "status": "verified",
@@ -6189,7 +6217,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: リダイレクト先の本文を保存し移動先を確認する目的。"
+      }
     },
     "ex-network-16": {
       "status": "verified",
@@ -6218,7 +6250,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ルール変更前の状態確認という安全な順序が明確。"
+      }
     },
     "ex-network-17": {
       "status": "verified",
@@ -6247,7 +6283,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: SSHを先に許可しまだ有効化しない段階を明示。"
+      }
     },
     "ex-network-18": {
       "status": "reviewed",
@@ -6284,7 +6324,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 送信元・TCP・宛先ポートを限定する許可条件が一意。"
+      }
     },
     "ex-network-19": {
       "status": "reviewed",
@@ -6321,7 +6365,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 独立した初期状態にSSHルールが存在することをfixtureで明示し、遮断を避けて有効化する課題として成立。"
+      }
     },
     "ex-network-20": {
       "status": "reviewed",
@@ -6358,7 +6406,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: SSHとactiveを維持し、全世界向け8080許可だけを削除する条件が具体的。"
+      }
     },
     "ex-users-01": {
       "status": "verified",
@@ -6387,7 +6439,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: uid/gid/所属グループという表示対象と権限判断の説明が一致。"
+      }
     },
     "ex-users-02": {
       "status": "verified",
@@ -6416,7 +6472,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: グループ名のみを表示する課題で、基本グループの位置も説明。"
+      }
     },
     "ex-users-03": {
       "status": "verified",
@@ -6445,7 +6505,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: aliceの識別情報を調べる文脈で、共有可否の判断につながる。"
+      }
     },
     "ex-users-04": {
       "status": "verified",
@@ -6474,7 +6538,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 数字だけという出力形式を明記し、rootと一般ユーザーの値を説明。"
+      }
     },
     "ex-users-05": {
       "status": "verified",
@@ -6503,7 +6571,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 現在ログイン中の一覧を調べる目的・訓練用IPの注意が自然。"
+      }
     },
     "ex-users-06": {
       "status": "verified",
@@ -6559,7 +6631,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: whoとwの違い、コマンド/無操作時間の意味を説明。"
+      }
     },
     "ex-users-07": {
       "status": "verified",
@@ -6588,7 +6664,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 過去ログインの調査目的とlastの由来が自然につながる。"
+      }
     },
     "ex-users-08": {
       "status": "verified",
@@ -13018,6 +13098,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 160,
-  "semantic_coherence_next": "guided expert registry order, next ex-network-08"
+  "semantic_coherence_completed": 180,
+  "semantic_coherence_next": "guided expert ex-users-08〜 and registry order"
 }

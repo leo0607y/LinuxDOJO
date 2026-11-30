@@ -39,8 +39,8 @@
 
 利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
 
-- 進捗: guided160/382問。find/archiveとnetwork課題を個別確認。検索範囲、バックアップ作成から復元検証の順序、DNSとサービス疎通の違いは整合。重大な課題不成立・文意不明なし。
-- 次: guided expertをregistry順に確認（次はex-network-08）。完了後festival259、practice501。
+- 進捗: guided180/382問。network・users課題を個別確認し、ファイアウォール各問はfixtureの初期状態と課題条件も照合。検索/接続/認証の状態遷移に重大な不成立なし。
+- 次: guided expertをregistry順に確認（次はex-users-08）。完了後festival259、practice501。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）

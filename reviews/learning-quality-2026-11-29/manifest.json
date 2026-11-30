@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-11-30T23:40:11.694013+00:00",
+  "updated_at": "2026-11-30T23:41:00.420396+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 160,
+    "completed": 180,
     "total": 1142,
-    "last_checkpoint": "guided 160/382。archive/findとnetworkの課題各20〜24を確認。範囲指定・安全順序・検証が各目的に一致。",
-    "next": "guided expert registry order, next ex-network-08"
+    "last_checkpoint": "guided 180/382。network13〜20 + users01〜07を個別確認。ufw課題の各fixture初期状態と操作条件もcheckerに照合。",
+    "next": "guided expert ex-users-08〜, registry order"
   }
 }
