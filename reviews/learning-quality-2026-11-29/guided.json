@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:44:10.095252+00:00",
+  "updated_at": "2026-11-30T23:44:46.053760+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -10181,7 +10181,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: add後に通常diffが空になる理由を説明し、次commitの差分を明示。"
+      }
     },
     "ex-git-18": {
       "status": "verified",
@@ -10210,7 +10214,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 追跡済み変更だけをcommitする条件と未追跡ファイルの除外を明記。"
+      }
     },
     "ex-git-19": {
       "status": "verified",
@@ -10239,7 +10247,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: logの出力項目と新しい順という並びを説明。"
+      }
     },
     "ex-git-20": {
       "status": "verified",
@@ -10268,7 +10280,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: --onelineの表示単位を理解でき、短縮形式という語も説明。"
+      }
     },
     "ex-git-21": {
       "status": "verified",
@@ -10297,7 +10313,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 最新2件という件数と順序が明確。"
+      }
     },
     "ex-git-22": {
       "status": "verified",
@@ -10326,7 +10346,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 最新commitを省略指定で表示する課題と説明が一致。"
+      }
     },
     "ex-git-23": {
       "status": "verified",
@@ -10355,7 +10379,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: .logを全て無視するpatternと、.gitignore自体は共有する例外が明示。"
+      }
     },
     "ex-git-24": {
       "status": "verified",
@@ -10411,7 +10439,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: app.logがignore対象か調べる目的が具体的。"
+      }
     },
     "ex-git-25": {
       "status": "verified",
@@ -10467,7 +10499,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ignore対象を明示的にstageし拒否されることが正解と説明。"
+      }
     },
     "ex-git-26": {
       "status": "verified",
@@ -10496,7 +10532,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: branch一覧における現在位置の表示を説明。"
+      }
     },
     "ex-git-27": {
       "status": "verified",
@@ -10552,7 +10592,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: featureを作成するが切替えないという境界が明示。"
+      }
     },
     "ex-git-28": {
       "status": "verified",
@@ -10581,7 +10625,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 既作成featureへ移動する連続課題で、作業フォルダも切り替わる説明が適切。"
+      }
     },
     "ex-git-29": {
       "status": "verified",
@@ -10610,7 +10658,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 新規作成と切替えを一度に行う課題。"
+      }
     },
     "ex-git-30": {
       "status": "verified",
@@ -10646,7 +10698,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: feature上のステージ済み内容とcommit messageが指定される。"
+      }
     },
     "ex-git-31": {
       "status": "verified",
@@ -10675,7 +10731,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: mainへ戻るとfeature限定ファイルが消えるという状態遷移を確認する。"
+      }
     },
     "ex-git-32": {
       "status": "verified",
@@ -10731,7 +10791,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: mainを取り込み先と明示し、fast-forwardとなる前提を説明。"
+      }
     },
     "ex-git-33": {
       "status": "verified",
@@ -10787,7 +10851,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: この模擬gitがfast-forwardだけ対応する制約と、失敗が正解だと示す。"
+      }
     },
     "ex-git-34": {
       "status": "verified",
@@ -10816,7 +10884,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: merge後にブランチ名だけを削除し、履歴は残ることを説明。"
+      }
     },
     "ex-git-35": {
       "status": "verified",
@@ -10845,7 +10917,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: masterというfixtureの現ブランチ名からmainへrenameする指定。"
+      }
     },
     "ex-git-36": {
       "status": "verified",
@@ -10874,7 +10950,11 @@
         "curriculum/units/git.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 作業中変更を破棄する注意とrestore対象を示し、データ損失を事前に警告。"
+      }
     },
     "ex-git-37": {
       "status": "verified",
@@ -13498,6 +13578,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 280,
-  "semantic_coherence_next": "guided expert ex-git-17〜, registry order"
+  "semantic_coherence_completed": 300,
+  "semantic_coherence_next": "guided expert ex-git-37〜, registry order"
 }

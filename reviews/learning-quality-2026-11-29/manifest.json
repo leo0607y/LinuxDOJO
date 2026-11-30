@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-11-30T23:44:10.101854+00:00",
+  "updated_at": "2026-11-30T23:44:46.060534+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 280,
+    "completed": 300,
     "total": 1142,
-    "last_checkpoint": "guided 280/382。xargs/textproc最終4問 + Git導入16問を確認。ステージ対象の境界、Git状態の初期条件、失敗意図に矛盾なし。",
-    "next": "guided expert ex-git-17〜, registry order"
+    "last_checkpoint": "guided 300/382。Gitのstage/log/ignore/branch/merge/restore課題20問を確認。初期ブランチと模擬merge制約も文面に明記。",
+    "next": "guided expert ex-git-37〜, registry order"
   }
 }
