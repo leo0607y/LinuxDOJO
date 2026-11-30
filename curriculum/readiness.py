@@ -33,7 +33,7 @@ SCENARIOS = [
     },
     {
         "id": "ready-03",
-        "title": "公開してよい権限に直す",
+        "title": "秘密設定と実行スクリプトの権限を整える",
         "brief": 'secret.conf の権限を600（所有者だけが読み書き可能）、run.sh の権限を744（所有者は読み書きと実行、それ以外は読み取りのみ）にしてください。両方の内容は変更しません。設定値は練習用のダミーです。',
         # パスワードではなく、秘密設定を扱う手順のための無効なダミー文字列。
         "files": {"secret.conf": "TRAINING_VALUE=not-a-real-secret\n", "run.sh": "#!/bin/sh\necho training\n"},

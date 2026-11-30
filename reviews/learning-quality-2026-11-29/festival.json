@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T15:30:07.137866+00:00",
+  "updated_at": "2026-11-30T23:49:04.025010+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -220,6 +220,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: コピー先・改名後の名前・status文言が具体的で、コピーと移動の違いを一つの流れで練習。"
       }
     },
     "ready-02": {
@@ -326,6 +330,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: ERRORを大文字一致で絞り、原本を残して順序通り保存する条件が明確。"
       }
     },
     "ready-03": {
@@ -470,6 +478,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "題名を「秘密設定と実行スクリプトの権限を整える」に変更。旧題はsecretを「公開してよい」と読めるため600の指示と逆の印象だった。本文と判定の600/744条件は明確。"
       }
     },
     "ready-04": {
@@ -645,6 +657,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 変更前にバックアップを取る順序と、新旧ファイルの期待内容を具体化。"
       }
     },
     "ready-05": {
@@ -803,6 +819,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: tree導入後に実際に構造表示する完了確認。実PCに影響しないことも明記。"
       }
     },
     "ready-06": {
@@ -993,6 +1013,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 指紋検証→SSH→接続先の表示→切断→remoteからlocalへコピー→localで終了、順序と通信模擬を明示。"
       }
     },
     "ready-07": {
@@ -1099,6 +1123,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 探す本文と検索範囲、pathを保存する用途が具体的。"
       }
     },
     "ready-08": {
@@ -1417,6 +1445,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: backup/overwrite/append/delete/permission/hostnameを列挙し、対象と順序を特定。"
       }
     },
     "fes-drills-01": {
@@ -1597,6 +1629,10 @@
         "status": "reviewed",
         "note": "対象ログ・検索語ERROR・行数だけ・保存先を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: ERROR行数だけを保存する要求と元データが一致。"
       }
     },
     "fes-drills-02": {
@@ -1777,6 +1813,10 @@
         "status": "reviewed",
         "note": "大文字小文字を無視し、warnを含む全行を保存する。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: WARN/warnの双方を拾う大小文字非区別と保存先が明確。"
       }
     },
     "fes-drills-03": {
@@ -1957,6 +1997,10 @@
         "status": "reviewed",
         "note": "除く行、保存先、原本を変更しない制約が明確。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: DEBUGのみ除き、原本は変更しない条件が明示。"
       }
     },
     "fes-drills-04": {
@@ -2129,6 +2173,10 @@
         "status": "reviewed",
         "note": "抽出条件と元の行番号、順序を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: ERROR行と元ログ行番号を保持し、順序と成果ファイルを指定。"
       }
     },
     "fes-drills-05": {
@@ -2309,6 +2357,10 @@
         "status": "reviewed",
         "note": "入力形式、昇順、保存先が明確。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 1行1名の名簿を昇順に並べる定義と成果が明快。"
       }
     },
     "fes-drills-06": {
@@ -2489,6 +2541,10 @@
         "status": "reviewed",
         "note": "表の列の意味と高得点上位3件、順序/保存先が明確。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 点数の数値降順と上位3行という境界を指定。"
       }
     },
     "fes-drills-07": {
@@ -2669,6 +2725,10 @@
         "status": "reviewed",
         "note": "IPごとの集計、件数の降順、出力書式を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: IP別の頻度と降順/出力書式を指定。"
       }
     },
     "fes-drills-08": {
@@ -2849,6 +2909,10 @@
         "status": "reviewed",
         "note": "CSV列、重複除去、昇順、保存先を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: CSVの列名、重複除去、昇順、出力先を明記。"
       }
     },
     "fes-drills-09": {
@@ -3029,6 +3093,10 @@
         "status": "reviewed",
         "note": "コロン区切りの列構成、取り出す値、元順、保存先が明確。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: コロン区切り表の1列目を元順に抽出する条件が一意。"
       }
     },
     "fes-drills-10": {
@@ -3209,6 +3277,10 @@
         "status": "reviewed",
         "note": "末尾3行の意味を「いちばん新しい3行」と説明。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 「最新」をファイル末尾と対応づけ、末尾3行を保存。"
       }
     },
     "fes-drills-11": {
@@ -3389,6 +3461,10 @@
         "status": "reviewed",
         "note": "見出しが先頭1行であると明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: CSV先頭1行だけを保存する目的が明確。"
       }
     },
     "fes-drills-12": {
@@ -3569,6 +3645,10 @@
         "status": "reviewed",
         "note": "重複除外したIP種類数を数字だけ保存。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 重複を除いたIPの種類数を数え、数字だけを保存する形式が具体的。"
       }
     },
     "fes-drills-13": {
@@ -76345,5 +76425,7 @@
   "validation_completed_count": 259,
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
-  "japanese_clarity_next": "festival文面完了。実践501問の再監査へ"
+  "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
+  "semantic_coherence_completed": 20,
+  "semantic_coherence_next": "festival drills-13〜32"
 }
