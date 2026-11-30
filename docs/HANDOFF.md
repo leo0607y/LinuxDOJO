@@ -35,6 +35,14 @@
 - 最終照合: curriculum registryの501問とpractice.jsonの501件をID単位で突合し、未記録0。guided 382 + festival 259 + practice 501 = 1,142問。checkpointを1,102 / 1,122 / 1,142問時点で更新。曖昧だったIUse%の誤記、rsyncが常に安全という断定、SAN・includeIf・SemVer・tmux prefixなどの用語を修正・補足。`git diff --check` とテスト全件成功。未解決の日本語指摘なし。
 - 次: なし。全件再監査・push・デプロイ済み。
 
+## 2026-12-01 課題文の意味・成立性監査（進行中）
+
+利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
+
+- 進捗: guided intro全24問 + basic-01〜36、計60/1,142問を個別確認。cp/mvの入力形式で引数間の空白が抜けていた2件を修正。残る54問の基礎コースに重大な課題不成立なし。
+- 次: guided basic-37〜66、続けてadvanced 46、expert 246。guided完了後festival259、practice501。
+- 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
+
 ## 2026-11-27 全課題の動作監査（過去の記録）
 
 利用者の指示: 「正解を入れているのに進まない」を含め、全課題の問題の質・ヒント・運用を、実際に動かして確認する。

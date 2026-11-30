@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T16:10:55.947330+00:00",
+  "updated_at": "2026-11-30T23:36:19.230236+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -33,7 +33,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: コマンドを入力する場面・入力順・表示する内容が一致し、模擬端末の安全範囲も明記。初回練習として成立。"
+      }
     },
     "intro-02": {
       "status": "verified",
@@ -63,7 +67,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 半角スペースと引用符の説明が、空白を含む文字列表示の課題に直結している。"
+      }
     },
     "intro-03": {
       "status": "verified",
@@ -93,7 +101,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 「現在地」の意味を先に説明し、その場所を表示する課題を求める。用語と目的に齟齬なし。"
+      }
     },
     "intro-04": {
       "status": "verified",
@@ -123,7 +135,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 説明・要求とも現在ディレクトリの名前一覧で統一。lsの綴りの注意も自然。"
+      }
     },
     "intro-05": {
       "status": "verified",
@@ -153,7 +169,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: catを文字ファイルの内容表示として説明し、welcome.txtを読む要求に一致。"
+      }
     },
     "intro-06": {
       "status": "verified",
@@ -183,7 +203,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: オプションの説明と隠し項目も含めた一覧という成果が対応している。"
+      }
     },
     "intro-07": {
       "status": "verified",
@@ -213,7 +237,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: .memoを探して読む場面が短く自然で、対象と操作が task で具体化される。"
+      }
     },
     "intro-08": {
       "status": "verified",
@@ -243,7 +271,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: mkdirの説明からpracticeという名前の作成へ進み、目的が一意。"
+      }
     },
     "intro-09": {
       "status": "verified",
@@ -273,7 +305,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 直前に作ったディレクトリを一覧で確かめる流れ。successとも一致。"
+      }
     },
     "intro-10": {
       "status": "verified",
@@ -303,7 +339,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: cdでpracticeへ移動する説明と要求に齟齬なし。"
+      }
     },
     "intro-11": {
       "status": "verified",
@@ -333,7 +373,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 現在地を表示してpractice内にいることを確かめるという成果が具体的。"
+      }
     },
     "intro-12": {
       "status": "verified",
@@ -363,7 +407,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: touchの新規/既存時の挙動を説明し、空ファイル作成の要求に合う。"
+      }
     },
     "intro-13": {
       "status": "verified",
@@ -393,7 +441,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 作業場所内の名前一覧を出しnote.txtを確認する文脈。操作と成功表示が一致。"
+      }
     },
     "intro-14": {
       "status": "verified",
@@ -423,7 +475,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 親ディレクトリと..の意味を説明したうえで一段戻る要求。"
+      }
     },
     "intro-15": {
       "status": "verified",
@@ -453,7 +509,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 今の利用者と本人のPC利用者を混同しないよう、learnerが模擬名と明記。"
+      }
     },
     "intro-16": {
       "status": "verified",
@@ -483,7 +543,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: sudoの説明とrootとして実行した利用者名を確認する模擬課題が整合。実権限を使わない注意も明記。"
+      }
     },
     "intro-17": {
       "status": "verified",
@@ -520,7 +584,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: aptの版表示を練習する課題。実際の更新・通信と混同しない旨が説明されている。"
+      }
     },
     "intro-18": {
       "status": "verified",
@@ -557,7 +625,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: パッケージ検索の説明とtreeの検索要求が一致。検索だけで導入しない点も自然。"
+      }
     },
     "intro-19": {
       "status": "verified",
@@ -594,7 +666,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 直前に検索したtreeをshowで調べる流れが明確。"
+      }
     },
     "intro-20": {
       "status": "verified",
@@ -651,7 +727,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 情報一覧の更新とソフト本体の更新を区別し、権限エラーを観察する目的・失敗が正解であることを明示。"
+      }
     },
     "intro-21": {
       "status": "verified",
@@ -707,7 +787,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 直前に観察した権限エラーから必要な権限を付けて更新する流れが自然。情報一覧の更新とソフト追加を混同しない。"
+      }
     },
     "intro-22": {
       "status": "verified",
@@ -736,7 +820,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: treeを練習環境へ追加することと実PCに影響しない説明が一致。"
+      }
     },
     "intro-23": {
       "status": "verified",
@@ -765,7 +853,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 導入済みtreeで階層を表示する成果が説明と合う。直前の課題との連続性も成立。"
+      }
     },
     "intro-24": {
       "status": "verified",
@@ -794,7 +886,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 現在地表示の復習で完結し、実践環境との違い・次の学習段階も明記。"
+      }
     },
     "basic-01": {
       "status": "verified",
@@ -823,7 +919,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 現在地確認から作業を始める目的が明確。模擬端末の範囲も明記。"
+      }
     },
     "basic-02": {
       "status": "verified",
@@ -852,7 +952,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 作る対象と名称が具体的。"
+      }
     },
     "basic-03": {
       "status": "verified",
@@ -881,7 +985,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: notesへの移動と後続作業の場所がつながる。"
+      }
     },
     "basic-04": {
       "status": "verified",
@@ -910,7 +1018,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 空ファイルの作成という成果が一意。"
+      }
     },
     "basic-05": {
       "status": "verified",
@@ -939,7 +1051,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 上書きの意味と末尾改行まで指定され、保存内容が曖昧でない。"
+      }
     },
     "basic-06": {
       "status": "verified",
@@ -968,7 +1084,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 直前に保存したファイルを読む課題。操作と期待内容が一致。"
+      }
     },
     "basic-07": {
       "status": "verified",
@@ -997,7 +1117,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 既存内容を保持し新しい行を追加する区別が具体的。"
+      }
     },
     "basic-08": {
       "status": "verified",
@@ -1026,7 +1150,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 2行両方を確認する要求とsuccessが一致。"
+      }
     },
     "basic-09": {
       "status": "verified",
@@ -1055,7 +1183,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "文面確認: cpの入力順説明に空白が欠けていたため、コマンド形式と空白を明記。"
+      }
     },
     "basic-10": {
       "status": "verified",
@@ -1084,7 +1216,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: コピー後に元と複製の両方を確認する目的が明確。"
+      }
     },
     "basic-11": {
       "status": "verified",
@@ -1113,7 +1249,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "文面確認: mvの説明例で引数間の空白が抜けていたため修正。改名後も内容保持と指定され明確。"
+      }
     },
     "basic-12": {
       "status": "verified",
@@ -1142,7 +1282,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 大文字小文字の区別を含め、検索条件と対象ファイルが一意。"
+      }
     },
     "basic-13": {
       "status": "verified",
@@ -1171,7 +1315,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 行数を数える対象が明確で、直前の2行の保存と整合。"
+      }
     },
     "basic-14": {
       "status": "verified",
@@ -1200,7 +1348,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 権限・所有者・サイズを含む一覧という目的が具体的。"
+      }
     },
     "basic-15": {
       "status": "verified",
@@ -1229,7 +1381,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: notesから親に戻る指示と保存状態の説明に齟齬なし。"
+      }
     },
     "basic-16": {
       "status": "verified",
@@ -1258,7 +1414,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "文面確認: 追加する権限・対象者・既存権限の保持条件が具体的。"
+      }
     },
     "basic-17": {
       "status": "verified",
@@ -1287,7 +1447,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 変更後に所有者のxを確認する実務的な作業で、対象・見るべき箇所が明示される。"
+      }
     },
     "basic-18": {
       "status": "verified",
@@ -1316,7 +1480,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 削除対象をパスで限定し、残す元ファイルとディレクトリも示す。削除教材として成立。"
+      }
     },
     "basic-19": {
       "status": "verified",
@@ -1345,7 +1513,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 削除後の一覧を確認し、期待する残存/不在状態がsuccessに記載される。"
+      }
     },
     "basic-20": {
       "status": "verified",
@@ -1381,7 +1553,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: パッケージ検索は確認のみという文脈で、検索対象と目的が一致。"
+      }
     },
     "basic-21": {
       "status": "verified",
@@ -1417,7 +1593,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前の検索対象の詳細を見る反復課題。操作と成果が一意。"
+      }
     },
     "basic-22": {
       "status": "verified",
@@ -1446,7 +1626,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 検索・説明確認後に追加する段階で、模擬操作である注意も含む。"
+      }
     },
     "basic-23": {
       "status": "verified",
@@ -1475,7 +1659,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 導入したtreeを利用する課題。ディレクトリ階層表示という成果が具体的。"
+      }
     },
     "basic-24": {
       "status": "verified",
@@ -1504,7 +1692,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 練習用ソフトの削除で、本物のPCには触れない。次の話題への接続も自然。"
+      }
     },
     "basic-25": {
       "status": "verified",
@@ -1533,7 +1725,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: lsの使い方を表示するという目的に--helpの説明が合う。"
+      }
     },
     "basic-26": {
       "status": "verified",
@@ -1589,7 +1785,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: manの説明と模擬端末では終了操作を省くという差分を明示。課題の要求は明確。"
+      }
     },
     "basic-27": {
       "status": "verified",
@@ -1618,7 +1818,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: report.txtの先頭2行という対象・範囲が具体的。"
+      }
     },
     "basic-28": {
       "status": "verified",
@@ -1647,7 +1851,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: headとの対比、末尾2行の要求、tail -fを今回使わない理由が分かる。"
+      }
     },
     "basic-29": {
       "status": "verified",
@@ -1676,7 +1884,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 検索範囲と完全一致の条件が明示され、findを使う目的に合う。"
+      }
     },
     "basic-30": {
       "status": "reviewed",
@@ -1713,7 +1925,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 履歴を見る範囲をこの模擬端末と限定し、実PCの履歴ではないことを明示。"
+      }
     },
     "basic-31": {
       "status": "verified",
@@ -1776,7 +1992,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: あえて終了コード1を返すコマンドを実行する課題で、異常が目的と説明されている。"
+      }
     },
     "basic-32": {
       "status": "verified",
@@ -1812,7 +2032,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 前課題の終了コード1を表示する連続学習として成立。途中に別コマンドを挟むと値が変わる注意も適切。"
+      }
     },
     "basic-33": {
       "status": "verified",
@@ -1848,7 +2072,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: SSH前に手元側の名前を確認する目的と架空ホストの説明が一致。"
+      }
     },
     "basic-34": {
       "status": "verified",
@@ -1904,7 +2132,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: SSHの初回接続を指紋確認段階で止めるシミュレーション。実接続と誤解しない。"
+      }
     },
     "basic-35": {
       "status": "reviewed",
@@ -1941,7 +2173,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 未確認指紋のとき接続を断る判断が主題と一致し、指紋が架空であることも明記。"
+      }
     },
     "basic-36": {
       "status": "verified",
@@ -1970,7 +2206,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 管理者から別経路で得た指紋を表示する行為が、次段階の比較に結び付く。"
+      }
     },
     "basic-37": {
       "status": "verified",
@@ -12377,5 +12617,7 @@
       "remaining_issues": []
     }
   },
-  "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。"
+  "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
+  "semantic_coherence_completed": 60,
+  "semantic_coherence_next": "guided basic-37〜66、続けてadvanced"
 }
