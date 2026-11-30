@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:46:08.791284+00:00",
+  "updated_at": "2026-11-30T23:46:47.220401+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -12393,7 +12393,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: startとenableの違いを分け、今回は再起動時の自動起動だけと明示。"
+      }
     },
     "ex-services-12": {
       "status": "verified",
@@ -12422,7 +12426,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: enable --nowによる現在起動と将来の自動起動を同時に求める。"
+      }
     },
     "ex-services-13": {
       "status": "verified",
@@ -12451,7 +12459,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 自動起動解除と現行プロセス停止の両方を要求し、--nowの効果を説明。"
+      }
     },
     "ex-services-14": {
       "status": "verified",
@@ -12487,7 +12499,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 短いenabled/disabledの状態確認と終了コードの違いを説明。"
+      }
     },
     "ex-services-15": {
       "status": "verified",
@@ -12516,7 +12532,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 原因解消後にfailedサービスを復旧する順番を示し、原因未修正時の再発注意。"
+      }
     },
     "ex-services-16": {
       "status": "verified",
@@ -12545,7 +12565,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: failedの記録だけを消し、サービスは起動しない条件を繰り返し明示。"
+      }
     },
     "ex-services-17": {
       "status": "verified",
@@ -12574,7 +12598,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: system-wide journalの末尾5行という対象と範囲が具体的。"
+      }
     },
     "ex-services-18": {
       "status": "verified",
@@ -12603,7 +12631,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: journalctl -u相当でsshサービスに絞る対象が明確。"
+      }
     },
     "ex-services-19": {
       "status": "verified",
@@ -12632,7 +12664,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: サービス選択と末尾3行を組み合わせる要求。"
+      }
     },
     "ex-services-20": {
       "status": "verified",
@@ -12661,7 +12697,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: errと同等以上という優先度の境界を具体例で説明。"
+      }
     },
     "ex-services-21": {
       "status": "verified",
@@ -12690,7 +12730,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: today=0時以降という期間を明示。環境相対表現の例も説明。"
+      }
     },
     "ex-services-22": {
       "status": "verified",
@@ -12719,7 +12763,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直近1時間と引用が必要な相対時間表現が分かる。"
+      }
     },
     "ex-services-23": {
       "status": "verified",
@@ -12748,7 +12796,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: demo-appのログをerrorで絞る目的が原因調査に結び付く。"
+      }
     },
     "ex-services-24": {
       "status": "verified",
@@ -12777,7 +12829,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: followの実運用と模擬表示の違いを明記し、待機しない点を課題で示す。"
+      }
     },
     "ex-services-25": {
       "status": "verified",
@@ -12806,7 +12862,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: Failed行を抽出し、失敗IPを調べる流れ。"
+      }
     },
     "ex-services-26": {
       "status": "reviewed",
@@ -12843,7 +12903,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: dmesgを一般権限で読む試行が目的で、拒否が正常と説明。"
+      }
     },
     "ex-services-27": {
       "status": "verified",
@@ -12872,7 +12936,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 管理者権限・errレベル・人間向け時刻の3条件を指定。"
+      }
     },
     "ex-services-28": {
       "status": "verified",
@@ -12901,7 +12969,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: USB関連行という検索目的と大文字小文字の違いへの注意を提示。"
+      }
     },
     "ex-services-29": {
       "status": "verified",
@@ -12930,7 +13002,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 実ファイルでなく訓練用ログ控えと示し、末尾5行を求める。"
+      }
     },
     "ex-services-30": {
       "status": "verified",
@@ -12959,7 +13035,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: syslogからCRON記録に絞る目的が具体的。"
+      }
     },
     "ex-services-31": {
       "status": "verified",
@@ -13738,6 +13818,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 340,
-  "semantic_coherence_next": "guided expert ex-services-11〜, registry order"
+  "semantic_coherence_completed": 360,
+  "semantic_coherence_next": "guided expert ex-services-31〜, registry order"
 }
