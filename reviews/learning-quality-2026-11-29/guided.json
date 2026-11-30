@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:37:11.552873+00:00",
+  "updated_at": "2026-11-30T23:37:52.235791+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -3059,7 +3059,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 入力モードからノーマルモードへ戻る課題。模擬端末でescを使う理由も説明。"
+      }
     },
     "basic-58": {
       "status": "verified",
@@ -3088,7 +3092,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 保存終了の説明と:wqの操作結果が一致し、別の有効な方法も補足。"
+      }
     },
     "basic-59": {
       "status": "verified",
@@ -3117,7 +3125,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前に保存したファイルを閉じて読み、書いた文が残るか確かめる。"
+      }
     },
     "basic-60": {
       "status": "verified",
@@ -3173,7 +3185,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 未保存変更のまま通常終了を試し、vimの拒否メッセージを観察する目的が明確。"
+      }
     },
     "basic-61": {
       "status": "verified",
@@ -3202,7 +3218,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前の警告に応じて保存せず閉じる場面。対象ファイルの元内容保持を明示。"
+      }
     },
     "basic-62": {
       "status": "verified",
@@ -3231,7 +3251,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: カーソル位置と削除対象を具体的に示し、ddの作用が誤解されない。"
+      }
     },
     "basic-63": {
       "status": "verified",
@@ -3260,7 +3284,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前の削除を取り消すという明確な単一操作。"
+      }
     },
     "basic-64": {
       "status": "verified",
@@ -3289,7 +3317,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: app.log内でERRORへ移動する目的が具体的で、編集ではなく検索と分かる。"
+      }
     },
     "basic-65": {
       "status": "verified",
@@ -3318,7 +3350,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 変更済みファイルをvimを閉じず保存する状況が具体的。"
+      }
     },
     "basic-66": {
       "status": "verified",
@@ -3347,7 +3383,11 @@
         "curriculum/beginner_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 保存後にファイルを閉じる条件が示され、未保存破棄の課題と区別。"
+      }
     },
     "adv-01": {
       "status": "verified",
@@ -3376,7 +3416,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: *.logの意味、表示対象、対象外が説明とsuccessで一致。"
+      }
     },
     "adv-02": {
       "status": "verified",
@@ -3412,7 +3456,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 複数ログ各々と合計行数を出す目的が明確。"
+      }
     },
     "adv-03": {
       "status": "verified",
@@ -3455,7 +3503,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: コピー元パターン・保存先・元を残す条件が明示。"
+      }
     },
     "adv-04": {
       "status": "verified",
@@ -3491,7 +3543,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 削除対象の拡張子限定とメモの保持が自然に示される。"
+      }
     },
     "adv-05": {
       "status": "verified",
@@ -3520,7 +3576,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ?が1文字である説明と対象ファイルの長さ条件が一致。"
+      }
     },
     "adv-06": {
       "status": "verified",
@@ -3549,7 +3609,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: パイプの概念例が課題の先頭3行表示に直結し、別解も適切。"
+      }
     },
     "adv-07": {
       "status": "verified",
@@ -3578,7 +3642,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 404という条件と件数を数える目的、HTTP上の意味が説明される。"
+      }
     },
     "adv-08": {
       "status": "verified",
@@ -3607,7 +3675,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 入力順ではなく文字順で並べることを明確化し、次課題への接続も自然。"
+      }
     },
     "adv-09": {
       "status": "verified",
@@ -3636,7 +3708,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 重複を隣接化して1件にする理由、順序と成果が整合。"
+      }
     },
     "adv-10": {
       "status": "verified",
@@ -3665,7 +3741,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ソート済みの行ごとに出現数を付ける結果を具体例で示す。"
+      }
     },
     "adv-11": {
       "status": "verified",
@@ -12698,6 +12778,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 80,
-  "semantic_coherence_next": "guided basic-57〜66、続けてadvanced-01以降"
+  "semantic_coherence_completed": 100,
+  "semantic_coherence_next": "guided advanced-11〜46、続けてexpert"
 }
