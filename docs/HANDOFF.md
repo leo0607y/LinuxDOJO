@@ -1,6 +1,6 @@
 # 引き継ぎ書（LinuxQuest 教材拡張）
 
-最終更新: 2026-12-01（課題文の人間可読性・権限別解監査中） / ブランチ: `main` / 状態を変えたら必ずこの表も更新する。
+最終更新: 2026-12-01（課題文監査・権限別解修正・push・デプロイ完了） / ブランチ: `main` / 状態を変えたら必ずこの表も更新する。
 
 ## 2026-12-01 回答幅・課題品質の全件見直し（最新）
 
@@ -12,28 +12,28 @@
 - **実践**: 14-2のランダム起動順が偶然名前順になる誤答テスト、28-10のメモリ表示の丸め、24-17のcoprocの終了時fd競合を修正。coprocは実bashで100連続試行に成功。
 - **個別記録**: guided 382/382（verified369、固定応答等の限界を明記したreviewed13）、festival259/259、practice501/501。未解決事項0。実践は記録済み別解1,021試行、festivalは代表259・登録別解468・追加別解254・罠717を確認。チェックポイントJSONをGitの許可リストに追加。
 - **既存変更への配慮**: 作業開始前から多数の変更があったためリセットしない。VM49モジュールはcopyrightを保持したままメタデータヘッダー順を修正（実VMを新規検証したという意味ではない）。
-- **最終検証・公開（2026-12-01）**: Python全体731件成功（48 skip）。npm test 16件、ブラウザE2E20件、Web build、監査回帰6件が成功。全641問の橋渡し監査は、入門24・応用46・達人246・festival259で問題0。基礎66の初回走査は basic-17 `ls -l` を誤答扱いする監査側の誤検出1件だったため、誤答候補を存在しない対象に差し替え、basic-17/19を含む基礎2問を再監査して問題0を確認。監査誤検出の原因は記録テストが正解 `ls -l` を誤答として使っていたこと。全モード合計問題0。Cloudflare Pagesへデプロイし、デプロイURLと `danganlog.com` の双方でHTTP 200および公開バンドルのSHA-256一致を確認。`git diff --check` 成功。
+- **最終検証・公開（2026-12-01）**: Python全体731件成功（48 skip）。npm test 16件、ブラウザE2E21件、Web build、監査回帰6件が成功。全641問の橋渡し監査は、入門24・応用46・達人246・festival259で問題0。基礎66の初回走査は basic-17 `ls -l` を誤答扱いする監査側の誤検出1件だったため、誤答候補を存在しない対象に差し替え、basic-17/19を含む基礎2問を再監査して問題0を確認。監査誤検出の原因は記録テストが正解 `ls -l` を誤答として使っていたこと。全モード合計問題0。Cloudflare Pagesへデプロイし、`https://13de7855.danganlog.pages.dev/` と `https://danganlog.com/` の双方でHTTP 200を確認。公開 `python-source.json` はローカル `out/python-source.json` とSHA-256一致（`b8d3fd0e…e33b5a63a`）。ヘッダーのCoffeeリンクもHTMLに表示。`git diff --check` 成功。全幅Coffee確認は別節に記載。
 - **未完了**: なし（この作業の修正・検証・公開まで完了）。環境依存テスト48件はskip。公開URLの応答確認はHTTP取得であり、実ブラウザーでの本番操作確認は今回行っていない。
 
-## 2026-12-01 権限確認の別解対応（進行中・再開用）
+## 2026-12-01 権限確認の別解・Coffee表示（完了）
 
 利用者の依頼: basic-17「権限の変更結果を確かめる」で、想定解そのものに限らず、`ls -l` の一覧表示などで対象 `script.sh` の所有者実行権 `x` が確認できれば合格にする。検証を20問単位で記録し、進捗ごとにこの節を更新する。最終的に修正をpushしてデプロイする依頼もある。
 
 - 候補の初期一覧: basic-14（archive.txtの詳細表示）、basic-17（script.shの実行権確認）、ex-users-14（権限・所有者・グループの一覧）、ex-users-15（一覧から所有者を読む）、ex-users-16（statで身元を確認）、ex-users-17（8進数権限）、ex-users-18（rwx一覧）。さらにfestival/config.pyの権限確認複合課題（600の確認、rotate.shのx確認、2ファイルのモード確認など）がある。課題文・チェックロジックを照合して、読む課題と変更課題を分類する。
 - 候補: basic-14（archive.txtの詳細表示）、basic-17（script.shの実行権確認）、ex-users-14〜18（権限つき一覧・所有者・stat・8進数・rwx表記）、festival/config.pyの権限確認を含む複合課題。変更課題は読み取り課題と分けて扱う。
-- basic-17で `stat script.sh` を受理する判定と回帰テストを追加。別ディレクトリの同名ファイルを誤合格させるテストが失敗したため、コマンド引数の対象名を厳密化し、`tests.test_guided_quality...test_listing_checks...` は成功。これだけで権限課題全体の対応完了とはしない。
-- 実機と模擬端末の差: `stat` は模擬端末で動作する。`find -printf` は未対応。別解に加える場合は模擬端末への実装・対象/権限値の出力検証が必要で、課題に必要な道具を明示すること。
-- Coffee: `SupportRail.jsx` の画面幅・高さ条件を外したが、CSSではサポートレールが小画面で `display:none` のまま。ヘッダーの「作者を支援」リンクは存在する。画面サイズを問わず支援導線が見える状態への修正・検証が必要。
-- npm test 16件は成功。
-- 作業ツリーは作業開始前から数百ファイル変更が混在。push範囲を慎重に特定すること。
+- basic-17で対象 `script.sh` の所有者実行権を証明する `ls -l`、対象フォルダ内の広い一覧、`stat script.sh`、`stat -c %A script.sh`、`stat -c %a script.sh` を受理。権限出力に所有者のxがない場合・別パスの同名ファイル (`wrong/script.sh`)・権限変更後の証拠は不合格にする。権限を読み取るコマンドが証拠を作るため、未実装の `find -ls` は受理対象に追加せず、模擬端末で動かないことを確認。
+- 回帰テスト: `tests/test_guided_quality.py` の basic-17 別解テスト。通常のモード表記、8進数表記の両方を実行し、偽対象パスとxを外した状態の誤合格も拒否。
+- Coffee: ヘッダーに常時表示する「☕ Coffee」リンクを追加。E2Eで320/768/1280/1920pxの各幅で表示・画面内にあることを確認。
+- 検証: `npm test` 16件、`npm run test:e2e` 21件（全幅Coffeeを含む）、`npm run build`、Python全731件（skip48）成功。
+- 公開: commit `74eecc5` を `origin/main` へpush済み。Cloudflare Pagesへデプロイ済み。両公開URLと教材バンドルのチェックサム一致を確認済み。
 
-## 2026-12-01 日本語の課題文・全問再監査（進行中・再開用）
+## 2026-12-01 日本語の課題文・全問再監査（完了）
 
 利用者依頼: 1,142問すべてについて、課題文が人間に意味の通る日本語か、学習者が何をすればよいか分かるか再確認する。20問単位で結果・修正・未解決を記録する。既存のレビュー記録はあるが、今回は課題文の理解しやすさに絞った再監査を新しく行う。
 
-- 進捗: guided全382問とfestival fes-drills-01〜40, fes-files-01〜24, fes-logs-01〜24, fes-config-01〜24, fes-system-01〜24, sample_ops01〜03, incident01〜24, scenarios01〜40, backup_ops01〜03, network_ops01〜06, operations01〜06, scripting01〜02、desktop_hw全31問・readiness全8問と practice個別記録501問、計1,142/1,142問。未記録60問をID差分で特定し、20問ずつ3回の本文監査・記録を完了を個別に再監査。複合課題の順序・方向・保持対象を確認。
-- 検証: guidedの全区切りとfestival各20問区切り `/tmp/japanese-*.json` はすべて問題0。直近 incident22〜24 + scenarios01〜17 は `/tmp/japanese-festival-161-180.json` と `/tmp/japanese-festival-181-200.json`。直近20問（practice3-6〜6-2を個別通読。festival全259問の課題文個別通読完了。ready自動監査は8問問題0。desktop_hwは橋渡し監査対象外のため文面のみ手動確認。`git diff --check` 成功。文面メモはguided/festivalレビューJSON。権限テストは `ls -l` / `stat script.sh` を受理し、`stat wrong/script.sh` を拒否。
-- 次: 33-21・33-22・34-21以降。manifest / practice.json の実記録数441に従う（未完了60問）。
+- 進捗: guided全382問とfestival fes-drills-01〜40, fes-files-01〜24, fes-logs-01〜24, fes-config-01〜24, fes-system-01〜24, sample_ops01〜03, incident01〜24, scenarios01〜40, backup_ops01〜03, network_ops01〜06, operations01〜06, scripting01〜02、desktop_hw全31問・readiness全8問と practice個別記録501問、計1,142/1,142問。未記録60問をID差分で特定し、20問ずつ3回の本文監査・記録を完了。複合課題の順序・方向・保持対象を確認。
+- 最終照合: curriculum registryの501問とpractice.jsonの501件をID単位で突合し、未記録0。guided 382 + festival 259 + practice 501 = 1,142問。checkpointを1,102 / 1,122 / 1,142問時点で更新。曖昧だったIUse%の誤記、rsyncが常に安全という断定、SAN・includeIf・SemVer・tmux prefixなどの用語を修正・補足。`git diff --check` とテスト全件成功。未解決の日本語指摘なし。
+- 次: なし。全件再監査・push・デプロイ済み。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）
 
