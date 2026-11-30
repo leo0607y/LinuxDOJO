@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:42:59.009192+00:00",
+  "updated_at": "2026-11-30T23:43:35.778652+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -8792,7 +8792,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: コメント行だけ除外し、残りの順序と元ファイル保持、出力先を明記。"
+      }
     },
     "ex-textproc-20": {
       "status": "verified",
@@ -8821,7 +8825,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: settings.confのdebug値だけを直接変更し、ほかは保持する要件。"
+      }
     },
     "ex-textproc-21": {
       "status": "verified",
@@ -8850,7 +8858,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: CSVの先頭見出しのみを削除し、他行と順序を保つ条件が明確。"
+      }
     },
     "ex-textproc-22": {
       "status": "verified",
@@ -8879,7 +8891,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: GET/POST両方を小文字化し出力ファイルに保存する要求が一意。"
+      }
     },
     "ex-textproc-23": {
       "status": "verified",
@@ -8908,7 +8924,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 姓名の並べ替え方向、区切り、出力先を指定。"
+      }
     },
     "ex-textproc-24": {
       "status": "verified",
@@ -8937,7 +8957,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 連続数字を一塊ずつ括る動作と例が一致。"
+      }
     },
     "ex-textproc-25": {
       "status": "verified",
@@ -8966,7 +8990,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 単文字変換としてのtrと大文字化範囲、出力先が明確。"
+      }
     },
     "ex-textproc-26": {
       "status": "verified",
@@ -8995,7 +9023,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 全カンマ削除と別名保存を指定。"
+      }
     },
     "ex-textproc-27": {
       "status": "verified",
@@ -9024,7 +9056,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 連続する半角スペースを一つにする条件と行順保持を明記。"
+      }
     },
     "ex-textproc-28": {
       "status": "verified",
@@ -9060,7 +9096,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 全行をカンマで連結し1行にする例が結果を理解させる。"
+      }
     },
     "ex-textproc-29": {
       "status": "verified",
@@ -9089,7 +9129,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 2ファイルの同じ行番号を対応させ、CSVの区切りと出力先を指定。"
+      }
     },
     "ex-textproc-30": {
       "status": "verified",
@@ -9118,7 +9162,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 1列目IDをキーに結合し、3列出力の順序を指定。"
+      }
     },
     "ex-textproc-31": {
       "status": "verified",
@@ -9154,7 +9202,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 空行も含む各行に番号を付けて表示する条件が明確。"
+      }
     },
     "ex-textproc-32": {
       "status": "verified",
@@ -9190,7 +9242,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: tacの全行逆順を「新しい順」とするaccess.logの追記文脈に対応。"
+      }
     },
     "ex-textproc-33": {
       "status": "verified",
@@ -9219,7 +9275,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 最後のドット以降という拡張子定義と順序保持を示す。"
+      }
     },
     "ex-textproc-34": {
       "status": "verified",
@@ -9248,7 +9308,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: IPごとの件数を降順にし、書式・保存先を指定。"
+      }
     },
     "ex-textproc-35": {
       "status": "verified",
@@ -9277,7 +9341,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 404に絞ってpath単位に集計する条件と結果書式が具体的。"
+      }
     },
     "ex-textproc-36": {
       "status": "verified",
@@ -9306,7 +9374,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 404 pathを重複除外後に昇順保存し、件数ランキングとの違いを説明。"
+      }
     },
     "ex-textproc-37": {
       "status": "verified",
@@ -9335,7 +9407,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 2列目の点数を数値の高い順に並べる要件が明確。"
+      }
     },
     "ex-textproc-38": {
       "status": "verified",
@@ -9364,7 +9440,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 1列目を抽出して並べ替えた結果を保存し、同じ結果の行数を表示する手順が整合。"
+      }
     },
     "ex-textproc-39": {
       "status": "verified",
@@ -13338,6 +13418,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 240,
-  "semantic_coherence_next": "guided expert ex-textproc-19〜, registry order"
+  "semantic_coherence_completed": 260,
+  "semantic_coherence_next": "guided expert ex-textproc-39〜, registry order"
 }
