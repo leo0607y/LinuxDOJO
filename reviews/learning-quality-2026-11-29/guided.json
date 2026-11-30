@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:41:37.997808+00:00",
+  "updated_at": "2026-11-30T23:42:16.632243+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -7391,7 +7391,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ACLのuser/group/other各権限とowner/group欄の説明が課題要件に対応。"
+      }
     },
     "ex-users-29": {
       "status": "verified",
@@ -7447,7 +7451,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: umaskが新規作成権限から何を除くかを説明し、現在値を表示する課題に結び付ける。"
+      }
     },
     "ex-users-30": {
       "status": "verified",
@@ -7503,7 +7511,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 数値マスクと許可権限を示す記号出力を区別。"
+      }
     },
     "ex-users-31": {
       "status": "verified",
@@ -7532,7 +7544,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 今後の新規作成物だけに作用すること、既存物やシェル限定の注意が指示に含まれる。"
+      }
     },
     "ex-users-32": {
       "status": "verified",
@@ -7561,7 +7577,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 022から新規通常ファイル権限を求める単一計算で、ファイルとディレクトリの既定値を区別。"
+      }
     },
     "ex-users-33": {
       "status": "verified",
@@ -7590,7 +7610,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: setuid表示位置を指定し、該当ファイル名を報告する条件が具体的。"
+      }
     },
     "ex-users-34": {
       "status": "verified",
@@ -7619,7 +7643,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: stickyの効果と8進表記の4桁目を説明し、pubを対象にする。"
+      }
     },
     "ex-users-35": {
       "status": "verified",
@@ -7648,7 +7676,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 一般権限の失敗を読む学習目的を明示し、失敗が正答だと説明。"
+      }
     },
     "ex-users-36": {
       "status": "verified",
@@ -7677,7 +7709,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 新規ユーザー、home作成、bash、管理権限という要件が明確。"
+      }
     },
     "ex-users-37": {
       "status": "verified",
@@ -7706,7 +7742,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前作成のcarolを照会し、割当UID/主グループを確認する連続課題。"
+      }
     },
     "ex-users-38": {
       "status": "verified",
@@ -7735,7 +7775,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 新しいqaグループの作成条件が一意。"
+      }
     },
     "ex-users-39": {
       "status": "verified",
@@ -7764,7 +7808,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 既存所属を保持して追加するという事故防止条件を明示。"
+      }
     },
     "ex-users-40": {
       "status": "verified",
@@ -7793,7 +7841,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: aliceをdevelopersから除く対象グループが一意で、ログインセッション反映の時差も説明。"
+      }
     },
     "ex-users-41": {
       "status": "verified",
@@ -7822,7 +7874,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 削除でなくロックするという選択と復旧可能性を説明。"
+      }
     },
     "ex-users-42": {
       "status": "verified",
@@ -7851,7 +7907,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: passwd -Sの状態欄の意味を示し、bobのロック確認に必要な権限も明記。"
+      }
     },
     "ex-users-43": {
       "status": "verified",
@@ -7880,7 +7940,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 前課題でロックしたアカウントをunlockする順序が自然。"
+      }
     },
     "ex-users-44": {
       "status": "verified",
@@ -7909,7 +7973,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 明らかな訓練用パスワードと標準入力利用を明記し、秘密値を扱う注意も具体的。"
+      }
     },
     "ex-users-45": {
       "status": "verified",
@@ -7938,7 +8006,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 削除対象とhome削除を明示し、不可逆性と確認の必要を説明。"
+      }
     },
     "ex-users-46": {
       "status": "verified",
@@ -7967,7 +8039,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: aliceへのsu失敗を観察することが正解と明示し、認証の目的を説明。"
+      }
     },
     "ex-users-47": {
       "status": "verified",
@@ -7996,7 +8072,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: sudo -uで1コマンドだけaliceとして実行する課題で、whoamiが確認手段として適切。"
+      }
     },
     "ex-users-48": {
       "status": "verified",
@@ -13178,6 +13258,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 200,
-  "semantic_coherence_next": "guided expert ex-users-28〜, registry order"
+  "semantic_coherence_completed": 220,
+  "semantic_coherence_next": "guided expert ex-users-48〜, registry order"
 }

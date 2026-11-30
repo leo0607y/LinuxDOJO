@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-11-30T23:41:38.004431+00:00",
+  "updated_at": "2026-11-30T23:42:16.639072+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 200,
+    "completed": 220,
     "total": 1142,
-    "last_checkpoint": "guided 200/382。ユーザー/グループ台帳と権限変更の20問を確認。対象・主体・保持する権限の指定に矛盾なし。",
-    "next": "guided expert ex-users-28〜, registry order"
+    "last_checkpoint": "guided 220/382。users課題のACL・umask・setuid・アカウント作成/ロック/削除20問を確認。意図的失敗と保持条件も明記。",
+    "next": "guided expert ex-users-48〜, registry order"
   }
 }
