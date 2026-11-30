@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:41:00.413537+00:00",
+  "updated_at": "2026-11-30T23:41:37.997808+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -6697,7 +6697,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: aliceに絞った履歴を表示する目的が短く明確。"
+      }
     },
     "ex-users-09": {
       "status": "verified",
@@ -6726,7 +6730,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 7項目のpasswd書式を先に示し、aliceの1行を取得する課題に対応。"
+      }
     },
     "ex-users-10": {
       "status": "verified",
@@ -6755,7 +6763,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: getentによる実台帳照会とテキスト控え検索を区別し、後者に限定。"
+      }
     },
     "ex-users-11": {
       "status": "verified",
@@ -6784,7 +6796,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 区切り文字と1列目という抽出対象が一意。"
+      }
     },
     "ex-users-12": {
       "status": "verified",
@@ -6813,7 +6829,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: nologinの値と人間のログイン不可を結び付け、サービスアカウントの例も提示。"
+      }
     },
     "ex-users-13": {
       "status": "verified",
@@ -6842,7 +6862,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: group書式と基本グループが別欄になる注意を説明し、developers行の目的が明確。"
+      }
     },
     "ex-users-14": {
       "status": "verified",
@@ -6871,7 +6895,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 模擬llの列とlsとの差を明記し、権限・所有者などを読む課題に誘導。"
+      }
     },
     "ex-users-15": {
       "status": "verified",
@@ -6900,7 +6928,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: root所有ファイルを一覧から判別し、指定ファイルへ報告する手順。"
+      }
     },
     "ex-users-16": {
       "status": "verified",
@@ -6929,7 +6961,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 「状態」という名称の由来と詳細表示で得る情報が課題に対応。"
+      }
     },
     "ex-users-17": {
       "status": "verified",
@@ -6958,7 +6994,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: %aの意味、出力が数字のみという形式が具体的。"
+      }
     },
     "ex-users-18": {
       "status": "verified",
@@ -6987,7 +7027,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 10文字表記と各権限主体の対応を説明し、詳細一覧を求める。"
+      }
     },
     "ex-users-19": {
       "status": "verified",
@@ -7016,7 +7060,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: setup.shへの所有者x追加と既存権限維持が一意。"
+      }
     },
     "ex-users-20": {
       "status": "verified",
@@ -7045,7 +7093,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 600の数値と読み書きできる主体の説明が一致。"
+      }
     },
     "ex-users-21": {
       "status": "verified",
@@ -7074,7 +7126,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: その他から全権限でなく読み取りだけを外し、他主体を不変とする要件。"
+      }
     },
     "ex-users-22": {
       "status": "verified",
@@ -7103,7 +7159,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ディレクトリでのr/w/xの意味を説明し、750の各主体権限が対応。"
+      }
     },
     "ex-users-23": {
       "status": "verified",
@@ -7139,7 +7199,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 一般ユーザーのchgrp失敗を観察する意図を明示し、次のsudo課題につなぐ。"
+      }
     },
     "ex-users-24": {
       "status": "verified",
@@ -7168,7 +7232,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前の失敗と同じ変更を管理者として成功させる連続課題。"
+      }
     },
     "ex-users-25": {
       "status": "verified",
@@ -7197,7 +7265,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: deploy.shの所有者だけをdeployにする対象と権限要件が具体的。"
+      }
     },
     "ex-users-26": {
       "status": "verified",
@@ -7226,7 +7298,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: owner/group双方を指定する書式説明と変更目標が一致。"
+      }
     },
     "ex-users-27": {
       "status": "verified",
@@ -7255,7 +7331,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: -Rの作用範囲、site以下、所有者とグループ双方が明確。"
+      }
     },
     "ex-users-28": {
       "status": "verified",
@@ -13098,6 +13178,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 180,
-  "semantic_coherence_next": "guided expert ex-users-08〜 and registry order"
+  "semantic_coherence_completed": 200,
+  "semantic_coherence_next": "guided expert ex-users-28〜, registry order"
 }
