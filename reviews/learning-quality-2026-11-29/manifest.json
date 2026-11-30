@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-11-30T23:47:23.580698+00:00",
+  "updated_at": "2026-11-30T23:47:48.954894+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 380,
+    "completed": 382,
     "total": 1142,
-    "last_checkpoint": "guided 380/382。cron、apt/dpkg、負荷・プロセス/port調査20問を確認。未導入/未登録や権限不足を結果として扱う課題も意図明確。",
-    "next": "guided expert final 2 IDs; then audit festival"
+    "last_checkpoint": "guided 382/382完了。最後のlsof・サービス復旧/自動起動の成果条件を確認。重大な意味不明・不成立なし。",
+    "next": "festival registryを20問ずつ監査"
   }
 }

@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:47:23.573672+00:00",
+  "updated_at": "2026-11-30T23:47:48.948239+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -13865,7 +13865,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 消せない/空かない状況にlsofのfile pathを結び付け、所有者プロセスと書込状態が分かる。"
+      }
     },
     "ex-services-52": {
       "status": "verified",
@@ -13894,10 +13898,14 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 原因解消済みという前提を置き、現在起動と次回起動時自動化の両方を求める総合課題。"
+      }
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 380,
-  "semantic_coherence_next": "guided expert final 2 IDs; then audit festival"
+  "semantic_coherence_completed": 382,
+  "semantic_coherence_next": "guided全382問完了。次にfestivalのregistryを20問ずつ監査。"
 }
