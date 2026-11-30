@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:42:16.632243+00:00",
+  "updated_at": "2026-11-30T23:42:59.009192+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -8105,7 +8105,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: sudoersの各欄・%グループ・NOPASSWDを説明し、グループ権限の行を抽出する。"
+      }
     },
     "ex-users-49": {
       "status": "verified",
@@ -8161,7 +8165,11 @@
         "curriculum/units/users.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: sudoersを変更せず構文検査だけ行うことを明確化。"
+      }
     },
     "ex-textproc-01": {
       "status": "verified",
@@ -8190,7 +8198,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 空白区切りログの1列目がIPというデータ形式と抽出要求が一致。"
+      }
     },
     "ex-textproc-02": {
       "status": "verified",
@@ -8219,7 +8231,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: IPと4列目statusを指定順で出す課題。"
+      }
     },
     "ex-textproc-03": {
       "status": "verified",
@@ -8248,7 +8264,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: CSVの区切り文字と列番号、見出しを含むか、保存先を明記。"
+      }
     },
     "ex-textproc-04": {
       "status": "verified",
@@ -8277,7 +8297,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 4列目と404の比較条件を示し、等値判定の構文と実データに対応。"
+      }
     },
     "ex-textproc-05": {
       "status": "verified",
@@ -8306,7 +8330,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: sales.csvの先頭見出し1行だけを除く条件が明確。"
+      }
     },
     "ex-textproc-06": {
       "status": "verified",
@@ -8335,7 +8363,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 見出し除外・数量列合計・出力ファイルの三点が一貫。"
+      }
     },
     "ex-textproc-07": {
       "status": "verified",
@@ -8364,7 +8396,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 数量×単価の各行計算と総和を求め、見出しを除く指示も明示。"
+      }
     },
     "ex-textproc-08": {
       "status": "verified",
@@ -8393,7 +8429,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 数量列の平均という集計対象と見出し除外・出力が具体的。"
+      }
     },
     "ex-textproc-09": {
       "status": "verified",
@@ -8422,7 +8462,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ログ各行の最終列（status）を出す定義が明確。"
+      }
     },
     "ex-textproc-10": {
       "status": "verified",
@@ -8451,7 +8495,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 練習用passwd.txtのコロン区切り、1列目と7列目、保存形式を指定。"
+      }
     },
     "ex-textproc-11": {
       "status": "verified",
@@ -8480,7 +8528,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: CSV見出し除外と「品名: 数量」の書式例を示し、改行にも触れる。"
+      }
     },
     "ex-textproc-12": {
       "status": "verified",
@@ -8509,7 +8561,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: statusごとの集計、数値昇順、各行の書式を具体的に指定。"
+      }
     },
     "ex-textproc-13": {
       "status": "verified",
@@ -8538,7 +8594,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 80点を含む境界条件、pass/fail表記、出力先が一意。"
+      }
     },
     "ex-textproc-14": {
       "status": "verified",
@@ -8567,7 +8627,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 各行の最初のGETのみ置換し、ファイル自体は変更しないことを明示。"
+      }
     },
     "ex-textproc-15": {
       "status": "verified",
@@ -8596,7 +8660,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ハイフン全部をスラッシュに変換し、元ファイル保持と出力先を指定。"
+      }
     },
     "ex-textproc-16": {
       "status": "verified",
@@ -8625,7 +8693,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 3行目だけを表示する単一条件。"
+      }
     },
     "ex-textproc-17": {
       "status": "verified",
@@ -8654,7 +8726,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 2〜4行の範囲を含めて表示する意図が明確。"
+      }
     },
     "ex-textproc-18": {
       "status": "verified",
@@ -8683,7 +8759,11 @@
         "curriculum/units/textproc.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: POST行というパターンを指定し、grep相当とする説明に齟齬なし。"
+      }
     },
     "ex-textproc-19": {
       "status": "verified",
@@ -13258,6 +13338,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 220,
-  "semantic_coherence_next": "guided expert ex-users-48〜, registry order"
+  "semantic_coherence_completed": 240,
+  "semantic_coherence_next": "guided expert ex-textproc-19〜, registry order"
 }
