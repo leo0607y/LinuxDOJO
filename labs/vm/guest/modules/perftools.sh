@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: vmstat/iostat/pidstat/ss/lsofで既知の負荷を実測する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Starts bounded (900s) lab processes tagged with $LAB_STATE/load.py; reset kills only those.
 
 _pt_ctx() {

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """Run a checked-in scenario in an existing dedicated VM and retain real output.
 
 Usage: python3 tools/vmtest/verify_scenario.py NAME SCENARIO LOG

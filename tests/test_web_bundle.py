@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """ブラウザー版 (web/danganlog) の教材バンドルと静的サイト設定の確認。ネットワークは使わない。"""
 import json
 import re
@@ -41,6 +42,13 @@ state = req(type="export")["state"]
 assert req(type="import", state=state)["lesson"]["id"] == sel["lesson"]["id"]
 fest = req(type="select", mode="festival", index=0)
 assert fest["lesson"]["task"]
+expert = next(mode for mode in init["catalog"]["modes"] if mode["id"] == "expert")
+index = next(i for i, lesson in enumerate(expert["lessons"]) if lesson["id"] == "ex-scripting-01")
+req(type="select", mode="expert", index=index)
+script = "printf '%s\\n' '#!/bin/bash' 'echo ready' > hello.sh"
+assert req(type="execute", line=script)["completed"] is True
+req(type="reset")
+assert req(type="execute", line="printf '%s\\n' '#!/bin/bash' 'echo wrong' > hello.sh")["completed"] is False
 print("OK")
 '''
 
@@ -60,7 +68,7 @@ class BundleTests(unittest.TestCase):
     def test_contents_and_exclusions(self):
         files = self.bundle["files"]
         for needed in ("engine/guided.py", "engine/readiness.py", "engine/vim_sim.py", "curriculum/beginner_lessons.py",
-                       "curriculum/readiness.py", "curriculum/festival/__init__.py", "engine/commands/users.py"):
+                       "curriculum/readiness.py", "curriculum/festival/__init__.py", "engine/commands/users.py", "engine/script_eval.py"):
             self.assertIn(needed, files)
         self.assertNotIn("curriculum/__init__.py", files)  # 実践ステージ(本物のbash)を読み込む入口
         for name in files:

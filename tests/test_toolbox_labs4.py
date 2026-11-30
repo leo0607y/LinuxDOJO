@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Real X11 / desktop-file / flatpak labs: solutions pass, wrong or tampered outcomes fail."""
 import json
 from pathlib import Path

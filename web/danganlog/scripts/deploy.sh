@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 leo0607y
 # Cloudflare Pages へ静的サイトをデプロイする。
 # 使い方:  web/danganlog/scripts/deploy.sh [--dry-run] [--skip-build] [--skip-test]
 # 事前準備: .env.deploy.example を .env.deploy にコピーして値を入れる (.env.deploy は Git に入らない)。

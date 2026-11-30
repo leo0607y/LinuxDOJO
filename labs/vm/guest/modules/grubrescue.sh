@@ -1,5 +1,6 @@
 # title: GRUBの導入・grub.cfg生成・障害切り分けとレスキュー手順(ループバックディスクで安全に実習)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Works ONLY on a dedicated sparse disk image attached with losetup. The VM's real /boot, ESP, grub.cfg and root disk are never written.
 # What is real: partition table, ext4, grub-install (i386-pc, MBR + embedded core.img), grub-mkconfig/grub-probe/grub-script-check output.
 # What is NOT real: the kernel/initrd files are small placeholders (the image is not bootable). Real rescue boots are manual (TASKS.txt).

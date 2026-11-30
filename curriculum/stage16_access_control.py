@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 16: SELinux・AppArmor・ACL・属性・権限・資源制限・認証保護。
 
 getenforce/getfacl/lsattr/getcap 等の出力は保存済みの記録（架空データ）です。作業フォルダの外や
@@ -12,6 +13,7 @@ import secrets
 import stat
 
 from engine.runner import register
+from engine.command_spec import command_equivalent
 
 S = 16
 NOTICE = ("このステージの *.txt / *.log は保存済みの記録(架空データ)で、あなたのPCの現在の状態ではありません。"
@@ -57,7 +59,8 @@ def diagnosis(ctx):
         ctx.fail("diagnosis.json をJSONとして保存してください。")
     ctx.require(isinstance(data, dict) and data.get("case") == ctx.data["case"], "今回の case を diagnosis.json に記録してください。")
     for k, v in ctx.data["expected"].items():
-        ctx.require(data.get(k) == v, f"diagnosis.json の {k} が資料の内容と一致しません。")
+        ctx.require(command_equivalent(data.get(k), v) if k.endswith("command") and isinstance(v, str) else data.get(k) == v,
+                    f"diagnosis.json の {k} が資料の内容と一致しません。")
     return data
 
 
@@ -212,7 +215,7 @@ def g4(ctx):
 
 
 def c4(ctx, data):
-    ctx.require(norm(data.get("fix_command")).replace("mask::", "m::") == f"setfacl -m m::rwx {ctx.data['dir']}",
+    ctx.require(command_equivalent(data.get("fix_command"), f"setfacl -m m::rwx {ctx.data['dir']}"),
                 "fix_command は mask を rwx にする setfacl コマンド1行にしてください。")
 
 
@@ -285,7 +288,7 @@ def c6(ctx, _):
 
 S6 = ("find work/audit/bin -perm /6000 ! -name passwd-lite -exec chmod u-s,g-s {} +\nchmod 1777 work/share/drop\n")
 add(6, "setuid・setgid・stickyの監査",
-    "監査で find -perm /6000 を実行します。承認一覧にないsetuid/setgidを除去し、共有ディレクトリにはsticky bitが必要かを確認します。",
+    "監査で find -perm /6000 を実行します。setuid/setgid（実行時にファイル所有者やグループの権限を使う属性）のうち承認一覧にないものを外します。共有ディレクトリではsticky bit（他人のファイルを勝手に削除できないようにする属性）が必要か確認します。",
     g6, ["find -perm /6000 で特別ビット付きを洗い出し、承認一覧と照合する", "未承認のsetuid/setgidを外し、共有ディレクトリにsticky bitを付ける"],
     ["find work/audit -perm /6000 -ls で一覧します。承認済みまで外すと正規の機能が壊れます。",
      "chmod u-s,g-s は実行権を残して特別ビットだけを外します。chmod +t または 1777 でsticky。", S6],
@@ -308,8 +311,7 @@ def g7(ctx):
 
 
 def c7(ctx, data):
-    c = norm(data.get("setcap_command")).replace("=+", "+").replace("=ep", "+ep")
-    ctx.require(c == f"setcap cap_net_bind_service+ep {ctx.data['bin']}", "setcap_command で最小のcapabilityだけをサービスのバイナリへ付けてください。")
+    ctx.require(command_equivalent(data.get("setcap_command"), f"setcap cap_net_bind_service=ep {ctx.data['bin']}"), "setcap_command で最小のcapabilityだけをサービスのバイナリへ付けてください。")
 
 
 S7 = PY("""g=open('getcap.txt').read(); s=open('service.txt').read()
@@ -318,7 +320,7 @@ x=[l.split()[0] for l in g.splitlines() if 'cap_sys_admin' in l][0]
 r={'needed_capability':'cap_net_bind_service','excessive_binary':x,'remove_command':'setcap -r '+x,'avoid':'setuid-root',
    'setcap_command':'setcap cap_net_bind_service=+ep '+b}""")
 add(7, "capabilityで最小権限にする",
-    "サービスは1024未満のポートを待ち受けたいだけなのに、setuid rootで運用されています。getcapの記録を調べ、必要なcapabilityだけにします。",
+    "サービスは1024未満のポートを待ち受けたいだけなのに、全管理者権限を与えるsetuid rootで動く設定です。getcapの記録を調べ、目的に必要なcapability（プロセスへ個別に与える限定権限）だけに絞ります。",
     g7, ["サービス仕様とcapabilityの採取記録を読み、必要なcapabilityと過剰なものを特定する", "setcap/付与・削除コマンドを記録する"],
     ["1024未満へのbindは CAP_NET_BIND_SERVICE です。CAP_SYS_ADMINは『ほぼroot』と呼ばれる強力な権限です。",
      "付与は setcap cap_net_bind_service=+ep FILE、一覧は getcap、全削除は setcap -r です。", S7],
@@ -356,7 +358,7 @@ sed -i "/^\\[Service\\]/a LimitNOFILE=$v" work/app.service
 """
 add(8, "ulimit・limits.conf・LimitNOFILE",
     "サービスが『Too many open files』で落ちます。/proc/<pid>/limitsの記録では上限が1024です。PAM経由のlimits.confと、systemdサービスが使うLimitNOFILEの違いを踏まえて直します。",
-    g8, ["要件書の値を読む", "limits.confに対象ユーザーのsoft/hardを追加し、unitにLimitNOFILEを足す"],
+    g8, ["`requirements.txt`の値を読む", "limits.confに対象ユーザーのsoft/hardを追加し、unitにLimitNOFILEを足す"],
     ["limits.confはPAMのログインセッションに効きます。systemdのサービスは unit の LimitNOFILE が効きます。",
      "softは実際の上限、hardはそれ以上に上げられない天井です。soft<=hard にします。", S8],
     "ulimit -n(soft)は現プロセスの上限です。ログイン経由はlimits.conf、systemdサービスはLimitNOFILE(systemctl daemon-reload後に再起動)で設定します。無制限(infinity)はfd枯渇や暴走を許すので必要な値に留めます。",
@@ -426,7 +428,7 @@ chmod 0440 work/sudoers.d/deploy
 add(10, "sudoersを最小権限にする",
     "deployユーザーにNOPASSWD: ALLが付いています。作業が必要なのは1つのサービスの再起動だけです。sudoersのドロップインを最小権限へ直します。",
     g10, ["要件のunit名を確認する", "deployのルールを該当 systemctl restart だけに限定し、0440にする"],
-    ["sudoersは『誰が ホスト=(実行ユーザー) コマンド』です。ALLやワイルドカードは過剰な許可になります。",
+    ['sudoersは『誰がホスト=(実行ユーザー) コマンド』です。ALLやワイルドカードは過剰な許可になります。',
      "コマンドは絶対パスで引数まで指定します。ドロップインは0440が慣例で、実機では visudo -cf で構文確認します。", S10],
     "コマンドと引数を固定すれば、任意のsystemctl操作やシェル起動を防げます。ワイルドカード(restart *)は別unitや引数を許すので避けます。構文ミスは全sudoを壊すため、visudo -cfで検証し0440で配置します。",
     TIP, S10, ["echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl *' > work/sudoers.d/deploy\nchmod 0440 work/sudoers.d/deploy",
@@ -460,9 +462,9 @@ def c11(ctx, _):
         cmd = json.loads(ctx.need_file("diagnosis.json")).get("chage_command", "")
     except ValueError:
         ctx.fail("diagnosis.json をJSONで保存してください。")
-    t = norm(cmd).split()
-    ctx.require(len(t) == 8 and t[0] == "chage" and t[-1] == d["user"], "chage_command は chage -M .. -m .. -W .. ユーザー の形で書いてください。")
-    ctx.require(dict(zip(t[1:7:2], t[2:7:2])) == {"-M": str(d["mx"]), "-m": "1", "-W": "7"}, "chageの最大日数・最短日数・警告日数が方針と一致しません。")
+    expected = f"chage -M {d['mx']} -m 1 -W 7 {d['user']}"
+    ctx.require(command_equivalent(cmd, expected),
+                "chageの最大日数・最短日数・警告日数とユーザーを方針に合わせてください。オプションの順序・長い名前での指定も使えます。")
 
 
 S11 = """d=$(grep -o 'deny=[0-9]*' requirements.txt | cut -d= -f2); u=$(grep -o '解除まで [0-9]*' requirements.txt | grep -o '[0-9]*$'); m=$(grep -o '最小長 [0-9]*' requirements.txt | grep -o '[0-9]*$')
@@ -475,7 +477,7 @@ add(11, "PAMのfaillock・pwqualityとchage",
     "ブルートフォース対策とパスワード方針を整えます。pam_faillock(失敗回数でロック)とpam_pwquality(強度)の設定を直し、chageでパスワード期限を設けます。",
     g11, ["faillock.confとpwquality.confを方針値に直す(他は変更しない)", "パスワード期限の採取記録を参考に、期限設定のchageコマンドをdiagnosis.jsonへ記録する"],
     ["faillockは deny(失敗回数)・unlock_time(秒)、pwqualityは minlen で強度を決めます。PAMの順序(preauth→unix→authfail)は壊さないこと。",
-     "chage -M 最大日数 -m 最短日数 -W 警告日数 ユーザー。一覧は chage -l です。", S11],
+     'chage -M 最大日数 -m 最短日数 -W 警告日数 ユーザー。一覧は chage -l です。', S11],
     "faillockは連続失敗でアカウントを一時ロックし、pwqualityは弱いパスワードを拒否します。chage -Mで定期変更を強制します。実機ではPAMの誤設定でログインできなくなるため、別のrootセッションを開いたまま確認します。",
     TIP, S11, [EMPTY, "sed -i 's/^deny = .*/deny = 0/' work/faillock.conf"], extra=c11, diag=False)
 

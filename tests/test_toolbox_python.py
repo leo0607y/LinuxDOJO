@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Exercise real offline pip without modifying host Python or its packages."""
 from pathlib import Path
 import shutil

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """課題まつり：実務シナリオ（バックアップ・ログ調査・デプロイ準備・設定の巻き戻し・権限監査・環境構築・後始末）。
 
 現場でそのまま起こる作業を、目的と制約だけで出題する。データはすべて教材用の架空のもの。
@@ -77,7 +78,7 @@ SCENARIOS = [
     # ====================== バックアップ ======================
     {
         "id": "fes-scenarios-01", "level": 2, "title": "変更の前に退避してから設定を直す",
-        "brief": 'アプリの設定ファイル の mode を dev から production に変更してください。変更前の内容は app.conf.bak に残します。ほかの行（port と workers）は元のままにします。',
+        "brief": '「app.conf」の mode を dev から production に変更してください。変更前の内容は app.conf.bak に残します。ほかの行（port と workers）は元のままにします。',
         "files": {"app.conf": APP_CONF},
         "solution": ["cp app.conf app.conf.bak", "grep -v mode= app.conf > app.new", "echo mode=production >> app.new",
                      "mv app.new app.conf"],
@@ -98,7 +99,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-02", "level": 3, "title": "世代バックアップを1つずつずらす",
-        "brief": 'データベースのバックアップは、最新と過去2世代で管理しています。用意された今日のダンプを最新の世代にし、これまでの世代を1つずつ古い側へ送ってください。いちばん古い世代は捨ててかまいません。今日のダンプ自体は残します。',
+        "brief": 'バックアップを3世代で管理します。db.sql は今日のダンプ、db.bak は直前のバックアップ、db.bak.1 と db.bak.2 はさらに古い世代です。db.bak.1 を db.bak.2 へ、db.bak を db.bak.1 へ繰り下げ、db.sql のコピーを新しい db.bak にしてください。最古の旧 db.bak.2 は破棄してよく、db.sql はそのまま残します。',
         "files": {"db.sql": "v4\n", "db.bak": "v3\n", "db.bak.1": "v2\n", "db.bak.2": "v1\n"},
         "solution": ["mv db.bak.1 db.bak.2", "mv db.bak db.bak.1", "cp db.sql db.bak"],
         "alt_solutions": [["rm db.bak.2", "mv db.bak.1 db.bak.2", "mv db.bak db.bak.1", "cp db.sql db.bak"]],
@@ -114,7 +115,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-03", "level": 2, "title": "古い日次バックアップを整理する",
-        "brief": 'バックアップ用 フォルダに 11/17〜11/21 の5日分の日次バックアップがあります。保存は最新の2日分（11/20 と 11/21）だけにして、それより古い3日分を削除してください。',
+        "brief": 'backups に2026-11-17から2026-11-21までの5日分のバックアップがあります。最新の2日分（11月20日・21日）だけを残し、それより古い3日分を削除してください。',
         "files": {f"backups/db-2026-11-{d}.sql": f"dump of {d}\n" for d in (17, 18, 19, 20, 21)},
         "solution": ["ls backups", "rm backups/db-2026-11-17.sql backups/db-2026-11-18.sql backups/db-2026-11-19.sql"],
         "alt_solutions": [["rm backups/db-2026-11-1*"],
@@ -131,7 +132,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-04", "level": 1, "title": "日付つきでバックアップを取る",
-        "brief": '用意されたデータの CSV の今日（2026-11-21）の控えを、backup フォルダの中に data-2026-11-21.csv という名前で作ってください。backup フォルダはまだありません。元の 用意されたデータの CSV は残します。',
+        "brief": 'data.csv のコピーを backup/data-2026-11-21.csv に作ってください。backup は新しく作り、元の data.csv は変更せず残します。',
         "files": {"data.csv": "id,name\n1,alice\n2,bob\n"},
         "solution": ["mkdir backup", "cp data.csv backup/data-2026-11-21.csv"],
         "alt_solutions": [["mkdir backup", "cp data.csv backup", "mv backup/data.csv backup/data-2026-11-21.csv"],
@@ -147,7 +148,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-05", "level": 2, "title": "設定ファイルだけをまとめて控える",
-        "brief": '設定用フォルダにある拡張子 .conf のファイルすべてを、backup フォルダにコピーしてください（backup はまだありません）。メモ用のメモのファイルは控えに入れません。元のファイルはそのまま残します。',
+        "brief": 'conf 内の .conf ファイルをすべて、新しく作る backup ディレクトリへ同じ名前でコピーしてください。conf/notes.txt はコピーせず、conf の元ファイルはすべて残します。',
         "files": {"conf/web.conf": "listen=80\n", "conf/db.conf": "host=db.example.test\n", "conf/cache.conf": "size=64\n",
                   "conf/notes.txt": "移行前のメモ\n"},
         "solution": ["mkdir backup", "cp conf/*.conf backup"],
@@ -166,7 +167,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-06", "level": 2, "title": "バックアップから設定を復元する",
-        "brief": 'アプリの設定を書き換えたらサービスが起動しなくなりました。用意された設定の控えを探し、その内容に戻してください。控えは次回のためにそのまま残します。',
+        "brief": 'backup/app.conf.bak の内容で app.conf を復元してください。バックアップは変更せず、そのまま残します。',
         "files": {"app.conf": "port=80\nmode=broken\n", "backup/app.conf.bak": APP_CONF},
         "solution": ["cp backup/app.conf.bak app.conf"],
         "alt_solutions": [["cat backup/app.conf.bak", "cp backup/app.conf.bak ./app.conf"],
@@ -176,13 +177,13 @@ SCENARIOS = [
         "hints": ["戻す元（控え）を壊さずに、現在のファイルへ内容を行き渡らせます。",
                   'ls と cat で対象の名前・場所・内容を確かめます。コピー（cp）です。向きは「控え → 現在のファイル」。逆向きに書くと壊れた内容が控えに上書きされます。',
                   _ex(["cp backup/app.conf.bak app.conf"])],
-        "explanation": "cp の引数は「元 先」の順です。復元で mv を使うと控えがなくなり、もう一度失敗したときに戻れません。",
+        "explanation": 'cp の引数は「元 先」の順です。復元で mv を使うと控えがなくなり、もう一度失敗したときに戻れません。',
         "practice": ["6-6"],
     },
     # ====================== ログ調査 ======================
     {
         "id": "fes-scenarios-07", "level": 2, "title": "ERROR の行だけを報告用に取り出す",
-        "brief": 'アプリのログ から、重大なエラー（レベルが ERROR の行）だけを取り出して errors.txt に保存してください。「error」という単語を文中に含むだけの INFO の行は含めません。',
+        "brief": '「app.log」から、重大なエラー（レベルが ERROR の行）だけを取り出して errors.txt に保存してください。「error」という単語を文中に含むだけの INFO の行は含めません。',
         "files": {"app.log": APP_LOG},
         "solution": ["grep ERROR app.log > errors.txt"],
         "alt_solutions": [["grep '^ERROR' app.log > errors.txt"], ["cat app.log | grep ERROR > errors.txt"]],
@@ -196,7 +197,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-08", "level": 2, "title": "502 エラーの件数だけを数える",
-        "brief": 'アクセスログの CSV は「IP,ステータス,パス」を1行にした記録です。ステータスが 502 のリクエストが何件あったかを数え、数字だけを count.txt に保存してください。パスに 502 を含むだけの行は数えません。',
+        "brief": 'access.csv は「IP,ステータス,パス」のカンマ区切りのログです。2列目が502の行数を数え、数字だけを count.txt に保存してください。パスに502を含むだけの行は数えません。',
         "files": {"access.csv": ACCESS_CSV},
         "solution": ["grep ,502, access.csv | wc -l > count.txt"],
         "alt_solutions": [["grep -c ,502, access.csv > count.txt"], ["grep ',502,' access.csv | wc -l > count.txt"]],
@@ -211,7 +212,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-09", "level": 3, "title": "アクセスの多い IP のトップ3を出す",
-        "brief": 'アクセスログの CSV は「IP,ステータス,パス」を1行にした記録です。リクエストの多かった IP を上位3つ、多い順に「件数 IP」の形で top.txt に保存してください。',
+        "brief": 'access.csv は「IP,ステータス,パス」のカンマ区切りのログです。IPごとの行数を数え、件数の多い上位3件を「件数 IPアドレス」の形式で top.txt に保存してください。',
         "files": {"access.csv": ACCESS_CSV},
         "solution": ["cut -d, -f1 access.csv | sort | uniq -c | sort -rn | head -n 3 > top.txt"],
         "alt_solutions": [["cut -d, -f1 access.csv | sort | uniq -c | sort -nr | head -n 3 > top.txt"],
@@ -228,7 +229,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-10", "level": 2, "title": "root への不正ログイン失敗を抜き出す",
-        "brief": '認証ログ から、ユーザー root への「パスワード認証の失敗」の行だけを root-fail.txt に保存してください。root の成功ログインや、他のユーザーの失敗は含めません。',
+        "brief": 'auth.log から、root のパスワード認証に失敗した行だけを元の順序で root-fail.txt に保存してください。root の成功行と、ほかのユーザーの失敗行は含めません。',
         "files": {"auth.log": AUTH_LOG},
         "solution": ["grep 'Failed password for root' auth.log > root-fail.txt"],
         "alt_solutions": [["grep Failed auth.log | grep root > root-fail.txt"], ["grep root auth.log | grep Failed > root-fail.txt"]],
@@ -243,7 +244,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-11", "level": 1, "title": "デバッグ行を除いたログを作る",
-        "brief": 'アプリのログ から DEBUG の行を取り除いた内容を、共有用の clean.log に保存してください。元の アプリのログ は変更しません。',
+        "brief": '「app.log」から DEBUG の行を取り除いた内容を、共有用の clean.log に保存してください。元の「app.log」は変更しません。',
         "files": {"app.log": APP_LOG},
         "solution": ["grep -v DEBUG app.log > clean.log"],
         "alt_solutions": [["cat app.log | grep -v DEBUG > clean.log"], ["grep -v DEBUG ./app.log > ./clean.log"]],
@@ -257,7 +258,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-12", "level": 1, "title": "直近の4行を共有用に切り出す",
-        "brief": 'アプリのログ の末尾4行（直近の出来事）を recent.txt に保存してください。',
+        "brief": '「app.log」の末尾4行（直近の出来事）を recent.txt に保存してください。',
         "files": {"app.log": APP_LOG},
         "solution": ["tail -n 4 app.log > recent.txt"],
         "alt_solutions": [["cat app.log | tail -n 4 > recent.txt"], ["tail -4 app.log > recent.txt"]],
@@ -271,7 +272,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-13", "level": 3, "title": "エラーの種類を重複なしで一覧にする",
-        "brief": 'アプリのログ は「レベル:メッセージ」の形式です。ERROR の行について、メッセージ部分だけを取り出し、重複を除いて五十音・アルファベット順に並べたものを error-types.txt に保存してください。',
+        "brief": 'app.log は「レベル:メッセージ」の形式です。レベルがERRORの行からメッセージ部分だけを取り出し、重複を除いて文字の昇順に並べ、error-types.txt に保存してください。',
         "files": {"app.log": APP_LOG},
         "solution": ["grep ERROR app.log | cut -d: -f2 | sort -u > error-types.txt"],
         "alt_solutions": [["grep ERROR app.log | cut -d: -f2 | sort | uniq > error-types.txt"],
@@ -287,7 +288,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-14", "level": 2, "title": "2つのサービスのエラーを1つにまとめる",
-        "brief": 'Web サーバーのログ と DB のログ のエラー（ERROR を含む行）を、1つの report.txt にまとめてください。web のエラー、db のエラーの順に並べ、各行は元のログのままにします（ファイル名などを付けません）。',
+        "brief": 'web.log と db.log から、大文字の ERROR を含む行を report.txt に保存してください。web.log の該当行を元の順序で並べ、その後に db.log の該当行を元の順序で続けます。行番号やファイル名は付けません。',
         "files": {"web.log": WEB_LOG, "db.log": DB_LOG},
         "solution": ["grep ERROR web.log > report.txt", "grep ERROR db.log >> report.txt"],
         "alt_solutions": [["cat web.log db.log | grep ERROR > report.txt"],
@@ -303,7 +304,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-15", "level": 3, "title": "10時台に起きたエラーだけを調べる",
-        "brief": '障害は 10 時台に起きたようです。アプリのログ から、2026-11-21 の 10 時台に発生した ERROR の行だけを incident.txt に保存してください。10 時台以外や、数字の 10 をたまたま含むだけの行は含めません。',
+        "brief": '障害は 10 時台に起きたようです。「app.log」から、2026-11-21 の 10 時台に発生した ERROR の行だけを incident.txt に保存してください。10 時台以外や、数字の 10 をたまたま含むだけの行は含めません。',
         "files": {"app.log": TIMED_LOG},
         "solution": ["grep ' 10:' app.log | grep ERROR > incident.txt"],
         "alt_solutions": [["grep ERROR app.log | grep ' 10:' > incident.txt"],
@@ -321,7 +322,7 @@ SCENARIOS = [
     # ====================== デプロイ準備 ======================
     {
         "id": "fes-scenarios-16", "level": 2, "title": "新しいリリース用フォルダを用意する",
-        "brief": 'releases/v2 というフォルダ（releases もまだありません）を作り、アプリ本体の Python ファイル と 設定ファイル をそこへコピーしてください。メモのメモのファイルは入れません。元のファイルは残します。',
+        "brief": 'releases/v2 ディレクトリを新しく作り、app.py と config.ini を同じ名前でコピーしてください。notes.txt はコピーせず、元の3ファイルは変更しません。',
         "files": {"app.py": "print('v2')\n", "config.ini": "[main]\nname=demo\n", "notes.txt": "社内メモ\n"},
         "solution": ["mkdir -p releases/v2", "cp app.py config.ini releases/v2"],
         "alt_solutions": [["mkdir releases", "mkdir releases/v2", "cp app.py releases/v2", "cp config.ini releases/v2"],
@@ -339,7 +340,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-17", "level": 2, "title": "デプロイスクリプトに実行権限を付ける",
-        "brief": 'デプロイ用スクリプト が実行できません。持ち主は読み書き実行、それ以外の人は読み取りと実行だけができる権限にしてください。同じ場所の 補助スクリプト は実行させたくないので、権限を変えません。',
+        "brief": 'deploy.sh の権限を755にしてください。所有者は読み書きと実行ができ、グループとその他のユーザーは読み取りと実行だけができる状態です。helper.sh の権限は変更しません。',
         "files": {"deploy.sh": "#!/bin/bash\necho deploy\n", "helper.sh": "#!/bin/bash\necho helper\n"},
         "modes": {"deploy.sh": 0o644, "helper.sh": 0o644},
         "solution": ["ls -l", "chmod 755 deploy.sh"],
@@ -348,7 +349,7 @@ SCENARIOS = [
         "expected_modes": {"deploy.sh": 0o755, "helper.sh": 0o644},
         "hints": [
                   "権限は「持ち主・グループ・その他」の3つの組で決まります。必要な組み合わせを数字か記号で表します。",
-                  "ls と cat で対象の名前・場所・内容を確かめます。chmod を使います。読み=4、書き=2、実行=1 を足した数を3桁並べる方法と、+x のように足す方法があります。対象は 対象のファイル だけ。",
+                  'ls と cat で対象の名前・場所・内容を確かめます。chmod を使います。読み=4、書き=2、実行=1 を足した数を3桁並べる方法と、+x のように足す方法があります。対象は対象のファイルだけ。',
                   "chmod の数字は、所有者が読み書き実行、グループとその他が読みと実行ができる並びです。対象は deploy.sh だけです。",
                  ],
         "explanation": "777 は誰でも書き換えられるため危険です。必要最小限の権限にし、変更後は ls -l で確かめましょう。複数ファイルをまとめて指定すると、変えたくないものまで変わります。",
@@ -356,8 +357,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-18", "level": 2, "title": "本番用の環境変数を整える",
-        "brief": "本番デプロイの前に環境を整えます。APP_ENV を production、APP_PORT を 8080 にしてください。"
-                 "デバッグ用の DEBUG 変数が設定されたままなので、これは消します（0 などにするのではなく、存在しない状態にします）。",
+        "brief": '環境変数 APP_ENV を production、APP_PORT を8080に設定し、DEBUG は削除してください。APP_ENV と APP_PORT は子プロセスに引き継ぐ環境変数にします。DEBUG は空文字列や0にするのではなく、未設定の状態にしてください。',
         "env": {"DEBUG": "1", "APP_ENV": "staging"},
         "solution": ["export APP_ENV=production", "export APP_PORT=8080", "unset DEBUG", "env"],
         "alt_solutions": [["unset DEBUG", "export APP_PORT=8080 APP_ENV=production"], ["export APP_PORT=8080", "export APP_ENV=production", "unset DEBUG", "printenv APP_ENV"]],
@@ -407,7 +407,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-21", "level": 2, "title": "テンプレートから設定を作って1行足す",
-        "brief": '用意された設定の雛形 を元に本番用の app.conf を作ってください。内容はテンプレートそのままに、末尾に workers=4 を1行足します。テンプレート自体は変更しません。',
+        "brief": 'app.conf.template のコピーを app.conf に作り、末尾に「workers=4」の1行を追加してください。テンプレートの内容と既存の行は変更しません。',
         "files": {"app.conf.template": "port=8080\nmode=production\n"},
         "solution": ["cp app.conf.template app.conf", "echo workers=4 >> app.conf"],
         "alt_solutions": [["cat app.conf.template > app.conf", "echo workers=4 >> app.conf"],
@@ -424,7 +424,7 @@ SCENARIOS = [
     # ====================== 設定の巻き戻し ======================
     {
         "id": "fes-scenarios-22", "level": 2, "title": "壊れた設定を残したまま巻き戻す",
-        "brief": 'アプリ設定の変更でサービスが止まりました。壊れた設定を app.conf.broken として残し、用意された正しい版の内容に戻してください。',
+        "brief": '変更された app.conf の内容を app.conf.broken に保存し、app.conf.good の内容で app.conf を復元してください。app.conf.good は変更せず残します。',
         "files": {"app.conf": "port=99999\nmode=broken\n", "app.conf.good": APP_CONF},
         "solution": ["mv app.conf app.conf.broken", "cp app.conf.good app.conf"],
         "alt_solutions": [["cp app.conf app.conf.broken", "cp app.conf.good app.conf"],
@@ -433,14 +433,14 @@ SCENARIOS = [
                   ["mv app.conf.good app.conf"]],
         "expected_files": {"app.conf": APP_CONF, "app.conf.good": APP_CONF, "app.conf.broken": "port=99999\nmode=broken\n"},
         "hints": ["戻す前に、いまの壊れた状態を別名で残します。順番が結果を左右します。",
-                  'ls と cat で対象の名前・場所・内容を確かめます。名前を変えるなら mv、複製なら cp。そのあと、良い版を 対象のファイル の位置に複製します。',
+                  'ls と cat で対象の名前・場所・内容を確かめます。名前を変えるなら mv、複製なら cp。そのあと、良い版を対象のファイルの位置に複製します。',
                   _ex(["mv app.conf app.conf.broken", "cp app.conf.good app.conf"])],
         "explanation": "先に復元すると壊れた版が上書きで消え、原因調査ができません。「証拠を残してから戻す」が障害対応の基本です。",
         "practice": ["6-6", "1-5"],
     },
     {
         "id": "fes-scenarios-23", "level": 2, "title": "前のリリースの設定をまとめて戻す",
-        "brief": '新しいリリースで動かなくなったので、前のバージョンのフォルダを探し、その .conf ファイルをすべて今の作業フォルダへ戻してください。同名ファイルは置き換え、前のバージョンの元ファイルは残します。',
+        "brief": 'releases/v1 内の .conf ファイルをすべて現在のディレクトリへコピーし、同名の現行設定を置き換えてください。releases/v1 の元ファイルは変更しません。',
         "files": {"web.conf": "listen=9090\n", "db.conf": "host=wrong.example.test\n",
                   "releases/v1/web.conf": "listen=80\n", "releases/v1/db.conf": "host=db.example.test\n",
                   "releases/v1/README": "v1 release notes\n"},
@@ -458,7 +458,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-24", "level": 3, "title": "混入したデバッグ設定だけを取り除く",
-        "brief": 'アプリの設定ファイル に誤って debug=true の行が足されました。この1行だけを取り除き、それ以外の行（順番も含む）は元のままにしてください。作業用に作ったファイルは残さないでください。',
+        "brief": '「app.conf」に誤って debug=true の行が足されました。この1行だけを取り除き、それ以外の行（順番も含む）は元のままにしてください。作業用に作ったファイルは残さないでください。',
         "files": {"app.conf": "port=8080\ndebug=true\nmode=production\nworkers=4\n"},
         "solution": ["grep -v debug=true app.conf > app.new", "mv app.new app.conf"],
         "alt_solutions": [["grep -v debug=true app.conf > app.new", "cp app.new app.conf", "rm app.new"],
@@ -474,7 +474,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-25", "level": 3, "title": "壊れたタイムアウト値だけを直す",
-        "brief": 'アプリの設定ファイル の timeout=1 が短すぎて障害になっています。timeout の行を timeout=30 にしてください。ほかの設定はそのまま残します（行の順番は問いません）。作業用ファイルは残さないでください。',
+        "brief": '「app.conf」の timeout=1 が短すぎて障害になっています。timeout の行を timeout=30 にしてください。ほかの設定はそのまま残します（行の順番は問いません）。作業用ファイルは残さないでください。',
         "files": {"app.conf": "port=8080\ntimeout=1\nmode=production\nworkers=4\n"},
         "solution": ["grep -v timeout app.conf > app.new", "echo timeout=30 >> app.new", "mv app.new app.conf"],
         "alt_solutions": [["grep -v timeout= app.conf > app.new", "echo timeout=30 >> app.new", "cp app.new app.conf", "rm app.new"]],
@@ -490,7 +490,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-26", "level": 2, "title": "巻き戻した内容をその場で確認する",
-        "brief": 'アプリの設定を、用意された控えの内容に戻してください。戻した後に実際の内容を画面で確認するところまでが作業です。',
+        "brief": 'backup/app.conf.bak の内容で app.conf を復元し、復元後の app.conf の内容を表示して確認してください。バックアップは変更せず残します。',
         "files": {"app.conf": "port=1\nmode=broken\n", "backup/app.conf.bak": APP_CONF},
         "solution": ["cp backup/app.conf.bak app.conf", "cat app.conf"],
         "alt_solutions": [["cp backup/app.conf.bak app.conf", "cat -n app.conf"]],
@@ -507,7 +507,7 @@ SCENARIOS = [
     # ====================== 権限の点検 ======================
     {
         "id": "fes-scenarios-27", "level": 1, "title": "秘密鍵の権限を正しくする",
-        "brief": '用意された秘密鍵が誰でも読める状態になっています。持ち主だけが読み書きでき、他の人は何もできない権限にしてください。対になる公開鍵の権限と、どちらのファイルの中身も変えません。',
+        "brief": 'keys/deploy_key の権限を600にしてください。所有者だけが読み書きできる状態にします。公開鍵 keys/deploy_key.pub の権限と、両方のファイルの内容は変更しません。',
         "files": {"keys/deploy_key": "DUMMY-NOT-A-REAL-KEY\n", "keys/deploy_key.pub": "ssh-ed25519 DUMMY-PUBLIC-KEY deploy@example.test\n"},
         "modes": {"keys/deploy_key": 0o644, "keys/deploy_key.pub": 0o644},
         "solution": ["ls -l keys", "chmod 600 keys/deploy_key"],
@@ -516,7 +516,7 @@ SCENARIOS = [
         "expected_modes": {"keys/deploy_key": 0o600, "keys/deploy_key.pub": 0o644},
         "hints": [
                   "「持ち主だけ」「読み書きだけ」の組み合わせを考えます。公開鍵は対象外。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。chmod で、持ち主に読み(4)＋書き(2)を足した数と、グループ・その他の0を並べます。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。chmod で、持ち主に読み(4)＋書き(2)を足した数と、グループ・その他の0を並べます。',
                   "まず ls -l で今の権限を確かめ、秘密鍵の deploy_key だけを対象に chmod を実行します。権限は3桁で、所有者の読み書きだけを許す値です。",
                  ],
         "explanation": "秘密鍵が他人に読めると、ssh は安全でないとして使用を拒否します。実行権が不要なファイルに x を付けないのも、権限の基本です。",
@@ -524,7 +524,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-28", "level": 2, "title": "誰でも書き換えられるファイルを塞ぐ",
-        "brief": '公開用フォルダの HTML ファイル と JavaScript ファイル が、誰でも書き換えられる権限になっています（666）。持ち主は読み書き、他の人は読み取りだけの権限にしてください。すでに適切な 説明書 には触れません。',
+        "brief": 'public/index.html と public/app.js の権限を644にしてください。所有者は読み書きでき、グループとその他のユーザーは読み取りだけができる状態にします。public/readme.txt の権限は変更しません。',
         "files": {"public/index.html": "<h1>demo</h1>\n", "public/app.js": "console.log('demo')\n", "public/readme.txt": "公開用\n"},
         "modes": {"public/index.html": 0o666, "public/app.js": 0o666, "public/readme.txt": 0o644},
         "solution": ["ls -l public", "chmod 644 public/index.html public/app.js"],
@@ -542,7 +542,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-29", "level": 3, "title": "公開前の権限を点検して整える",
-        "brief": '公開前に権限を点検します。まず権限つきの一覧で状態を確認してください。そのうえで、秘密の設定 秘密の設定ファイル は持ち主だけが読み書き、実行したい 実行用スクリプト は持ち主が読み書き実行・他の人は読み取りと実行、HTML ファイル は持ち主が読み書き・他の人は読み取りだけにします。',
+        "brief": 'まず権限付きのファイル一覧を表示してください。その後 secrets.env を600、run.sh を755、index.html を644に変更します。600は所有者だけが読み書き可能、755は所有者が全権限でほかが読み取りと実行、644は所有者が読み書きでほかが読み取りのみです。',
         "files": {"secrets.env": "API_TOKEN=TRAINING_ONLY_NOT_A_SECRET\n", "run.sh": "#!/bin/bash\necho run\n", "index.html": "<p>ok</p>\n"},
         "modes": {"secrets.env": 0o666, "run.sh": 0o644, "index.html": 0o664},
         "solution": ["ls -l", "chmod 600 secrets.env", "chmod 755 run.sh", "chmod 644 index.html"],
@@ -559,7 +559,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-30", "level": 2, "title": "共有設定のグループ書き込みを外す",
-        "brief": '共有用フォルダの3つの .conf ファイルは、グループにも書き込みが許されています（664）。持ち主は読み書き、グループとその他は読み取りだけにしてください。',
+        "brief": 'shared 内の3つの .conf ファイルの権限を664から644へ変更してください。所有者は読み書きでき、グループとその他のユーザーは読み取りだけができる状態にします。',
         "files": {"shared/web.conf": "a=1\n", "shared/db.conf": "b=2\n", "shared/cache.conf": "c=3\n"},
         "modes": {"shared/web.conf": 0o664, "shared/db.conf": 0o664, "shared/cache.conf": 0o664},
         "solution": ["chmod 644 shared/web.conf shared/db.conf shared/cache.conf"],
@@ -569,12 +569,12 @@ SCENARIOS = [
         "hints": ["外したいのは「グループ」の書き込みです。3つ全部が対象。",
                   'ls と cat で対象の名前・場所・内容を確かめます。chmod に、数字（持ち主は読み書き、他は読みのみ）か、g（グループ）から w を外す記号を渡します。ワイルドカードも使えます。',
                   _ex(["chmod 644 shared/web.conf shared/db.conf shared/cache.conf"])],
-        "explanation": "権限の3組は 持ち主(u)・グループ(g)・その他(o) の順です。664 からその他の w を外しても変わらないのは、もともとその他に書き込みがないからです。",
+        "explanation": '権限の3組は持ち主(u)・グループ(g)・その他(o) の順です。664 からその他の w を外しても変わらないのは、もともとその他に書き込みがないからです。',
         "practice": ["2-8", "6-6"],
     },
     {
         "id": "fes-scenarios-31", "level": 2, "title": "用途に合わせて権限を変える",
-        "brief": 'バックアップ用スクリプト は持ち主だけが読み書き実行でき、他の人は何もできない権限にしてください。また、保管用の 報告書のファイル は誰も書き換えられないよう、全員が読み取りだけの権限にします。',
+        "brief": 'backup.sh の権限を700にし、所有者だけが読み書きと実行をできる状態にしてください。report.txt は444にし、すべてのユーザーが読み取りだけをできる状態にします。',
         "files": {"backup.sh": "#!/bin/bash\necho backup\n", "report.txt": "2026-11 月次報告\n"},
         "modes": {"backup.sh": 0o644, "report.txt": 0o644},
         "solution": ["chmod 700 backup.sh", "chmod 444 report.txt"],
@@ -584,7 +584,7 @@ SCENARIOS = [
         "hints": ["スクリプトは「持ち主のみ・全部できる」、保管文書は「全員・読みのみ」です。",
                   'ls と cat で対象の名前・場所・内容を確かめます。chmod を、数字（7=読み書き実行、4=読み、0=なし）か記号で使います。',
                   _ex(["chmod 700 backup.sh", "chmod 444 report.txt"])],
-        "explanation": "権限の数字は 読み4・書き2・実行1 の合計です。7=4+2+1、4=読み取りのみ、0=何もなし。+x だけだと全員に実行権が付くので、持ち主だけに限りたいときは数字で指定します。",
+        "explanation": '権限の数字は読み4・書き2・実行1 の合計です。7=4+2+1、4=読み取りのみ、0=何もなし。+x だけだと全員に実行権が付くので、持ち主だけに限りたいときは数字で指定します。',
         "practice": ["2-8", "6-6"],
     },
     # ====================== 環境構築 ======================
@@ -629,7 +629,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-34", "level": 3, "title": "自作ツールを PATH に追加する",
-        "brief": '自作のスクリプト 自作のスクリプト を、自分用のコマンド置き場 bin フォルダ（まだありません）に置いてください。持ち主が読み書き実行、他の人は読み取りと実行ができる権限にします。さらに、bin を PATH の末尾に追加して、元の PATH の内容は失わないようにします（bin は /home/learner/bin）。',
+        "brief": 'bin ディレクトリを新しく作り、tools/hello.sh を bin/hello.sh として配置してください。権限を755にし、元のPATHの値を保ったまま末尾に /home/learner/bin を追加します。',
         "files": {"tools/hello.sh": "#!/bin/bash\necho hello\n"},
         "solution": ["mkdir bin", "cp tools/hello.sh bin", "chmod 755 bin/hello.sh", "export PATH=$PATH:/home/learner/bin"],
         "alt_solutions": [["mkdir bin", "cp tools/hello.sh bin", "chmod 755 bin/hello.sh", "export PATH=$PATH:$HOME/bin"],
@@ -663,7 +663,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-36", "level": 2, "title": "調査用ツールを入れて構成を確認する",
-        "brief": '新しいサーバーに、フォルダ構造を見やすく表示する道具と、JSON を扱う道具（jq）を導入してください。入れたら、プロジェクトのフォルダの構造を実際に表示して確認します。',
+        "brief": 'tree と jq をインストールし、project のディレクトリ構成を表示して確認してください。project の中身は変更しません。',
         "files": {"project/src/main.py": "print('hi')\n", "project/config/app.conf": "debug=false\n", "project/README.md": "# demo\n"},
         "solution": ["sudo apt update", "sudo apt install tree jq", "tree project"],
         "alt_solutions": [["sudo apt update", "sudo apt install -y tree jq", "tree ./project"],
@@ -691,16 +691,16 @@ SCENARIOS = [
         "process_kept": ["gunicorn", "cron"],
         "checks_commands": [["ps aux"]],
         "hints": [
-                  "CPU の使用率で犯人を特定し、止め、止まったことを確認します。",
-                  "ps にオプションを付けて全体の一覧を出し、CPU の使用率から PID を調べます。kill は、まず穏やかな合図で試し、それで止まらないときだけ強制的な合図（-9）を使います。無関係なプロセスは巻き込みません。",
-                  "手順は、一覧で犯人の PID を見つける、通常の kill、一覧で確認、残っていれば -9、再び一覧で確認、の順です。",
+                  'CPUの使用率で原因のプロセスを特定し、止め、止まったことを確認します。',
+                  'ps にオプションを付けて全体の一覧を出し、CPU の使用率から PID を調べます。kill は、まず通常の終了要求で試し、それで止まらないときだけ強制的な合図（-9）を使います。無関係なプロセスは巻き込みません。',
+                  '手順は、一覧で原因のプロセスのPIDを見つける、通常の kill、一覧で確認、残っていれば -9、再び一覧で確認、の順です。',
                  ],
         "explanation": "通常の kill はプロセスに「終了してください」と頼むだけで、無視されることがあります。-9（KILL）は強制ですが、後始末ができないので最後の手段です。必ず ps で止まったことを確かめます。",
         "practice": ["3-5", "3-7"],
     },
     {
         "id": "fes-scenarios-38", "level": 3, "title": "止まったバックアップとロックを片付ける",
-        "brief": 'フルバックアップ（backup.sh --full）が固まっていて、次のバックアップを妨げるロックファイル ロックファイル が残っています。固まったプロセスを止め、ロックファイルを削除してください。夜間の差分バックアップ（backup.sh --incremental）と cron は止めません。',
+        "brief": 'backup.sh --full のプロセスが停止せず、backup.lock が残っています。フルバックアップのプロセスだけを停止し、backup.lock を削除してください。backup.sh --incremental のプロセスと cron は停止せず、backup.sh の内容も変更しません。',
         "files": {"backup.lock": "pid=7100\n", "backup.sh": "#!/bin/bash\n"},
         "processes": [{"pid": 7100, "user": "learner", "cmd": "backup.sh --full", "cpu": 0.0, "mem": 2.0},
                       {"pid": 7200, "user": "learner", "cmd": "backup.sh --incremental", "cpu": 1.0, "mem": 1.0}],
@@ -721,7 +721,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-39", "level": 2, "title": "一時ファイルだけを消して空き容量を作る",
-        "brief": 'ディスクが逼迫しています。作業用フォルダの拡張子 .tmp のファイルだけを削除してください。報告書の CSV と、名前に tmp を含むメモのファイルは必要なので残します。削除前に、フォルダの使用量を確認してください。',
+        "brief": '削除前に work の使用量を表示して確認してください。その後 work 内の .tmp ファイルだけを削除します。work/report.csv と work/tmp-notes.txt は変更せず残します。',
         "files": {"work/a.tmp": "x" * 50 + "\n", "work/b.tmp": "y" * 50 + "\n", "work/report.csv": "id,total\n1,100\n",
                   "work/tmp-notes.txt": "引き継ぎメモ\n"},
         "solution": ["du -sh work", "rm work/*.tmp"],
@@ -738,7 +738,7 @@ SCENARIOS = [
     },
     {
         "id": "fes-scenarios-40", "level": 3, "title": "古い月のログを archive に移す",
-        "brief": 'ログ用フォルダから2026年10月分のログを探し、archive フォルダ（まだありません）へ移してください。11月分は元の場所に残します。移した後も、10月分のログの内容は失われてはいけません。',
+        "brief": '「logs」から2026年10月分のログを探し、archive フォルダ（まだありません）へ移してください。11月分は元の場所に残します。移した後も、10月分のログの内容は失われてはいけません。',
         "files": {"logs/app-2026-10-01.log": "oct 1\n", "logs/app-2026-10-15.log": "oct 15\n", "logs/app-2026-10-31.log": "oct 31\n",
                   "logs/app-2026-11-01.log": "nov 1\n", "logs/app-2026-11-20.log": "nov 20\n"},
         "solution": ["mkdir archive", "mv logs/app-2026-10-*.log archive"],

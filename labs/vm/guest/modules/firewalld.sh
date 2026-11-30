@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: firewalld のゾーン/サービス/ポート/rich rule、runtime と permanent、タイマー付き自動復旧 (RHEL系)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only, RHEL family only. Uses only the dedicated zone "dojo-lab" bound to the lab veth; never touches the default zone or other zones.
 
 _fd_ctx() {

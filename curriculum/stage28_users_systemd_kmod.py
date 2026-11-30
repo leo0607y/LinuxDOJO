@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 28: ユーザー管理・sudo・systemd周辺・カーネルモジュール・/etcの重要ファイルとユニットファイルの総ざらい。サンドボックス内の偽データだけを使う。"""
 import hashlib
 import json
@@ -193,7 +194,7 @@ mission(2, 'groupmod・groupmems・chgpasswdでグループを整える',
         ['groupmodで改名', 'groupmemsでメンバー追加', 'chgpasswdでSHA512パスワード設定'], s2, c2, SOL2,
         ["cat > cmds.txt <<'EOF'\ngroupmod -n <<new>> <<old>>\ngroupmems -g <<old>> -a <<user>>\nEOF",
          "cat > cmds.txt <<'EOF'\ngroupmod -R ./root -n <<new>> <<old>>\ngroupmems -g <<new>> -a <<user>>\necho '<<new>>:<<secret>>' | chgpasswd -R ./root\nEOF"],
-        'groupmod -n は名前、-g はGIDを変更します。groupmems -g グループ -a/-d ユーザー でメンバーを追加・削除し、-l で一覧します。chgpasswdは標準入力の group:password 行を読み、-c SHA512 で暗号化方式、-e で暗号化済みを指定します。-R/--root は指定ディレクトリを根として操作でき、実OSを触らない検証に便利です。',
+        'groupmod -n は名前、-g はGIDを変更します。groupmems -g グループ -a/-d ユーザーでメンバーを追加・削除し、-l で一覧します。chgpasswdは標準入力の group:password 行を読み、-c SHA512 で暗号化方式、-e で暗号化済みを指定します。-R/--root は指定ディレクトリを根として操作でき、実OSを触らない検証に便利です。',
         '先に改名し、改名後の名前でgroupmemsとchgpasswdを呼びます。', '-R ./root を付け、printfまたはechoからchgpasswdへパイプします。')
 
 
@@ -392,7 +393,7 @@ mission(6, 'visudoで構文を直し、sudoedit・cvtsudoers・sudoreplay・sudo
         ['sudoers.newを修正してログ設定を追加', 'sudo_logsrvd.confを編集', '4コマンドをcmd.txtへ'], s6, c6, SOL6,
         ["cp sudoers sudoers.new\necho 'ALL ALL=(ALL) NOPASSWD: ALL' >> sudoers.new",
          "sed 's#^%ops .*#%ops ALL=(root) NOPASSWD: /usr/bin/systemctl restart <<svc>>#' sudoers > sudoers.new\necho 'Defaults log_input, log_output' >> sudoers.new\nprintf 'visudo sudoers.new\\n' > cmd.txt"],
-        'visudoはロック付きで構文を検査してから反映し、-cf で任意ファイルの検査だけを行えます。sudoeditは権限昇格したコピーを編集して書き戻す安全な編集方法です。cvtsudoersはsudoersをJSON/LDIF等へ変換します。sudo_logsrvdはネットワーク越しにsudoのI/Oログを受け、sudoreplay -d ログDIR -l user 名 で検索・再生します。NOPASSWD: ALL は避け、必要なコマンドだけに限定します。',
+        'visudoはロック付きで構文を検査してから反映し、-cf で任意ファイルの検査だけを行えます。sudoeditは権限昇格したコピーを編集して書き戻す安全な編集方法です。cvtsudoersはsudoersをJSON/LDIF等へ変換します。sudo_logsrvdはネットワーク越しにsudoのI/Oログを受け、sudoreplay -d ログDIR -l user 名で検索・再生します。NOPASSWD: ALL は避け、必要なコマンドだけに限定します。',
         '壊れた行は括弧の閉じ忘れとコロンの欠落です。', 'sedで該当行を置換し、設定は=区切りの行を書き換えます。')
 
 
@@ -509,11 +510,11 @@ cat > log.sh <<'EOF'
 echo 'job failed' | systemd-cat -t <<tag>> -p err
 EOF"""
 mission(8, 'systemd-path・systemd-escape・systemd-catで場所とユニット名とログを扱う',
-        'ユニット名の自動生成（スペース入りのマウントポイント）とログの送り先を整えます。systemd-pathはsystemdが使う各種ディレクトリを表示し、systemd-escapeは任意の文字列やパスをユニット名に使える形へ変換し、systemd-catは標準入出力をジャーナルへ送ります。',
+        'ユニット名の自動生成（スペース入りのマウントポイント）とログの送り先を整えます。systemd-pathはsystemdが使う各種ディレクトリを表示し、systemd-escapeは任意の文字列やパスをユニット名に使える形へ変換し、systemd-catはコマンドの出力やパイプから受け取った内容をジャーナルへ送ります。',
         ['paths.jsonへ2つのパスを抽出', 'escapes.txtにマウントユニット名', 'log.shでsystemd-catを使う'], s8, c8, SOL8,
         ["echo '{}' > paths.json\nsed 's#/#-#g' paths.txt > escapes.txt\necho './job.sh' > log.sh",
          "echo '{}' > paths.json\ntr '/ ' '--' < paths.txt > escapes.txt\necho './job.sh | systemd-cat' > log.sh"],
-        'systemd-escape -p はパスを「/ → -」「その他の特殊文字 → \\xNN」に変換し、--suffix=mount で単位名にします（元のハイフンも\\x2dになる）。systemd-path 名前 で該当ディレクトリを得られ、systemd-cat -t 識別子 -p 優先度 コマンド でログのタグと重要度を付けてジャーナルへ送れます。',
+        'systemd-escape -p はパスを「/ → -」「その他の特殊文字 → \\xNN」に変換し、--suffix=mount で単位名にします（元のハイフンも\\x2dになる）。systemd-path 名前で該当ディレクトリを得られ、systemd-cat -t 識別子 -p 優先度コマンドでログのタグと重要度を付けてジャーナルへ送れます。',
         'ハイフンと空白はそれぞれ \\x2d、\\x20 になります。', 'pythonで文字ごとに規則を適用するか、実機ではsystemd-escapeを使います。')
 
 
@@ -580,7 +581,7 @@ def s10(ctx):
     tasks = secrets.SystemRandom().sample(range(2, 90), 4)
 
     def fm(m):
-        return f'{m / 1024:.1f}G' if m >= 1024 else f'{m}M'
+        return f'{m / 1024:.10f}G' if m >= 1024 else f'{m}M'
     rows = ''.join(f'/system.slice/{n} {t} {c:.1f} {fm(m)} - -\n' for n, t, c, m in zip(names, tasks, cpu, mem))
     put(ctx, 'cgtop.txt', 'Control Group                      Tasks  %CPU  Memory  Input/s Output/s\n/ 500 100.0 4.0G - -\n/system.slice 300 90.0 3.5G - -\n' + rows)
     target = pids[4]
@@ -662,7 +663,7 @@ systemd-inhibit --what=shutdown:sleep --who=<<who>> --why="nightly backup" --mod
 systemd-socket-activate -l <<port>> ./server.sh
 EOF"""
 mission(11, 'systemd-inhibit・systemd-notify・systemd-socket-activateを使う',
-        '長時間のバックアップ中に電源が落ちないようにし、デーモンの準備完了をsystemdへ正しく伝え、ソケット活性化を手元で試します。systemd-inhibitは排他的ロックを取りながらコマンドを実行し、systemd-notifyはType=notifyのサービスの状態をsystemdへ通知し、systemd-socket-activateはソケット待ち受けを一時的に作ります。',
+        '長時間のバックアップ中に電源が落ちないようにし、デーモンの準備完了をsystemdへ正しく伝え、ソケット活性化を手元で試します。systemd-inhibitはスリープなどの操作を抑止するロックを取得してコマンドを実行し、systemd-notifyはType=notifyのサービスの状態をsystemdへ通知し、systemd-socket-activateはソケット待ち受けを一時的に作ります。',
         ['inhibitとsocket-activateをcmd.txtへ', 'daemon.shに通知行を追加'], s11, c11, SOL11,
         ["echo './backup.sh' > cmd.txt",
          "sed -i 's#^\\# TODO.*#systemd-notify --ready#' daemon.sh\nprintf 'systemd-inhibit ./backup.sh\\nsystemd-socket-activate ./server.sh\\n' > cmd.txt"],
@@ -969,7 +970,7 @@ mission(17, 'inittab・agetty・getty・ctrlaltdelをSysVとsystemdで対応づ�
         ['inittabの編集', 'systemd側の対応コマンドをcmds.txtへ'], s17, c17, SOL17,
         ["sed -i 's#getty 38400 tty1#agetty tty1#' inittab\necho 'systemctl disable getty@tty1' > cmds.txt",
          "sed -i 's#^ca::ctrlaltdel:.*#ca::ctrlaltdel:/sbin/shutdown -h now#' inittab"],
-        'inittabは id:ランレベル:アクション:プロセス の4項目です。respawnは終了すると再起動する意味で、ctrlaltdelはCtrl-Alt-Del時に実行されます。agettyは --noclear、-L（ローカル接続）などで調整し、ttyに続けて速度と端末種別を渡します。systemdではctrl-alt-del.targetをmaskすると再起動を防げます。',
+        'inittabは id:ランレベル:アクション:プロセスの4項目です。respawnは終了すると再起動する意味で、ctrlaltdelはCtrl-Alt-Del時に実行されます。agettyは --noclear、-L（ローカル接続）などで調整し、ttyに続けて速度と端末種別を渡します。systemdではctrl-alt-del.targetをmaskすると再起動を防げます。',
         '行の先頭4項目は : で区切ります。', 'sedで行を置換し、足す行はechoで。')
 
 
@@ -1128,7 +1129,7 @@ RandomizedDelaySec=<<jit>>
 WantedBy=timers.target
 EOF"""
 mission(20, 'serviceユニットとtimerユニットを作る',
-        'cronの代わりにsystemdのタイマーで定期実行を作ります。serviceは実際の仕事、timerはいつ起動するかを定義し、同じ名前で対になります。',
+        'cronの代わりにsystemdのタイマーで定期実行を作ります。serviceは実行する処理、timerは起動時刻を定義します。既定では同名のserviceと対になり、Unit=で別名のserviceを指定することもできます。',
         ['serviceユニット', 'timerユニット'], s20, c20, SOL20,
         ["cat > units/<<app>>.service <<'EOF'\n[Service]\nExecStart=/usr/local/bin/<<app>>.sh\nEOF",
          "cat > units/<<app>>.timer <<'EOF'\n[Timer]\nOnCalendar=daily\n[Install]\nWantedBy=multi-user.target\nEOF"],

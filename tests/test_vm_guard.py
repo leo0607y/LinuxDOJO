@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Guard lab: wrong context is refused before any write; static safety properties."""
 from pathlib import Path
 import shutil

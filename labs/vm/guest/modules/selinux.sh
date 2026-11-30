@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: SELinux enforcing のまま AVC 拒否を fcontext/restorecon/ブール値で直す (RHEL系)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only, RHEL family only (Rocky/AlmaLinux/RHEL/CentOS). Never disables SELinux or sets permissive.
 # Owns only: /srv/dojo-se, /etc/httpd/conf.d/zz-dojo-se.conf, dojo-se-backend.service, one fcontext rule, httpd_can_network_connect.
 

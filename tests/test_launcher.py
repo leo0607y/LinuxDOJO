@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """start 登録の回帰テスト。HOME と教材を一時領域に置き、実ユーザー設定は変更しない。"""
 import os
 from pathlib import Path

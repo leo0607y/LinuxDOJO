@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Extra Stage: 現場で一目置かれる「Linux小ネタ・時短テクニック集」
   - TIPS: 閲覧モード用の解説10選（メインメニューの「小ネタ図鑑」から読める）
   - ミッション: 実践モードのミニ課題5問
@@ -390,11 +391,11 @@ def ce5(ctx):
 
 
 register(
-    id="EX-5", stage=S, title="diff と patch、そしてプロセス置換",
+    id="EX-5", stage=S, title="設定の差分を適用し、2台の一覧を比較する",
     story="""
 本番の設定に対する変更案が出てきた。まずは **差分をパッチファイル** にしてレビューに回し、
 同じ変更をステージング環境の設定に **patch で適用** しよう。
-ついでに、2台のサーバーのパッケージ一覧（並び順がバラバラ）を比べて、**server_b にだけ入っているもの** を見つけてほしい。
+ついでに、2台のサーバーのパッケージ一覧（並び順がバラバラ）を比べて、**server_b にだけ入っているもの** を見つけてほしい。一時ファイルを作らず、コマンドの出力どうしを比較する書き方（プロセス置換）もヒントで紹介します。
 """,
     objectives=["本番の現設定から変更案への差分を、unified 形式の changes.patch に保存する",
                 "パッチをステージングの設定に適用する（本番側は変更しない）",
@@ -403,14 +404,7 @@ register(
            "ls や cat で現設定・変更案・比較資料を探します。差分は diff -u、適用は patch、一覧の並べ替えは sort です。`<(コマンド)` は出力を一時ファイルのように渡すプロセス置換です。",
            "`diff -u prod/app.conf prod/app.conf.new > changes.patch` / `patch staging/app.conf < changes.patch` / `diff <(sort server_a.txt) <(sort server_b.txt)`"],
     answer="diff -u prod/app.conf prod/app.conf.new > changes.patch\ncat changes.patch\npatch --dry-run staging/app.conf < changes.patch\npatch staging/app.conf < changes.patch\ndiff <(sort server_a.txt) <(sort server_b.txt)\nsubmit <<extra>>",
-    explanation="""
-・`diff -u A B` … unified 形式。`---`/`+++` がファイル名、`@@ -1,4 +1,5 @@` が変更箇所、`-` 行が削除、`+` 行が追加
-  （`diff` の終了ステータスは 差分なし=0 / 差分あり=1 / エラー=2 なので、`&&` で繋ぐときは注意）
-・`patch ファイル < パッチ` … 差分を適用。`--dry-run` で試行、`-R` で逆適用（取り消し）、`-b` で .orig バックアップ
-・`diff <(sort a) <(sort b)` … **プロセス置換**。`sort a > /tmp/x; sort b > /tmp/y; diff /tmp/x /tmp/y` を一時ファイルなしで実現
-  出力の `<` は左（a）だけ、`>` は右（b）だけにある行
-・`comm -13 <(sort a) <(sort b)` なら「b にだけある行」だけを直接出力できます。
-""",
+    explanation='\n・`diff -u A B` … unified 形式。`---`/`+++` がファイル名、`@@ -1,4 +1,5 @@` が変更箇所、`-` 行が削除、`+` 行が追加\n  （`diff` の終了ステータスは差分なし=0 / 差分あり=1 / エラー=2 なので、`&&` で繋ぐときは注意）\n・`patch ファイル < パッチ` … 差分を適用。`--dry-run` で試行、`-R` で逆適用（取り消し）、`-b` で .orig バックアップ\n・`diff <(sort a) <(sort b)` … **プロセス置換**。`sort a > /tmp/x; sort b > /tmp/y; diff /tmp/x /tmp/y` を一時ファイルなしで実現\n  出力の `<` は左（a）だけ、`>` は右（b）だけにある行\n・`comm -13 <(sort a) <(sort b)` なら「b にだけある行」だけを直接出力できます。\n',
     tip="""
 「本番と検証環境で設定が違う」問題の調査に `diff <(ssh prod cat /etc/app.conf) <(ssh stg cat /etc/app.conf)` は超強力。
 Git 管理外のサーバー設定を変更するときも、`diff -u` で差分を残してから適用すると、レビューもロールバックも楽になります。

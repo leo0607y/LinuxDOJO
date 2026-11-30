@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """テキスト加工のコマンド（awk / sed / tr / xargs / tee / paste / join / nl / rev / tac / column）。
 
 どれもパイプ（前のコマンドの結果）とファイルの両方から読める。実際の PC は操作せず、練習フォルダの中だけを使う。

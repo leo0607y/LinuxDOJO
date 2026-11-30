@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Security progress requires complete evidence of independent mission clears."""
 from pathlib import Path
 import sys

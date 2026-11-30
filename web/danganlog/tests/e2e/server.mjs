@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 /* out/ を静的配信する最小サーバー (e2e 用)。 */
 import http from 'node:http';
 import fs from 'node:fs';

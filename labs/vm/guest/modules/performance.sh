@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 # LinuxDOJO VM module: performance
 # title: 実測とサービス設定の故障調査
 # Sourced only by the guarded dojo-vm-lab dispatcher. No host execution.

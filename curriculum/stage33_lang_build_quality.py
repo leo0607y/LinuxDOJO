@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 33: 言語環境・ビルド・デバッグ・品質ツール。サンドボックス内の偽データと使える本物のツールだけを使う。"""
 import ast
 import hashlib
@@ -132,7 +133,7 @@ def c1(ctx):
 SOL1 = """grep -E '^(<<pat>>)==' pip_freeze.txt > requirements.txt
 printf '%s\\n' 'python3 -m venv .venv' 'source .venv/bin/activate' 'pip install -r requirements.txt' 'pip freeze > frozen.txt' > steps.sh"""
 mission(1, 'venvとrequirements.txt：pip freezeで依存を固定する',
-        '別のPCで同じ環境を作れず困っています。Pythonの仮想環境 venv を作り、pip の requirements.txt に依存を固定し、pip freeze で確認する流れを整えます。pip freezeの結果には推移的依存も混ざるため、直接依存だけを選びます。',
+        '別のPCで同じ環境を作れず困っています。Pythonの仮想環境 venv を作り、pip の requirements.txt に依存を固定し、pip freeze で確認する流れを整えます。pip freezeには、直接使うパッケージが必要とする別のパッケージ（間接依存）も含まれるため、直接依存だけを選びます。',
         ['requirements.txtに直接依存だけを==固定で書く', 'steps.shに再現手順を順番どおり書く'], s1, c1, SOL1,
         ["cp pip_freeze.txt requirements.txt\nprintf '%s\\n' 'python3 -m venv .venv' 'source .venv/bin/activate' 'pip install -r requirements.txt' 'pip freeze > frozen.txt' > steps.sh",
          "cp requirements.in requirements.txt\nprintf '%s\\n' 'pip install -r requirements.txt' 'python3 -m venv .venv' > steps.sh"],
@@ -266,7 +267,7 @@ mission(3, 'pytestの失敗ログから原因を見つけて直す',
         ['failed.txtに失敗テストIDを書く', '失敗原因のコードを見つけて直しテストを通す'], s3, c3, SOL3,
         ["echo 'test_calc.py::test_with_tax' > failed.txt\nsed -i 's/^TAX_RATE = .*/TAX_RATE = 0.5/' calc.py",
          "echo 'test_calc.py::test_total' > failed.txt\nsed -i 's/^TAX_RATE = .*/TAX_RATE = <<good>>/' calc.py"],
-        'pytestの失敗ログは「>」で失敗した行、「E」で実際の値と期待値、最後の FAILED 行でテストIDを示します。assert 実際 == 期待 の左が実際の値です。テストを書き換えて通すのは本末転倒で、期待値が仕様なら製品コードを直します。pytest -k 名前 や pytest test_calc.py::test_with_tax で1件だけ再実行できます。',
+        'pytestの失敗ログは「>」で失敗した行、「E」で実際の値と期待値、最後の FAILED 行でテストIDを示します。assert 実際 == 期待の左が実際の値です。テストを書き換えて通すのは本末転倒で、期待値が仕様なら製品コードを直します。pytest -k 名前や pytest test_calc.py::test_with_tax で1件だけ再実行できます。',
         'assertの左側が実際の値です。', 'sed -iで定数の行を置き換えます。')
 
 
@@ -378,7 +379,7 @@ mission(5, 'python -m http.serverとjson.toolを使う',
         ['serve.shに公開用コマンドを1行で書く', 'json.toolでpretty.jsonを作る'], s5, c5, SOL5,
         ['echo "python3 -m http.server <<port>> --directory site" > serve.sh\ncp raw.json pretty.json',
          'echo "python -m SimpleHTTPServer <<port>>" > serve.sh\npython3 -m json.tool raw.json pretty.json'],
-        'python3 -m http.server は既定で全インターフェースに公開するので、--bind 127.0.0.1 で限定し、--directory で公開フォルダを指定します（本番用ではありません）。python3 -m json.tool 入力 出力 はJSONの検証と整形（--sort-keys, --indent）ができ、壊れたJSONならエラーになるので検証にも使えます。',
+        'python3 -m http.server は既定で全インターフェースに公開するので、--bind 127.0.0.1 で限定し、--directory で公開フォルダを指定します（本番用ではありません）。python3 -m json.tool 入力出力はJSONの検証と整形（--sort-keys, --indent）ができ、壊れたJSONならエラーになるので検証にも使えます。',
         '公開範囲を意識します。', '2つのモジュールは python3 -m で呼びます。')
 
 
@@ -424,7 +425,7 @@ mission(6, 'package.jsonとpackage-lock・scripts・npx',
         'Node.jsプロジェクトを引き継ぎました。package.json の scripts（npm run / yarn の呼び出し先）、package-lock.json が固定する実際の版、一時実行する npx の使い方を整理します。',
         ['answer.jsonにscriptsとlockの要点を書く', 'cmd.txtにnpxコマンドを書く'], s6, c6, SOL6,
         ['echo \'{"test_command": "jest"}\' > answer.json\necho "npm install -g prettier" > cmd.txt', 'echo "npx prettier src" > cmd.txt'],
-        'package.json の dependencies は許容範囲（^4.18.0 など）、package-lock.json は実際に解決した版を固定し、npm ci はlockのとおりに再現します。scripts は npm run 名前（test と start は run 省略可）、yarn なら yarn 名前 で実行します。npx はローカルの node_modules/.bin を優先し、なければ一時的に取得して実行します。',
+        'package.json の dependencies は許容範囲（^4.18.0 など）、package-lock.json は実際に解決した版を固定し、npm ci はlockのとおりに再現します。scripts は npm run 名前（test と start は run 省略可）、yarn なら yarn 名前で実行します。npx はローカルの node_modules/.bin を優先し、なければ一時的に取得して実行します。',
         '範囲と固定は別物です。', 'JSONはpythonで読むと確実です。')
 
 
@@ -557,7 +558,7 @@ mission(9, 'go mod・go build・go testの出力を読む',
         'Goプロジェクトのビルドとテストが失敗しています。go.mod（モジュール名とgoの版）、go build のエラー、go test の FAIL 行を読み分け、足りない依存の解決方法を決めます。',
         ['answer.jsonに診断結果を書く', 'fix.txtに修復コマンドを書く'], s9, c9, SOL9,
         ['echo \'{"failed_test": "TestAdd"}\' > answer.json\necho "go mod tidy" > fix.txt', 'echo "go build ./..." > fix.txt'],
-        'go.mod は module（自分のパス）・go（言語版）・require（依存）を持ちます。go build の "no required module provides package" は依存が未登録で、go get パッケージ か go mod tidy（使用中の依存を追加し不要なものを削除）で直します。go test の "--- FAIL: 名前" と "ファイル:行: 内容" が失敗箇所、want が期待値です。',
+        'go.mod は module（自分のパス）・go（言語版）・require（依存）を持ちます。go build の "no required module provides package" は依存が未登録で、go get パッケージか go mod tidy（使用中の依存を追加し不要なものを削除）で直します。go test の "--- FAIL: 名前" と "ファイル:行: 内容" が失敗箇所、want が期待値です。',
         'build.logとtest.logは別の問題です。', '正規表現で値を拾ってjsonに入れます。')
 
 
@@ -618,7 +619,7 @@ mission(10, 'Cargo.toml・rustup toolchain・cargo clippy',
         'Rustの新規メンバーのPCで、手元のコンパイラの版が違いビルドが通りません。Cargo.toml（依存とedition）と rust-toolchain.toml（rustup が選ぶ toolchain）で環境を固定し、CIの cargo build / cargo test / cargo clippy の手順も揃えます。',
         ['Cargo.tomlとrust-toolchain.tomlを書く', 'ci.shとanswer.jsonを書く'], s10, c10, SOL10,
         ["sed -i 's/2018/2021/' Cargo.toml\nprintf '%s\\n' 'cargo build' > ci.sh", "printf '[toolchain]\\nchannel = \"<<chan>>\"\\n' > rust-toolchain.toml"],
-        'Cargo.toml の [dependencies] で依存の版（SemVer互換の範囲）と features を指定し、edition は言語の互換世代です。rustup は rust-toolchain.toml を見て toolchain（stable・版番号・nightly）と components を自動で選びます。cargo clippy は lint で、-D warnings は警告をエラーにしてCIで落とします。警告は clippy::名前 で識別します。',
+        'Cargo.toml の [dependencies] で依存の版（SemVer互換の範囲）と features を指定し、edition は言語の互換世代です。rustup は rust-toolchain.toml を見て toolchain（stable・版番号・nightly）と components を自動で選びます。cargo clippy は lint で、-D warnings は警告をエラーにしてCIで落とします。警告は clippy::名前で識別します。',
         'Tomlの構造を崩さないよう書きます。', 'cat > ファイル <<EOF で全文を書くのが確実です。')
 
 
@@ -801,7 +802,7 @@ mission(13, 'gcc -Wall -O2 -g -c/-o/-lとundefined referenceの診断',
         ['echo \'{"symbol": "<<fn>>"}\' > answer.json\necho "gcc -o <<prog>> main.c vec.c" > build.sh',
          "printf '%s\\n' 'gcc -Wall -O2 -g -c main.c' 'gcc -Wall -O2 -g -c vec.c' 'gcc -lm -o <<prog>> main.o vec.o' > build.sh"],
         'gcc -c でソースをオブジェクト（.o）にし、-o で出力名を指定してリンクします。-Wall は主な警告、-O2 は最適化、-g はデバッグ情報、-lm は libm（-l名前）を探します。undefined reference は「呼び出しはあるが定義が見つからない」リンクエラーで、定義元のオブジェクトやライブラリの渡し忘れが原因です。静的ライブラリは参照元の後ろに置かないと解決されません。',
-        '未定義の記号がどのファイルで定義されているか探します。', 'リンク行の順序は オブジェクト → -l です。')
+        '未定義の記号がどのファイルで定義されているか探します。', 'リンク行の順序はオブジェクト → -l です。')
 
 
 # ------------------------------------------------------------ 14 cmake / pkg-config
@@ -911,7 +912,7 @@ mission(15, 'gdb（bt・break・print）とcore dump（ulimit -c・coredumpctl�
         '本番で落ちたプロセスのコアダンプを解析します。コアを残すには ulimit -c、systemd環境では coredumpctl で一覧と gdb 起動ができ、gdb では bt（呼び出し履歴）・break（停止位置）・print（変数）を使います。',
         ['answer.jsonに診断を書く', 'debug.shとgdbcmds.txtを書く'], s15, c15, SOL15,
         ['echo \'{"crash_function": "main"}\' > answer.json\necho "ulimit -c 0" > debug.sh', "echo '{}' > answer.json\nprintf 'ulimit -c unlimited\\ncoredumpctl gdb 1\\n' > debug.sh"],
-        'ulimit -c unlimited で現在のシェルから起動するプロセスのコア制限を外します（既定は0）。systemdのシステムでは coredumpctl list で記録を見て、coredumpctl gdb PID で直接gdbを開きます。gdbの bt は #0 が落ちた場所、#1 以降が呼び出し元で、print 変数 で値（0x0はNULL）を確認し、break 関数 または break ファイル:行 で再現時に止めます。',
+        'ulimit -c unlimited で現在のシェルから起動するプロセスのコア制限を外します（既定は0）。systemdのシステムでは coredumpctl list で記録を見て、coredumpctl gdb PID で直接gdbを開きます。gdbの bt は #0 が落ちた場所、#1 以降が呼び出し元で、print 変数で値（0x0はNULL）を確認し、break 関数または break ファイル:行で再現時に止めます。',
         'COREFILEがmissingのものは解析できません。', 'coredumpsはSIGとCOREFILEの両方で絞ります。')
 
 
@@ -1142,7 +1143,7 @@ mission(19, 'EditorConfigと文字コード・改行（LF/CRLF・dos2unix）',
         'WindowsとLinuxの混在チームで、シェルスクリプトが ^M のエラーで動かず、メモが文字化けします。改行コード（CRLF と LF）と文字コード（Shift_JIS と UTF-8）を揃え、EditorConfig でエディタの設定を共有します。',
         ['src配下の改行をLFにする', 'notes.txtをUTF-8で作る', '.editorconfigを書く'], s19, c19, SOL19,
         ["sed -i 's/\\r$//' src/run.sh\niconv -f SHIFT_JIS -t UTF-8 notes_sjis.txt > notes.txt", "iconv -f SHIFT_JIS -t UTF-8 notes_sjis.txt > notes_sjis.txt\nsed -i 's/\\r$//' src/run.sh src/tool.py"],
-        'CRLF（\\r\\n）のスクリプトは "bad interpreter: /bin/bash^M" で動きません。dos2unix（または sed -i \'s/\\r$//\'）でLFにします。file コマンドは文字コードと改行の種類を推定します。iconv -f 元 -t 先 で変換しますが、入力と同じファイルへのリダイレクトは内容が消えるため別名で保存します。.editorconfig は多くのエディタが自動で読み、charset・end_of_line・インデントの規則をチームで共有します。',
+        'CRLF（\\r\\n）のスクリプトは "bad interpreter: /bin/bash^M" で動きません。dos2unix（または sed -i \'s/\\r$//\'）でLFにします。file コマンドは文字コードと改行の種類を推定します。iconv -f 元 -t 先で変換しますが、入力と同じファイルへのリダイレクトは内容が消えるため別名で保存します。.editorconfig は多くのエディタが自動で読み、charset・end_of_line・インデントの規則をチームで共有します。',
         '改行コードと文字コードは別の問題です。', 'sed -i と iconv、heredocを組み合わせます。')
 
 

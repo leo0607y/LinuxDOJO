@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Mailserver lab rejects wrong context before writes and never mutates an unprovisioned host."""
 from pathlib import Path
 import shutil

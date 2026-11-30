@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 10: workspace-only incident triage, evidence and professional reporting.
 
 All accounts, sessions, addresses and approvals are invented training data. Nothing

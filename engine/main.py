@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """LinuxDOJO メインメニュー・ダッシュボード・進行管理。"""
 import os
 import sys

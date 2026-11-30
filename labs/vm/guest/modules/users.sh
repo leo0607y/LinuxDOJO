@@ -1,5 +1,6 @@
 # title: ユーザー・グループ・sudo最小権限と事故からの復旧
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Creates one dedicated group; the learner creates dojo-alice and a sudoers.d drop-in.
 # Allowed-command checks use `sudo -l` only: the permitted command is never actually executed.
 

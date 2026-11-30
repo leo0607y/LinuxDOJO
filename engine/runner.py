@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """サンドボックス環境構築・サブシェル起動・状態判定エンジン。
 
 - ミッション定義 (Mission) とレジストリ
@@ -20,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, List, Optional
 
-from engine.guidance import advice_only
+from engine.guidance import advice_only, staged_hints
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE = Path(os.environ.get("LQ_WORKSPACE", ROOT / "workspace"))
@@ -114,7 +115,8 @@ class Mission:
 
 def hint_steps(mission):
     """入力例そのものは answer にまとめ、助言だけを順に返す。"""
-    return advice_only(mission.hints, (mission.answer, mission.solution))
+    return staged_hints(mission.hints, (mission.answer, mission.solution),
+                        objective="\n".join(mission.objectives))
 
 
 REGISTRY: List[Mission] = []

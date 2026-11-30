@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """journald lab rejects wrong contexts before any write; syntax is valid."""
 from pathlib import Path
 import shutil

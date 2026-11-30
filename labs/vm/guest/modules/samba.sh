@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: 専用smbdでSambaの共有を設計し、smbclientで匿名拒否・権限・force groupを実接続で確認する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated smbd (dojo-smbd.service) on 127.0.0.1:1445 with its own config, passdb and
 # state directories. /etc/samba, the system smbd/nmbd and system Samba databases are never touched.
 # Needs: sudo apt-get install -y samba smbclient   (not part of the base image)

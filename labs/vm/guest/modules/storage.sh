@@ -1,4 +1,5 @@
 # title: 専用ext4のinode枯渇と、再起動後のマウント確認
+# Copyright (c) 2026 leo0607y
 # Sourced only after the root-owned VM dispatcher guard. Never accepts a device argument.
 
 _storage_paths() {

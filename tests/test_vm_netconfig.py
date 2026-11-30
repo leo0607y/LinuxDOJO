@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """netconfig lab never touches a host outside its dedicated VM context."""
 from pathlib import Path
 import shutil

@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getTopic, topicIds } from '../../../lib/course-data.js';

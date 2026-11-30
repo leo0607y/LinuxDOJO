@@ -1,5 +1,6 @@
 # title: fstab修復・swapfile・LVM拡張（loopbackのみ）
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Sourced only after the root-owned VM dispatcher guard. Loop-backed regular files only;
 # never touches real disks, the root filesystem, or fstab lines outside its marked block.
 

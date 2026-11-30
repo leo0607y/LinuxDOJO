@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 17: ネットワーク管理・共有・パッケージ・バイナリ調査。
 
 接続設定・ルールセット・記録済みの出力は作業フォルダ内の設定例/採取記録で診断する。
@@ -147,7 +148,7 @@ def c3(ctx):
     ctx.require(jload(ctx, 'diagnosis.json') == dict(cause='duplex-mismatch', nic=nic, vlan_id=ctx.data['vlan'], bond_mode='802.3ad'), '原因・NIC・VLAN・bondモードを記録します。')
 
 
-mission(3, 'bond・VLANの設定とリンクduplex不一致', 'LACPのスイッチに対し、サーバー側のbondやVLAN idが合わず、片方のNICは100Mb/Halfで動いています。',
+mission(3, 'bond・VLANの設定と通信速度の不一致', '複数の回線を束ねるLACP対応スイッチに対し、サーバー側のbond（回線を束ねる設定）やVLAN id（ネットワークの識別番号）が合わず、片方のNICは100Mb/Half（半二重）で動いています。',
         ['ネットワーク設定控えをスイッチの仕様と突き合わせて修正', 'ethtool記録からduplex不一致を特定', 'fix.shとdiagnosis.jsonを作る'], s3, c3,
         """sed -i 's/mode=active-backup/mode=802.3ad/; s/id=[0-9]*/id=<<vlan>>/' network.conf
 echo 'ethtool -s <<nic>> autoneg on' > fix.sh
@@ -176,7 +177,7 @@ def c4(ctx):
     ctx.require(jload(ctx, 'diagnosis.json') == dict(cause='mbps-is-bytes', configured_mbit=ctx.data['r8'], wanted_mbit=ctx.data['r']), '実際の設定値と目標をMbitで記録します。')
 
 
-mission(4, 'tcの帯域制御：mbpsとmbitの罠', '帯域を絞ったはずが、実測が想定の8倍になっています。tcの出力を読み解きましょう。',
+mission(4, '通信速度の単位を直す', '帯域を絞ったはずが、実測が想定の8倍になっています。tcの設定例と出力を比べ、ビット単位とバイト単位の違いを確認して正しい単位へ直しましょう。',
         ['tcの採取記録の実効レートを読む', '帯域制御スクリプトの単位を直す', '診断をdiagnosis.jsonへ'], s4, c4,
         """sed -i 's/mbps/mbit/' shape.sh
 echo '{"cause":"mbps-is-bytes","configured_mbit":<<r8>>,"wanted_mbit":<<r>>}' > diagnosis.json""",
@@ -219,7 +220,7 @@ def c5(ctx):
     ctx.require(sec.get('share') == {'path': '/srv/share', 'read only': 'yes', 'guest ok': 'no', 'hosts allow': net}, '[share] は path・read only=yes・guest ok=no・hosts allow=対象網にします。')
 
 
-mission(5, 'NFS exportsとSambaの公開範囲を絞る', '共有フォルダが全員に書き込み可能で公開されています（root権限の通過も許可）。',
+mission(5, 'NFSとSambaの共有範囲を絞る', '共有フォルダが広い範囲へ書き込み可能で公開され、NFSではroot_squash（クライアント側のrootを匿名ユーザーとして扱う保護）も無効になっています。許可する接続元と操作を要件に合わせて絞ってください。',
         ['exportsとsmb.confを検査', '修正前を.origに退避', '対象網のみ・読み取り専用へ修正'], s5, c5,
         """cp exports exports.orig
 cp smb.conf smb.conf.orig
@@ -307,7 +308,7 @@ iconv -f CP932 -t UTF-8 memo.sjis.txt > memo.utf8.txt""",
         ["echo '<<fqdn>>' > hostname; echo '127.0.1.1 <<fqdn>> <<short>>' > hosts; echo 'LANG=ja_JP.UTF-8' > locale.conf; iconv -f CP932 -t UTF-8 memo.sjis.txt > memo.utf8.txt",
          "echo '<<fqdn>>' > hostname; echo '127.0.1.1 <<fqdn>> <<short>>' >> hosts; echo 'LANG=ja_JP.UTF-8' > locale.conf; cp memo.sjis.txt memo.utf8.txt"],
         'hostnamectl set-hostname と localectl set-locale が設定する実体はこれらのファイルです。文字コードは元の符号化を指定して変換し、cpでは文字化けします。hostsの追記は > ではなく >> です。',
-        'ファイルを上書きすると既存のhostsの行が消えます。', 'iconv -f 元の文字コード -t 変換先 を使います。')
+        'ファイルを上書きすると既存のhostsの行が消えます。', 'iconv -f 元の文字コード -t 変換先を使います。')
 
 
 # ---------------------------------------------------------------- 17-8 packages
@@ -346,7 +347,7 @@ PYCODE""",
         ["echo '{}' > package.json; echo 'dnf update' > pin.txt",
          "python3 -c \"import json;json.dump(dict(owner='<<pkg>>',version='<<ver>>.el9',requires=[]),open('package.json','w'))\"; echo 'apt-mark hold <<pkg>>' > pin.txt"],
         'rpm -qf はファイル→パッケージ、-ql はパッケージ→ファイル一覧、-qR は依存です。dpkg -S がrpm -qf、固定はdnf versionlock/apt-mark holdが相当します。snapは --channel と refresh.hold で制御します。',
-        'rpm -qfの出力は 名前-バージョン-リリース.dist.arch の形です。', 'rpm-qRからlibだけを選び、()(64bit)の部分を除きます。')
+        'rpm -qfの出力は名前-バージョン-リリース.dist.arch の形です。', 'rpm-qRからlibだけを選び、()(64bit)の部分を除きます。')
 
 
 # ---------------------------------------------------------------- 17-9 binaries
@@ -403,7 +404,7 @@ def c10(ctx):
     ctx.require(ctx.read('dest/keep.local') == 'local only\n', 'destだけのファイルは削除しません（--deleteは使いません）。')
 
 
-mission(10, 'rsync --dry-run で安全に同期する', 'scp/sftp/rsyncのうち、差分だけを安全に同期するのはrsyncです。まず予行演習をします。',
+mission(10, 'rsync --dry-run で安全に同期する', 'rsyncは、差分同期と予行演習（dry-run）ができる転送ツールです。まず予行演習で変更内容を確認してから、本実行します。',
         ['rsync -n(--dry-run)で計画をplan.txtへ', '本実行で差分を反映', '--deleteを使わず独自ファイルを守る'], s10, c10,
         """rsync -avn src/ dest/ > plan.txt
 rsync -av src/ dest/""",

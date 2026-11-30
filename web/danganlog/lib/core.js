@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 /* 画面に依存しない学習ロジック。worker.js との要求・応答の対応づけ、保存、履歴、コース一覧の組み立て。 */
 var STORAGE_KEY = 'dangan-log:state:v1';
 var HISTORY_KEY = 'dangan-log:history:v1';

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Git の履歴の保持、最小権限、運用課題の状態判定を検証する。"""
 from pathlib import Path
 import sys

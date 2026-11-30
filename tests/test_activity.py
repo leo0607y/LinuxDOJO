@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """日付境界・復習の報酬・旧セーブ互換性を確認する。"""
 from datetime import date, timedelta
 from pathlib import Path

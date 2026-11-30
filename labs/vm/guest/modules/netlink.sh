@@ -1,5 +1,6 @@
 # title: ブリッジ・VLAN・ボンディング・ポリシールーティング(専用netns内)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Everything happens inside two lab-owned network namespaces. The VM's real NICs, routes and rules are never touched.
 # Namespace-free persistence is only a draft kept under /etc/dojo-netlink-lab (never installed into the real networkd directory).
 

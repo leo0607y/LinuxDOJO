@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // 画面に依存しない lib/core.js の確認 (偽の worker を使う)。
 import test from 'node:test';
 import assert from 'node:assert/strict';

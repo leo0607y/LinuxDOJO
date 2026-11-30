@@ -1,6 +1,10 @@
+# Copyright (c) 2026 leo0607y
 """初心者向けの段階学習と模擬ターミナル。ホストのシェル・sudo・apt は実行しない。"""
 from dataclasses import dataclass
+from copy import deepcopy
+from contextlib import contextmanager
 import fnmatch
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -9,7 +13,7 @@ import shutil
 import stat
 
 from engine import commands, runner, save, textcmd, ui, vim_sim
-from engine.guidance import advice_only
+from engine.guidance import advice_only, staged_hints
 
 MODE_NAMES = {"intro": "はじめてモード", "basic": "基礎練習モード", "advanced": "応用練習モード",
               "expert": "達人モード", "practice": "実践モード"}
@@ -24,7 +28,7 @@ PACKAGES = {
 # 最初から入っている扱いのコマンド（which で場所を表示できる）
 BUILTIN_COMMANDS = ("echo", "pwd", "ls", "cat", "cd", "mkdir", "touch", "cp", "mv", "rm", "chmod",
                     "grep", "wc", "head", "tail", "find", "history", "hostname", "whoami", "sudo",
-                    "apt", "ssh", "scp", "man", "false", "sort", "uniq", "cut", "env", "printenv",
+                    "apt", "apt-get", "ssh", "scp", "man", "false", "sort", "uniq", "cut", "env", "printenv",
                     "export", "unset", "ps", "kill", "pgrep", "df", "du", "free", "diff")
 DEFAULT_ENV = {"HOME": "/home/learner", "USER": "learner", "SHELL": "/bin/bash",
                "PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "ja_JP.UTF-8"}
@@ -233,8 +237,18 @@ class Terminal:
         最初の語は使えるコマンド名、2語目以降は「いまいる場所」のファイルとフォルダ。
         引用符や記号を含む入力、オプション（-で始まる語）、エディター操作中は補完しない。
         """
-        if self.progress.get("editor") or any(ch in line for ch in "'\"\\$|;&<>"):
+        if self.progress.get("editor") or any(ch in line for ch in "'\"\\$<>"):
             return len(line), []
+        if any(ch in line for ch in "|;&\n"):
+            tail = re.split(r"&&|\|\||[;|\n]", line)[-1]
+            if "&" in tail:
+                return len(line), []
+            offset = len(line) - len(tail) + len(tail) - len(tail.lstrip())
+            start, candidates = self.complete(tail.lstrip())
+            return offset + start, candidates
+        if line.startswith("sudo "):
+            start, candidates = self.complete(line[5:])
+            return start + 5, candidates
         start = line.rfind(" ") + 1
         word = line[start:]
         if not line[:start].strip():
@@ -311,15 +325,31 @@ class Terminal:
         return Result(vim_sim.render(editor, note + "今はノーマルモードです。文字を書くには i を入力します。"))
 
     def execute(self, line):
+        self.last_execution = []
         if self.progress.get("editor"):
             return self._editor_input(line)
-        host = self.hostname
-        result = self._execute_line(line)
+        try:
+            parts = split_commands(line)
+        except TrainingError as error:
+            return Result(str(error), 2)
+        result, output = Result(), []
+        for connector, command in parts:
+            if connector == "&&" and result.code != 0 or connector == "||" and result.code == 0:
+                continue
+            host = self.hostname
+            context = {key: self.progress[key] for key in ("cwd", "remote_cwd", "remote", "last_status")}
+            result = self._execute_line(command)
+            self.last_execution.append((command, result, context))
+            if result.output:
+                output.append(result.output)
+            self.progress["command_events"].append({"line": command.strip(), "code": result.code, "host": host,
+                                                    "context": context, "output_digest": output_digest(result.output),
+                                                    "output_counts": count_output(result.output),
+                                                    "listing": getattr(result, "listing", None)})
+            self.progress["last_status"] = result.code
         if line.strip():
             self.progress["history"].append(line.strip())
-            self.progress["command_events"].append({"line": line.strip(), "code": result.code, "host": host})
-        self.progress["last_status"] = result.code
-        return result
+        return Result("\n".join(output), result.code)
 
     # ---- シェルの展開（変数・ワイルドカード）
     def variable(self, name):
@@ -420,7 +450,20 @@ class Terminal:
             if input_file is not None:
                 text = self.path(input_file).read_text(encoding="utf-8")
                 output = text[:-1] if text.endswith("\n") else text
+            previous_listing = getattr(result, "listing", None) if index and input_file is None else None
+            previous_output = output
             result = self._execute(self.expand_globs(args), stdin=output)
+            if previous_listing and result.code == 0 and previous_output is not None:
+                rows = previous_listing.get("rows", {})
+                shown = result.output.splitlines()
+                if shown and all(row in rows.values() for row in shown):
+                    kept = {name: row for name, row in rows.items() if row in shown}
+                    # Ambiguous duplicate labels must retain their full multiplicity.
+                    if sorted(kept.values()) == sorted(shown):
+                        result.listing = {**previous_listing, "rows": kept,
+                                          "entries": {name: previous_listing["entries"][name] for name in kept}}
+                elif not shown and not previous_output:
+                    result.listing = previous_listing
             output = result.output
             if redirect:
                 self._write_output(redirect[1], output + ("\n" if output else ""), redirect[0] == ">>")
@@ -439,7 +482,7 @@ class Terminal:
             if args[0] in ("$", "#") or args[0].endswith("$"):
                 return Result("$ は入力待ちの印です。$ を除いたコマンドだけ入力しましょう。", 1)
             if any(shell_operator(a, ("||", "&&", ";", "&", "2>", "<<")) for a in args):
-                return Result("ここでは && や ; でつなぐ複数コマンドは扱いません。1つずつ入力するか、| でつなぎましょう。実践モードでは本物の bash で使えます。", 1)
+                return Result("この模擬端末では &・2>・<< の書式は扱いません。逐次実行には ;、条件付き実行には && や || が使えます。", 1)
             if self.progress["ssh_pending"]:
                 if args == ["no"]:
                     self.progress["ssh_pending"] = False
@@ -545,7 +588,7 @@ class Terminal:
                 self._write_output(rest[-1], " ".join(rest[:redirect]) + "\n", rest[redirect] == ">>")
                 return Result()
             return Result(" ".join(rest))
-        if cmd == "pwd" and not rest:
+        if cmd == "pwd" and (not rest or rest in (["-P"], ["-L"], ["--physical"], ["--logical"])):
             return Result(self.display_cwd)
         if cmd == "whoami" and not rest:
             return Result("root" if admin else "learner")
@@ -577,7 +620,9 @@ class Terminal:
                         kind = stat.S_IFDIR if item.is_dir() else stat.S_IFREG
                         label = f"{stat.filemode(kind | self.mode_of(item))} learner {item.stat().st_size:>4} {label}"
                     output.append(label)
-            return Result("\n".join(output))
+            result = Result("\n".join(output))
+            result.listing = listing_view(self, rest)
+            return result
         if cmd == "mkdir" and rest:
             parents = "-p" in rest
             for value in rest:
@@ -824,21 +869,41 @@ class Terminal:
     def _ssh(self, rest):
         if self.progress["remote"]:
             return Result("ここでは多段接続は扱いません。exit で手元へ戻ってから接続しましょう。", 255)
-        port, identity, target = "22", None, None
+        port, identity, login, target = "22", None, None, None
         index = 0
         while index < len(rest):
             value = rest[index]
-            if value in ("-p", "-i") and index + 1 < len(rest):
+            if len(value) > 2 and value[:2] in ("-p", "-i", "-l"):
+                option, argument = value[:2], value[2:]
+                if option == "-p":
+                    port = argument
+                elif option == "-i":
+                    identity = argument
+                else:
+                    login = argument
+                index += 1
+                continue
+            if value in ("-p", "-i", "-l") and index + 1 < len(rest):
                 if value == "-p":
                     port = rest[index + 1]
-                else:
+                elif value == "-i":
                     identity = rest[index + 1]
+                else:
+                    login = rest[index + 1]
                 index += 2
             elif not value.startswith("-") and target is None:
                 target = value
                 index += 1
             else:
-                return Result("使い方: ssh [-p ポート] [-i 練習用の鍵] learner@training-server", 255)
+                return Result("使い方: ssh [-p ポート] [-i 練習用の鍵] [-l ユーザー] ホスト（またはユーザー@ホスト）", 255)
+        if target and "@" in target:
+            embedded_login, host = target.split("@", 1)
+            if login and login != embedded_login:
+                return Result("-l で指定したユーザー名と接続先のユーザー名が一致しません。", 255)
+            login = embedded_login
+        else:
+            host = target
+        target = f"{login or 'learner'}@{host}" if host else None
         if target not in ("learner@training-server", "guest@training-server"):
             return Result(f"接続先 '{target}' には接続できません。この教材では learner@training-server（または guest@training-server）だけが模擬接続の相手です。綴りを確認しましょう。実サーバーへの通信は行いません。", 255)
         if port not in ("22", "2222"):
@@ -875,6 +940,8 @@ class Terminal:
     def _scp(self, rest):
         if self.progress["remote"]:
             return Result("この練習では exit で手元の端末に戻り、そこで scp を使います。", 255)
+        if rest and rest[0].startswith("-P") and len(rest[0]) > 2:
+            rest = ["-P", rest[0][2:], *rest[1:]]
         if len(rest) == 4 and rest[0] == "-P":
             if rest[1] not in ("22", "2222"):
                 return Result(f"ssh: connect to host training-server port {rest[1]}: Connection refused（模擬）", 255)
@@ -1043,6 +1110,46 @@ def split_pipes(line):
     return segments
 
 
+def split_commands(line):
+    """引用符・エスケープを保持し、逐次実行と条件付き実行を分ける。先に全体を検証する。"""
+    parts, start, index, quote, connector = [], 0, 0, None, ";"
+    while index < len(line):
+        char = line[index]
+        if char == "\\" and quote != "'":
+            index += 2
+            continue
+        if char in "'\"" and quote in (None, char):
+            quote = None if quote else char
+        elif quote is None:
+            operator = line[index:index + 2]
+            if operator not in ("&&", "||"):
+                operator = char if char in ";\n&" else ""
+            if operator == "&":
+                raise TrainingError("模擬端末ではバックグラウンド実行（&）は使えません。; または && で順番に実行できます。")
+            if operator:
+                command = line[start:index].strip()
+                if not command:
+                    if char == "\n":
+                        index += 1
+                        start = index
+                        continue
+                    raise TrainingError("区切り記号の前後にコマンドを書いてください。")
+                parts.append((connector, command))
+                connector = ";" if operator == "\n" else operator
+                index += len(operator)
+                start = index
+                continue
+        index += 1
+    if quote:
+        raise TrainingError("引用符を閉じてください。")
+    command = line[start:].strip()
+    if command:
+        parts.append((connector, command))
+    elif connector in ("&&", "||"):
+        raise TrainingError("&& や || の後ろに実行するコマンドを書いてください。")
+    return parts or [(";", line)]
+
+
 _WHO = {"u": 0o700, "g": 0o070, "o": 0o007}
 _PERM = {"r": 0o444, "w": 0o222, "x": 0o111}
 
@@ -1125,7 +1232,7 @@ def answers(step):
 
 
 PATH_COMMANDS = {"cat", "ls", "cd", "touch", "mkdir", "rmdir", "rm", "cp", "mv", "chmod", "wc", "head", "tail",
-                 "sort", "uniq", "cut", "find", "tar", "gzip", "gunzip", "du", "file", "stat", "less", "vim", "vi", "grep"}
+                 "sort", "uniq", "cut", "find", "tar", "gzip", "gunzip", "du", "file", "stat", "less", "vim", "vi", "grep", "scp", "getfacl", "crontab", "git"}
 # 値を取る指定（その直後の語はファイルではない）
 VALUE_OPTIONS = {"-d", "-f", "-n", "-c", "-k", "-t", "-m", "-A", "-B", "-C", "-e", "-name", "-iname", "-type", "-size",
                  "-maxdepth", "-mindepth", "-mtime", "-perm", "-user", "-group"}
@@ -1233,12 +1340,75 @@ def _canonical_options(words):
     return [words[0], *[w for g in sorted(groups) for w in g], *words[i:]]
 
 
+def _normalize_connection_form(words):
+    """Normalize common SSH/SCP spellings such as `-l user host` and `-P22`."""
+    if not words:
+        return words
+    if words[0] == "sudo":
+        return ["sudo", *_normalize_connection_form(words[1:])]
+    if words[0] == "kill" and len(words) > 2 and words[1] in ("-TERM", "-15", "-SIGTERM"):
+        return ["kill", *words[2:]]
+    if words[0] == "apt-get":
+        return ["apt", *words[1:]]
+    if words[0] not in ("ssh", "scp"):
+        return words
+    command = words[0]
+    value_flags = {"ssh": {"-p", "-i", "-l", "-o", "-J", "-F", "-L", "-R", "-D", "-b", "-c"},
+                   "scp": {"-P", "-i", "-o", "-F", "-J", "-c", "-l"}}[command]
+    options, operands, login, index = [], [], None, 1
+    while index < len(words):
+        word = words[index]
+        flag = next((item for item in value_flags if word.startswith(item) and word != item), None)
+        if flag:
+            value = word[len(flag):]
+            options.extend((flag, value))
+        elif word in value_flags:
+            if index + 1 >= len(words):
+                return words
+            value = words[index + 1]
+            if command == "ssh" and word == "-l":
+                login = value
+            else:
+                options.extend((word, value))
+            index += 1
+        elif word.startswith("-"):
+            options.append(word)
+        else:
+            operands.append(word)
+        index += 1
+    if command == "ssh":
+        if len(operands) != 1:
+            return words
+        target = operands[0]
+        if "@" in target:
+            embedded_login, host = target.split("@", 1)
+            if login and embedded_login != login:
+                return words
+            login = embedded_login
+        else:
+            host = target
+        if login:
+            target = login + "@" + host
+        if "-p" in options:
+            pos = options.index("-p")
+            if options[pos + 1] == "22":
+                del options[pos:pos + 2]
+        return [command, *options, target]
+    # scp's -P22 and -P 22 are the same syntax. Keep the explicit port, since it
+    # affects which server receives the file.
+    return [command, *options, *operands]
+
+
 def matches(line, step, terminal=None):
     try:
-        typed = shlex.split(line)
+        ex_aliases = {":quit": ":q", ":quit!": ":q!", ":write": ":w", ":write!": ":w!",
+                      ":writequit": ":wq", ":exit": ":x", ":undo": "u"}
+        line = ex_aliases.get(line.strip(), line)
+        typed = _normalize_connection_form(shlex.split(line))
         canon = _canonical_options(typed)
-        return any(_same_command(typed, shlex.split(answer), terminal)
-                   or _same_command(canon, _canonical_options(shlex.split(answer)), terminal) for answer in answers(step))
+        return any(_same_command(typed, _normalize_connection_form(shlex.split(answer)), terminal)
+                   or _same_command(canon, _canonical_options(_normalize_connection_form(shlex.split(answer))), terminal)
+                   for answer in answers(step))
     except ValueError:
         return False
 
@@ -1252,7 +1422,7 @@ def guidance_hints(step):
         hints = ["「やってみよう」をもう一度読みましょう。何を実現したいか → どの道具（コマンド）が合うか、の順に考えます。"
                  "lesson で説明を読み直せます。",
                  f"使う道具は「{head}」です。対象や指定を課題の目的に合わせて考えましょう。"]
-    return advice_only(hints, answers(step))
+    return staged_hints(hints, answers(step), objective=step.get("task", ""), context=step)
 
 
 def hint_text(step, level):
@@ -1278,11 +1448,268 @@ def expected_code(step):
 
 def accepted(line, result, step, terminal):
     """課題を達成したか。goal がある課題は、書き方ではなく結果の状態で判定する。"""
-    if result.code != expected_code(step):
+    executions = getattr(terminal, "last_execution", []) or [(line, result, {})]
+    if step.get("goal") is not None:
+        if not any(executed.code == expected_code(step) for _, executed, _ in executions):
+            return any(equivalent_output(command, executed, step, terminal)
+                       for command, executed, _ in executions)
+        if result.code == expected_code(step) and goal_met(step, terminal):
+            return True
+        # 読み取り操作を最後のイベントで調べる課題も、続けて ls などを実行できる。
+        events = terminal.progress.get("command_events", [])
+        count = len(getattr(terminal, "last_execution", []))
+        last_status = terminal.progress["last_status"]
+        try:
+            for index in range(max(0, len(events) - count), len(events)):
+                if events[index]["code"] != expected_code(step):
+                    continue
+                terminal.progress["command_events"] = events[:index + 1]
+                terminal.progress["last_status"] = events[index]["code"]
+                if goal_met(step, terminal):
+                    return True
+        finally:
+            terminal.progress["command_events"] = events
+            terminal.progress["last_status"] = last_status
+        # 状態の達成を入力例との一致だけで代用しない。読み取り専用の別解のみ比較する。
+        return any(equivalent_output(command, executed, step, terminal)
+                   for command, executed, _ in executions)
+    for command, executed, context in executions:
+        if executed.code != expected_code(step):
+            if equivalent_output(command, executed, step, terminal):
+                return True
+            continue
+        saved = {key: terminal.progress[key] for key in context}
+        try:
+            terminal.progress.update(context)
+            origin = terminal.progress.get("_lesson_cwd", {})
+            same_origin = all(terminal.progress.get(key) == value for key, value in origin.items())
+            if ((same_origin or not read_only(command)) and matches(command, step, terminal)
+                    or equivalent_output(command, executed, step, terminal)):
+                return True
+        finally:
+            terminal.progress.update(saved)
+    return False
+
+
+def output_digest(output):
+    return hashlib.sha256(output.encode("utf-8")).hexdigest()
+
+
+def count_output(output):
+    counts = re.fullmatch(r"\s*(\d+(?:\s+\d+){0,2})(?:\s+\S+)?\s*", output)
+    return counts[1].split() if counts else None
+
+
+def read_only(command, allow_display=False):
+    """模擬環境の参照操作だけを再評価する。書換えオプションは許可しない。"""
+    readonly = {"cat", "less", "head", "tail", "grep", "wc", "sort", "uniq", "cut", "ls", "find", "pwd",
+                "sed", "awk", "stat", "file", "tree", "du", "df", "free", "ps", "pgrep", "whoami",
+                "hostname", "uname", "date", "id", "groups", "env", "printenv", "which", "ss", "netstat",
+                "who", "w", "last", "getfacl", "ll", "man", "dmesg",
+                "getent", "dig", "nslookup", "ping", "traceroute", "lsblk", "lscpu", "lsusb", "lspci", "lsof"}
+    try:
+        for part in split_pipes(command):
+            words = shell_words(part)
+            if words[:1] == ["sudo"]:
+                words = words[1:]
+            if not words or any(shell_operator(w) and w != "<" for w in words):
+                return False
+            tool, *args = words
+            if tool == "sed" and any(w.startswith(("-i", "--in-place")) for w in args):
+                return False
+            if tool == "sort" and any(w == "--output" or w.startswith(("-o", "--output=")) for w in args):
+                return False
+            if tool == "find" and any(w in ("-delete", "-exec", "-execdir", "-ok") for w in args):
+                return False
+            if tool in readonly or allow_display and tool in ("echo", "printf"):
+                continue
+            if tool == "systemctl" and args and args[0] in ("status", "show", "is-active", "is-enabled", "list-units", "list-unit-files", "cat"):
+                continue
+            if tool == "journalctl" and not any(w.startswith(("--rotate", "--vacuum", "--flush", "--sync")) for w in args):
+                continue
+            if tool == "ip" and not any(w in ("add", "del", "delete", "set", "flush", "replace", "change") for w in args):
+                continue
+            if tool == "apt" and args and args[0] in ("search", "show", "list", "policy", "--version"):
+                continue
+            if tool == "ufw" and args[:1] == ["status"]:
+                continue
+            if tool == "umask" and args in ([], ["-S"]):
+                continue
+            if tool == "visudo" and args in (["-c"], ["--check"]):
+                continue
+            if tool == "crontab" and args == ["-l"]:
+                continue
+            if tool == "passwd" and "-S" in args:
+                continue
+            if tool == "git" and args and args[0] in ("status", "log", "show", "diff", "ls-files", "rev-parse"):
+                continue
+            if tool == "tar" and any(w == "--list" or w.startswith("-") and "t" in w[1:] and "c" not in w[1:] and "x" not in w[1:] for w in args):
+                if not any(w in ("--create", "--extract") or w.startswith("-") and not w.startswith("--") and any(c in w[1:] for c in "cx") for w in args):
+                    continue
+            if tool == "curl" and not any(w.startswith(("--output", "--remote-name")) or w.startswith("-") and not w.startswith("--") and any(c in w[1:] for c in "oO") for w in args):
+                continue
+            return False
+        return True
+    except (TrainingError, ValueError):
         return False
-    if step.get("goal") is None:
-        return matches(line, step, terminal)
-    return goal_met(step, terminal)
+
+
+def probe_read(terminal, command, context=None, allow_display=False):
+    if not read_only(command, allow_display=allow_display):
+        return None
+    progress = deepcopy(terminal.progress)
+    try:
+        if context:
+            terminal.progress.update(context)
+        return terminal._execute_line(command)
+    finally:
+        terminal.progress.clear()
+        terminal.progress.update(progress)
+
+
+def listing_view(terminal, args):
+    """Describe the paths actually listed, independent of padding and path spelling."""
+    flags = "".join(arg[1:] for arg in args if arg.startswith("-"))
+    targets = [arg for arg in args if not arg.startswith("-")] or ["."]
+    entries, directories, rendered = {}, [], {}
+    for target in targets:
+        path = terminal.path(target)
+        if path.is_dir():
+            directories.append(path.relative_to(terminal.active_root).as_posix())
+            items = sorted(path.iterdir())
+        else:
+            items = [path]
+        for item in items:
+            if item.is_symlink() or item == terminal.root / ".remote":
+                continue
+            if item.name.startswith(".") and "a" not in flags:
+                continue
+            key = item.relative_to(terminal.active_root).as_posix()
+            entries[key] = [terminal.mode_of(item), item.stat().st_size, item.is_dir()]
+            label = item.name + ("/" if item.is_dir() else "")
+            if "l" in flags:
+                kind = stat.S_IFDIR if item.is_dir() else stat.S_IFREG
+                label = f"{stat.filemode(kind | terminal.mode_of(item))} learner {item.stat().st_size:>4} {label}"
+            rendered[key] = label
+    return {"host": terminal.hostname, "entries": entries, "directories": directories, "rows": rendered,
+            "long": "l" in flags, "hidden": "a" in flags}
+
+
+def listing_satisfies(terminal, actual, example, context=None, historical=False):
+    """A broader listing may show a requested file; filtered inventories stay exact."""
+    if not actual:
+        return False
+    progress = deepcopy(terminal.progress)
+    try:
+        if context:
+            terminal.progress.update(context)
+        words = shell_words(example)
+        if not words or words[0] != "ls" or any(shell_operator(w) for w in words):
+            return False
+        words = terminal.expand_globs(words)
+        if any(w.startswith("-") and not set(w[1:]) <= set("alh") for w in words[1:]):
+            return False
+        expected = listing_view(terminal, words[1:])
+        if (actual["host"] != expected["host"] or expected["long"] and not actual["long"]
+                or expected["hidden"] and not actual["hidden"]):
+            return False
+        wanted, found = expected["entries"], actual["entries"]
+        if not wanted:
+            return bool(expected["directories"]) and set(expected["directories"]) <= set(actual["directories"])
+        if not wanted.keys() <= found.keys():
+            return False
+        if expected["long"] and not historical and any(found[name] != info for name, info in wanted.items()):
+            return False
+        # Globs teach selecting *only* the requested names, unlike a single-file inspection.
+        if any(getattr(w, "has_glob", True) and GLOB_CHARS & set(w) for w in shell_words(example)):
+            return wanted.keys() == found.keys()
+        return True
+    except (TrainingError, OSError, ValueError, KeyError):
+        return False
+    finally:
+        terminal.progress.clear()
+        terminal.progress.update(progress)
+
+
+def equivalent_output(line, result, step, terminal):
+    """読み取りの結果を比較する。参照例の評価で学習者の状態は変更しない。"""
+    try:
+        if not result.output:
+            return False
+        # basic-17 asks whether script.sh actually has the owner's execute bit.
+        # Accept any safe inspection command whose output shows that fact, even
+        # when it is not the lesson's example `ls -l script.sh`.
+        if step.get("id") == "basic-17" and read_only(line):
+            output = result.output
+            # A single-file query must name the requested file itself, not a
+            # same-named file elsewhere. Directory listings are checked below.
+            parts = [shell_words(part) for part in split_pipes(line)]
+            queried_script = any(
+                words and words[0] in ("stat", "ls") and
+                any(w.removeprefix("./") == "script.sh" for w in words[1:] if not w.startswith("-"))
+                for words in parts
+            )
+            names_file = re.search(r"(?:^|[\s/:])script\.sh(?:$|[\s:])", output, re.M)
+            executable_mode = re.search(r"(?:^|[\s(])0?[1357][0-7]{2}/-[rwx-]{2}x[rwx-]{6}(?:[)\s])", output)
+            # ls -l prints a permission string followed by the filename;
+            # stat prints both octal and symbolic modes in Access: (...).
+            ls_mode = re.search(r"^-[rwx-]{9}\s+\S+\s+\d+\s+script\.sh$", output, re.M)
+            listing = getattr(result, "listing", None)
+            target_in_listing = bool(listing and "script.sh" in listing.get("entries", {}))
+            stat_mode = False
+            if queried_script:
+                stripped = output.strip()
+                if re.fullmatch(r"-[rwx-]{9}", stripped):
+                    stat_mode = stripped[3] == "x"
+                elif re.fullmatch(r"0?[0-7]{3}", stripped):
+                    stat_mode = int(stripped, 8) & 0o100 != 0
+            if names_file and (queried_script or target_in_listing) and (
+                executable_mode or (ls_mode and re.search(r"^-[rwx-]{2}x[rwx-]{6}\s", output, re.M))
+                or stat_mode
+            ):
+                return True
+            # stat -c %A/%a omits the filename from its output; the exact path
+            # operand above ties this permission value to script.sh.
+            if queried_script and stat_mode:
+                return True
+        for answer in answers(step):
+            first = shell_words(split_pipes(answer)[0])
+            display = bool(first and first[0] in ("echo", "printf"))
+            if not read_only(line, allow_display=display):
+                continue
+            if step.get("required_pipeline") and len(split_pipes(line)) < 2:
+                continue
+            used = {str(shell_words(part)[0]) for part in split_pipes(line) if shell_words(part)}
+            if not set(step.get("required_commands", [])) <= used:
+                continue
+            context = terminal.progress.get("_lesson_cwd", {})
+            listing_words = shell_words(answer)
+            if (listing_words and listing_words[0] == "ls"
+                    and all(not w.startswith("-") or set(w[1:]) <= set("alh") for w in listing_words[1:])):
+                if listing_satisfies(terminal, getattr(result, "listing", None), answer, context):
+                    return True
+                # Equal text from a different directory is not evidence about the target.
+                continue
+            expected = probe_read(terminal, answer, context=context, allow_display=display)
+            if expected is None:
+                continue
+            if expected.code != result.code:
+                # A final display command changes the pipeline status, while the
+                # diagnostic itself still fails with the requested error.
+                parts = split_pipes(line)
+                first_result = probe_read(terminal, parts[0]) if len(parts) > 1 else None
+                if (result.code != 0 or expected.code != expected_code(step) or first_result is None
+                        or first_result.code != expected.code or first_result.output != expected.output):
+                    continue
+            if result.output == expected.output:
+                return True
+            if shell_words(split_pipes(answer)[-1])[0] == "wc":
+                counts, actual = count_output(expected.output), count_output(result.output)
+                if counts is not None and counts == actual:
+                    return True
+    except (TrainingError, OSError, ValueError):
+        pass
+    return False
 
 
 def rejection_note(line, result, step):
@@ -1368,6 +1795,32 @@ def prepare_step(terminal, step, fresh=False):
         if state.get("mode") == "insert":
             state.setdefault("insert_at", len(preset.get("lines", [])))
         terminal.open_editor(preset["file"], lines=preset.get("lines"), **state)
+    terminal.progress["_lesson_cwd"] = {key: terminal.progress[key] for key in ("cwd", "remote_cwd", "remote")}
+
+
+@contextmanager
+def tab_completion(terminal):
+    """段階学習の input() でも、模擬端末内の候補を常時使う。"""
+    try:
+        import readline
+    except ImportError:
+        yield
+        return
+    previous, delimiters = readline.get_completer(), readline.get_completer_delims()
+
+    def complete(text, state):
+        line = readline.get_line_buffer()[:readline.get_endidx()]
+        _, candidates = terminal.complete(line)
+        return candidates[state] if state < len(candidates) else None
+
+    readline.set_completer_delims(" \t\n")
+    readline.set_completer(complete)
+    readline.parse_and_bind("bind ^I rl_complete" if "libedit" in (readline.__doc__ or "") else "tab: complete")
+    try:
+        yield
+    finally:
+        readline.set_completer(previous)
+        readline.set_completer_delims(delimiters)
 
 
 def play(mode, start=None):
@@ -1392,7 +1845,7 @@ def play(mode, start=None):
         title = ui.c(step["title"], "bold", "accent")
         task = ui.c("やってみよう", "bold", "accent") + ": " + step["task"]
         header = [where, title, "", *step["explanation"].splitlines(), "", task]
-        with ui.QuestionScreen(header, summary=[where, title, task]) as screen:
+        with ui.QuestionScreen(header, summary=[where, title, task]) as screen, tab_completion(terminal):
             if mode == "intro" and index < INTRO_SHOWN_ANSWERS:
                 print("\n  入力するコマンド: " + ui.c(step["command"], "bold", "accent"))
             elif mode == "intro":

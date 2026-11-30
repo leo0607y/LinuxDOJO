@@ -164,3 +164,10 @@ wrangler.toml.local
 .config/
 .cloudflared/
 cert.pem
+
+# Per-question learning-quality checkpoints (training fixtures and validation only).
+!/reviews/
+/reviews/*
+!/reviews/learning-quality-2026-11-29/
+/reviews/learning-quality-2026-11-29/*
+!/reviews/learning-quality-2026-11-29/*.json

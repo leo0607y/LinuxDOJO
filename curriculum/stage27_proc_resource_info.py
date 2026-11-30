@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 27: プロセス・資源・システム情報の総ざらい。サンドボックス内の偽データと採取済み出力だけを使う。"""
 import hashlib
 import json
@@ -180,7 +181,7 @@ def c1(ctx):
 
 
 mission(1, 'ps・pstree・pwdxで親子関係とゾンビ・孤児を見分ける',
-        '何日も動く作業の周りにdefunctな行があります。ps(STAT列がZ)とPPIDの親子関係を読み、ゾンビと孤児の違い、PID 1(init/systemd)の役割を整理して、pstreeで描くはずの木を頭の中で組み立てます。孤児の作業ディレクトリはpwdxの記録で調べます。',
+        '何日も動く作業の周りにdefunct（終了済み）な行があります。psのSTAT列がZなら、親が終了状態を回収していないゾンビです。親より先に親が終わった孤児との違いを、PPID（親プロセス番号）から読み取ります。PID 1（init/systemd）が孤児を引き取る流れも整理し、pstreeで描くはずの木を組み立てます。孤児の作業ディレクトリはpwdxの記録で調べます。',
         ['ゾンビとその親を特定', 'PID 1に引き取られた孤児と、そのcwdを特定'], s1, c1, JSON_SOL, JSON_WRONG,
         'ゾンビ(STAT=Z)は終了済みだが親がwaitしないため終了コードの置き場だけ残った子で、killしても消えません。親にSIGCHLDを送って回収させるか親を終了させます。孤児は親が先に終了した子で、PID 1に付け替えられて(PPID=1)回収されます。pstree -p で木構造、ps -o pid,ppid,stat、pwdx PID でcwdを確認します。',
         'STATがZの行がゾンビで、その行のPPIDが親です。親が1の一般ユーザーのプロセスが孤児です。', 'awkでSTATとPPIDを絞り、孤児のPIDをpwdx.txtから引きます。')
@@ -251,9 +252,9 @@ def c3(ctx):
 
 SOL3 = """echo '<<exp>>' > answer.json
 echo "peekfd <<pid>> <<fd>>" > peek.txt"""
-mission(3, 'prtstat・pslogで素性を読みpeekfdで中身を覗く',
-        'psmiscのprtstatはプロセスの状態・親・スレッド数を、pslogは書き込み先のログファイルを教えてくれます。出力の記録から対象の素性を読み取り、さらにpeekfd(概念)でそのファイルディスクリプタに流れるデータを覗くコマンドを書きます。',
-        ['answer.jsonに素性を書く', 'peekfdコマンドをpeek.txtへ'], s3, c3, SOL3,
+mission(3, 'プロセス情報とログの出力先を調べる',
+        'psmiscのprtstatはプロセスの状態・親・スレッド数を、pslogは書き込み先のログファイルを表示します。記録から対象プロセスの基本情報をまとめ、さらにpeekfd（ファイルディスクリプタを流れるデータを見る道具の概念）でログ内容を確認するコマンドを書きます。',
+        ['answer.jsonに基本情報を書く', 'peekfdコマンドをpeek.txtへ'], s3, c3, SOL3,
         ["echo '{}' > answer.json\necho 'peekfd worker' > peek.txt", "echo '<<wrong1>>' > answer.json\necho 'peekfd <<pid>> <<fd>>' > peek.txt"],
         'prtstat PID は/proc/PID/statの要約、pslog PID は開いているログ/ファイルの一覧、peekfd PID FD... はptraceでread/writeの内容を覗きます(strace -e read,write の軽量版)。権限が必要で、本番では慎重に使います。fdの番号は/proc/PID/fd と一致します。',
         'ログのパスがつながっているfd番号を取り違えないようにします。', 'prtstat.txtとpslog.txtから値を拾います。')
@@ -290,9 +291,9 @@ def s4(ctx):
 
 
 mission(4, 'pmapと/proc/PID/mapsでメモリの使われ方を読む',
-        'アプリのメモリ使用量が増え続けています。pmap -x のKbytesとRSS、/proc/<pid>/maps のアドレス範囲を読み比べて、どのマッピング(ヒープ・匿名領域・共有ライブラリ)が大きいかを数字で報告してください。',
+        'アプリのメモリ使用量が増え続けています。pmap -x のKbytes（仮想メモリ量）とRSS（実際にメモリへ載っている量）、/proc/<pid>/maps のアドレス範囲を読み比べて、どの領域（ヒープ・匿名領域・共有ライブラリ）が大きいかを数字で報告してください。',
         ['answer.jsonに合計・最大・匿名・ヒープ範囲を書く'], s4, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
-        'pmap PID は仮想メモリのマッピング一覧で、Kbytesは仮想、RSSは実際に載っている量です。/proc/PID/maps は同じ情報の生データ(開始-終了 権限 オフセット デバイス inode 名前)です。[heap]はmalloc、[ anon ]は匿名mmap、[stack]はスタックです。',
+        'pmap PID は仮想メモリのマッピング一覧で、Kbytesは仮想、RSSは実際に載っている量です。/proc/PID/maps は同じ情報の生データ(開始-終了権限オフセットデバイス inode 名前)です。[heap]はmalloc、[ anon ]は匿名mmap、[stack]はスタックです。',
         'KbytesとRSSの違い、[heap]と[ anon ]の違いを区別します。', 'awkで列を足し合わせ、mapsの[heap]行を探します。')
 
 
@@ -351,7 +352,7 @@ def s6(ctx):
 
 
 mission(6, 'コンテキストスイッチの回数からCPU待ちとI/O待ちを見分ける',
-        '/proc/<pid>/status の voluntary_ctxt_switches は自分からCPUを手放した(I/O待ちなど)回数、nonvoluntary_ctxt_switches はタイムスライス切れなどで取り上げられた回数です。割合を見ればCPUを使い切るプロセスと待ちが多いプロセスを区別できます。',
+        '/proc/<pid>/status の voluntary_ctxt_switches は自分からCPUを手放した(I/O待ちなど)回数、nonvoluntary_ctxt_switches はタイムスライス切れなどで取り上げられた回数です。この課題の採取記録では、CPU使用率などの値と併せて、CPU実行が多いプロセスと待ちが多いプロセスを区別してください。コンテキストスイッチの割合だけで原因を断定しないでください。',
         ['answer.jsonにCPU型とI/O型のPIDを書く'], s6, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
         'コンテキストスイッチはCPUが実行中のプロセスを別のものに切り替えることです。自発的(voluntary)が多い=I/Oや待ち中心、非自発的(nonvoluntary)が多い=CPUを奪い合っている状態で、nice/chrt/tasksetで調整する材料になります。',
         '合計ではなく、非自発の割合で比べます。', 'awkで nv/(v+nv) を計算して並べます。')
@@ -577,7 +578,7 @@ mission(12, 'OOM scoreを読みchoomで殺される順序を変える',
         ['犠牲者をanswer.jsonへ', 'protect.txtにchoomを2行'], s12, c12, SOL12,
         ["echo '{}' > answer.json\nprintf '%s\\n' 'choom -p <<db>> -n 1000' 'choom -p <<batch>> -n -1000' > protect.txt",
          "echo '<<wrong1>>' > answer.json\nprintf '%s\\n' 'choom -p <<db>> -n -1000' 'choom -p <<batch>> -n <<val>>' > protect.txt"],
-        'oom_scoreが高いほど殺されやすく、oom_score_adjを-1000にすると対象外(CAP_SYS_RESOURCEが必要)、+1000で最優先の犠牲者になります。choom -p PID -n 値 が /proc/PID/oom_score_adj の書換えの簡便版です。OOMの発生はdmesgや/var/log/messagesに残ります。',
+        'oom_scoreが高いほど殺されやすく、oom_score_adjを-1000にすると対象外(CAP_SYS_RESOURCEが必要)、+1000で最優先の犠牲者になります。choom -p PID -n 値が /proc/PID/oom_score_adj の書換えの簡便版です。OOMの発生はdmesgや/var/log/messagesに残ります。',
         '数値が最大のものが先に選ばれます。守る側は小さく(負に)します。', 'oom.txtの列を読み、choomは -p と -n を使います。')
 
 
@@ -615,7 +616,7 @@ mission(13, 'ファイルディスクリプタ上限(Too many open files)をprli
         '「Too many open files」で新しい接続を受けられません。/proc/PID/limits のMax open files(ソフトとハード)、実際に開いているfd数、残りを調べ、ulimit -n の元になるRLIMIT_NOFILEを稼働中のプロセスに対してprlimitで引き上げます。',
         ['数値をanswer.jsonへ', 'fix.txtにprlimit'], s13, c13, SOL13,
         ["echo '{}' > answer.json\necho 'ulimit -n <<new>>' > fix.txt", "echo '<<wrong1>>' > answer.json\necho 'prlimit --pid <<pid>> --nofile=<<new>>:<<new>>' > fix.txt"],
-        'ソフト上限は超えられず、ソフトはハードまで上げられます(ハード上げはroot)。prlimit --pid PID --nofile=ソフト:ハード で稼働中のプロセスを変更でき、ulimit -n は自シェルと子にだけ効きます。恒久対応はsystemdのLimitNOFILE=や/etc/security/limits.confです。リーク(fdの増え続け)も疑って ls /proc/PID/fd | wc -l を観測します。',
+        'ソフト上限は超えられず、ソフトはハードまで上げられます(ハード上げはroot)。prlimit --pid PID --nofile=ソフト:ハードで稼働中のプロセスを変更でき、ulimit -n は自シェルと子にだけ効きます。恒久対応はsystemdのLimitNOFILE=や/etc/security/limits.confです。リーク(fdの増え続け)も疑って ls /proc/PID/fd | wc -l を観測します。',
         '残りはソフト上限から現在の数を引きます。ハードは変えません。', 'prlimitの--nofileはソフト:ハードの順です。')
 
 
@@ -651,7 +652,7 @@ mission(14, 'lscpuと/proc/cpuinfoでCPU構成を読みchcpuで無効化する',
         'サーバーのCPU構成(ソケット・コア・ハイパースレッド)を確認し、検証のため特定のCPUをオフラインにする手順を書きます。lscpuは/proc/cpuinfoと/sys/devices/system/cpuを整形して要約します。',
         ['answer.jsonに構成を書く', 'offline.txtにchcpu -d'], s14, c14, SOL14,
         ["echo '{}' > answer.json\necho 'chcpu -e <<off>>' > offline.txt", "echo '<<wrong1>>' > answer.json\necho 'chcpu -d <<off>>' > offline.txt"],
-        'CPU総数=ソケット×コア/ソケット×スレッド/コア です。lscpuの-eで一覧、/proc/cpuinfoのprocessor、core id、physical idでも同じことがわかります。chcpu -e/-d は有効化/無効化(root、/sys/devices/system/cpu/cpuN/onlineへの書込み)、chcpu -c/-g はconfigure/deconfigure(s390向け)です。',
+        'CPU総数=ソケット×コア/ソケット×スレッド/コアです。lscpuの-eで一覧、/proc/cpuinfoのprocessor、core id、physical idでも同じことがわかります。chcpu -e/-d は有効化/無効化(root、/sys/devices/system/cpu/cpuN/onlineへの書込み)、chcpu -c/-g はconfigure/deconfigure(s390向け)です。',
         'CPU総数と「物理コア数」は別です。', 'lscpuの出力から数字を拾い、cpuinfoのprocessor行を数えます。')
 
 
@@ -847,7 +848,7 @@ mission(19, 'setarchとsetprivで実行環境と権限を絞って起動する',
         ['printf \'%s\\n\' "setarch -R ./job.sh" "su <<uid>> -c ./job.sh" > plan.txt',
          'printf \'%s\\n\' "setarch x86_64 -R ./job.sh" "setpriv --reuid=<<uid>> --regid=<<gid>> ./job.sh" > plan.txt'],
         'setarch ARCH -R CMD はASLR(アドレス空間配置のランダム化)を無効化し、デバッグやメモリ配置の再現に使います。setpriv は suid を使わず権限を落として起動でき、--clear-groups、--no-new-privs、--bounding-set、--inh-caps などが使えます。UID変更自体にはroot権限が必要なので、本番ではsystemdのUser=などと使い分けます。',
-        'setarchは「アーキ」「オプション」「コマンド」の順、setprivは長い --opt=値 形式です。', 'man setarch setpriv で確かめます。')
+        'setarchは「アーキ」「オプション」「コマンド」の順、setprivは長い --opt=値形式です。', 'man setarch setpriv で確かめます。')
 
 
 # ------------------------------------------------------------ 20 runuser / sulogin
@@ -1014,7 +1015,7 @@ def c23(ctx):
 SOL23 = """echo '<<exp>>' > answer.json
 printf '%s\\n' "mesg n" "wall -t <<secs>> notice.txt" > cmd.txt"""
 mission(23, 'pinky・mesg・wallで利用者に通知する',
-        '再起動の前に全ログインユーザーへ告知します。pinkyはfingerの軽量版で端末と*(mesg n)の状態が見え、mesgは自分の端末の受信可否を切り替え、wallは全端末へメッセージを送ります。',
+        '再起動の前に全ログインユーザーへ告知します。pinkyはfingerの簡易版で、利用者名や端末、端末への書き込み可否を表示します（*印は mesg n、つまり受信拒否中）。mesgは自分の端末の受信可否を切り替え、wallは全端末へメッセージを送ります。',
         ['answer.jsonに状態を書く', 'cmd.txtにmesgとwall'], s23, c23, SOL23,
         ["echo '{}' > answer.json\nprintf '%s\\n' 'mesg y' 'wall notice.txt' > cmd.txt", "echo '<<wrong1>>' > answer.json\nprintf '%s\\n' 'mesg n' 'wall -t <<secs>> notice.txt' > cmd.txt"],
         'wall [-t 秒] [ファイル] はmesg yの端末に送り(rootは拒否端末にも届く)、pinkyは利用者・TTY・アイドル・ログイン時刻を一覧します。mesg n で自分は受信しなくなります。write/wall/shutdownの告知はこの経路です。',

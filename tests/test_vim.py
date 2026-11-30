@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """模擬 vim と「正解は1つではない」判定の回帰テスト。すべて一時領域で実行。"""
 import contextlib
 import io
@@ -119,6 +120,20 @@ class VimTests(unittest.TestCase):
         self.assertEqual(result.code, 1)
         self.assertIn("i を入力", result.output)
         self.assertEqual(self.progress["editor"]["lines"], [])
+
+    def test_common_long_form_ex_commands_are_equivalent(self):
+        self.run_keys("vim memo.txt", "i", "draft", "esc", ":undo")
+        self.assertEqual(self.progress["editor"]["lines"], [])
+        self.run_keys("i", "saved", "esc", ":write")
+        self.assertEqual((self.term.root / "memo.txt").read_text(encoding="utf-8"), "saved\n")
+        self.run_keys(":quit")
+        self.assertIsNone(self.progress["editor"])
+
+        self.run_keys("vim discard.txt", "i", "temporary", "esc", ":quit!")
+        self.assertFalse((self.term.root / "discard.txt").exists())
+
+        self.run_keys("vim exit.txt", "i", "kept", "esc", ":exit")
+        self.assertEqual((self.term.root / "exit.txt").read_text(encoding="utf-8"), "kept\n")
 
     def test_escape_key_and_inline_insert_work(self):
         self.run_keys("vim memo.txt", "iこんにちは\x1b")

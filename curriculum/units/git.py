@@ -1,5 +1,8 @@
+# Copyright (c) 2026 leo0607y
 """達人モードのユニット：git で変更の履歴を残す（模擬の git。実際の git は動かさない）。"""
-from curriculum.lesson_kit import lesson
+import shlex
+
+from curriculum.lesson_kit import at_lesson_start, lesson
 from engine.commands.git import find_repo, head_id, history, ignore_rules, is_ignored, scan, state, tree_of
 
 UNIT_TITLE = "git で変更の履歴を残す"
@@ -21,6 +24,24 @@ def goal(check):
         except Exception:
             return False
     return run
+
+
+def refused_fast_forward(target):
+    """Require the actual merge refusal, rather than one exact option spelling."""
+    def check(terminal):
+        for line, result, _ in getattr(terminal, "last_execution", []):
+            try:
+                words = shlex.split(line)
+            except ValueError:
+                continue
+            if words[:2] != ["git", "merge"]:
+                continue
+            operands = [word for word in words[2:] if word not in ("--ff-only", "--ff")]
+            if (operands == [target] and result.code == 128
+                    and "fatal: Not possible to fast-forward, aborting." in result.output):
+                return True
+        return False
+    return check
 
 
 def messages(repo):
@@ -95,7 +116,7 @@ LESSONS = [
     lesson("ex-git-06", "リポジトリを作る（init）",
            "履歴を記録する場所を「リポジトリ」と呼びます。フォルダの中に隠しフォルダ .git ができ、履歴はすべてそこに入ります。"
            "既存のフォルダを管理対象にするには、そのフォルダの中で init サブコマンドを実行します。",
-           'いま居るフォルダを、git のリポジトリにしましょう。', "git init",
+           '現在のディレクトリを、Git のリポジトリにしましょう。', "git init",
            "Initialized empty Git repository と出て、.git フォルダができました。ここから履歴を残せます。",
            accept=["git init ."], cwd="proj", git=G(),
            goal=lambda t: t.cwd in state(t)["repos"],
@@ -104,7 +125,7 @@ LESSONS = [
                   "入力例: git init"]),
     lesson("ex-git-07", "新しいフォルダごとリポジトリにする",
            "init の後ろにフォルダ名を付けると、そのフォルダを新しく作って、同時にリポジトリにしてくれます。新規プロジェクトの開始に便利です。",
-           'いま居るフォルダの中に notes というフォルダを新しく作り、そこをリポジトリにしましょう。', "git init notes",
+           '現在のディレクトリの中に notes ディレクトリを新しく作り、その中をGitリポジトリにしましょう。', "git init notes",
            "notes フォルダと、その中の .git ができました。",
            accept=["git init ./notes"], cwd="proj", git=G(),
            goal=lambda t: "proj/notes" in state(t)["repos"],
@@ -144,7 +165,7 @@ LESSONS = [
     lesson("ex-git-11", "記録する対象に選ぶ（add）",
            "git は、コミットの前に「次の記録に入れるファイル」を選ぶ場所（ステージ、またはインデックス）を挟みます。"
            "add サブコマンドでファイルをステージに載せます。\nこの仕組みのおかげで、「関係のない変更は別のコミットにする」ことができます。",
-           '挨拶文のファイルだけをステージに載せましょう。メモのファイルは載せません。', "git add hello.txt",
+           'hello.txt だけをステージに追加しましょう。notes.txt は追加しません。', "git add hello.txt",
            "hello.txt が Changes to be committed に移りました。notes.txt はまだ未追跡のままです。",
            cwd="proj", git=G({"init": True}, {"write": {"hello.txt": "Hello, Git!\n", "notes.txt": "memo\n"}}),
            goal=goal(lambda t, r: "hello.txt" in r["index"] and "notes.txt" not in r["index"]),
@@ -223,7 +244,7 @@ LESSONS = [
            "すでに追跡しているファイルの変更なら、add を省いて「追跡中の変更を全部ステージしてコミット」できます。"
            "-a（all）と -m を合わせて -am と書く人が多いです。\n"
            "ただし新しいファイル（未追跡）は含まれないので注意しましょう。",
-           '追跡中の挨拶文の変更を、add を使わずに、メッセージ「Update greeting」でコミットしましょう。', 'git commit -am "Update greeting"',
+           '追跡中の hello.txt の変更を、「Update greeting」というメッセージでコミットしましょう。', 'git commit -am "Update greeting"',
            "コミットできました。add を省ける近道ですが、何を含めるか把握してから使いましょう。",
            accept=['git commit -a -m "Update greeting"', "git commit -am 'Update greeting'"], cwd="proj",
            git=G({"init": True}, {"commit": "Add hello", "files": BASE}, {"write": {"hello.txt": "Hello, Git!\nSecond line\n"}}),
@@ -283,7 +304,7 @@ LESSONS = [
     lesson("ex-git-24", "無視されているか確かめる",
            "「このファイルは .gitignore のどれかにあてはまるのか」を調べる道具が check-ignore サブコマンドです。"
            "無視されているファイル名だけが表示され、どれも無視されていなければ何も出ません。",
-           'アプリのログが git に無視されているかを調べましょう。', "git check-ignore app.log",
+           '「app.log」が git に無視されているかを調べましょう。', "git check-ignore app.log",
            "app.log と表示されました。無視されている印です。",
            cwd="proj", git=G({"init": True}, {"write": {".gitignore": "*.log\n", "app.log": "start\n", "main.py": "x\n"}}),
            hints=["「無視されているか」を直接聞ける、専用のサブコマンドがあります。名前に ignore を含みます。",
@@ -292,7 +313,7 @@ LESSONS = [
     lesson("ex-git-25", "無視したファイルを add すると",
            "無視しているファイルを名指しで add すると、git は「無視設定に載っているよ」と断ります（本当に必要なら -f で強制できます）。\n"
            "パスワード入りの設定ファイルを誤って載せないための安全装置です。実際に断られるところを見てみましょう。",
-           'アプリのログを名指しでステージに載せようとして、断られることを確かめましょう。', "git add app.log",
+           '「app.log」を名指しでステージに載せようとして、断られることを確かめましょう。', "git add app.log",
            "The following paths are ignored と出て、追加されませんでした。誤って秘密を載せないための仕組みです。",
            expected_code=1, cwd="proj",
            git=G({"init": True}, {"write": {".gitignore": "*.log\n", "app.log": "start\n"}}),
@@ -376,7 +397,7 @@ LESSONS = [
            "実際の現場では、先に main の変更を取り込む（rebase や merge）などで履歴をそろえます。",
            "feature の取り込みを試し、早送りできないと断られることを確かめましょう。", "git merge feature",
            "Not possible to fast-forward と出ました。履歴が分かれているときの目印です。",
-           expected_code=128, cwd="proj",
+           expected_code=128, cwd="proj", goal=refused_fast_forward("feature"),
            git=G({"init": True}, {"commit": "Add hello", "files": BASE}, {"branch": "feature"},
                  {"commit": "Add login page", "files": {"login.html": "<h1>login</h1>\n"}}, {"switch": "main"},
                  {"commit": "Update hello", "files": {"hello.txt": "Hello, Git!\nmain side\n"}}),
@@ -408,7 +429,7 @@ LESSONS = [
            "ファイルを書き換えたが、やっぱりやめたい。そんなときは、最後にステージ（またはコミット）した状態に戻せます。"
            "restore サブコマンドにファイル名を渡します。\n"
            "注意：作業フォルダの未コミットの変更は、元に戻せなくなります。実行前に git diff で確認する習慣を付けましょう。",
-           '挨拶文のファイルの作業中の変更を捨てて、コミット済みの状態に戻しましょう。', "git restore hello.txt",
+           '「hello.txt」の作業中の変更を捨てて、コミット済みの状態に戻しましょう。', "git restore hello.txt",
            "hello.txt が元の内容に戻りました。",
            accept=["git checkout -- hello.txt", "git checkout hello.txt"], cwd="proj",
            git=G({"init": True}, {"commit": "Add hello", "files": BASE}, {"write": {"hello.txt": "oops\n"}}),
@@ -419,7 +440,7 @@ LESSONS = [
     lesson("ex-git-37", "ステージを取り消す",
            "間違って add してしまったときは、ステージだけを取り消せます（ファイルの内容は変わりません）。restore に、ステージ側を対象にするオプション --staged を付けます。\n"
            "status の表示にも、この使い方がヒントとして書かれています。",
-           '新しくステージに載せたメモのファイルを、ステージから外しましょう（ファイルは残します）。', "git restore --staged notes.txt",
+           'ステージに追加した notes.txt を、ステージから外しましょう。作業中のファイル自体は残してください。', "git restore --staged notes.txt",
            "notes.txt が Changes to be committed から消え、未追跡に戻りました。中身は無事です。",
            accept=["git reset notes.txt", "git reset HEAD notes.txt"], cwd="proj",
            git=G({"init": True}, {"commit": "Add hello", "files": BASE}, {"write": {"notes.txt": "memo\n"}}, {"stage": ["notes.txt"]}),
@@ -452,7 +473,7 @@ LESSONS = [
                   "入力例: git reset --soft HEAD~1"]),
     lesson("ex-git-40", "追跡をやめて削除する（rm）",
            "不要になったファイルは、git rm で「フォルダから削除」と「追跡の解除」を同時に行えます。通常の削除コマンドだと、削除した事実をさらに add する手間が要ります。",
-           '追跡中の古いテキストファイルを、git の管理から外し、ファイルも削除しましょう。残すためのファイルは削除しません。', "git rm old.txt",
+           '追跡中の old.txt をGitの管理対象から外し、作業中のファイル自体も削除しましょう。keep.txt は残します。', "git rm old.txt",
            "rm 'old.txt' と出て、ファイルが消え、削除がステージされました。次のコミットで履歴に反映されます。",
            accept=["git rm -f old.txt"], cwd="proj",
            git=G({"init": True}, {"commit": "Add files", "files": {"old.txt": "old\n", "keep.txt": "keep\n"}}),
@@ -462,7 +483,7 @@ LESSONS = [
                   "入力例: git rm old.txt"]),
     lesson("ex-git-41", "名前を変える（mv）",
            "ファイルの名前変更も、git 経由なら「古い名前の削除」と「新しい名前の追加」をまとめてステージできます。",
-           '追跡中の下書きファイルの名前を final.txt に変えましょう（git に変更を伝えること）。', "git mv draft.txt final.txt",
+           '追跡中の draft.txt の名前を final.txt に変更し、その変更をステージに反映しましょう。', "git mv draft.txt final.txt",
            "名前の変更がステージされました。内容が同じなら、git は履歴上も「名前の変更」として扱えます。",
            cwd="proj", git=G({"init": True}, {"commit": "Add draft", "files": {"draft.txt": "draft\n"}}),
            goal=lambda t: t.path("final.txt").is_file() and not t.path("draft.txt").exists() and goal(
@@ -474,7 +495,7 @@ LESSONS = [
            "すでにあるリポジトリを丸ごと手元に複製するのが clone サブコマンドです。履歴・ブランチもすべて付いてきます。\n"
            "この練習用サーバーのリポジトリの URL は https://example.com/team/sample-repo.git です。複製すると、URL の最後の名前（.git を除く）のフォルダができます。"
            "（実際の通信はしない模擬です。）",
-           "上の URL のリポジトリを、このフォルダの中に複製しましょう。", f"git clone {URL}",
+           'https://example.com/team/sample-repo.git を、現在のディレクトリ内に複製しましょう。複製先の名前は sample-repo にします。', f"git clone {URL}",
            "sample-repo フォルダができ、履歴ごと手に入りました。",
            cwd="proj", git=G(),
            goal=lambda t: "proj/sample-repo" in state(t)["repos"] and t.path("sample-repo/README.md").is_file(),
@@ -510,7 +531,7 @@ LESSONS = [
                   "入力例: git branch -a"]),
     lesson("ex-git-46", "サーバー側のブランチで作業する",
            "サーバー側にだけあるブランチへ switch すると、同じ名前の手元ブランチが自動で作られ、サーバーのものを追跡する設定になります。",
-           "サーバー側にある feature-docs ブランチへ移動しましょう。", "git switch feature-docs",
+           'origin にある feature-docs を追跡するローカルブランチ feature-docs を作り、そのブランチへ切り替えましょう。', "git switch feature-docs",
            "手元に feature-docs ができ、docs/guide.md が現れました。",
            accept=["git checkout feature-docs"], cwd="proj/sample-repo", git=G({"clone": True}),
            goal=lambda t: goal(lambda t, r: r["head"] == "feature-docs")(t) and t.path("docs/guide.md").is_file(),
@@ -529,10 +550,17 @@ LESSONS = [
                   "入力例: git status"]),
     lesson("ex-git-48", '現在のブランチを記録するファイルを探す',
            'Git の管理情報も、フォルダ内のファイルとして保存されています。管理情報を調べ、現在のブランチが書かれたファイルを探してみましょう。管理用のファイルは書き換えません。',
-           '現在のブランチが書かれている管理用ファイルを探し、その中身を表示しましょう。', "cat .git/HEAD",
+           'リポジトリの .git/HEAD を表示し、現在のブランチを示す情報を確認しましょう。', "cat .git/HEAD",
            "ref: refs/heads/main と読めました。HEAD は、いま居るブランチへの案内です。",
            cwd="proj", git=G(*HISTORY),
            hints=['管理情報には、通常の一覧に出ない項目もあります。現在のブランチを示す内容がないか調べましょう。',
-                  'ls -a で管理用フォルダを見つけ、ls フォルダ名 と cat で中を調べます。',
+                  'ls -a で管理用フォルダを見つけ、ls フォルダ名と cat で中を調べます。',
                   "入力例: cat .git/HEAD"]),
 ]
+
+
+# The exercise names a repository at its starting directory. Working from a
+# subdirectory (or inspecting the result from its parent) must not retarget it.
+for _step in LESSONS:
+    if _step.get("goal"):
+        _step["goal"] = at_lesson_start(_step["goal"])

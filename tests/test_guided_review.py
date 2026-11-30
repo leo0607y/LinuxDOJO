@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """答えを見て中断した問題も残し、自力の再挑戦でだけ復習対象から外す。"""
 import contextlib
 import io
@@ -34,6 +35,27 @@ class GuidedReviewTests(unittest.TestCase):
         step = {"id": "test", "command": "echo hello",
                 "hints": ["入力例（確認用）:\n`echo hello`"]}
         self.assertEqual(guided.guidance_hints(step), [])
+
+    def test_common_equivalent_ssh_scp_and_apt_get_forms_are_accepted(self):
+        terminal = guided.Terminal(self.root / "commands", {})
+        terminal.progress["ssh_known"] = True
+        ssh = {"command": "ssh learner@training-server"}
+        result = terminal.execute("ssh -l learner training-server")
+        self.assertTrue(guided.accepted("ssh -l learner training-server", result, ssh, terminal))
+
+        terminal.execute("exit")
+        terminal.execute("echo training > note.txt")
+        scp = {"command": "scp -P 22 note.txt learner@training-server:upload.txt"}
+        command = "scp -P22 /home/learner/note.txt learner@training-server:upload.txt"
+        result = terminal.execute(command)
+        self.assertTrue(guided.accepted(command, result, scp, terminal))
+
+        no_admin = {"command": "apt update"}
+        result = terminal.execute("apt-get update")
+        self.assertTrue(guided.accepted("apt-get update", result, no_admin, terminal))
+        admin = {"command": "sudo apt update", "goal": lambda terminal: terminal.progress["apt_updated"]}
+        result = terminal.execute("sudo apt-get update")
+        self.assertTrue(guided.accepted("sudo apt-get update", result, admin, terminal))
 
     def test_answer_immediately_saves_unsolved_review_and_survives_resume(self):
         self.play(["answer", "menu"])

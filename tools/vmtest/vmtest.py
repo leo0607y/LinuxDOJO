@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """Rootless real-VM harness for the LinuxDOJO VM labs (stdlib only).
 
 Everything lives under ~/.cache/linuxdojo-vm/. No sudo, no host packages, no host network changes.

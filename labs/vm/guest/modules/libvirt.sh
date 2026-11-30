@@ -1,5 +1,6 @@
 # title: 仮想化(libvirt/virsh)の基本操作 - テストドライバでドメイン・スナップショット・ネットワークを扱う
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Uses ONLY libvirt's mock "test:///default" driver through virsh: no hypervisor, no libvirtd, no root-owned libvirt state.
 # Limitation: the test driver keeps state only inside ONE virsh connection and forgets it on exit. So the learner keeps a replay script
 # (session.virsh) and XML files in the lab dir; replay.sh and "check" run the whole script in ONE connection and judge real virsh output.

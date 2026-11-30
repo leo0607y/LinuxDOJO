@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: nftablesで基本ファイアウォールを適用し、接続を保ったまま復旧する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Uses only the dedicated table "inet dojo_fw"; never touches ufw or other nftables tables.
 
 _fw_ctx() {

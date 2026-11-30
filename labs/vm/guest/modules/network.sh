@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: 2台でDNSとHTTPを検証し、名前解決の誤りを切り分ける
 # roles: app client
+# Copyright (c) 2026 leo0607y
 net_context() {
     [[ ${LAB_ID:-} == network && ${LAB_ROOT:-} == /var/lib/linuxdojo-vm-lab && ${LAB_STATE:-} == /var/lib/linuxdojo-vm-lab/state/network ]] || {
         echo 'network は専用dispatcherのVM実習です。' >&2; return 1;

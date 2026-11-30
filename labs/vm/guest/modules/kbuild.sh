@@ -1,5 +1,6 @@
 # title: カーネルモジュールのビルド・ロード・modprobe導入（kbuild／LPIC-2カーネル）
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Out-of-tree module only. No full kernel compile, no Secure Boot bypass, no signing-key handling.
 
 _kb_paths() {

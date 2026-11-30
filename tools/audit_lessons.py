@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """全課題を、ブラウザー版と同じ橋渡し（worker.js 内の Python）経由で実際に動かして検査する。
 
 検査項目（課題ごと）:
@@ -56,12 +57,11 @@ def run_lines(req, lines):
 
 
 def leak(hint, answers):
-    """ヒントに完全な正解（2語以上の行）がそのまま入っていないか。"""
-    for a in answers:
-        for line in lines_of(a):
-            line = line.strip()
-            if len(line.split()) >= 2 and line in hint:
-                return line
+    """Use the engine's full-sequence rule; partial steps and required text are advice."""
+    from engine.guidance import contains_full_solution
+    for answer in answers:
+        if len(str(answer).split()) >= 2 and contains_full_solution(hint, [answer]):
+            return str(answer)
     return None
 
 
@@ -116,7 +116,12 @@ def wrongs(command):
     if words[0] == "echo":
         return [("末尾の語を落とす", " ".join(shlex.quote(w) for w in words[:-1]))] if len(words) >= 3 else []
     if len(words) >= 2:
-        out.append(("末尾の語を落とす", " ".join(shlex.quote(w) for w in words[:-1])))
+        if words[0] == "ls" and not words[-1].startswith("-"):
+            # Omitting a target can validly show the requested file in a broader listing.
+            out.append(("対象を存在しない名前にする", " ".join(shlex.quote(w) for w in
+                        [*words[:-1], "__dojo_wrong_target__"])))
+        else:
+            out.append(("末尾の語を落とす", " ".join(shlex.quote(w) for w in words[:-1])))
     out.append(("コマンドを別物にする", "echo " + " ".join(shlex.quote(w) for w in words[1:])))
     return out
 
@@ -160,6 +165,7 @@ def audit(mode_filter=None, only=None):
                 if not v.get("completed"):
                     last = outs[-1].strip().splitlines()
                     bad("solve", "代表の正解で達成にならない: " + (last[-1] if last else "(出力なし)"))
+                reference_output = v.get("output", "")
                 text = "\n".join(outs)
                 m = None if festival else ERROR_PATTERNS.search(text)
                 if m and not step.get("expected_code"):
@@ -167,7 +173,7 @@ def audit(mode_filter=None, only=None):
                 # ヒント
                 req({"type": "reset"})
                 answers = list(ns["guided"].answers(step)) if not festival else (
-                    list(step["solution"]) if isinstance(step["solution"], list) else [step["solution"]])
+                    ["\n".join(step["solution"])] if isinstance(step["solution"], list) else [step["solution"]])
                 seen = []
                 for _ in range(40):
                     t = req({"type": "hint"})["output"]
@@ -213,12 +219,16 @@ def audit(mode_filter=None, only=None):
                             bad("variant", f"同じ意味の書き方が通らない [{label}]: {line}")
                     for label, line in wrongs(step["command"]):
                         req({"type": "reset"})
-                        if run_lines(req, [line]).get("completed"):
+                        alternative = run_lines(req, [line])
+                        # 引数の省略でも同じ表示になる場合は、結果を満たす別解。
+                        if alternative.get("completed") and alternative.get("output") != reference_output:
                             bad("wrong", f"誤答が達成になる [{label}]: {line}")
                     pa = prev_answer.get(mode)
                     if pa and pa not in answers:
                         req({"type": "reset"})
-                        if run_lines(req, lines_of(pa)).get("completed"):
+                        alternative = run_lines(req, lines_of(pa))
+                        # 前問と今回のデータで偶然同じ結果になる入力は誤答扱いしない。
+                        if alternative.get("completed") and alternative.get("output") != reference_output:
                             bad("cross", f"前の課題の正解が通る: {pa}")
                 if not festival and isinstance(step["command"], str):
                     prev_answer[mode] = step["command"]

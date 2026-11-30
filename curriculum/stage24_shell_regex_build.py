@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 24: 正規表現・シェル上級・パッケージ作成・カーネルビルド。サンドボックス内の偽データと使える本物のツールだけを使う。"""
 import calendar
 import hashlib
@@ -14,6 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from engine.runner import register
+from engine.command_spec import declared_shell_options
 
 S = 24
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・ネットワーク・パッケージDBは変更せず、rootも使いません。"
@@ -138,7 +140,7 @@ mission(1, '正規表現の基礎: BRE・ERE・アンカー・量指定子',
         ['1行目にBREのgrep', '2行目にgrep -EのERE'], s1, c1, SOL1,
         ["cat > cmds.txt <<'EOF'\ngrep -E '^[A-Z]{2}[0-9]{3}$' codes.txt\ngrep -E '^[A-Z]{2}[0-9]{3}$' codes.txt\nEOF",
          "cat > cmds.txt <<'EOF'\ngrep '[A-Z]\\{2\\}[0-9]\\{3\\}' codes.txt\ngrep -E '[A-Z]{2}[0-9]{3}' codes.txt\nEOF"],
-        'BRE/ERE/PCREの違い: BREは ? + | ( ) { } が通常文字で、使うには \\{ \\} のように \\ を付けます（GNU拡張）。EREはそれらが特殊文字、PCREはさらに \\d \\b 先読み 非貪欲 を持ちます。アンカー ^ は行頭、$ は行末で、これが無いと AB1234 や xAB123 も一部一致して混ざります。量指定子は * + ? {n,m} です。',
+        'BRE/ERE/PCREの違い: BREは ? + | ( ) { } が通常文字で、使うには \\{ \\} のように \\ を付けます（GNU拡張）。EREはそれらが特殊文字、PCREはさらに \\d \\b 先読み非貪欲を持ちます。アンカー ^ は行頭、$ は行末で、これが無いと AB1234 や xAB123 も一部一致して混ざります。量指定子は * + ? {n,m} です。',
         'アンカーを付け忘れると桁あふれの行が混ざります。', 'BREは \\{3\\}、ERE（grep -E）は {3}。^ と $ で行全体を囲みます。')
 
 
@@ -298,12 +300,12 @@ SOL5 = r"""cat > cmd5.txt <<'EOF'
 awk 'NR==FNR{n[$1]=$2; next} {print (($1 in n) ? n[$1] : "UNKNOWN"), $2}' master.txt orders.txt
 EOF"""
 mission(5, 'awk 上級: 複数ファイルを NR と FNR で結合する',
-        'NR は全入力を通した行番号、FNR は現在のファイル内の行番号です。1つ目のファイルを読んでいる間だけ NR==FNR が成り立つので、マスタを連想配列に読み込み next で次の行へ進み、2つ目のファイルで参照する定番の結合（JOIN）が書けます。',
+        'NR は全入力を通した行番号、FNR は現在のファイル内の行番号です。最初のファイルが空でないこの課題では、1つ目のファイルを読んでいる間は NR==FNR が成り立つので、マスタを連想配列に読み込み next で次の行へ進み、2つ目のファイルで参照する定番の結合（JOIN）が書けます。',
         ['NR==FNRで2ファイルを結合', 'cmd5.txtに1行'], s5, c5, SOL5,
         ["echo \"awk '{print \\$1, \\$2}' master.txt orders.txt\" > cmd5.txt",
          "echo \"awk 'NR==FNR{n[\\$1]=\\$2} {print n[\\$1], \\$2}' master.txt orders.txt\" > cmd5.txt"],
         'NR==FNR{…; next} の next を忘れると、1つ目のファイルの行も2つ目用の処理に流れ込みます。($1 in n) は連想配列にキーがあるかの判定で、n[$1] を参照するだけで空のキーを作ってしまうのを避けられます。ファイル順（マスタが先）が重要です。',
-        '2つ目のファイルに入ったことをどう判別するか考えます。', '連想配列 n[ID]=名前 を作る → next → 2つ目で参照。')
+        '2つ目のファイルに入ったことをどう判別するか考えます。', '連想配列 n[ID]=名前を作る → next → 2つ目で参照。')
 
 
 # ---------------------------------------------------------------- 6 sed advanced
@@ -408,7 +410,7 @@ for e in "${!total[@]}"; do echo "$e=${total[$e]}"; done | sort
 echo "kinds=${#total[@]}"
 EOF"""
 mission(7, 'bash: 配列・declare -A・パラメータ展開・here document',
-        'bashの配列 names=() と連想配列 declare -A は、外部コマンドなしで集計する道具です。パラメータ展開 ${var:-既定値}（未設定時の既定）・${var%%パターン}（後ろから最長削除）・${var#パターン}（前から最短削除）・${var//置換元/置換先}（全置換）でファイル名を加工し、here document（<<EOT）で複数行の出力を書きます。',
+        'bashの配列 names=() と連想配列 declare -A は、外部コマンドなしで集計する道具です。パラメータ展開 ${var:-既定値}（未設定または空文字のときの既定値）・${var%%パターン}（後ろから最長削除）・${var#パターン}（前から最短削除）・${var//置換元/置換先}（全置換）でファイル名を加工し、here document（<<EOT）で複数行の出力を書きます。',
         ['report.shを書く', '連想配列で拡張子別集計', 'TITLE未設定時はuntitled'], s7, c7, SOL7,
         ["cat > report.sh <<'EOF'\n#!/bin/bash\necho \"Report: $TITLE\"\ncat \"$1\"\nEOF",
          "cat > report.sh <<'EOF'\n#!/bin/bash\ndeclare -A total\necho \"Report: $TITLE\"\nwhile read -r f q; do (( total[${f#*.}] += q )); done < \"$1\"\nEOF"],
@@ -428,7 +430,7 @@ def s8(ctx):
 def c8(ctx):
     need_ro(ctx)
     t = ctx.need_file('safe.sh')
-    ctx.require(re.search(r'set\s+-[a-z]*e', t) and 'pipefail' in t and re.search(r'set\s+-[a-z]*u', t), 'set -euo pipefail を宣言します。')
+    ctx.require({'e', 'u', 'pipefail'} <= declared_shell_options(t), 'errexit・nounset・pipefailを有効にしてください。短い指定、長い名前、複数のsetへの分割を使えます。')
     ctx.require('trap' in t and 'mktemp' in t and 'local' in t, 'trap・mktemp・local を使います。')
     tmp = ctx.p('tmp')
     shutil.rmtree(tmp, ignore_errors=True)
@@ -930,16 +932,22 @@ SOL17 = r"""echo 'comm -12 <(sort a.txt) <(sort b.txt)' > cmd17.txt
 cat > coproc.sh <<'EOF'
 #!/bin/bash
 coproc SORTER { sort -n; }
-while read -r n; do echo "$n" >&"${SORTER[1]}"; done < nums.txt
-eval "exec ${SORTER[1]}>&-"
-while read -r -u "${SORTER[0]}" n; do echo "$n"; done
+sorter_pid=$SORTER_PID
+# Duplicate the descriptors before Bash clears SORTER when the child exits.
+exec {sort_write}>&"${SORTER[1]}" {sort_read}<&"${SORTER[0]}"
+eval "exec ${SORTER[1]}>&- ${SORTER[0]}<&-"
+cat nums.txt >&"$sort_write"
+exec {sort_write}>&-
+cat <&"$sort_read"
+exec {sort_read}<&-
+wait "$sorter_pid"
 EOF"""
 mission(17, 'プロセス置換 <( ) と coproc',
         'プロセス置換 <(コマンド) は、コマンドの出力をファイル名のように渡す仕組みで、一時ファイル無しで diff や comm に2つの結果を比較させられます。coproc は非同期の共同プロセスを起こし、配列変数 NAME[0]（そこからの読み出し）と NAME[1]（そこへの書き込み）で双方向に通信できます。',
         ['プロセス置換で共通行', 'coprocでsort -n'], s17, c17, SOL17,
         ["echo 'comm -12 a.txt b.txt' > cmd17.txt\necho 'sort -n nums.txt' > coproc.sh",
          "echo 'comm -12 <(sort a.txt) <(sort b.txt)' > cmd17.txt\necho 'sort -n nums.txt' > coproc.sh"],
-        'comm は入力が整列済みである必要があるので、<(sort …) で渡します。coproc の書き込み側 fd を閉じないと sort が入力終了を知れず読み出しで固まります（check側はタイムアウトで検知）。パイプ（|）は一方向で、coprocは往復できる点が違います。<( ) はbash/zshの機能で、sh（dash）では使えません。',
+        'comm は入力が整列済みである必要があるので、<(sort …) で渡します。coproc の書き込み側 fd を閉じないと sort が入力終了を知れず読み出しで固まります（check側はタイムアウトで検知）。子プロセスが終了するとBashは配列変数と元のfdを片付けるため、先に読み書きのfdを複製しておきます。パイプ（|）は一方向で、coprocは往復できる点が違います。<( ) はbash/zshの機能で、sh（dash）では使えません。',
         'ファイルでなくコマンドの出力を渡す機能です。', "comm -12 <(sort a.txt) <(sort b.txt)、coproc SORTER { sort -n; }。")
 
 

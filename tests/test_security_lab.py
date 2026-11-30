@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Real HTTP checks for the loopback defensive configuration fixture."""
 import json
 from pathlib import Path

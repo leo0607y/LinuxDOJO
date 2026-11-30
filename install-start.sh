@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 leo0607y
 # LinuxDOJO を「start」だけで起動するユーザー用コマンドを登録する。
 # sudo やシェル設定ファイルの書き換えは行わない。
 set -eu

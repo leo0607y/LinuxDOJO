@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """達人モードのユニット：サービス・ログ・パッケージ・プロセスの管理（systemctl / journalctl / cron / apt / top / lsof）。
 
 状態を持つ模擬コマンドは engine/commands/services.py にある。課題は「どう打つか」ではなく
@@ -95,7 +96,7 @@ LESSONS = [
     lesson("ex-services-01", "サービスの状態を見る",
            "Linux のサーバーでは、Web サーバーや SSH のように裏でずっと動く仕組みを「サービス」と呼び、systemd という管理役がまとめて面倒を見ます。"
            "その管理役に話しかける道具が systemctl です。まずは様子を見るだけの安全な操作から始めましょう。",
-           "SSH サーバー（ユニット名は短く ssh）が今どういう状態か、起動時刻や直近のログも含めて詳しく確認しましょう。",
+           'ssh サービスの状態を、起動時刻と直近のログを含む詳しい形式で表示しましょう。',
            "systemctl status ssh",
            "active (running) と出ていれば元気に動いています。Loaded 行の enabled は「次回の起動時にも自動で立ち上がる」という意味で、Active とは別の話です。",
            accept=["systemctl status ssh.service"], goal=typed(_ssh_service),
@@ -105,7 +106,7 @@ LESSONS = [
     lesson("ex-services-02", "動いているかだけを知る",
            "スクリプトの中でサービスの生死を判断したいときは、長い表示ではなく「一言の答え」と終了コードが便利です。"
            "systemctl には is-active という質問があり、active / inactive / failed のどれかを答えます。",
-           "cron サービスが動いているかどうかを、一言で答えてもらいましょう。",
+           'cron サービスが現在動作しているかを、active / inactive などの短い状態名で表示しましょう。',
            "systemctl is-active cron",
            "active と返りました。動いていれば終了コード 0、そうでなければ 0 以外になるので、if 文の条件にも使えます。",
            accept=["systemctl is-active cron.service"],
@@ -115,7 +116,7 @@ LESSONS = [
     lesson("ex-services-03", "止まっているサービスの表示",
            "Web サーバーの nginx は、このサーバーではまだ起動していません。止まっているサービスの status は、○ のしるしと inactive (dead) で表示されます。"
            "なお status は状態が active でないとき、終了コード 3 を返します。エラーではなく「止まっている」という合図です。",
-           "nginx のサービスの状態を確認して、止まっていることを自分の目で確かめましょう。",
+           'nginx サービスの詳しい状態を表示し、停止中（inactive）であることを確認しましょう。',
            "systemctl status nginx",
            "inactive (dead) です。「止まっている」と「壊れている（failed）」は別物だと覚えておきましょう。",
            accept=["systemctl status nginx.service"], expected_code=3,
@@ -137,7 +138,7 @@ LESSONS = [
     lesson("ex-services-05", "失敗したサービスの詳細",
            "failed のサービスの status には「どのプログラムが、どんな終了コードで終わったか」と、直近のログが表示されます。"
            "status の末尾のログは、原因を探す最初の手がかりです。",
-           "失敗しているサービス demo-app の状態と、末尾のログを確認しましょう。",
+           'demo-app サービスの詳しい状態を表示し、失敗状態と直近のログを確認しましょう。',
            "systemctl status demo-app",
            "status=1/FAILURE は、プログラム自体が異常終了したことを示します。ログに「disk quota exceeded」とあり、ディスクの使用量制限が原因の候補だと分かります。",
            accept=["systemctl status demo-app.service"], expected_code=3,
@@ -209,7 +210,7 @@ LESSONS = [
     lesson("ex-services-12", "有効化と起動を同時に行う",
            "新しいサービスを導入するときは「今すぐ動かす」と「起動時にも動かす」の両方がほしいことが多いです。"
            "enable には、起動も一緒に行うオプション（--now）があります。",
-           "nginx を、今すぐ起動し、なおかつ次回以降も自動で起動する状態にしましょう。1回の入力で済ませてみてください。",
+           'nginx を起動し、次回以降のシステム起動時にも自動で起動する状態にしましょう。',
            "sudo systemctl enable --now nginx",
            "起動と有効化が同時にできました。別々に start と enable を打っても同じ結果になります。",
            accept=["sudo systemctl enable --now nginx.service"], goal=all_of(active("nginx"), enabled("nginx")),
@@ -230,7 +231,7 @@ LESSONS = [
     lesson("ex-services-14", "自動起動の設定を確認する",
            "is-enabled は、自動起動が有効かどうかを一言で教えてくれます。enabled / disabled が返り、"
            "disabled のときは終了コードが 0 以外になります。",
-           "nginx が、起動時に自動で立ち上がる設定になっているかを、一言で答えてもらいましょう。",
+           'nginx が自動起動の対象かどうかを、enabled / disabled などの短い状態名で表示しましょう。',
            "systemctl is-enabled nginx",
            "disabled でした。まだ設定していないので、再起動すると nginx は止まったままです。",
            accept=["systemctl is-enabled nginx.service"], expected_code=1,
@@ -261,7 +262,7 @@ LESSONS = [
     lesson("ex-services-17", "ログの最後の数行を見る",
            "systemd の仕組みでは、サービスのログは journal（ジャーナル）という場所に集められ、journalctl で読みます。"
            "全部を出すと膨大なので、まずは「末尾の数行」だけ見るのが基本です。行数は -n で指定します。",
-           "システム全体のログの、最後の5行だけを表示しましょう。",
+           "systemd ジャーナルに記録されたシステム全体のログから、最後の5行だけを表示しましょう。",
            "journalctl -n 5",
            "新しい行ほど下に出ます。-n は「最後から数えて何行」という意味です。",
            accept=["journalctl -n5", "journalctl --lines=5", "journalctl --no-pager -n 5", "sudo journalctl -n 5"],
@@ -294,7 +295,7 @@ LESSONS = [
     lesson("ex-services-20", "エラーだけを見る",
            "ログには「優先度」があり、emerg（緊急）から debug まで8段階です。-p でエラー以上の重要なものだけに絞れます。"
            "障害のときは、何千行もの普通のログより、数行のエラーのほうが重要です。",
-           "システム全体のログから、エラー（err）以上の重要度のものだけを表示しましょう。",
+           "システム全体のログから、err（エラー）と同じか、それより深刻な記録だけを表示しましょう。",
            "journalctl -p err",
            "err 以上（err / crit / alert / emerg）だけが出ました。優先度は 3 のように数字でも指定できます。",
            accept=["journalctl -p 3", "journalctl --priority=err", "journalctl --priority err", "journalctl -p err --no-pager"],
@@ -342,7 +343,7 @@ LESSONS = [
     lesson("ex-services-24", "ログを追いかける",
            "-f（follow）を付けると、新しい行が増えるたびに画面に流れ続けます（tail -f と同じ考え方）。"
            "サービスを再起動しながら様子を見るときの定番です。本物では Ctrl+C で止めます。この練習では今ある最後の部分だけ表示されます。",
-           "SSH サーバーのログを、新しい行が増えるのを追いかけながら表示しましょう。",
+           'ssh サービスのログを追従モードで表示しましょう。この模擬環境では現在の記録を表示するだけで、実際の待機や追従は行いません。',
            "journalctl -u ssh -f",
            "実際の運用では、別の画面で -f を動かしながら、もう一方で restart などを試します。",
            accept=["journalctl -f -u ssh", "journalctl -fu ssh", "journalctl --follow -u ssh", "journalctl -u ssh --follow", "journalctl -u ssh.service -f"],
@@ -353,7 +354,7 @@ LESSONS = [
                   "入力例: journalctl -u ssh -f"]),
     lesson("ex-services-25", "ログから不審なログインを探す",
            'ログインに失敗した記録は、不審な接続元を見つける手がかりです。正常な接続の記録と区別して調べましょう。',
-           "ジャーナルの中から、パスワードの入力に失敗した記録（Failed という語を含む行）だけを探しましょう。",
+           "systemd ジャーナルから、パスワード入力に失敗した記録（Failed という語を含む行）だけを探しましょう。",
            "journalctl -u ssh | grep Failed",
            "198.51.100.23 という同じ IP から何度も失敗しています。ブルートフォース攻撃の疑いです。ログの調査は、このように「絞って探す」作業の繰り返しです。",
            accept=["journalctl | grep Failed", "journalctl -u ssh.service | grep Failed", "journalctl -u ssh | grep 'Failed password'",
@@ -396,7 +397,7 @@ LESSONS = [
                   "入力例: sudo dmesg | grep -i usb"]),
     lesson("ex-services-29", "/var/log のファイルを読む",
            'systemd 以外の昔ながらの方法では、ログは /var/log の中のテキストファイルに保存されます。journalctl が使えない環境でも、cat や tail や grep で読めます。練習では、その写しをフォルダに用意しました。認証のログにはログインや sudo の記録が入ります。',
-           '用意されたログの写しから、認証や sudo の記録を見つけ、その最後の5行だけを表示しましょう。',
+           '練習用の varlog/auth.log から、末尾5行だけを表示しましょう。',
            "tail -n 5 varlog/auth.log",
            "認証に関する最新の記録が見られました。本物のサーバーでは /var/log/auth.log を同じように読みます。",
            accept=["tail -5 varlog/auth.log", "tail -n5 varlog/auth.log", "tail -n 5 ./varlog/auth.log"],
@@ -407,7 +408,7 @@ LESSONS = [
                   "入力例: tail -n 5 varlog/auth.log"]),
     lesson("ex-services-30", "ログファイルから cron の記録を探す",
            'システムログにはさまざまな出来事が混ざっています。定期実行が実際に動いたか、関係する記録を見つけて確認しましょう。',
-           '用意されたシステムログの写しから、cron が動いた記録（CRON を含む行）だけを表示しましょう。',
+           '練習用の varlog/syslog から、CRON を含む行だけを表示しましょう。',
            "grep CRON varlog/syslog",
            "バックアップスクリプトの実行記録と、メール送信に失敗した記録が見つかりました。定期実行の確認は、まずログを見ます。",
            accept=["cat varlog/syslog | grep CRON", "grep -i cron varlog/syslog", "grep -n CRON varlog/syslog", "grep -c CRON varlog/syslog"],
@@ -419,7 +420,7 @@ LESSONS = [
     lesson("ex-services-31", "登録済みの定期実行を確認する",
            "cron は、決まった時刻にコマンドを自動で実行する仕組みです。利用者ごとの予定表を crontab（cron table）と呼びます。"
            "予定表は -l（list）で一覧にできます。まだ何も登録していなければ、その旨が表示されます。",
-           "自分の定期実行の予定表に、何が登録されているかを確認しましょう。",
+           '現在のユーザーのcrontabを表示しましょう。初期状態では未登録なので、未登録の表示を確認します。',
            "crontab -l",
            "「no crontab for learner」は、まだ予定表がないという意味です。エラーではなく、空の状態を示す普通の表示です。",
            expected_code=1, goal=typed(lambda w: w == ["crontab", "-l"]),
@@ -428,7 +429,7 @@ LESSONS = [
                   "入力例: crontab -l"]),
     lesson("ex-services-32", "定期実行を登録する",
            'cron の1行は「分 時 日 月 曜日 コマンド」の順に書きます。例えば 30 2 * * * は「毎日 2 時 30 分」です。* は「すべて」を意味します。実際には crontab -e で編集画面を開くのが普通ですが、書いた行をファイルにしておき、そのファイル名を crontab に渡すことでも登録できます。用意されたファイルに、毎日 2:30 にバックアップを取る行が用意されています。',
-           '用意されたバックアップの定期実行用ファイルを見つけ、その内容を自分の予定表として登録しましょう。',
+           'mycron の内容を、現在のユーザーのcrontabとして登録しましょう。',
            "crontab mycron",
            "登録できました。次のレッスンで中身を確認します。",
            files={"mycron": MYCRON, "bin/backup.sh": "#!/bin/bash\necho backup\n"},
@@ -438,7 +439,7 @@ LESSONS = [
                   "入力例: crontab mycron"]),
     lesson("ex-services-33", "登録内容の読み方を確かめる",
            '登録が成功しただけでは、時刻や実行先が意図どおりとは限りません。登録後の内容を読み返して確かめましょう。',
-           "登録済みの予定表を表示し、設定が意図どおりか確かめましょう。",
+           "登録済みの予定表を表示し、毎日2:30にバックアップを実行する設定になっているか確かめましょう。",
            "crontab -l",
            "「30 2 * * *」は毎日 2:30 に実行、という設定です。*/10 なら10分ごと、0 9 * * 1 なら毎週月曜 9:00 になります。",
            services={"cron": MYCRON.splitlines()}, goal=typed(lambda w: w == ["crontab", "-l"]),
@@ -447,11 +448,11 @@ LESSONS = [
                   "入力例: crontab -l"]),
     lesson("ex-services-34", "書式を間違えた予定表",
            'cron は、書式が正しくない予定表を登録時に拒否します。用意されたファイルを読んで、時刻の各項目が範囲内か確かめましょう。間違った予定表が登録され、動かないまま気づかない事故を防ぐ仕組みです。',
-           '用意された定期実行用ファイルを登録しようとして、書式エラーがどう報告されるか確かめましょう。',
+           'badcron をcrontabとして登録しようとし、書式エラーで拒否されることを確認しましょう。',
            "crontab badcron",
            "bad minute とエラーが出て、登録されませんでした。分は 0〜59、時は 0〜23 の範囲で指定します。",
            files={"badcron": BADCRON}, expected_code=1,
-           goal=typed(lambda w: w[:2] == ["crontab", "badcron"]),
+           goal=lambda t: (t.progress["services"].get("cron_rejected_text") or "").rstrip("\n") == BADCRON.rstrip("\n"),
            hints=["前のレッスンと同じ登録操作を、わざと間違った内容のファイルで試します。",
                   'ls と cat で予定表のファイルを見つけ、crontab にその名前を渡します。エラーなら終了コードが0以外になります。',
                   "入力例: crontab badcron"]),
@@ -469,7 +470,7 @@ LESSONS = [
            "ソフトを追加・更新する前に、「配布元にどんなソフトの新しい版があるか」という一覧を更新します。"
            "apt には、古くからある兄弟のコマンド apt-get があり、スクリプトの中ではこちらがよく使われます。"
            "更新の最初の一手は update。これは一覧を更新するだけで、ソフト自体は変わりません。",
-           "管理者権限で、取得できるパッケージの一覧を最新にしましょう。apt-get のほうを使ってください。",
+           '管理者権限で、インストール可能なソフトの情報一覧を更新しましょう。',
            "sudo apt-get update",
            "一覧を更新しました。「3 packages can be upgraded」は、更新できるソフトが3つあるという意味です。まだ実際には更新していません。",
            accept=["sudo apt-get -y update"], apt_updated=False,
@@ -480,7 +481,7 @@ LESSONS = [
     lesson("ex-services-37", "更新を試してみる",
            "実際に更新する前に、何が起きるかを確かめたいことがあります。-s（simulate）を付けると、実際には何も変えずに、予定だけを表示します。"
            "本番のサーバーでは、まずこれで確認するのが安全です。",
-           "実際には更新せずに、更新したらどうなるかを確かめましょう（apt-get を使います）。",
+           'パッケージ更新のシミュレーションを実行し、更新予定の内容だけを表示しましょう。実際に更新してはいけません。',
            "sudo apt-get -s upgrade",
            "Inst の行が、これから更新される予定です。-s なので、実際には何も変わっていません。",
            accept=["apt-get -s upgrade", "sudo apt-get --simulate upgrade", "sudo apt-get upgrade -s", "sudo apt-get --dry-run upgrade"],
@@ -593,10 +594,10 @@ LESSONS = [
            hints=["まず、どのプロセスが原因かを特定する必要があります。CPU の使用率で並べて見られる道具があります。",
                   "特定した PID（プロセス番号）に対して、終了を依頼する道具 kill を使います。",
                   "入力例: kill 3300"]),
-    lesson("ex-services-48", "htop で対話的に見る",
-           "htop は top をカラフルで見やすくしたものです。カーソルキーで選んで、そのまま kill もできます。"
+    lesson("ex-services-48", "対話型のプロセス画面を見る",
+           "top より見やすく、カーソルキーで項目を選んで操作できるプロセス一覧ツールがあります。"
            "追加インストールが必要なソフトなので、入っていないと「コマンドが見つからない」と言われます。この課題では導入済みです。",
-           "導入済みの対話的なプロセス表示ツールを起動して、状況を確認しましょう。",
+           '導入済みの対話型ツールを起動し、負荷とプロセスの一覧を表示しましょう。この模擬環境では画面の継続更新は行いません。',
            "htop",
            "本物の htop は、F6 で並べ替え、F9 で kill、F10 または q で終了です。",
            packages=["htop"], goal=typed(lambda w: w == ["htop"]),
@@ -636,7 +637,7 @@ LESSONS = [
                   "入力例: sudo lsof /var/log/syslog"]),
     lesson("ex-services-52", "総合：落ちたサービスを復旧して自動起動にする",
            '失敗原因のディスク制限はすでに解消されています。今の稼働状態と、次回のサーバー起動時の状態は別の設定なので、どちらも満たす必要があります。',
-           "demo-app を動かし、サーバーを再起動したあとも自動で起動するように設定しましょう。",
+           "管理者権限で demo-app を起動し、サーバー再起動後も自動で起動するよう設定しましょう。",
            "sudo systemctl enable --now demo-app",
            "復旧と自動起動の両方ができました。最後に status で、Active が running で Loaded が enabled か確かめるのが仕上げです。",
            accept=["sudo systemctl enable --now demo-app.service"],

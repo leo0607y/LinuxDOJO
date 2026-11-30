@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """システム情報のコマンド（uname / date / uptime / id）。見本を兼ねた小さな追加コマンド。"""
 from engine.commands import command
 from engine.guided import Result

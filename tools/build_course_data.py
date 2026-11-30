@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """/course/ 用の静的データを JSON にまとめる (読み取り専用・決定的・日時なし)。
 
 入力: curriculum/toolbox_catalog.py, curriculum/toolbox_labs.py (+ native 実習の題名),

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """初心者の模擬ターミナル・教材・モード別再開の回帰テスト。すべて一時領域で実行。"""
 import contextlib
 import io
@@ -62,7 +63,7 @@ class GuidedTerminalTests(unittest.TestCase):
 
     def test_shell_expansion_and_dangerous_commands_do_not_run(self):
         marker = self.base / "must-not-exist"
-        for command in ("sudo rm -rf /", "rm -rf /", "bash", "sh -c whoami", "curl https://example.com", "python3 -c print(1)", "echo hello && whoami"):
+        for command in ("sudo rm -rf /", "rm -rf /", "bash", "sh -c whoami", "curl https://example.com", "python3 -c print(1)"):
             with self.subTest(command=command):
                 self.assertNotEqual(self.term.execute(command).code, 0)
         self.ok(f'echo "$(touch {marker})"')

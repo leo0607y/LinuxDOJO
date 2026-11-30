@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """ユーザー・グループ・所有者のコマンド（模擬）。
 
 id groups who w last getent stat ll getfacl umask chown chgrp su

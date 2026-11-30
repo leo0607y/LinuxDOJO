@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """模擬の git（実際の git は一切動かさない。履歴は terminal.progress["git"] にだけ持つ）。
 
 対応: --version / config / init / status(-s,-sb) / add / commit(-m,-a,-am,--amend) / log(--oneline,-n,--graph)

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """サービス管理の状態遷移と、混同しやすい初期状態を検証する。"""
 from pathlib import Path
 import sys

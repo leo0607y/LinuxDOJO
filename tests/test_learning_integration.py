@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Course completeness, independent assessment and legacy save integration."""
 from collections import Counter
 import copy

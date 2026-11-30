@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 6: シェルスクリプトと自動化（8問）
 
 判定はプレイヤーが書いたスクリプトを **実際に実行** して確かめる。
@@ -19,6 +20,7 @@ import tempfile
 import time
 
 from engine.runner import register
+from engine.command_spec import declared_shell_options
 from engine import sim_cron
 
 S = 6
@@ -372,7 +374,7 @@ register(
 1つずつ手でやるのは時間の無駄。**ループ** で一気に片付けよう。
 """,
     objectives=["写真のディレクトリの中の `*.JPG` を、名前はそのままで拡張子だけ `.jpg` に変える（空白入りの名前も含む。.bak のバックアップやメモは対象外）",
-                "メンバー一覧のファイル（`名前ロール` の形式）を1行ずつ読み、メンバーごとに `accounts/名前/profile.txt` を作って `role=ロール` と書く",
+                "メンバー一覧のファイル（`名前 ロール` の形式）を1行ずつ読み、メンバーごとに `accounts/名前/profile.txt` を作って `role=ロール` と書く",
                 "`#` で始まるコメント行と空行は読み飛ばす"],
     hints=["ファイルの一括処理は `for` ループ、ファイルの各行を処理するなら `while read` ループが定番です。",
            "`for f in photos/*.JPG; do mv -- \"$f\" \"${f%.JPG}.jpg\"; done`（`${変数%パターン}` で末尾を削除）。"
@@ -471,29 +473,7 @@ def s64(ctx):
 
 
 def _set_flags(text):
-    flags = set()
-    for ln in text.splitlines():
-        m = re.match(r"\s*set\s+(.*)", ln)
-        if not m:
-            continue
-        toks = m.group(1).split("#")[0].split()
-        i = 0
-        while i < len(toks):
-            t = toks[i]
-            if t == "-o" and i + 1 < len(toks):
-                flags.add(toks[i + 1])
-                i += 1
-            elif re.fullmatch(r"-[a-zA-Z]+", t):
-                letters = t[1:]
-                if letters.endswith("o") and i + 1 < len(toks):
-                    flags.update(letters[:-1])
-                    flags.add(toks[i + 1])
-                    i += 1
-                else:
-                    flags.update(letters)
-            i += 1
-    alias = {"errexit": "e", "nounset": "u"}
-    return {alias.get(f, f) for f in flags}
+    return declared_shell_options(text)
 
 
 def c64(ctx):
@@ -554,12 +534,12 @@ register(
 原因は「`cd` に失敗したのに、何事もなかったかのように `rm` が実行された」こと。
 bash は **エラーが起きても止まらない** のが標準動作なのだ。スクリプトを「失敗したら即止まる」安全な作りに直そう。
 """,
-    objectives=["掃除用スクリプトの先頭（shebang の次）に `set -euo pipefail` を書く",
+    objectives=["`cleanup.sh` で errexit・nounset・pipefail を有効にする（まとめた指定でも、複数の set に分けてもよい）",
                 "`log` 関数を定義し（`[INFO] メッセージ` を出力）、完了メッセージを `log` で出す",
                 "引数なし・存在しないディレクトリ指定のときは、何も消さずに **0 以外の終了コード** で止まる",
                 "スクリプトの引数が **空白入りのディレクトリ** でも正しく掃除できる（変数はダブルクォート）"],
     hints=["`set -e` はコマンドが失敗した時点でスクリプトを終了、`set -u` は未定義変数の参照をエラーに、`set -o pipefail` はパイプの途中の失敗も失敗扱いにします。",
-           "関数は `名前() { 処理; }` で定義し、`名前 引数...` で呼びます。関数内の引数も `$1` や `$*`。`cd $target` は `cd \"$target\"` に。",
+           '関数は `名前() { 処理; }` で定義し、`名前 引数...` で呼びます。関数内の引数も `$1` や `$*`。`cd $target` は `cd "$target"` に。',
            "#!/bin/bash\n  set -euo pipefail\n  log() { echo \"[INFO] $*\"; }\n  target=$1\n  cd \"$target\"\n  rm -f -- *.tmp\n  log \"cleanup done: $target\""],
     answer="vim cleanup.sh     # 以下の内容に修正\n" + CLEANUP_SOL + "\n\n# 動作確認\n./cleanup.sh; echo $?            # unbound variable で止まる\n./cleanup.sh nodir; echo $?      # cd に失敗して止まる\n./cleanup.sh \"work area\"; ls \"work area\"",
     explanation="""
@@ -714,7 +694,7 @@ register(
 CSV は awk、JSON は jq ── データ処理の二大ツールの出番だ。
 """,
     objectives=["`sales_report.sh CSVファイル` で、CSV（`date,store,item,qty,price`）を店舗ごとに集計するスクリプトを作る（shebang + 実行権限）",
-                "各行 `店舗名売上合計`（売上 = qty × price）を **売上の多い順** に出力し、最後の行に `TOTAL 総売上` を出力する（ヘッダー行は集計しない）",
+                "各行 `店舗名 売上合計`（売上 = qty × price）を **売上の多い順** に出力し、最後の行に `TOTAL 総売上` を出力する（ヘッダー行は集計しない）",
                 "※ 判定では `sales.csv` とは別のランダムな CSV で実行して確かめます",
                 "サーバー一覧のJSON の `.servers` から `env` が `prod` かつ `status` が `down` のサーバーを `名前 IP` の形で1行ずつ `down_prod.txt` に保存する（クォートなし）"],
     hints=["awk は「列で区切って行ごとに処理し、最後に END でまとめて出力」が得意。jq は JSON を `.キー` や `.[]` でたどり、`select()` で絞り込みます。",
@@ -812,25 +792,16 @@ register(
     id="6-6", stage=S, title="vim で設定ファイルを直す",
     story="""
 本番サーバーに SSH したら、エディタは **vim（vi）しか入っていない**。サーバー作業では「vim で設定ファイルを直せること」は必須スキルだ。
-DB サーバーが `<<old>>` から `<<new>>` に移行したので、アプリの設定を更新したい。対象の設定ファイルを探して変更しよう。
+DB サーバーが `<<old>>` から `<<new>>` に移行したので、アプリの設定を更新したい。`app.conf` を編集してください。
 """,
-    objectives=["アプリの設定ファイルを見つけて編集する",
+    objectives=['vim または vi を使って `app.conf` を編集する',
                 "`<<old>>` をファイル内 **すべて** `<<new>>` に置換する（1行に2つある箇所もあり）",
                 "`debug_mode = on` の行を削除する",
                 "最終行の後に `max_clients = <<maxc>>` という行を追加して、保存して終了する"],
     hints=["`ls` で設定ファイルを探し、`cat` で内容を見て対象を確認します。既習の vim のモード切替と保存を使います。",
            "vim の置換は全行を表す `%` と、行内すべてを表す `g` を付けます。検索して該当行を削除し、最終行の下に新しい設定行を追加します。"],
     answer="vim app.conf\n# ↓ vim の中で入力するキー\n:%s/<<old>>/<<new>>/g     (Enter)  全置換\n/debug_mode              (Enter)  検索して移動\ndd                                その行を削除\nG                                 最終行へ\no                                 下に行を追加して挿入モード\nmax_clients = <<maxc>>\nEsc                               ノーマルモードへ\n:wq                      (Enter)  保存して終了\n\ncat app.conf",
-    explanation="""
-**モード** が vim 最大の特徴です。
-・ノーマルモード（起動直後）… `h j k l` 移動、`gg` 先頭 / `G` 末尾、`dd` 行削除、`yy` 行コピー、`p` 貼り付け、`u` 取り消し、`Ctrl+r` やり直し
-・挿入モード … `i` カーソル位置 / `a` 直後 / `o` 下に新しい行 / `O` 上に新しい行 から入力。`Esc` で戻る
-・コマンドラインモード（`:`）… `:w` 保存 ／ `:q` 終了 ／ `:wq` か `:x` 保存して終了 ／ `:q!` 保存せず終了 ／ `:set number` 行番号表示
-・検索 `/文字列`（`n` で次、`N` で前）、置換 `:%s/旧/新/g`（`gc` にすると1件ずつ確認）、`:10,20s/...` で範囲指定
-・`:g/パターン/d` … パターンに一致する行をまとめて削除
-注意: vim を開いたまま SSH が切れると `.app.conf.swp` が残り、次回「スワップファイルが見つかりました」と聞かれます。
-  `(R)ecover` で復元、不要なら `(D)elete` で消して OK。
-""",
+    explanation='\n**モード** が vim 最大の特徴です。\n・ノーマルモード（起動直後）… `h j k l` 移動、`gg` 先頭 / `G` 末尾、`dd` 行削除、`yy` 行コピー、`p` 貼り付け、`u` 取り消し、`Ctrl+r` やり直し\n・挿入モード … `i` カーソル位置 / `a` 直後 / `o` 下に新しい行 / `O` 上に新しい行から入力。`Esc` で戻る\n・コマンドラインモード（`:`）… `:w` 保存 ／ `:q` 終了 ／ `:wq` か `:x` 保存して終了 ／ `:q!` 保存せず終了 ／ `:set number` 行番号表示\n・検索 `/文字列`（`n` で次、`N` で前）、置換 `:%s/旧/新/g`（`gc` にすると1件ずつ確認）、`:10,20s/...` で範囲指定\n・`:g/パターン/d` … パターンに一致する行をまとめて削除\n注意: vim を開いたまま SSH が切れると `.app.conf.swp` が残り、次回「スワップファイルが見つかりました」と聞かれます。\n  `(R)ecover` で復元、不要なら `(D)elete` で消して OK。\n',
     tip="""
 `vimtutor` コマンドで 30 分の公式チュートリアルが始まります。手が覚えるまでやると一生ものです。
 `crontab -e` や `git commit`、`visudo` もデフォルトで vi/vim が開くことが多いので、
@@ -958,7 +929,7 @@ register(
                 "バックアップ用スクリプトを **毎日 <<bk_time>>** に実行し、出力（標準出力・標準エラー）を `logs/backup.log` に **追記** する",
                 "死活監視用スクリプトを **平日（月〜金）の 9時台〜18時台に <<hc_k>> 分ごと** に実行し、出力を `logs/health.log` に追記する",
                 "スクリプトもログも **絶対パス** で書く（現在地を調べる）。既存のジョブは残すこと"],
-    hints=["crontab の1行は「分 時 日 月 曜日 コマンド」。`crontab -l` で表示、`crontab -e` でエディタ編集。cron は最小限の環境で動くので、パスは絶対パスで。",
+    hints=['crontab の1行は「分 時 日 月 曜日 コマンド」。`crontab -l` で表示、`crontab -e` でエディタ編集。cron は最小限の環境で動くので、パスは絶対パスで。',
            "`*` 毎回、`*/5` 5つおき、`9-18` 範囲、`1-5` 月〜金（0/7=日曜）。出力を残すなら `コマンド >> /絶対パス/log 2>&1`。今いる場所の絶対パスは `pwd` で確認。",
            "`chmod +x scripts/*.sh` → `crontab -e` で末尾に2行追加:\n  <<bk_m>> <<bk_h>> * * * <<work>>/scripts/backup.sh >> <<work>>/logs/backup.log 2>&1\n  */<<hc_k>> 9-18 * * 1-5 <<work>>/scripts/healthcheck.sh >> <<work>>/logs/health.log 2>&1"],
     answer="""chmod +x scripts/*.sh
@@ -1182,7 +1153,7 @@ register(
 cron から無人で動くので、**引数ミスや異常は終了コードで知らせ、絶対に余計なものを消さない** こと。
 判定では、ランダムに作ったテスト用ディレクトリに対してあなたのスクリプトを実際に何度も実行して確かめます。
 """,
-    objectives=["使い方: `./backup.sh バックアップ元保存先 [残す数KEEP]`（KEEP 省略時は 3）。shebang + 実行権限",
+    objectives=["使い方: `./backup.sh バックアップ元 保存先 [残す数KEEP]`（KEEP 省略時は 3）。shebang + 実行権限",
                 "引数が2〜3個でない → 標準エラーに `Usage: ...`、終了コード **1** ／ KEEP が正の整数でない → 何もせず終了コード **1** ／ バックアップ元が無い → 標準エラーにメッセージ、終了コード **2**",
                 "保存先が無ければ作成し、`保存先/backup_YYYYmmdd_HHMMSS.tar.gz`（現在日時）にバックアップ元の中身を tar.gz で固め、そのファイル名を標準出力に表示する",
                 "保存先の `backup_*.tar.gz` を、今回の分を含めて **新しい順に KEEP 個だけ** 残して削除する（他のファイルには触れない）",

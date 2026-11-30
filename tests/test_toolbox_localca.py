@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Real localca lab: solution passes on fresh fixtures; wrong, partial and tampered outcomes fail."""
 from pathlib import Path
 import shutil

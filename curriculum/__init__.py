@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """カリキュラム: 各ステージのモジュールを読み込むと engine.runner.REGISTRY にミッションが登録される。"""
 from curriculum import stage1_basics  # noqa: F401
 from curriculum import stage2_text_pipe  # noqa: F401

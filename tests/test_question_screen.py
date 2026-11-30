@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Question headers survive repeated errors; terminal state is restored on exit."""
 import contextlib
 import io

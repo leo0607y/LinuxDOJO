@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Regression: inserting the exercise marker must not leave a stale ERROR count."""
 from types import SimpleNamespace
 from unittest.mock import patch

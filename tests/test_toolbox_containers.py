@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Docker resource scope tests plus an explicitly gated real-daemon lifecycle test.
 
 Without a real daemon this module reports an integration skip, never a simulated PASS.

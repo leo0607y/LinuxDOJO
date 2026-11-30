@@ -1,5 +1,6 @@
 # title: journaldの永続化・容量制御・journalctl絞り込み
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Drop-in only (/etc/systemd/journald.conf.d/50-dojo.conf). The main journald.conf is never edited.
 
 _jd_paths() {

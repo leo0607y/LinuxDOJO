@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """各Stageの実態を自動判定する（引き継ぎ書の表より、こちらを信頼する）。
 
 状態: STUB=雛形のみ(未作成/作成中) / WRITTEN=課題あり。WRITTEN でも検証済みとは限らない。

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 22: 仮想化・NAT・Kubernetes・IaC・監視。サンドボックス内の偽データと採取済みの出力だけを使う。"""
 import hashlib
 import json
@@ -343,7 +344,7 @@ mission(1, 'virsh define/start/listでdomain XMLからVMを複製する',
 printf '%s\\n' 'virsh define new.xml' 'virsh start <<new>>' 'virsh list --all' > cmds.txt""",
         ["sed -e 's#<<base>>#<<new>>#g' dom.xml > new.xml\nprintf '%s\\n' 'virsh define new.xml' 'virsh start <<new>>' 'virsh list --all' > cmds.txt",
          "cp dom.xml new.xml\nprintf '%s\\n' 'virsh define new.xml' 'virsh start <<base>>' 'virsh list' > cmds.txt"],
-        'domain XMLはVMのCPU・メモリ・ディスク・NICを宣言します。memoryのunitに注意し、KiB単位なら1MiB=1024KiBです。virsh define XML で永続定義を登録し（この時点では停止中）、virsh start 名前 で起動、virsh list は実行中だけ、--all を付けると停止中も表示します。複製ではname・uuid・MAC・ディスクの実体を必ず分けます。virsh dumpxml 名前 > file.xml で現在の定義を取り出せます。',
+        'domain XMLはVMのCPU・メモリ・ディスク・NICを宣言します。memoryのunitに注意し、KiB単位なら1MiB=1024KiBです。virsh define XML で永続定義を登録し（この時点では停止中）、virsh start 名前で起動、virsh list は実行中だけ、--all を付けると停止中も表示します。複製ではname・uuid・MAC・ディスクの実体を必ず分けます。virsh dumpxml 名前 > file.xml で現在の定義を取り出せます。',
         '複製元と衝突する要素を洗い出します。', 'sedでname置換と衝突要素の削除、メモリ・vcpu書き換えを行います。')
 
 
@@ -403,7 +404,7 @@ cat > net.xml <<'EOF'
 EOF
 printf '%s\\n' 'virsh pool-define pool.xml' 'virsh pool-start <<pool>>' 'virsh net-define net.xml' 'virsh net-start <<net>>' 'virsh net-autostart <<net>>' > cmds.txt""",
         ["printf '%s\\n' \"<pool type='dir'><name><<pool>></name></pool>\" > pool.xml\nprintf '%s\\n' \"<network><name><<net>></name></network>\" > net.xml\nprintf '%s\\n' 'virsh pool-define pool.xml' 'virsh net-define net.xml' > cmds.txt"],
-        'ストレージプールはdirやlvmなど種類があり、virsh pool-define pool.xml → virsh pool-start 名前 で使えるようになります。ネットワーク定義も virsh net-define → net-start で、net-autostart はホスト起動時の自動起動です。forward mode=nat は外向きだけNATされる設定で、dhcp rangeはゲストへ配るアドレス範囲です。確認は virsh pool-list --all と virsh net-list --all です。',
+        'ストレージプールはdirやlvmなど種類があり、virsh pool-define pool.xml → virsh pool-start 名前で使えるようになります。ネットワーク定義も virsh net-define → net-start で、net-autostart はホスト起動時の自動起動です。forward mode=nat は外向きだけNATされる設定で、dhcp rangeはゲストへ配るアドレス範囲です。確認は virsh pool-list --all と virsh net-list --all です。',
         '二つのXMLは別物です。', 'catとヒアドキュメントでXMLを書き、手順をprintfで並べます。')
 
 
@@ -665,7 +666,7 @@ EOF
 echo 'nft -c -f nft.nft' > cmd.txt""",
         ["printf 'table inet filter {\\n chain input {\\n type filter hook input priority 0; policy accept;\\n tcp dport <<ssh>> accept\\n }\\n}\\n' > nft.nft\necho 'nft -c -f nft.nft' > cmd.txt",
          "printf 'table inet filter {\\n chain input {\\n type filter hook input priority 0; policy drop;\\n }\\n}\\n' > nft.nft\necho 'nft list ruleset' > cmd.txt"],
-        'iptablesの -A INPUT はnftではchain inputのルール、:INPUT DROP は policy drop、--ctstate は ct state、-i lo は iif "lo"、--dport は tcp dport、-s は ip saddr に対応します。multiportは集合 { 80, 443 } で書けます。inet テーブルはIPv4とIPv6の両方を扱います。nft -c -f ファイル は構文だけ検査し、nft -f で適用、nft list ruleset で現在の状態を確認します。iptables-translate や iptables-restore-translate で変換の下書きを得られます。',
+        'iptablesの -A INPUT はnftではchain inputのルール、:INPUT DROP は policy drop、--ctstate は ct state、-i lo は iif "lo"、--dport は tcp dport、-s は ip saddr に対応します。multiportは集合 { 80, 443 } で書けます。inet テーブルはIPv4とIPv6の両方を扱います。nft -c -f ファイルは構文だけ検査し、nft -f で適用、nft list ruleset で現在の状態を確認します。iptables-translate や iptables-restore-translate で変換の下書きを得られます。',
         '各オプションに対応するnftの式を表にします。', 'table inet filter に chain input と forward を作ります。')
 
 
@@ -711,7 +712,7 @@ def c8(ctx):
 
 
 mission(8, 'ip netnsとvethで検証用ネットワークを組み立てる',
-        'ファイアウォールやNATの検証は、本番を壊さないよう ip netns のネットワーク名前空間と veth で隔離して行います。要件の手順を verify.sh に並べてください。実行はしませんが、順序と対象を間違えると本物のNICを壊します。',
+        'ファイアウォールやNATの検証は、本番を壊さないよう ip netns のネットワーク名前空間（隔離されたネットワーク環境）と veth（仮想Ethernetケーブルの両端）で行います。要件の手順を verify.sh に並べてください。実行はしませんが、順序と対象を間違えると本物のNICを壊します。',
         ['verify.shに手順を順序どおり書く'], s8, c8,
         """cat > verify.sh <<'EOF'
 ip netns add <<ns>>
@@ -727,7 +728,7 @@ ip netns del <<ns>>
 EOF""",
         ["printf '%s\\n' 'ip netns add <<ns>>' 'ip link set lo up' 'ip netns exec <<ns>> ping -c 1 <<hip>>' > verify.sh",
          "printf '%s\\n' 'ip netns add <<ns>>' 'ip link add <<vh>> type veth peer name <<vn>>' 'ip netns exec <<ns>> ip addr add <<nip>>/24 dev <<vn>>' 'ip link set <<vn>> netns <<ns>>' 'ip netns exec <<ns>> ping -c 1 <<hip>>' 'ip netns del <<ns>>' > verify.sh"],
-        'ip netns add で独立したネットワークスタックを作り、veth はケーブルのように両端がペアのインターフェースです。片端を ip link set ... netns で名前空間に移すと、ホスト側から見えなくなります。移した後の設定は ip netns exec 名前空間 コマンド（または ip -n 名前空間）で行います。名前空間内のloもupにしないと自己宛て通信が動きません。確認は ip netns list と ip -n NS addr、後片付けは ip netns del です。NATの検証ではこの中でiptables/nftを動かすと本物に影響しません。',
+        'ip netns add で独立したネットワークスタックを作り、veth はケーブルのように両端がペアのインターフェースです。片端を ip link set ... netns で名前空間に移すと、ホスト側から見えなくなります。移した後の設定は ip netns exec 名前空間コマンド（または ip -n 名前空間）で行います。名前空間内のloもupにしないと自己宛て通信が動きません。確認は ip netns list と ip -n NS addr、後片付けは ip netns del です。NATの検証ではこの中でiptables/nftを動かすと本物に影響しません。',
         '移動した後のインターフェースは名前空間内からしか設定できません。', 'ip netns add/exec/del と ip link add type veth を使います。')
 
 
@@ -965,7 +966,7 @@ EOF
 printf '%s\\n' 'helm template <<app>> ./chart -f values-prod.yaml' 'helm upgrade --install <<app>> ./chart -n <<ns>> --create-namespace -f values-prod.yaml --atomic' 'helm rollback <<app>> 1 -n <<ns>>' > helm.txt""",
         ["printf 'replicas: <<rep>>\\nimage:\\n  tag: \"<<tag>>\"\\n' > values-prod.yaml\nprintf '%s\\n' 'helm template <<app>> ./chart -f values-prod.yaml' 'helm upgrade --install <<app>> ./chart -n <<ns>> --create-namespace -f values-prod.yaml --atomic' 'helm rollback <<app>> 1 -n <<ns>>' > helm.txt",
          "printf 'replicaCount: <<rep>>\\nimage:\\n  tag: \"<<tag>>\"\\ningress:\\n  enabled: true\\n  host: <<host>>\\nresources:\\n  limits:\\n    memory: <<mem>>\\n' > values-prod.yaml\nprintf '%s\\n' 'helm install <<app>> ./chart' 'helm upgrade <<app>> ./chart' 'helm rollback <<app>>' > helm.txt"],
-        'values.yamlの既定値に -f で渡したファイルが深くマージされます（同じキーだけ上書き）。キーの綴りを間違えると無視されるため、まず helm template でレンダリング結果を確認し、helm lint も使います。helm upgrade --install は初回も更新も同じコマンドで、--atomic は失敗時に自動ロールバック、--create-namespace は名前空間を作ります。履歴は helm history、戻すのは helm rollback リリース名 リビジョン です。タグ "1.2.0" は数値と誤読されないよう文字列で書きます。',
+        'values.yamlの既定値に -f で渡したファイルが深くマージされます（同じキーだけ上書き）。キーの綴りを間違えると無視されるため、まず helm template でレンダリング結果を確認し、helm lint も使います。helm upgrade --install は初回も更新も同じコマンドで、--atomic は失敗時に自動ロールバック、--create-namespace は名前空間を作ります。履歴は helm history、戻すのは helm rollback リリース名リビジョンです。タグ "1.2.0" は数値と誤読されないよう文字列で書きます。',
         '上書きするのは変更する項目だけです。', 'values-prod.yamlはcatで書き、helm.txtはprintfで3行並べます。')
 
 
@@ -1247,7 +1248,7 @@ def c16(ctx):
 
 
 mission(16, 'GitHub ActionsのCI/CDを読み、秘密情報を安全に扱う',
-        'CI/CDパイプラインはリポジトリに置いたGitHub ActionsのYAMLで定義します。既存のCI定義には、秘密情報の直書き、フォークから実行されうるトリガー、バージョン固定のないactionがあります。リスクを読み取り、安全な修正版を書いてください。',
+        'CI/CDパイプラインはリポジトリに置いたGitHub ActionsのYAMLで定義します。既存の定義には、秘密情報の直書き、外部コントリビューターのフォークからも実行されるトリガー、バージョンを固定していないactionがあります。リスクを読み取り、安全な修正版を書いてください。',
         ['findings.jsonにリスクをまとめる', 'ci.ymlを修正する'], s16, c16,
         """printf '{"hardcoded_token_line":<<tokline>>,"unpinned":["actions/checkout@main","actions/checkout@master"],"risky_trigger":"pull_request_target"}\\n' > findings.json
 cat > ci.yml <<'EOF'

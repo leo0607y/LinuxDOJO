@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Users/sudo lab rejects wrong contexts before any write and keeps safety rules in the source."""
 from pathlib import Path
 import shutil

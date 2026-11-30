@@ -1,5 +1,6 @@
 # title: リソース制限（MemoryMax・LimitNOFILE）によるサービス障害の調査と修復
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated units, dedicated user, tiny (40MB / 200fd) allocations. No host execution.
 
 _lim_paths() {

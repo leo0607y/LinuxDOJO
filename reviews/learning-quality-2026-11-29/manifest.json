@@ -1,0 +1,50 @@
+{
+  "task": "全1142問の日本語・達成条件・別解判定・段階的ヒントの全体見直し",
+  "created_at": "2026-11-29T14:30:12.957185+00:00",
+  "total": 1142,
+  "checkpoint_interval": 20,
+  "groups": {
+    "guided": {
+      "total": 382,
+      "checkpoint_file": "guided.json"
+    },
+    "festival": {
+      "total": 259,
+      "checkpoint_file": "festival.json"
+    },
+    "practice": {
+      "total": 501,
+      "checkpoint_file": "practice.json"
+    }
+  },
+  "status": "in_progress",
+  "completion_rule": "各問題の文面、条件、ヒント、別解を確認し、試験結果と未解決事項を記録してからreviewedまたはverifiedにする。未確認を完了扱いにしない。",
+  "record_fields": [
+    "status",
+    "wording_review",
+    "criteria_review",
+    "hint_review",
+    "alternative_commands",
+    "validation",
+    "changed_files",
+    "remaining_issues"
+  ],
+  "resume_instructions": [
+    "manifest.jsonと各group.jsonを読む",
+    "status=pending/in_progressのIDから再開。reviewedでもvalidation未完了なら試験を続ける",
+    "共通エンジン変更はengine.jsonを読む",
+    "作業ツリーにはユーザーの既存変更が多数あるためリセットしない",
+    "担当20問ごとの保存と最後の端数保存を必ず行う",
+    "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
+  ],
+  "shared_engine_checkpoint": "engine.json",
+  "updated_at": "2026-11-30T16:47:28.231234+00:00",
+  "japanese_reaudit": {
+    "scope": "1142問の課題文を学習者目線で再監査",
+    "checkpoint_interval": 20,
+    "completed": 1142,
+    "last_checkpoint": "guided382 + festival259 + practice501。未記録60問をID差分で特定し、20問ずつ3回監査・記録。語句・誤記などを修正",
+    "next": "なし。全1142問を個別に再監査済み",
+    "status": "complete"
+  }
+}

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Timesync lab rejects wrong context before any write and is syntactically valid."""
 from pathlib import Path
 import shutil

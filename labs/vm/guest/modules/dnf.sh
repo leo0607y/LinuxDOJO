@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: dnf/rpm でローカルrepo(署名付き)から導入・更新・巻き戻し・検証・依存の回復 (RHEL系)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only, RHEL family only (dnf4: RHEL/Rocky/Alma 8-10). Builds its own tiny noarch rpms; touches only dojo-* packages,
 # /srv/dojo-repo, /etc/yum.repos.d/dojo-lab.repo (learner-created), /etc/pki/rpm-gpg/RPM-GPG-KEY-dojo-lab and the throwaway gpg key in $LAB_STATE.
 

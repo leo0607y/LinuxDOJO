@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """共通レイアウト部品（見出し・メニュー行・フッター・進捗バー・パレット）の回帰テスト。"""
 from pathlib import Path
 import sys

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """ネットワーク・TLS・SQLite・構成管理。workspace課題と実VMの範囲を区別する。"""
 import hashlib
 import json
@@ -250,7 +251,7 @@ import json
 a=json.load(open('approved.json')); json.dump(dict(client=a['client'],dns='answered',tcp='refused',layer='listener-or-active-reject',next_check='ss-listener-and-firewall'),open('diagnosis.json','w'))
 PYCODE"""
 mission(6,'DNSとTCPの観測を分けて読む','採取済みパケット要約から、どこまで成功しどこから調査すべきかを判断します。',
- ['パケット要約の記録のDNS応答とTCPフラグを読む','要件書に従いdiagnosis.jsonへ観測と次の確認を保存'],s6,c6,SOL6,
+ ['パケット要約の記録のDNS応答とTCPフラグを読む','`requirements.txt`に従いdiagnosis.jsonへ観測と次の確認を保存'],s6,c6,SOL6,
  ["echo '{\"dns\":\"failed\"}' > diagnosis.json", "echo '{\"tcp\":\"connected\"}' > diagnosis.json"],
  'SYNに対するRSTは接続拒否を示す観測で、待ち受け不在や明示的な拒否などを追加確認します。採取済み要約の診断と、本物のパケット採取・解析は別です。VM networkで自分の通信を観察します。',
  '最初の問い合わせが成功しているか、次の接続に何が返ったかを順に読みます。','Aの回答とSYN/RSTを確認し、待ち受けとファイアウォールを次に調べます。')

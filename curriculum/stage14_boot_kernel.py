@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 14: ブート・カーネル・ハードウェア。設定例と採取済み出力を本物のツールで読み解く。"""
 import hashlib
 import re
@@ -92,6 +93,9 @@ sed -i "s/^\\(GRUB_CMDLINE_LINUX_DEFAULT=\\"[^\\"]*\\)\\"/\\1 $P\\"/" default_gr
 def s2(ctx):
     names = secrets.SystemRandom().sample(['cache', 'queue', 'api', 'worker', 'report', 'mailer', 'proxy'], 4)
     names = [n + '.service' for n in names]
+    # Keep both alphabetical listings distinct from the dependency order.
+    if names == sorted(names) or names == sorted(names, reverse=True):
+        names[0], names[1] = names[1], names[0]
     ctx.data['order'] = names
     for i, n in enumerate(names):
         prev = 'network-online.target' if i == 0 else names[i - 1]
@@ -339,7 +343,7 @@ def c8(ctx):
     ctx.require(kv(ctx, 'diagnosis.txt') == ctx.data['expect'], '"I/O error, dev X,"の行をデバイスごとに数え、最多のものを選びます(Buffer I/O errorは別メッセージ)。')
 
 
-mission(8, 'dmesgからディスク障害を推定', 'カーネルログに複数のエラーがあります。どのディスクが壊れかけているかを回数から推定します。',
+mission(8, 'dmesgからディスク障害を推定', 'カーネルログに複数のエラーがあります。エラーが集中しているデバイスを特定し、追加調査の対象を絞ります。エラー件数だけで物理故障とは断定しません。',
         ['デバイスごとのI/Oエラーを集計する', 'diagnosis.txtに記録する'], s8, c8,
         """D=$(grep -o 'I/O error, dev sd[a-z]' dmesg.txt | awk '{print $4}' | sort | uniq -c | sort -rn | head -1 | awk '{print $2}')
 N=$(grep -c "I/O error, dev $D," dmesg.txt)

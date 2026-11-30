@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 .shell { min-height: 100vh; background: var(--bg); color: var(--fg); }
 .skip { position: absolute; left: -9999px; top: 0; z-index: 5; padding: .5rem .75rem; background: var(--panel); }
 .skip:focus { left: .5rem; top: .5rem; }

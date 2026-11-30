@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Native tool availability, safe setup/resume and evidence-based completion."""
 import contextlib
 import io

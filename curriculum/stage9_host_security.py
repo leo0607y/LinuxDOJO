@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 9: authorized host-security assessment using workspace fixtures only."""
 import hashlib
 import json

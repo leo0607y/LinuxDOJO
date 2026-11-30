@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // 実際の Pyodide で public/worker.js を動かし、レッスンを最後まで通す確認。
 // 事前に `npm ci && npm run prepare-assets` が必要。無ければ skip する。
 import test from 'node:test';
@@ -93,4 +94,67 @@ test('worker: answer adds review; a fresh independent retry clears it', { skip, 
   right = await send({ type: 'execute', line: command });
   assert.equal(right.result.completed, true);
   assert.equal(right.result.state.review['intro:intro-02'], undefined);
+});
+
+
+test('worker: compound commands and equivalent results complete lessons', { skip, timeout: 300000 }, async () => {
+  const send = startWorker();
+  assert.ok((await send({ type: 'init' })).ok);
+  for (const [mode, index, line, completed] of [
+    ['intro', 7, 'mkdir practice && ls', true],
+    ['intro', 4, 'false && cat welcome.txt', false],
+    ['intro', 4, 'ls; cat < welcome.txt; pwd', true],
+    ['advanced', 8, 'sort -u names.txt', true],
+    ['advanced', 8, 'sort names.txt', false],
+  ]) {
+    await send({ type: 'select', mode, index });
+    await send({ type: 'reset' });
+    const result = await send({ type: 'execute', line });
+    assert.ok(result.ok, result.error);
+    assert.equal(result.result.completed, completed, `${mode} ${index}: ${result.result.output}`);
+  }
+});
+
+
+test('worker: behavior-equivalent script source is judged safely in Pyodide', { skip, timeout: 300000 }, async () => {
+  const send = startWorker();
+  const init = await send({ type: 'init' });
+  assert.ok(init.ok, init.error);
+  const expert = init.result.catalog.modes.find((mode) => mode.id === 'expert');
+  const index = expert.lessons.findIndex((lesson) => lesson.id === 'ex-scripting-01');
+  assert.ok(index >= 0);
+  await send({ type: 'select', mode: 'expert', index });
+  let result = await send({ type: 'execute', line: "printf '%s\\n' '#!/bin/bash' 'echo ready' > hello.sh" });
+  assert.ok(result.ok, result.error);
+  assert.equal(result.result.completed, true, result.result.output);
+  await send({ type: 'reset' });
+  result = await send({ type: 'execute', line: "printf '%s\\n' '#!/bin/bash' 'echo wrong' > hello.sh" });
+  assert.ok(result.ok, result.error);
+  assert.equal(result.result.completed, false);
+});
+
+
+test('worker: observations accept broader listings and equivalent paths after cd', { skip, timeout: 300000 }, async () => {
+  const send = startWorker();
+  const init = await send({ type: 'init' });
+  assert.ok(init.ok, init.error);
+  for (const [mode, id, line, completed] of [
+    ['basic', 'basic-17', 'ls -l', true],
+    ['basic', 'basic-17', 'ls -l welcome.txt', false],
+    ['basic', 'basic-17', 'ls', false],
+    ['basic', 'basic-19', 'cd notes; ls', true],
+    ['basic', 'basic-19', 'cd notes && ls -al', true],
+    ['basic', 'basic-19', 'ls', false],
+    ['advanced', 'adv-38', 'cd logs; rm old-*.log', true],
+    ['expert', 'ex-users-06', 'w | cat', true],
+    ['expert', 'ex-services-34', 'cat badcron | crontab -', true],
+  ]) {
+    const index = init.result.catalog.modes.find((item) => item.id === mode).lessons.findIndex((lesson) => lesson.id === id);
+    assert.ok(index >= 0, id);
+    assert.ok((await send({ type: 'select', mode, index })).ok);
+    await send({ type: 'reset' });
+    const response = await send({ type: 'execute', line });
+    assert.ok(response.ok, response.error);
+    assert.equal(response.result.completed, completed, `${id}: ${response.result.output}`);
+  }
 });

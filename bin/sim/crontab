@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 leo0607y
 # 学習用 crontab シミュレーター（本物のユーザー crontab には触れません）
 # テーブルは $LQ_STATE/sim_crontab に保存されます。
 LQ_ROOT="${LQ_HOME:-$(cd "$(dirname "$(readlink -f "$0")")/../.." && pwd)}"

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """aws(ローカルmoto)/zsh/fish/stowの実ツールで解答と誤答を判定する。未導入ツールは明示的にskip。"""
 from pathlib import Path
 import shutil

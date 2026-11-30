@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Dedicated slapd lab: wrong contexts rejected before writes; DIT validator rejects wrong trees; static safety."""
 from pathlib import Path
 import shutil

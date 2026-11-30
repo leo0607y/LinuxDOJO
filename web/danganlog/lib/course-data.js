@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // サーバー側 (ビルド時) だけで使う。public/course-data.json を読み、無ければ Python で生成する。
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

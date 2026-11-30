@@ -1,0 +1,54 @@
+{
+  "status": "in_progress",
+  "updated_at": "2026-11-30T15:24:37.664484+00:00",
+  "completed": [
+    "前回: 複数コマンド実行、限定的な読取別解判定、補完初期ON、GitHubリンク削除を公開",
+    "今回: 45教材ファイル394文言を対象実名へ置換。ただし担当者が日本語/表示指定の再確認中",
+    "staged_hintsを追加しguided/readiness接続済み。runner接続はpractice担当作業中",
+    "複数コマンド実行の&&/||/;/改行と各コマンドの確認履歴を記録",
+    "限定的な安全読取コマンドを模擬再実行し、同一出力/行数結果で既存の確認履歴を認定",
+    "unordered/count/numbered出力とスクリプト動作評価schemaをfestivalに実装",
+    "案内ヒントをguided/readiness/runnerへ接続。全文解答の除外とheredocの値/本文処理を実装中",
+    "2026-12-01: ls の確認を実行時の対象パス・表示形式・権限/サイズ・接続先の証跡で判定。対象を含む広い一覧、cd後の一覧、情報を残すパイプを受理し、別フォルダ同名ファイルを拒否。",
+    "2026-12-01: 課題開始位置を基準にファイル/権限/復元/スクリプト/Gitのgoalを評価。学習者の現在位置と進捗を判定後に保持。",
+    "2026-12-01: SSH -l、scp絶対パス、apt-get、Vim長形式、kill TERM、参照コマンドのパイプ、crontab標準入力、Git早送り拒否の別解を修正。",
+    "2026-12-01: 実践14-2の偶然の名前順、28-10の表示丸め、24-17のcoproc fd競合を修正し専用回帰を追加。",
+    "2026-12-01: 全1142問の個別記録の未解決事項を解消。guided13問は固定応答等の独立別手順の限界を明記しreviewed、残り1129問はverified。",
+    "2026-12-01: 最新Web build、npm16件（実Pyodide含む）、ブラウザE2E20件が成功。"
+  ],
+  "pending": [
+    "最終Python全体テスト、分割した全641問のブラウザー橋渡し監査の完了確認",
+    "既存Cloudflare Pagesへ公開しデプロイ結果を記録"
+  ],
+  "ownership": {
+    "root": [
+      "engine/guided.py",
+      "engine/readiness.py",
+      "engine/guidance.py",
+      "tests/test_practice_assistance.py",
+      "tests/test_guided_review.py"
+    ],
+    "guided_review": [
+      "curriculum/beginner_lessons.py",
+      "curriculum/advanced_lessons.py",
+      "curriculum/units",
+      "engine/script_eval.py",
+      "engine/commands/scripting.py"
+    ],
+    "festival_review": [
+      "curriculum/festival",
+      "curriculum/readiness.py"
+    ],
+    "terminal_review": [
+      "curriculum/stage*",
+      "curriculum/toolbox*",
+      "engine/runner.py"
+    ]
+  },
+  "source_sha256": {
+    "engine/guided.py": "0160562891442f9e1450bc38817474704c542365040766a63cf401fa59d2973f",
+    "engine/readiness.py": "28ad55753ff23ae670fd4043f78e6e97825eaf385ad9518e774710dbd5f51e57",
+    "curriculum/lesson_kit.py": "ee4b9d40dfa940113265551e84daea649f5a2d7c72038b98c711215c92b114d9",
+    "engine/script_eval.py": "0fc0db5b3851daa97e3259905b3ca6aca6101881036139c17a7245877bb24098"
+  }
+}

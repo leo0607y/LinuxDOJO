@@ -1,0 +1,136 @@
+{
+  "updated_at": "2026-11-30T15:31:00.926710+00:00",
+  "status": "validated_deployment_in_progress",
+  "task_total": 1142,
+  "records": {
+    "guided": {
+      "total": 382,
+      "completed_count": 382,
+      "remaining_issues": 0
+    },
+    "festival": {
+      "total": 259,
+      "completed_count": 259,
+      "remaining_issues": 0
+    },
+    "practice": {
+      "total": 501,
+      "completed_count": 501,
+      "remaining_issues": 0
+    }
+  },
+  "tests": {
+    "python": {
+      "run": 731,
+      "skipped": 48,
+      "failed": 0
+    },
+    "node_pyodide": {
+      "run": 16,
+      "failed": 0
+    },
+    "browser_e2e": {
+      "run": 20,
+      "failed": 0
+    },
+    "audit_regression": {
+      "run": 6,
+      "failed": 0
+    },
+    "static_build": "passed"
+  },
+  "bridge_audit": {
+    "total": 641,
+    "unresolved": 0,
+    "initial_reports": {
+      "guided": [
+        {
+          "mode": "basic",
+          "id": "basic-17",
+          "index": 16,
+          "kind": "wrong",
+          "detail": "誤答が達成になる [末尾の語を落とす]: ls -l"
+        }
+      ],
+      "festival_a": [
+        {
+          "mode": "festival",
+          "id": "fes-drills-39",
+          "index": 46,
+          "kind": "hints",
+          "detail": "ヒントに完全な正解が出ている: 3. テストを書く"
+        },
+        {
+          "mode": "festival",
+          "id": "fes-config-01",
+          "index": 96,
+          "kind": "hints",
+          "detail": "ヒントに完全な正解が出ている: port と log_level を確認する"
+        },
+        {
+          "mode": "festival",
+          "id": "fes-config-18",
+          "index": 113,
+          "kind": "hints",
+          "detail": "ヒントに完全な正解が出ている: echo rotate logs training"
+        },
+        {
+          "mode": "festival",
+          "id": "fes-config-22",
+          "index": 117,
+          "kind": "hints",
+          "detail": "ヒントに完全な正解が出ている: echo maintenance training"
+        }
+      ],
+      "festival_b": [
+        {
+          "mode": "festival",
+          "id": "fes-desktop_hw-21",
+          "index": 248,
+          "kind": "hints",
+          "detail": "ヒントに完全な正解が出ている: pactl info"
+        }
+      ]
+    },
+    "targeted_reruns": {
+      "guided": [],
+      "festival": []
+    },
+    "notes": [
+      "guided382問、festival前半130問と後半129問を並行検証。",
+      "ヒント5件は入力本文や部分手順の旧監査誤検出。エンジンと同じ全解答シーケンス判定に統一し5問再実行で0件。Vim本文の偽コマンド分解も修正。",
+      "basic-17のls -lは利用者が受理を求めた有効別解。誤答候補を存在しない対象へ変更しbasic17/19再実行で0件。",
+      "最新festival全259問のヒントを静的検査: 全解答漏れ0、重複0、段数3-8。"
+    ]
+  },
+  "bundle_sha256": "3e437a5d8cb4bd8351dd08927f20364856736a464d8469b3616d4139bf903bf0",
+  "source_sha256": {
+    "engine/guided.py": "0160562891442f9e1450bc38817474704c542365040766a63cf401fa59d2973f",
+    "engine/readiness.py": "28ad55753ff23ae670fd4043f78e6e97825eaf385ad9518e774710dbd5f51e57",
+    "engine/guidance.py": "47faa547543be9834129f8611c1f4d2ffb3b276b82e303ad45525a59b2646ff9",
+    "engine/script_eval.py": "0fc0db5b3851daa97e3259905b3ca6aca6101881036139c17a7245877bb24098",
+    "curriculum/lesson_kit.py": "ee4b9d40dfa940113265551e84daea649f5a2d7c72038b98c711215c92b114d9",
+    "tools/audit_lessons.py": "1eef6fbfa148849ca581ce7ea65fe38c1aff75380cbdda1bf72c0a4328371ae9"
+  },
+  "limits": [
+    "guided13問は固定応答等で独立した別手順を未確認。登録解の実行と理由を記録しreviewedとして扱う。",
+    "Python48件は環境依存のskipであり実行成功ではない。今回、実VMや全未導入ツールの動作範囲を拡張したとは扱わない。"
+  ],
+  "deployment": {
+    "url": "https://danganlog.com",
+    "deployment_url": "https://0814f53d.danganlog.pages.dev",
+    "status": "success",
+    "verification": {
+      "https://0814f53d.danganlog.pages.dev": {
+        "http_status": 200,
+        "bundle_matches": true,
+        "sha256": "3e437a5d8cb4bd8351dd08927f20364856736a464d8469b3616d4139bf903bf0"
+      },
+      "https://danganlog.com": {
+        "http_status": 200,
+        "bundle_matches": true,
+        "sha256": "3e437a5d8cb4bd8351dd08927f20364856736a464d8469b3616d4139bf903bf0"
+      }
+    }
+  }
+}

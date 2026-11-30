@@ -1,5 +1,6 @@
 # title: Redis専用インスタンス: 認証・ACL・maxmemory・永続化(AOF)・運用調査
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Dedicated redis-server on 127.0.0.1:6380 with its own config (/etc/dojo-redis) and unit (dojo-redis.service).
 # The OS redis-server.service is never touched. redis-server/redis-tools are NOT in the base image: setup refuses with an install instruction.
 

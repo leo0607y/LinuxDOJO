@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """アーカイブの復元可能性と、展開先の境界を検証する。"""
 import io
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """初心者向けの模擬 vim。1回の入力（Enter まで）を1つの操作として扱う。
 
 本物の vim は起動しない。状態は辞書で持ち、進捗データに保存できる。
@@ -117,6 +118,10 @@ def handle(st, line):
         return "", 0, None
 
     cmd = line.strip()
+    # よく使われる Vim の Ex コマンド名も、短縮形と同じ意味で扱う。
+    cmd = {":write": ":w", ":write!": ":w!", ":quit": ":q", ":quit!": ":q!",
+           ":writequit": ":wq", ":wq!": ":wq!", ":exit": ":x", ":exit!": ":x",
+           ":xit": ":x", ":undo": "u"}.get(cmd, cmd)
     lines = st["lines"]
     if cmd.lower() in ESC_WORDS:
         return "すでにノーマルモードです。ここでは入力がコマンドとして扱われます。", 0, None

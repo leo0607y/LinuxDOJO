@@ -1,5 +1,6 @@
 # title: HAProxy リバースプロキシ・負荷分散・ヘルスチェック・ACL・stats socket
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated HAProxy instance (own config/unit, 127.0.0.1:8090) and two python backends (18101/18102).
 # The distro's own haproxy.service and /etc/haproxy are never touched.
 

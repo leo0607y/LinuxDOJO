@@ -1,7 +1,9 @@
+/* Copyright (c) 2026 leo0607y */
 'use client';
 import { useEffect } from 'react';
 import { applyTheme, readPrefs } from './preferences.js';
 import { usePathname } from 'next/navigation';
+import { support } from '../lib/support.js';
 
 export default function Masthead() {
   const path = usePathname();
@@ -19,6 +21,7 @@ export default function Masthead() {
             const current = path === href || path + '/' === href;
             return <a key={href} href={href} aria-current={current ? 'page' : undefined}>{title}</a>;
           })}
+          {support.coffeeUrl ? <a className="masthead-coffee" href={support.coffeeUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" aria-label="Buy Me a Coffeeで作者を支援（新しいタブ）"><span aria-hidden="true">☕</span> Coffee</a> : null}
         </nav>
       </div>
     </header>

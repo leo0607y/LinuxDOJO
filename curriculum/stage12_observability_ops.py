@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 12: interpreting captured observations and planning bounded repairs.
 
 Files ending .txt/.log are supplied recordings, not measurements of the learner's
@@ -8,6 +9,7 @@ import json
 import secrets
 
 from engine.runner import register
+from engine.command_spec import acl_entries
 
 S = 12
 NOTICE = ("このステージは保存済みの観測データを調べる演習です。表示値はホストPCの測定結果ではありません。"
@@ -60,7 +62,7 @@ def add(n, title, story, files, expected, objectives, thinking, tools, explanati
             extra_check(ctx)
     sol = solution(expected, extra_solution)
     register(id=f"12-{n}", stage=S, title=title, story=story + "\n\n" + NOTICE,
-             objectives=objectives + ["ケース資料のcaseを含むdiagnosis.jsonを作り、元の観測資料は維持する"],
+             objectives=objectives + ["`case.json` の caseを含むdiagnosis.jsonを作り、元の観測資料は維持する"],
              hints=[thinking, tools, "資料の数値・対象・時刻を区別してJSONに記録します。具体例はanswerで確認できます。"],
              answer=sol, explanation=explanation,
              tip="平均値だけで結論を決めず、観測期間と別の指標を照合します。VM実習では実測と変更後の確認も行います。",
@@ -73,7 +75,7 @@ add(1, "CPU待ちとI/O待ちを分ける", "2台の観測記録から、どち�
      "io-vmstat.txt": "# 2 vCPU; vmstat 1 3\nr b swpd free buff cache si so bi bo in cs us sy id wa st\n1 0 0 900000 30000 400000 0 0 3 2 80 160 10 2 88 0 0\n1 5 0 900000 30000 400000 0 0 25000 10000 800 1800 5 4 20 71 0\n1 6 0 900000 30000 400000 0 0 27000 11000 900 1900 4 5 19 72 0\n",
      "requirements.txt": "diagnosis.json: cpu_host/io_hostをcpu-saturation・io-wait-suspectedから選ぶ。cpu_evidenceは[r,us,id]または[b,wa]、io_evidenceも同じ候補から選ぶ。first_sampleはsince-boot-averageまたはinstantaneous。next_checkはper-device-latencyまたはkill-all-workers。\n"},
     {"cpu_host": "cpu-saturation", "io_host": "io-wait-suspected", "cpu_evidence": ["r", "us", "id"], "io_evidence": ["b", "wa"], "first_sample": "since-boot-average", "next_check": "per-device-latency"},
-    ["CPU負荷時とI/O負荷時のvmstat記録を比較し、CPUとI/O待ちを区別する", "要件書のJSON項目を記録する"],
+    ["CPU負荷時とI/O負荷時のvmstat記録を比較し、CPUとI/O待ちを区別する", "`requirements.txt`のJSON項目を記録する"],
     "r・bと、CPU時間の内訳を組み合わせます。起動以来の平均を現在値と取り違えないでください。", "catやcolumnで資料を読み、us・id・waと待機列を比較します。",
     "rがvCPU数より継続的に多く、usが高くidが小さい記録はCPU飽和を示唆します。bとwaの高い記録ではI/Oを追加調査します。wa単独では故障デバイスや根本原因を断定できません。参考: https://man7.org/linux/man-pages/man8/vmstat.8.html")
 
@@ -136,7 +138,11 @@ def check_monitor(ctx):
     ctx.require(policy == {"disk_used_percent": 85, "consecutive_samples": 3, "clear_below_percent": 80, "notify": "on-call"}, "警告の閾値・連続回数・解除条件・通知先を要件に合わせてください。")
     text = ctx.need_file("work/logrotate.conf")
     required = ("/var/log/dojo/app.log {", "daily", "rotate 7", "compress", "missingok", "notifempty", "create 0640 dojo-app adm", "}")
-    ctx.require([line.strip() for line in text.splitlines() if line.strip()] == list(required), "指定された範囲のローテーション設定を作ってください。")
+    lines = [tuple(line.partition('#')[0].split()) for line in text.splitlines() if line.partition('#')[0].strip()]
+    wanted = [tuple(line.split()) for line in required]
+    ctx.require(lines[:1] == wanted[:1] and lines[-1:] == wanted[-1:]
+                and sorted(lines[1:-1]) == sorted(wanted[1:-1]),
+                "指定された範囲のローテーション設定を作ってください。各指示の順番や空白の違いは問いません。")
 
 add(6, "監視の通知とログ保存を設計する", "一瞬の値で通知が連発し、ログも増え続けています。閾値・継続条件・解除条件を分け、7世代のログを残します。",
     {"policy.txt": "disk used >=85% が3回連続したらon-callへ通知し、80%未満で解除。ログはdaily、7世代、圧縮、空/欠損は無視、新規0640 dojo-app:adm。\n",
@@ -155,15 +161,15 @@ PYCODE""")
 
 def check_acl(ctx):
     access = ctx.need_file("work/report.acl")
-    ctx.require([line.strip() for line in access.splitlines() if line.strip()] == ["user::rw-", "user:analyst:r--", "group::---", "mask::r--", "other::---"], "レポートのACLでanalystの読み取りとmask、other拒否を維持してください。")
+    ctx.require(acl_entries(access) == acl_entries("user::rw-\nuser:analyst:r--\ngroup::---\nmask::r--\nother::---"), "レポートのACLでanalystの読み取りとmask、other拒否を維持してください。")
     default = ctx.need_file("work/reports.default.acl")
-    ctx.require([line.strip() for line in default.splitlines() if line.strip()] == ["default:user::rwx", "default:user:analyst:r-x", "default:group::---", "default:mask::r-x", "default:other::---"], "将来のファイルへ継承する既定ACLも設定してください。")
+    ctx.require(acl_entries(default) == acl_entries("default:user::rwx\ndefault:user:analyst:r-x\ndefault:group::---\ndefault:mask::r-x\ndefault:other::---"), "将来のファイルへ継承する既定ACLも設定してください。")
 
-add(7, "ACLの実効権限と継承", "名前付きユーザーにはr--があるのに、読み取りに失敗しています。ACL maskと既定ACLの役割を区別します。",
+add(7, "ACLの実効権限と継承", "名前付きユーザーにはr--（読み取り許可）があるのに、読み取りに失敗しています。ACL mask（名前付きユーザーやグループに適用する権限の上限）と、既定ACL（新しいファイルへ引き継ぐ設定）の役割を区別します。",
     {"recorded-getfacl.txt": "# file: reports/report.txt\nuser::rw-\nuser:analyst:r-- #effective:---\ngroup::---\nmask::---\nother::---\n",
      "requirements.txt": "診断: denied_byはacl-maskまたはowner-mode。named_userは資料から読む。effective_afterはr--・rw-・---から選ぶ。future_filesはdefault-aclまたはcurrent-file-acl。work/report.aclとwork/reports.default.aclに課題で指定したACLを記述。現在のファイル: 所有者rw-, analyst r--, group/other---, mask r--。将来用: 所有者rwx, analyst r-x, group/other---, mask r-x。これはACLテキストの演習で、適用はVM permissions実習。\n"},
     {"denied_by": "acl-mask", "named_user": "analyst", "effective_after": "r--", "future_files": "default-acl"},
-    ["名前付きユーザーの許可とmaskの共通部分が実効権限になることを説明する", "現在のファイルのACLとディレクトリの既定ACLを別々に作る"],
+    ["名前付きユーザーの許可とmaskの共通部分が実際に使える権限になることを説明する", "現在のファイルのACLと、ディレクトリ内に新しく作るファイルへ引き継ぐ既定ACLを別々に作る"],
     "名前付きユーザーの許可だけを見ず、effectiveとmaskを読みます。将来の作成物には別の既定設定が必要です。", "getfacl形式の資料を読みます。実環境での適用と確認にはsetfacl/getfaclを使います。",
     "ACL maskは名前付きユーザー・グループなどの許可を制限します。既定ACLはディレクトリ内に新規作成するオブジェクトへの継承であり、既存ファイルのACLを後から変更するものではありません。参考: https://man7.org/linux/man-pages/man5/acl.5.html", check_acl,
     """mkdir -p work
@@ -173,16 +179,16 @@ printf '%s\n' 'default:user::rwx' 'default:user:analyst:r-x' 'default:group::---
 
 def check_mac(ctx):
     policy = ctx.need_file("work/local-profile.rules")
-    ctx.require(policy == "/srv/dojo/reports/** r,\n", "必要なreportsだけを読み取り許可する規則へ限定してください。")
+    ctx.require(policy.split() == ["/srv/dojo/reports/**", "r,"], "必要なreportsだけを読み取り許可する規則へ限定してください。")
     service = ctx.need_file("work/service-security.json")
     ctx.require(json.loads(service) == {"User": "dojo-web", "AmbientCapabilities": ["CAP_NET_BIND_SERVICE"], "NoNewPrivileges": True, "mac_mode": "enforce"}, "非root・必要な能力のみ・MAC有効を保ってください。")
 
-add(8, "通常権限とMAC・capabilityを分ける", "ファイルの通常権限は読める設定ですが、アプリの読み取りが拒否されています。root化やMAC停止で回避せず、根拠に沿った狭い対策を設計します。",
+add(8, "通常の権限と追加アクセス制御・プロセス特権を分ける", "ファイルの通常権限は読み取り可能ですが、アプリの読み取りが拒否されています。MAC（AppArmorなどの追加アクセス制御）やcapability（プロセスに与える限定的な特権）のどれが関係するか調べます。root化や保護機能の停止で回避せず、根拠に沿った狭い対策を設計します。",
     {"recorded-ls.txt": "-rw-r----- dojo-web dojo-web /srv/dojo/reports/daily.txt\n",
      "recorded-audit.log": 'apparmor="DENIED" operation="open" profile="dojo-web" name="/srv/dojo/reports/daily.txt" requested_mask="r" denied_mask="r"\n',
      "requirements.txt": "診断: layerはmandatory-access-controlまたはunix-mode。evidenceは根拠になる資料名。unix_mode_change_neededはtrue/false。特権ポートを非rootでbindするためのrequired_capabilityはCAP_NET_BIND_SERVICEまたはCAP_DAC_OVERRIDEから選ぶ。work/local-profile.rulesにreports以下だけの読み取り規則を1行、work/service-security.jsonにUser=dojo-web、AmbientCapabilities=[CAP_NET_BIND_SERVICE]、NoNewPrivileges=true、mac_mode=enforce。実際のAppArmor/systemdへは適用しない。\n"},
     {"layer": "mandatory-access-control", "evidence": "recorded-audit.log", "unix_mode_change_needed": False, "required_capability": "CAP_NET_BIND_SERVICE"},
-    ["通常の所有権・モードとMAC拒否の証拠を分ける", "必要なパスだけの読み取りと必要なcapabilityだけを記述する"],
+    ["通常の所有者・権限設定と追加アクセス制御による拒否の証拠を分ける", "必要なパスだけの読み取り規則と、必要なcapability（限定特権）だけを記述する"],
     "権限が足りないと見えたら、どの制御が拒否したかを確かめます。全体の保護を無効にする必要はありません。", "audit記録のDENIED・profile・requested_maskを読み、限定した規則とサービス方針を作ります。",
     "通常のDAC、ACL、capabilities、MACは別の制御です。AppArmorの拒否には対象プロファイルと必要なパスを確認します。CAP_NET_BIND_SERVICEは特権ポートへのbindに関する能力で、任意のファイル読み取り権限ではありません。参考: https://man7.org/linux/man-pages/man7/capabilities.7.html", check_mac,
     """mkdir -p work

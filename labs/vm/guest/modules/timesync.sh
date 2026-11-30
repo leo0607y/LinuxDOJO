@@ -1,5 +1,6 @@
 # title: 時刻・タイムゾーン・NTP(timesyncd)・ロケールを設定し故障から復旧する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Never steps the clock, never disables NTP; reset restores recorded originals.
 
 _ts_paths() {

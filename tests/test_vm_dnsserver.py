@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Dedicated BIND lab: wrong contexts rejected before writes; missing bind9 gives install hint; static safety."""
 from pathlib import Path
 import shutil

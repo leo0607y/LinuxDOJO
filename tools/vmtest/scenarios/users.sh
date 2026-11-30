@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 set -euo pipefail
 test "$(hostname -s)" = linuxdojo-app
 expect() {

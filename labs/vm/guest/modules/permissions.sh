@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 # LinuxDOJO VM module: permissions
 # title: ACLの実効権限と既定ACLの実習
 # Source only through the VM-guarded dojo-vm-lab dispatcher.

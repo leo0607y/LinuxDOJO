@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """ゲーム用サブシェル内から呼ばれるサポートコマンド群。
 
 mission / hint / answer / check / submit / reset / autocheck / help

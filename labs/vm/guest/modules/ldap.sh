@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: 専用slapdでDIT構築・ldapsearch/ldapmodify・ACLでuserPasswordを保護する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated slapd instance on ldap://127.0.0.1:3890 plus its own ldapi socket, with its own
 # slapd.d (cn=config) directory, its own MDB directory and its own user (dojo-ldap). The system slapd,
 # distro slapd.d directory, port 389, nsswitch, PAM and sssd are never touched.

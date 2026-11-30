@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """ブラウザ版ブリッジ（web/danganlog/public/worker.js 内の Python）で全課題を正解入力で通せること。"""
 import json
 import re

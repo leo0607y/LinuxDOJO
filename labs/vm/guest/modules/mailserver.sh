@@ -1,5 +1,6 @@
 # title: Postfix専用インスタンスでローカル配送・エイリアス・キュー・リレー拒否
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Dedicated Postfix instance (config_directory=/etc/postfix-dojo) on 127.0.0.1:2526 only.
 # The system postfix (main.cf, port 25) is never touched; outbound mail is blocked by default_transport=error.
 

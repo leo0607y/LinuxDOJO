@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -49,17 +50,7 @@ function AdSlot() {
 }
 
 export default function SupportRail() {
-  const [wide, setWide] = useState(false);
-
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1280px) and (min-height: 600px)');
-    const update = () => setWide(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
-
-  if (!wide || (!adsLive && !adsPreview && !coffeeUrl)) return null;
+  if (!adsLive && !adsPreview && !coffeeUrl) return null;
 
   return (
     <aside className="support-rail" aria-label="広告とサイトの支援">

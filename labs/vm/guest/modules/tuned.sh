@@ -1,5 +1,6 @@
 # title: tuned プロファイルの切替とカスタムプロファイル(tuned-adm)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Records the original profile, adds only /etc/tuned/dojo-lab, and reset switches back and removes it.
 
 _tu_paths() {

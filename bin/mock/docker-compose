@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 leo0607y
 # docker-compose (v1 形式) も docker compose として扱う
 exec "$(dirname "$0")/docker" compose "$@"

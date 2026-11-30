@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 # Run through verify_scenario.py in a dedicated Ubuntu 24.04 app VM with PostgreSQL 16.
 set -euo pipefail
 test "$(hostname -s)" = linuxdojo-app

@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';

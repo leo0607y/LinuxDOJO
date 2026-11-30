@@ -1,4 +1,5 @@
 #!/bin/bash
+# Copyright (c) 2026 leo0607y
 # Guest-only dispatcher. Provision through exported cloud-init; never copy a marker to a host.
 set -euo pipefail
 PATH=/usr/sbin:/usr/bin:/sbin:/bin

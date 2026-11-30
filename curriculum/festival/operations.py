@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """ユーザー管理と Git を組み合わせた、目的から解く運用課題。"""
 
 PACK_TITLE = "アカウント管理と変更の運用"
@@ -26,7 +27,7 @@ def _git(*ops):
 
 SCENARIOS = [
     _task(1, "新しい担当者に必要な権限だけを渡す",
-          'リリース担当 carol を新規登録してください。ホーム作成あり、ログインシェルは /bin/bash、パスワードはロックしたままです。新設する release グループに所属させ、sudo グループには入れません。リリース用スクリプト の所有者を carol、グループを release とし、所有者は全権限、グループは読み取り・実行、その他は権限なしにしてください。',
+          'リリース担当 carol を新しく登録してください。ホームを作成し、ログインシェルを /bin/bash、パスワードをロック状態にします。新設する release グループに所属させ、sudo グループには入れません。release.sh の所有者をcarol、グループをrelease、権限を750にしてください。release.sh の内容は変更しません。',
           ["sudo groupadd release", "sudo useradd -m -s /bin/bash -G release carol",
            "chmod 750 release.sh", "sudo chown carol:release release.sh"],
           [["sudo groupadd release", "sudo useradd -m -s /bin/bash carol", "sudo usermod -aG release carol",
@@ -43,7 +44,7 @@ SCENARIOS = [
           expected_users={"carol": {"shell": "/bin/bash", "home_created": True, "locked": True,
                                     "groups": ["release"], "groups_absent": ["sudo"]}}),
     _task(2, "共同作業の権限を整える",
-          '既存の developers グループに deploy を追加し、alice と bob の所属も残してください。共同作業用フォルダとその中のメモを探し、所有者を root、グループを developers にそろえます。フォルダは所有者・グループが全権限、その他は権限なし。ファイルは所有者・グループが読み書きでき、その他は権限なしにします。',
+          'developers グループに deploy を追加し、alice と bob の所属も残してください。shared と shared/notes.txt の所有者をroot、グループをdevelopersにします。shared は770、shared/notes.txt は660にし、メモの内容は変更しません。',
           ["sudo usermod -aG developers deploy", "chmod 770 shared", "chmod 660 shared/notes.txt",
            "sudo chown -R root:developers shared"],
           [["sudo gpasswd -a deploy developers", "chmod u=rwx,g=rwx,o= shared", "chmod u=rw,g=rw,o= shared/notes.txt",
@@ -58,7 +59,7 @@ SCENARIOS = [
           expected_owners={"shared": "root:developers", "shared/notes.txt": "root:developers"},
           expected_groups={"developers": {"members": ["alice", "bob", "deploy"]}}),
     _task(3, "退任者の権限を回収し、記録は残す",
-          'deploy の対話ログインとパスワード認証を止め、sudo グループから外してください。アカウント、staff グループへの所属、引き継ぎ記録のファイル の内容は監査のため残します。ログインシェルは /usr/sbin/nologin にします。パスワードのロックだけでは公開鍵ログインなどを止められない点にも注意してください。',
+          'deploy のパスワードをロックし、ログインシェルを /usr/sbin/nologin に変更して、sudo グループから外してください。deploy のアカウント、staff グループへの所属、handover.txt の内容は残します。実運用ではパスワードのロックだけで公開鍵認証や既存セッションまでは止められない点にも注意してください。',
           ["sudo usermod -L deploy", "sudo usermod -s /usr/sbin/nologin deploy", "sudo gpasswd -d deploy sudo"],
           [["sudo usermod -L -s /usr/sbin/nologin deploy", "sudo gpasswd -d deploy sudo"]],
           [["sudo usermod -L deploy"], ["sudo userdel deploy"]],
@@ -76,7 +77,7 @@ SCENARIOS = [
           [["git add .", 'git commit -m "Release config"'],
            ["echo .env > .gitignore", 'echo "*.log" >> .gitignore', "git add app.conf", 'git commit -m "Release config"']],
           "共有すべき設定と、秘密・実行時ログを分けます。除外ルールも共有する必要があります。",
-          'ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。.gitignore にパターンを書き、git add の対象と git status を確認してから commit します。',
+          'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。.gitignore にパターンを書き、git add の対象と git status を確認してから commit します。',
           "除外ルールは未追跡ファイルに働きます。すでに追跡した秘密情報は除外設定を書くだけでは消えません。",
           cwd="project", initial_packages=["git"],
           git=_git({"init": True}, {"write": {"app.conf": APP, ".env": "TOKEN=training-only\n", "debug.log": "debug\n"}}),

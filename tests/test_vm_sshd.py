@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Dedicated sshd hardening lab rejects wrong contexts before writes; policy checker is strict."""
 from pathlib import Path
 import shutil

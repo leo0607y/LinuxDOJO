@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: 2台でNFSを共有し、root_squash・UID対応・永続マウントを検証する
 # roles: app client
+# Copyright (c) 2026 leo0607y
 # app exports /srv/dojo-share (only to the client IP) via /etc/exports.d/dojo.exports; client mounts it.
 # Needs nfs-kernel-server (app) / nfs-common (client). Samba is a separate follow-up (see TASKS).
 

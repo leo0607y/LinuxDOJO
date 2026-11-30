@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """fileshare lab refuses wrong contexts before writing, and its judging is live-state based."""
 from pathlib import Path
 import shutil

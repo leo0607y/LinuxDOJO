@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 31: Vim・nano・Emacsの実践。本物のvimを非対話(-Es)で使い、結果のファイルで検証する。"""
 import hashlib
 import json
@@ -104,7 +105,7 @@ def c1(ctx):
 SOL1 = """cp nav.txt out.txt
 vim -Nu NONE -Es out.txt -c 'normal gg0wwD' -c 'normal 2G$bD' -c 'normal 3G0eD' -c 'normal 4G0f(%D' -c 'normal 5G0f:;;,D' -c 'normal 6G0t=D' -c 'normal G0x' -c 'wq'"""
 mission(1, 'Vimのモードとモーション（w b e 0 $ gg G % f t ; ,）',
-        'Vimはノーマル・インサート・ビジュアル・コマンドラインの4モードで動き、カーソル移動(モーション)がオペレータの「範囲」になります。w b e は単語単位、0 は行頭、$ は行末、gg は先頭行、G は最終行、% は対応する括弧、f と t は行内の文字検索（f はその文字の上、t はその手前）で ; が同方向に繰り返し、, が逆方向に繰り返します。requirements.txtの通りに out.txt を作ってください。対話なら vim out.txt を開いて同じキーを打ちます。',
+        'Vimの主要な操作モードには、ノーマル・インサート・ビジュアル・コマンドラインがあり、カーソル移動(モーション)がオペレータの「範囲」になります。w b e は単語単位、0 は行頭、$ は行末、gg は先頭行、G は最終行、% は対応する括弧、f と t は行内の文字検索（f はその文字の上、t はその手前）で ; が同方向に繰り返し、, が逆方向に繰り返します。requirements.txtの通りに out.txt を作ってください。対話なら vim out.txt を開いて同じキーを打ちます。',
         ['out.txt が要件の編集結果と一致', 'nav.txt は原本のまま'], s1, c1, SOL1,
         ["cp nav.txt out.txt\nvim -Nu NONE -Es out.txt -c 'normal gg0wwD' -c 'normal 2G$bD' -c 'normal 3G0eD' -c 'normal 4G0f(D' -c 'normal 5G0f:;;,D' -c 'normal 6G0t=D' -c 'normal G0x' -c 'wq'",
          "cp nav.txt out.txt\nvim -Nu NONE -Es out.txt -c 'normal gg0wwD' -c 'wq'"],
@@ -252,7 +253,7 @@ exe "normal gg\\<C-v>G$A |\\<Esc>"
 wq
 EOF
 vim -Nu NONE -Es out.txt -S block.vim"""
-mission(6, 'ビジュアルモード（v V Ctrl-v と ブロックの I / A）',
+mission(6, 'ビジュアルモード（v V Ctrl-v とブロックの I / A）',
         'v は文字単位、V は行単位、Ctrl-v は矩形（ビジュアルブロック）の選択です。ブロックを選んで I で全行の同じ桁へ挿入、$ A で全行の行末へ追記できます（Esc で確定）。table.txt のコピー out.txt に requirements.txt の編集を行い、手順を block.vim に書いて -S で実行してください。',
         ['out.txt が期待通り', 'table.txt は原本のまま'], s6, c6, SOL6,
         ["cp table.txt out.txt\ncat > block.vim <<'EOF'\nnormal ggVjd\nexe \"normal gg\\<C-v>GI| \\<Esc>\"\nwq\nEOF\nvim -Nu NONE -Es out.txt -S block.vim",
@@ -457,7 +458,7 @@ mission(12, 'バッファ（:ls :b）とマーク（ma \'a）',
         ["vim -Nu NONE -Es b.txt -c 'g/BEGIN/,/END/d' -c 'wq'",
          "vim -Nu NONE -Es a.txt b.txt c.txt -c 'redir! > buffers.txt' -c 'silent ls' -c 'redir END' -c 'buffer 2' -c 'normal gg' -c '/^BEGIN/' -c 'normal ma' -c '/^END/' -c 'normal mb' -c \"'a,'bd\" -c 'qa!'"],
         '複数ファイルを引数に渡すとそれぞれがバッファになり、:b2 で2つ目に移れます。小文字マーク(a-z)はバッファごと、大文字マーク(A-Z)はファイルをまたいで有効です。変更を :w しないまま :qa! するとバッファは捨てられます。',
-        '3つのバッファのうち、編集する対象は2番です。', ':redir! > ファイル と :silent ls で :ls を保存します。')
+        '3つのバッファのうち、編集する対象は2番です。', ':redir! > ファイルと :silent ls で :ls を保存します。')
 
 
 # ---------------------------------------------------------------- 13 vimrc
@@ -499,7 +500,7 @@ mission(13, '.vimrc に設定を書く（number expandtab shiftwidth ignorecase 
         ['my.vimrc を読み込んだ設定値が要件通り'], s13, c13, SOL13,
         ["cat > my.vimrc <<'EOF'\nset number\nset expandtab\nset shiftwidth=<<n>>\nset ignorecase\nset hlsearch\nset nowrap\nEOF",
          "cat > my.vimrc <<'EOF'\nset number expandtab\nset sw=3 ts=3\nset ignorecase smartcase hlsearch nowrap\nEOF"],
-        'set 名前 で有効、set no名前 で無効、set 名前=値 で値設定です。smartcase 単独では効かず ignorecase が前提。本番では ~/.vimrc（Neovimは init.vim）に同じ内容を書き、:source % で再読込できます。',
+        'set 名前で有効、set no名前で無効、set 名前=値で値設定です。smartcase 単独では効かず ignorecase が前提。本番では ~/.vimrc（Neovimは init.vim）に同じ内容を書き、:source % で再読込できます。',
         'タブ幅は shiftwidth（インデント幅）と tabstop（見た目の幅）の2つです。', 'cat > my.vimrc <<\'EOF\' で set 行を並べます。')
 
 
@@ -544,7 +545,7 @@ mission(14, 'ctags と tags ジャンプ（:tag と Ctrl-]）',
         ["grep -rn 'def <<tg>>' src | head -1 | cut -d: -f1 > where.txt",
          "echo 'src/none.py:1' > where.txt"],
         'tags ファイルは「タグ名 ファイル 検索パターン」をタブで区切った行です。Vimは検索パターンで位置を探すので、少し行がずれても追従します。タグが複数ある時は :tselect、戻る時は Ctrl-t を使います。再生成は ctags -R . です。',
-        'vim -t タグ名 で tags ファイルを使って開けます。', "expand('%') と line('.') を writefile に渡します。")
+        'vim -t タグ名で tags ファイルを使って開けます。', "expand('%') と line('.') を writefile に渡します。")
 
 
 # ---------------------------------------------------------------- 15 vimdiff
@@ -608,7 +609,7 @@ mission(16, 'swap ファイルからの復旧（vim -r）',
         ["cp notes.txt recovered.txt",
          "vim -Nu NONE -Es notes.txt -c 'w! recovered.txt' -c 'qa!'"],
         'swap は隠しファイルなので ls -a で確認できます。通常の vim notes.txt で開くと「swapが存在する」警告が出て、R で復旧、D で swap 削除を選べます。復旧後は :w で保存しないと swap が残り続けます。',
-        'まず復旧できる編集記録を探し、保存済みの内容と区別しましょう。', 'ls -a で隠しファイルまで確認し、vim -r（引数なし）で復旧候補を調べます。対象を vim -r ファイル名 で復元し、:w! で別名保存します。')
+        'まず復旧できる編集記録を探し、保存済みの内容と区別しましょう。', 'ls -a で隠しファイルまで確認し、vim -r（引数なし）で復旧候補を調べます。対象を vim -r ファイル名で復元し、:w! で別名保存します。')
 
 
 # ---------------------------------------------------------------- 17 big file / view / vimtutor
@@ -696,7 +697,7 @@ export SUDO_EDITOR=vim
 EOF
 git config --file gitconfig core.editor 'vim -c "set textwidth=<<tw>>"'"""
 mission(18, 'EDITOR / VISUAL / sudoedit / git commit のエディタ設定',
-        'crontab -e や git commit などは環境変数でエディタを決めます。VISUAL（画面型）と EDITOR（行型を含む既定）があり、sudoedit は SUDO_EDITOR、VISUAL、EDITOR の順で参照し、編集用の一時コピーを使って root 権限のファイルを安全に編集します（sudoedit /etc/hosts のように使う）。git は core.editor（または GIT_EDITOR）を最優先します。サンドボックス内の editor.sh と gitconfig を要件通りに設定してください（実際の ~/.gitconfig は触りません）。',
+        'crontab -e や git commit などは環境変数でエディタを決めます。VISUAL（画面型）と EDITOR（行型を含む既定）があり、sudoedit は SUDO_EDITOR、VISUAL、EDITOR の順で参照し、編集用の一時コピーを使って root 権限のファイルを安全に編集します（sudoedit /etc/hosts のように使う）。Gitでは GIT_EDITOR、core.editor、VISUAL、EDITOR の順にエディタを選びます。サンドボックス内の editor.sh と gitconfig を要件通りに設定してください（実際の ~/.gitconfig は触りません）。',
         ['editor.sh の export が要件通り', 'gitconfig の core.editor が vim + textwidth'], s18, c18, SOL18,
         ["cat > editor.sh <<'EOF'\nVISUAL=vim\nEDITOR=<<ed>>\nSUDO_EDITOR=vim\nEOF\ngit config --file gitconfig core.editor 'vim -c \"set textwidth=<<tw>>\"'",
          "cat > editor.sh <<'EOF'\nexport VISUAL=vim\nexport EDITOR=<<ed>>\nexport SUDO_EDITOR=vim\nEOF\ngit config --file gitconfig core.editor vim"],
@@ -740,7 +741,7 @@ mission(19, 'nano のCtrlキーと .nanorc の読解',
         ['nano.json が設定とキー操作を正しく表す', 'cmd.txt が行番号付きの nano コマンド'], s19, c19, SOL19,
         ["cat > nano.json <<'EOF'\n{\"tabsize\": <<ts>>, \"enabled\": [], \"keys\": {\"save\": \"^S\", \"exit\": \"^Q\", \"search\": \"^F\", \"cut\": \"^X\", \"paste\": \"^V\", \"help\": \"^H\"}}\nEOF\necho 'nano app.conf' > cmd.txt"],
         'nano の下部の ^ は Ctrl、M- は Alt を表します。set tabstospaces でタブをスペース化、set linenumbers で行番号表示。コメント行（# set …）は無効で、読むときに数えないよう注意します。',
-        'コメントされた set は有効ではありません。', 'JSON を heredoc で書き、cmd.txt に --rcfile=… +行 を付けます。')
+        'コメントされた set は有効ではありません。', 'JSON を heredoc で書き、cmd.txt に --rcfile=… +行を付けます。')
 
 
 # ---------------------------------------------------------------- 20 emacs

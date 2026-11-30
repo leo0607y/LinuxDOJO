@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Rootless Podman lab: guard, missing-podman exit and no-pull invariants (static; no real VM)."""
 from pathlib import Path
 import shutil

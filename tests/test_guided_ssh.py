@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """基礎コマンドとSSH模擬学習の回帰テスト。通信せず一時領域だけを使う。"""
 import contextlib
 import io
@@ -85,6 +86,12 @@ class GuidedSSHTests(unittest.TestCase):
         self.ok("ssh -p 2222 -i .ssh/training_key learner@training-server")
         self.assertTrue(self.progress["remote"])
         self.assertFalse(self.progress.get("ssh_pending", False))
+
+    def test_login_option_is_equivalent_to_user_at_host(self):
+        self.progress["ssh_known"] = True
+        self.ok("ssh -l learner -p 2222 training-server")
+        self.assertTrue(self.progress["remote"])
+        self.assertEqual(self.ok("hostname"), "training-server")
 
     def test_missing_or_nontraining_private_key_is_rejected(self):
         self.progress["ssh_known"] = True

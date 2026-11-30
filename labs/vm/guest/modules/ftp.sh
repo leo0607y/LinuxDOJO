@@ -1,5 +1,6 @@
 # title: FTPサーバ(vsftpd専用インスタンス): chroot・匿名拒否・userlist・passive転送
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Dedicated vsftpd on 127.0.0.1:2121 with its own config (/etc/dojo-ftp). The OS vsftpd.service is never touched.
 # vsftpd is NOT part of the base image: setup prints the apt line and exits without writing when missing.
 

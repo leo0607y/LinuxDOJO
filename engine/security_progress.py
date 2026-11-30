@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """実践のセキュリティ分野を、クリアと手本なしの検証に分けて表示する。"""
 from engine import runner, save
 

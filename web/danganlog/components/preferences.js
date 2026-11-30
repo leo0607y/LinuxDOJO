@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 const PREFS_KEY = 'dangan-log:prefs:v1';
 
 export function readPrefs() {

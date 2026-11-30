@@ -1,5 +1,6 @@
 # title: カーネルパラメータ(sysctl)とカーネルモジュール(modprobe)の永続化とブラックリスト
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Touches only vm.swappiness / vm.vfs_cache_pressure and the harmless softdog module; originals are restored by reset.
 
 _sc_paths() {

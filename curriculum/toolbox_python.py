@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Offline, real pip/venv lifecycle. No host pip installs or downloaded code."""
 import base64
 import csv

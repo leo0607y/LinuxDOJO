@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """本物の道具で行う日常Linux実習と、目的から探す学習経路。
 
 python3 -m engine.toolbox list [検索語]

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 25: ハッシュ・テキスト・圧縮・シェル組み込みの総ざらい。サンドボックス内の偽データと標準ツールだけを使う。"""
 import gzip
 import hashlib
@@ -254,7 +255,7 @@ mission(6, 'diff3で三者統合しsdiffで並べて比較する',
         ['diff3 -mで統合', 'sdiff -sで差分行だけ保存'], s6, c6, SOL6,
         ['cp mine.conf merged.conf\ndiff -u old.conf mine.conf > changes.txt', 'diff3 -m old.conf mine.conf theirs.conf > merged.conf\nsdiff old.conf mine.conf > changes.txt'],
         'diff3は「自分・共通祖先・相手」の順に3ファイルを取り、-mで統合結果を出します。同じ場所を別々に変えると衝突マーカーが入ります。sdiffは2ファイルを左右に並べ、-sで同一行を省略します。順序を間違えると祖先の扱いが変わるので注意します。',
-        '共通祖先は真ん中に置きます。', 'diff3 -m 自分 祖先 相手 の順です。')
+        '共通祖先は真ん中に置きます。', 'diff3 -m 自分祖先相手の順です。')
 
 
 # ---------------------------------------------------------------- 7 expand etc.
@@ -338,7 +339,7 @@ def c9(ctx):
 
 SOL9 = "shred -n 2 -z -u secret.key\necho 'tail -f access.log | stdbuf -oL grep ERROR' > cmd.txt"
 mission(9, 'shredで安全に消去しstdbufでパイプの遅延を除く',
-        '不要になった秘密鍵はrmではなくshredで上書き消去します。監視ログの絞り込みでは、パイプ先のバッファのせいで行が遅れて出るのをstdbufで避けます。',
+        '練習用の秘密鍵ファイルをshredで上書きして削除します。SSD、スナップショット、コピーオンライト方式などでは元データが残る場合があるため、この操作だけで確実な消去が保証されるわけではありません。監視ログの絞り込みでは、パイプ先のバッファのせいで行が遅れて出るのをstdbufで避けます。',
         ['shredで消去', 'stdbuf付きの監視コマンド'], s9, c9, SOL9,
         ['rm secret.key\necho "tail -f access.log | grep ERROR" > cmd.txt', 'shred secret.key\necho "tail -f access.log | grep --line-buffered ERROR" > cmd.txt'],
         'shredはファイルの中身を上書きしますが、ジャーナルFSやSSD、スナップショットでは完全消去を保証しません。-nで回数、-zで最後のゼロ埋め、-uで削除です。stdbufはlibcの標準入出力バッファ設定を変え、-oLで行単位にします。grep --line-buffered と同様の目的です。',
@@ -373,8 +374,8 @@ def c10(ctx):
 
 SOL10 = ('while IFS= read -r n; do pathchk -p -- "$n" 2>/dev/null && printf \'%s\\n\' "$n"; done < names.txt > portable.txt\n'
          'tsort deps.txt > order.txt\necho "stty sane" > fix.txt')
-mission(10, 'pathchk・tsort・sttyで名前検査と順序付けと端末復旧',
-        '他OSへ持ち出すファイル名の可搬性をpathchkで検査し、依存関係はtsortで実行順に直し、壊れた端末はsttyで復旧します。',
+mission(10, 'ファイル名の互換性・依存順・端末を調べる',
+        '他のOSでも使えるファイル名かをpathchkで検査し、依存関係はtsortで実行順に並べ、表示が崩れた端末はsttyで復旧します。',
         ['可搬な名前だけ抽出', 'tsortで順序化', 'stty修復行'], s10, c10, SOL10,
         ["cp names.txt portable.txt\nls > order.txt\necho 'stty -echo' > fix.txt", "tsort deps.txt > order.txt\ncp names.txt portable.txt\necho 'stty sane' > fix.txt"],
         'pathchk -pはPOSIXの可搬文字集合と長さを検査します（日本語・空白・先頭ハイフンは不可）。tsortは「前 後」の組から位相順序を作り、循環は検出して警告します。sttyは端末設定の表示と変更を行い、sttyのsaneで安全な既定に戻せます。',
@@ -420,8 +421,8 @@ SOL11 = ("awk '$1 ~ /^d/ && substr($1,10,1)!=\"x\" {print $NF}' perm.txt > block
          "grep '^logname' audit.txt | awk '{print $2}' > who.txt\n"
          "vdir -l dups | awk 'NR>1 && $2>1 {print $NF}' | sort > linked.txt\n"
          "echo 'hardlink -n -v dups' > dedupe.txt")
-mission(11, 'namei・logname・vdir・hardlinkで所有と共有を調べる',
-        '権限で辿れない経路を示すnamei -lの記録、sudo後も元の利用者を示すlogname、リンク数を見るvdir、重複の統合を行うhardlinkの使い方を練習します。',
+mission(11, 'パスの権限・元の利用者・リンク数を調べる',
+        'namei -lの記録で、途中のディレクトリを通れない原因を調べます。lognameでsudoの前の利用者を確認し、vdirでファイルへのリンク数を読みます。hardlinkで内容が同じファイルを同じ実体へのリンクにまとめる方法も練習します。',
         ['4つの調査結果を書く'], s11, c11, SOL11,
         ["echo srv > blocker.txt\necho root > who.txt\nls dups > linked.txt\necho 'hardlink dups' > dedupe.txt",
          "echo data > blocker.txt\ngrep whoami audit.txt | awk '{print $2}' > who.txt\nls dups > linked.txt\necho 'hardlink -n -v dups' > dedupe.txt"],
@@ -548,7 +549,7 @@ mission(15, 'rename.ul・lesskey・lesspipe・lessechoでlessを整える',
         ['一括変更', 'lesskeyとLESSOPEN'], s15, c15, SOL15,
         ['for f in img_*.jpeg; do mv $f $f.jpg; done\necho x > bind.src', 'rename.ul jpeg jpg img_*.jpeg\nprintf "#command\\n<<key>> forw-screen\\n" > bind.src\necho "export LESSOPEN=lesspipe" > less_env.sh'],
         'rename.ulはutil-linux版で「置換前 置換後 ファイル群」の形式です（Perl版とは引数が違う）。lesskeyはキー割り当てを、lesspipeはLESSOPEN経由でPDFや圧縮の中身表示を、lessechoはlessがメタ文字を展開した名前を扱う補助です。',
-        '2つの別のツールの設定です。', 'rename.ul 置換前 置換後 ファイル。lesskey -o 出力 入力。')
+        '2つの別のツールの設定です。', 'rename.ul 置換前置換後ファイル。lesskey -o 出力入力。')
 
 
 # ---------------------------------------------------------------- 16 dircolors / mcookie / hostid
@@ -613,7 +614,7 @@ mission(17, 'mknodでFIFOを作りデバイス欠落を診断する',
         'デバイスファイルはmknodで作ります。実際のcharデバイス作成にはrootが必要なので、ここでは欠けたノードを記録から診断し、rootなしで作れるFIFOでmknodを練習します。',
         ['欠落の診断をJSONへ', 'mknod pでFIFO作成'], s17, c17, SOL17,
         ['mkfifo -m 600 jobs.fifo\necho "{}" > diag.json', 'mknod jobs.fifo p\nprintf \'{"missing":"null","type":"c","major":1,"minor":3}\\n\' > diag.json'],
-        'mknod 名前 種類 [メジャー マイナー] で、cはキャラクタ、bはブロック、pはFIFOです。メジャー番号がドライバ、マイナー番号がインスタンスを表します。現在はudevが自動作成するため、手作業は復旧や最小環境(initramfs・コンテナ)で使います。-mで権限を同時指定します。',
+        'mknod 名前種類 [メジャーマイナー] で、cはキャラクタ、bはブロック、pはFIFOです。メジャー番号がドライバ、マイナー番号がインスタンスを表します。現在はudevが自動作成するため、手作業は復旧や最小環境(initramfs・コンテナ)で使います。-mで権限を同時指定します。',
         'FIFOはメジャー番号が不要です。', 'mknod -m 600 名前 p。診断はref.txtの対応表を使います。')
 
 
@@ -690,8 +691,8 @@ SOL20 = ("exec 3>audit.log\necho 'start <<tag>>' >&3\necho 'end <<tag>>' >&3\nex
          "ls no-such-<<tag>> 2> err.log\nsh -c 'echo out; echo err >&2' > combined.log 2>&1\n"
          "dd if=/dev/zero of=pad.bin bs=1k count=4 2>/dev/null\n"
          "head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \\n' > key.hex\nls /nonexistent >/dev/null 2>&1")
-mission(20, 'リダイレクトとファイルディスクリプタ・特殊デバイス',
-        '標準出力(1)と標準エラー(2)の振り分け、exec 3>…による追加のFD、2>&1の合流、/dev/null・/dev/zero・/dev/urandomの使い分けを一通り操作します。',
+mission(20, '出力の振り分けと特殊ファイルを使う',
+        '標準出力(1)と標準エラー(2)の振り分け、exec 3>…で追加するファイルディスクリプタ（プログラムが使う入出力番号）、2>&1での合流を練習します。/dev/null・/dev/zero・/dev/urandomの使い分けも確認します。',
         ['FD3とリダイレクトを使い分ける', '特殊デバイスを使う'], s20, c20, SOL20,
         ["echo 'start <<tag>>' > audit.log\nls no-such-<<tag>> > err.log", "exec 3>audit.log\necho 'start <<tag>>' >&3\nls no-such-<<tag>> 2> err.log\nsh -c 'echo out; echo err >&2' > combined.log"],
         '2>&1は「標準エラーを今の標準出力の行き先へ」の意味で、順序が重要です(> file 2>&1)。exec 3>fileでスクリプト内のFDをファイルに結び、>&3で書き、3>&-で閉じます。/dev/nullは捨て場所、/dev/zeroはゼロの供給、/dev/urandomは乱数の供給です。',

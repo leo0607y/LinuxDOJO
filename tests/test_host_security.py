@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Security assessment checks reject plausible-but-unsafe host remediation."""
 import io
 import json

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 21: DNS・DHCP・LDAP・メール・負荷分散・プロキシ。サンドボックス内の偽データと設定ファイルだけを使う。"""
 import hashlib
 import json
@@ -188,7 +189,7 @@ mission(2, 'ゾーンファイル・SOAシリアル・DNSラウンドロビン�
         ['SOAシリアルを増やす', 'ラウンドロビンのAレコード3つをTTL60で追加', 'named-checkzoneのコマンドをcmd.txtへ'], s2, c2, SOL2,
         ["printf 'app 60 IN A %s\\n' <<ip1>> <<ip2>> <<ip3>> >> db.zone\necho 'named-checkzone <<dom>> db.zone' > cmd.txt",
          "sed -i 's/<<old>> ; serial/<<new>> ; serial/' db.zone\nprintf 'app IN A %s\\n' <<ip1>> <<ip2>> <<ip3>> >> db.zone\necho 'named-checkzone <<dom>> db.zone' > cmd.txt"],
-        'SOAのserialはゾーン更新の版番号で、プライマリの値がセカンダリより大きいときだけ転送が走ります（YYYYMMDDnn形式が慣例）。同名に複数のAレコードを置くとDNSラウンドロビンになり、順番を回して返しますが、障害ノードは除外されません。TTLはキャッシュ保持秒数で、移行前に下げておくと切替が早く浸透します。検査はnamed-checkzone ゾーン名 ファイルです。',
+        'SOAのserialはゾーン更新の版番号で、プライマリの値がセカンダリより大きいときだけ転送が走ります（YYYYMMDDnn形式が慣例）。同名に複数のAレコードを置くとDNSラウンドロビンになり、順番を回して返しますが、障害ノードは除外されません。TTLはキャッシュ保持秒数で、移行前に下げておくと切替が早く浸透します。検査はnamed-checkzone ゾーン名ファイルです。',
         '更新作業は3点セット（シリアル・レコード・検査）です。', 'sed -i でシリアル行を置換、printf で3行追記、検査コマンドを書きます。')
 
 
@@ -235,7 +236,7 @@ if grep -q 'flags:.* ad' dig_dnssec.txt; then s=true; else s=false; fi
 printf '{"auth_ns": "%s", "address": "%s", "ttl": %s, "signed": %s}\\n' "$auth" "$ip" "$ttl" "$s" > answer.json
 echo 'dig +short ANY <<dom>>' > cmd.txt"""
 mission(3, 'digの+trace・+short・ANYとDNSSEC基礎',
-        '名前解決の調査記録を読みます。dig +trace はルートからTLD、権威サーバーへと委任をたどり、+short は答えだけを表示し、ANY は全種別を要求します（近年は応答を絞るサーバーが多い）。dig +dnssec の応答に ad フラグとRRSIGがあれば署名の検証済みです。',
+        '名前解決の調査記録を読みます。dig +trace はルートからTLD、権威サーバーへと委任をたどり、+short は答えだけを表示し、ANY は全種別を要求します（近年は応答を絞るサーバーが多い）。RRSIGは署名データで、存在するだけでは検証成功を意味しません。adフラグは問い合わせ先のリゾルバーが検証済みと返したことを表します。この課題では、その採取記録を読み取ります。',
         ['権威サーバー・IP・TTL・DNSSEC検証を読み取りanswer.jsonへ', 'dig +short ANYのコマンドをcmd.txtへ'], s3, c3, SOL3,
         ["printf '{\"auth_ns\": \"a.nic.test\", \"address\": \"%s\", \"ttl\": %s, \"signed\": true}\\n' x 1 > answer.json\necho 'dig +short ANY <<dom>>' > cmd.txt",
          "auth=$(grep '^;; Received' dig_trace.txt | tail -1 | sed 's/.*(\\(.*\\)).*/\\1/')\nip=$(grep '^www' dig_trace.txt | awk '{print $NF}')\nttl=$(grep '^www' dig_trace.txt | awk '{print $2}')\nprintf '{\"auth_ns\": \"%s\", \"address\": \"%s\", \"ttl\": %s, \"signed\": false}\\n' \"$auth\" \"$ip\" \"$ttl\" > answer.json\necho 'dig +short <<dom>>' > cmd.txt"],
@@ -285,7 +286,7 @@ mission(4, 'dnsmasqでDNSとDHCPを小さく構成する',
         ["cat >> dnsmasq.conf <<'EOF'\naddress=/nas.<<dom>>/<<nasip>>\nserver=<<up>>\ndhcp-range=<<pre>>.100,<<pre>>.150,12h\ndhcp-host=<<mac>>,pc01,<<pc>>\nEOF\necho 'dnsmasq --test -C dnsmasq.conf' > cmd.txt",
          "cat >> dnsmasq.conf <<'EOF'\naddress=/nas.<<dom>>/<<nasip>>\nserver=/corp.<<dom>>/<<up>>\ndhcp-range=<<pre>>.100,<<pre>>.150\ndhcp-host=<<mac>>,pc01,<<pc>>\nEOF\necho 'dnsmasq -C dnsmasq.conf' > cmd.txt"],
         'dnsmasqはDNSフォワーダとDHCPサーバーを兼ねます。address=/名前/IPはその名前（配下も）を固定で返し、server=/ドメイン/IPはそのドメインだけ別の上位DNSへ転送します。dhcp-rangeは配布範囲とリース時間、dhcp-hostはMACごとの固定割当です。--testは構文だけを確認して終了します。',
-        '4種類のディレクティブはどれも key=値 の1行です。', 'heredocで追記し、検査は --test オプションです。')
+        '4種類のディレクティブはどれも key=値の1行です。', 'heredocで追記し、検査は --test オプションです。')
 
 
 # ---------------------------------------------------------------- 5 dhcpd
@@ -903,7 +904,7 @@ mission(15, 'Apacheのhttpd.conf・VirtualHost・mod_rewrite・.htaccess',
         ['httpd.confを修正', 'site/.htaccessを作成', 'apachectl configtestをcmd.txtへ'], s15, c15, SOL15,
         ["cat >> httpd.conf <<'EOF'\n<VirtualHost *:80>\n    ServerName <<dom>>\n    DocumentRoot /var/www/<<dom>>/public\n    <Directory \"/var/www/<<dom>>/public\">\n        AllowOverride All\n        Require all granted\n    </Directory>\n</VirtualHost>\nEOF\nmkdir -p site\nprintf 'RewriteEngine On\\nRewriteRule ^<<old>>$ /<<new>> [R=301,L]\\n' > site/.htaccess\necho 'apachectl configtest' > cmd.txt",
          "sed -i 's/^#LoadModule rewrite_module/LoadModule rewrite_module/' httpd.conf\ncat >> httpd.conf <<'EOF'\n<VirtualHost *:80>\n    ServerName <<dom>>\n    ServerAlias www.<<dom>>\n    DocumentRoot /var/www/<<dom>>/public\n    <Directory \"/var/www/<<dom>>/public\">\n        AllowOverride FileInfo\n        Require all granted\n    </Directory>\n</VirtualHost>\nEOF\nmkdir -p site\nprintf 'RewriteEngine On\\nRewriteRule ^<<old>>$ /<<new>> [R=302]\\n' > site/.htaccess\necho 'apachectl configtest' > cmd.txt"],
-        'VirtualHostはServerName/ServerAliasのホスト名ごとにDocumentRootを切り替えます。mod_rewriteはLoadModuleで有効にし、RewriteRule パターン 置換 [フラグ]でURLを書き換えます（R=301は恒久リダイレクト、Lは最終規則）。.htaccessはAllowOverrideで許された範囲だけ効き、Allにすると何でも上書きされ性能も落ちるのでFileInfoなど最小限にします。構文はapachectl configtestで確認します。',
+        'VirtualHostはServerName/ServerAliasのホスト名ごとにDocumentRootを切り替えます。mod_rewriteはLoadModuleで有効にし、RewriteRule パターン置換 [フラグ]でURLを書き換えます（R=301は恒久リダイレクト、Lは最終規則）。.htaccessはAllowOverrideで許された範囲だけ効き、Allにすると何でも上書きされ性能も落ちるのでFileInfoなど最小限にします。構文はapachectl configtestで確認します。',
         'httpd.conf側と .htaccess側の役割を分けます。', 'sed でコメントを外し、heredoc で VirtualHost と .htaccess を書きます。')
 
 

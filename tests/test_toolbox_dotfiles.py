@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Real dotfiles lab: solution passes, wrong or tampered outcomes fail."""
 from pathlib import Path
 import shutil

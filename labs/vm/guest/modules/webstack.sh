@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: Nginx・TLS・SQLiteをつなぎ、502を直して再起動後も確認する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # 本物のサービスを変更する。VM専用dispatcherによる確認の後だけ読み込む。
 
 ws_role() {

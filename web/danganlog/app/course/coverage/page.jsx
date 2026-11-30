@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import { loadCourse } from '../../../lib/course-data.js';
 import Inline from '../Inline.jsx';
 import styles from '../course.module.css';

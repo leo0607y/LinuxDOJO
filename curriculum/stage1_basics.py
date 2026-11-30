@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 1: 超基礎・ファイルシステムと基本操作（8問）"""
 import random
 
@@ -83,7 +84,7 @@ def c12(ctx):
 register(
     id="1-2", stage=S, title="倉庫で宝探し（cd の極意）",
     story="""
-古い倉庫サーバーの中に、宝物のファイルが入ったディレクトリが1つだけある。倉庫の案内を読んで手がかりを探そう。
+warehouse ディレクトリの下に、treasure.txt が入ったディレクトリが1つだけあります。warehouse/README.txt の案内を読んで探してください。
 エリア → 棚 → 箱という3階層の迷路を、`cd` と `ls` を駆使して探し出し、**宝箱のディレクトリへ移動** せよ。
 """,
     objectives=["宝物のファイルが入っているディレクトリを見つける",
@@ -133,9 +134,9 @@ register(
     id="1-3", stage=S, title="最後に更新されたログはどれ？",
     story="""
 「さっきアプリが落ちたんだけど、**一番最近更新されたログ** はどれ？」と先輩に聞かれた。
-ログのディレクトリには月ごとのファイルが並んでいるが、ファイル名の順番と更新された順番は一致しないようだ。
+`logs/`には月ごとのファイルが並んでいるが、ファイル名の順番と更新された順番は一致しないようだ。
 """,
-    objectives=["`ls` のオプションでログのディレクトリ内のファイルを **更新日時の新しい順** に並べる",
+    objectives=["`ls` のオプションで`logs/`内のファイルを **更新日時の新しい順** に並べる",
                 "最も新しく更新されたファイル名を `submit ファイル名` で提出する"],
     hints=["`ls -l` で更新日時は見えますが、目で比べるのは大変。`ls` には並び替えのオプションがあります。",
            "`-t` (time) を付けると更新日時の新しい順に並びます。`-h` でサイズも読みやすくなります。",
@@ -175,14 +176,16 @@ def c14(ctx):
             ctx.fail(f"ディレクトリ `{d}/` がまだありません。")
     for f in FILES14:
         if not ctx.isfile(f):
-            ctx.fail(f"ファイル `{f}` がまだありません（空ファイルでOK）。")
+            ctx.fail(f"ファイル `{f}` がまだありません（空ファイルを作成してください）。")
+        if ctx.p(f).stat().st_size != 0:
+            ctx.fail(f"`{f}` は空ファイルにしてください。すでに内容がある場合は、内容を空にしてから確認します。")
 
 
 register(
-    id="1-4", stage=S, title="プロジェクトの雛形を一撃で作れ",
+    id="1-4", stage=S, title="プロジェクトの雛形を作る",
     story="""
 新規プロジェクト `myapp` を立ち上げることになった。チームの標準構成どおりに、
-ディレクトリと空ファイルの雛形を作成してほしい。`mkdir` を何回も打つのはスマートじゃない…。
+指定されたディレクトリと空ファイルを作成してください。手順やコマンド数は自由です。
 """,
     objectives=["ディレクトリ: `myapp/src/components` `myapp/src/utils` `myapp/tests/unit` `myapp/docs`",
                 "空ファイル: `myapp/README.md` `myapp/src/main.py` `myapp/tests/unit/test_main.py`"],
@@ -245,11 +248,11 @@ register(
     id="1-5", stage=S, title="作業前のバックアップは命綱",
     story="""
 これから本番の設定ファイルを修正する。**作業前のバックアップ** は鉄則だ。
-アプリ設定のディレクトリ（サブディレクトリや隠しファイルも含む）と、Webサーバーの設定ファイルのバックアップを取れ。
+`config/`（サブディレクトリや隠しファイルも含む）と、`nginx.conf`のバックアップを取れ。
 """,
-    objectives=["アプリ設定のディレクトリを中身ごと丸ごと `config_backup/` としてコピーする",
-                "Webサーバーの設定ファイルを `nginx.conf.bak` という名前でコピーする（元ファイルは残す）"],
-    hints=["ファイルのコピーは `cp コピー元 コピー先`。ただしディレクトリをコピーするにはオプションが必要です。",
+    objectives=["`config/`を中身ごと丸ごと `config_backup/` としてコピーする",
+                "`nginx.conf`を `nginx.conf.bak` という名前でコピーする（元ファイルは残す）"],
+    hints=['ファイルのコピーは `cp コピー元 コピー先`。ただしディレクトリをコピーするにはオプションが必要です。',
            "`cp -r`（recursive: 再帰的）でディレクトリを中身ごとコピーできます。",
            "`cp -r config config_backup` と `cp nginx.conf nginx.conf.bak`。"],
     answer="cp -r config config_backup\ncp nginx.conf nginx.conf.bak\nls -la config_backup config_backup/db",
@@ -307,10 +310,10 @@ def c16(ctx):
 register(
     id="1-6", stage=S, title="rm -rf は慎重に",
     story="""
-ディスク容量が逼迫している。不要なキャッシュのディレクトリと、カレントにある一時ファイル `*.tmp` を削除してほしい。
-ただし顧客データのディレクトリと、一時ファイルの名前に .bak が付いたバックアップは保持対象だ。**絶対に消してはいけない。**
+ディスク容量が逼迫している。不要な`tmp_cache/`と、カレントにある一時ファイル `*.tmp` を削除してほしい。
+ただし`important/`と、一時ファイルの名前に .bak が付いたバックアップは保持対象だ。**絶対に消してはいけない。**
 """,
-    objectives=["キャッシュのディレクトリを中身ごと削除する（書き込み禁止ファイル入り）",
+    objectives=["`tmp_cache/`を中身ごと削除する（書き込み禁止ファイル入り）",
                 "カレントディレクトリの `*.tmp` ファイルをすべて削除する",
                 "顧客データと .bak のバックアップは残す"],
     hints=["ディレクトリを消すには再帰オプションが必要。書き込み禁止ファイルがあると確認を求められます。消す前に `ls` で対象を確認！",
@@ -376,9 +379,9 @@ register(
 1000行あるサーバーログと、2000行のマニュアルがある。`cat` で全部表示すると画面が流れて何も読めない…。
 必要な部分だけを **切り取って** 確認しよう。
 """,
-    objectives=["サーバーログの **先頭3行** を `header.txt` に保存する",
-                "サーバーログの **末尾5行** を `last5.txt` に保存する",
-                "`less` でマニュアルを開き、`/` 検索で「最新パスコード」を探して `submit` する（旧パスコードは無効！）"],
+    objectives=["`server.log` の **先頭3行** を `header.txt` に保存する",
+                "`server.log` の **末尾5行** を `last5.txt` に保存する",
+                "`manual.txt` から「最新パスコード」を探し、`submit 値` で提出する（「旧パスコード」は対象外）。検索方法は自由で、less の / 検索も使えます。"],
     hints=["ファイルの先頭だけ見るコマンド、末尾だけ見るコマンドがあります。画面に出た結果は `>` でファイルに保存できます。",
            "`head -n 行数` と `tail -n 行数`。`less ファイル` の中では `/文字列` で検索、`n` で次の候補、`q` で終了。",
            "`head -n 3 server.log > header.txt` / `tail -n 5 server.log > last5.txt` / `less manual.txt` → `/パスコード` → `n` で次へ。"],
@@ -432,8 +435,8 @@ def c18(ctx):
             ctx.fail(f"`{k}` がまだ元の場所に残っています（コピーではなく **移動** してください）。")
         if ctx.read(f"{dst}/{name}") != v:
             ctx.fail(f"`{dst}/{name}` がありません。")
-    if not ctx.exists("messy_project/.env.example"):
-        ctx.fail("`.env.example` はテンプレートなので、元の場所に残してください。")
+    if ctx.read("messy_project/.env.example") != "DB_PASSWORD=\nAPI_KEY=\n":
+        ctx.fail("`.env.example` はテンプレートです。元の内容と場所を維持してください。")
     if ctx.exists(f"{dst}/.env.example"):
         ctx.fail("`.env.example` はバックアップ対象外です。元の場所に戻しましょう。")
 
@@ -441,12 +444,12 @@ def c18(ctx):
 register(
     id="1-8", stage=S, title="【実践】散らかった機密ファイルの整理",
     story="""
-退職した前任者のプロジェクトが散らかっている。パスワード入りの設定ファイルが
-各サブディレクトリに紛れているらしい。セキュリティ監査の前に、これらを1か所のバックアップ階層へ **移動** して整理せよ。
+前任者の `messy_project/` に、値が設定された .env 系ファイルが散らばっています。
+秘密情報を含むものだけでなく、環境ごとの設定もまとめて整理してください。セキュリティ監査の前に、これらを1か所のバックアップ階層へ **移動** して整理せよ。
 """,
     objectives=["`backup/secrets/2025/` を作成する",
-                "前任者のプロジェクトに散らばった、パスワードなどの値が入った設定ファイルをそこへ **移動** する",
-                "ただし値の入っていない設定テンプレートは元の場所に残す"],
+                "`messy_project/` 配下の値が設定済みの3ファイル（.env、.env.production、.env.local）を、ファイル名を変えずそこへ **移動** する",
+                "`messy_project/.env.example` はテンプレートとして、内容も場所も変えずに残す"],
     hints=["隠しファイルは `ls -la` で各ディレクトリを確認すれば見つかります。どこにあるか一気に調べる方法もあります。",
            "`mkdir -p` で深い階層を作成、`mv 移動元... 移動先/` で複数ファイルを一度に移動できます。探索は `ls -laR` で隠れたものを含めて一覧し、cat で設定の用途を確かめます。",
            "`mkdir -p backup/secrets/2025` → `mv messy_project/.env messy_project/api/.env.production messy_project/frontend/.env.local backup/secrets/2025/`"],

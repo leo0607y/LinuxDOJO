@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """VM bundles are inert on the host; provisioning content round-trips correctly."""
 import base64
 import json

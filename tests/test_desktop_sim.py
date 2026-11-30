@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """デスクトップ周辺機器【模擬】の検証。全課題の正解が通り、罠が通らないこと、模擬である旨の表示、取り込みの安全性。"""
 import ast
 from pathlib import Path

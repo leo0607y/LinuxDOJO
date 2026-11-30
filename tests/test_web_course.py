@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """/course/ 用データ生成 (tools/build_course_data.py) の確認。ネットワーク不要。"""
 import json
 import shutil

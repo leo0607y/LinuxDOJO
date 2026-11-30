@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """GRUB rescue lab rejects wrong contexts before any write, parses grub.cfg correctly and judges real artifacts."""
 from pathlib import Path
 import shutil

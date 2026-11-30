@@ -1,5 +1,6 @@
 # title: WireGuard VPN（名前空間2つ・鍵生成・AllowedIPs・握手と実通信の検証）
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Two private network namespaces joined by a veth; the host's real interfaces and routes are never touched.
 
 _wg_paths() {

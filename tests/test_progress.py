@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """実践全課題の進捗・ランクと旧セーブデータ互換性の回帰テスト。"""
 from collections import Counter
 import json

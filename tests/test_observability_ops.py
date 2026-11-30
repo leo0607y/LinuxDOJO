@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Recorded-observation checks and guest module syntax; no privileged host actions."""
 import json
 from pathlib import Path

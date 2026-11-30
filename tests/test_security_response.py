@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Incident exercises run only on synthetic files in a temporary workspace."""
 import json
 from pathlib import Path

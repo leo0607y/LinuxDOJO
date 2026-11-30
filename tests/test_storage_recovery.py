@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Captured-data diagnosis is tested independently of privileged VM operations."""
 import json
 from pathlib import Path

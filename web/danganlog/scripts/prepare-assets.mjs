@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // ビルド前に、サイトが配信する生成物を public/ に用意する。
 //  - public/pyodide/      : npm の pyodide から実行に必要な5ファイルをコピー (自前配信)
 //  - public/python-source.json : tools/build_web.py が教材 Python ソースをまとめる
@@ -6,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { buildCourseData } from './build-course.mjs';
-import { resolveSupport } from '../lib/support.js';
+import { support } from '../lib/support.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = join(root, 'node_modules', 'pyodide');
@@ -18,7 +19,7 @@ for (const name of ['pyodide.js', 'pyodide.asm.js', 'pyodide.asm.wasm', 'python_
 }
 // AdSenseのパブリッシャーIDが設定されたときだけ ads.txt を生成する (未設定なら置かない)。
 const adsTxtPath = join(root, 'public', 'ads.txt');
-const { adsTxt } = resolveSupport({ client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT });
+const { adsTxt } = support;
 if (adsTxt) writeFileSync(adsTxtPath, adsTxt); else rmSync(adsTxtPath, { force: true });
 const builder = join(root, '..', '..', 'tools', 'build_web.py');
 for (const python of ['python3', 'python']) {

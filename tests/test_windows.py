@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Windows 向けの動作を Linux 上で再現して確認する。すべて一時領域で実行。
 
 - ファイル権限は Windows では模擬（Terminal.VIRTUAL_MODES）

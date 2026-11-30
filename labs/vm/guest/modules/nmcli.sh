@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: nmcliで接続プロファイルを作成・修正する(ダミーNICのみ)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Needs NetworkManager. Touches only dummy devices dojo1/dojo2 and profiles dojo-lab/dojo-lab2.
 
 _nm_ctx() {

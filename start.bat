@@ -1,4 +1,5 @@
 @echo off
+rem Copyright (c) 2026 leo0607y
 rem ============================================================
 rem  LinuxDOJO Windows launcher
 rem    start.bat            WSL があれば全モード、なければ はじめて・基礎練習 を起動

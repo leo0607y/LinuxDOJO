@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 8: scoped defensive HTTP configuration and authorization verification.
 
 No external targets or exploit endpoints are used. HTTP behavior is real;

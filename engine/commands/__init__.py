@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """模擬ターミナルの追加コマンド。1つのテーマを1ファイルにまとめ、この中で登録する。
 
 使い方（engine/commands/archive.py など）:

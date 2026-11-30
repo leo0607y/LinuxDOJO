@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """実践モードの可変段階ヒントと、解答閲覧から自力復習への導線。"""
 import contextlib
 from dataclasses import replace
@@ -49,26 +50,30 @@ class PracticeAssistanceTests(unittest.TestCase):
         hints = [f"助言その{i}" for i in range(1, 6)]
         mission = replace(self.mission, hints=hints + [self.mission.answer])
         self.get_mission.return_value = mission
-        for _ in range(7):
+        count = len(runner.hint_steps(mission))
+        for _ in range(count + 2):
             _, output = self.capture(cli.cmd_hint, [])
-        self.assertEqual(cli._hint_level(), 5)
-        self.assertIn("助言その5", output)
-        self.assertIn("HINT 5/5", output)
+        self.assertEqual(cli._hint_level(), count)
+        self.assertIn("助言その5", "\n".join(runner.hint_steps(mission)))
+        self.assertIn(f"HINT {count}/{count}", output)
         self.assertNotIn(mission.answer.strip(), output)
         self.assertEqual(save.review_ids(save.load(), "practice"), [])
-        self.assertEqual(save.load()["stats"]["hints"], 5)
+        self.assertEqual(save.load()["stats"]["hints"], count)
         _, output = self.capture(cli.cmd_mission)
-        self.assertIn("ヒント 5/5", output)
+        self.assertIn(f"ヒント {count}/{count}", output)
 
     def test_single_hint_and_explicit_large_hint_number(self):
         self.get_mission.return_value = replace(self.mission, hints=["手がかりを比べましょう"])
         _, output = self.capture(cli.cmd_hint, ["99"])
-        self.assertIn("HINT 1/1", output)
-        self.assertEqual(cli._hint_level(), 1)
+        count = len(runner.hint_steps(self.get_mission.return_value))
+        self.assertIn(f"HINT {count}/{count}", output)
+        self.assertEqual(cli._hint_level(), count)
 
     def test_legacy_final_command_example_is_reserved_for_answer(self):
         mission = replace(self.mission, hints=["考え方", "入力例: " + self.mission.answer])
-        self.assertEqual(runner.hint_steps(mission), ["考え方"])
+        hints = runner.hint_steps(mission)
+        self.assertIn("考え方", hints)
+        self.assertFalse(any("入力例:" in hint for hint in hints))
 
     def test_answer_immediately_adds_uncleared_mission_and_counts_once(self):
         for _ in range(2):

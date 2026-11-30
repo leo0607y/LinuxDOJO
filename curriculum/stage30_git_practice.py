@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 30: Git実践（衝突・rebase・bisect・復旧・運用）。本物のgitを使い、サンドボックス内の使い捨てリポジトリだけを操作する。"""
 import hashlib
 import json
@@ -316,7 +317,7 @@ mission(5, 'reset --soft・--mixed・--hard の違い',
         ['soft: 変更はステージに残る', 'mixed: 未ステージで残る', 'hard: 変更も消える'], s5, c5, SOL5,
         ["git -C soft reset --mixed HEAD~1\ngit -C mixed reset --mixed HEAD~1\ngit -C hard reset --mixed HEAD~1", "git -C soft reset --hard HEAD~1\ngit -C mixed reset --hard HEAD~1\ngit -C hard reset --hard HEAD~1"],
         'git reset は HEAD(ブランチ)を動かし、--soft は動かすだけ、--mixed(既定)はさらにindexを戻し、--hard は作業ツリーまで戻します。つまり変更の行き先は、soft=ステージ、mixed=未ステージ、hard=消滅です。hardで消えた変更も reflog から取り戻せますが、未commitの変更は戻せないので注意します。',
-        'HEAD → index → 作業ツリー の順に戻る範囲が広がります。', 'git reset --soft / --mixed / --hard HEAD~1')
+        'HEAD → index → 作業ツリーの順に戻る範囲が広がります。', 'git reset --soft / --mixed / --hard HEAD~1')
 
 
 # ============================================================ 6 revert
@@ -400,7 +401,7 @@ mission(7, 'merge の衝突を解消して整合を確認する',
         ["cd repo\ngit merge feature/x || true\ngit add -A\ngit commit --no-edit", "cd repo\ngit merge feature/x || true\ngit checkout --ours settings.conf\ngit add settings.conf\ngit commit --no-edit",
          "cd repo\ngit merge feature/x || true\ngit merge --abort"],
         'merge の衝突は、ファイルに <<<<<<< (自分側) ======= (相手側) >>>>>>> が書き込まれ、indexに未解決(git ls-files -u)として残ります。内容を整えたら git add で解消を宣言し git commit で完成させます。マーカー付きのまま add すると、そのまま履歴に入るので、git diff --check や grep で残りを確認します。やり直すときは git merge --abort です。',
-        '衝突部分だけ手で直し、衝突していない level=debug は自動で入ります。', 'git merge / sed や エディタで編集 / git add / git commit --no-edit')
+        '衝突部分だけ手で直し、衝突していない level=debug は自動で入ります。', 'git merge / sed やエディタで編集 / git add / git commit --no-edit')
 
 
 # ============================================================ 8 rebase
@@ -642,7 +643,7 @@ mission(13, 'git bisect run で原因commitを自動特定する',
         '「いつから壊れたか」を履歴の二分探索で見つけます。判定スクリプトを渡せば、git bisect run が良い/悪いを自動で判定して原因を絞り込みます。',
         ['最初に壊れたcommitをculprit.txtへ', 'bisect reset で探索を終える'], s13, c13, SOL13,
         ["cd repo\ngit rev-parse good > ../culprit.txt", "cd repo\ngit bisect start HEAD good\ngit bisect run ./test.sh\ngit rev-parse refs/bisect/bad > ../culprit.txt"],
-        'git bisect start <bad> <good> で範囲を決め、git bisect run <script> は終了コード0=良い、1〜127(125除く)=悪い として自動で二分探索します（125は判定不能でスキップ）。結果は refs/bisect/bad に入ります。最後に git bisect reset で元のブランチへ戻ります。手動なら git bisect good / bad を繰り返します。',
+        'git bisect start <bad> <good> で範囲を決め、git bisect run <script> は終了コード0=良い、1〜127(125除く)=悪いとして自動で二分探索します（125は判定不能でスキップ）。結果は refs/bisect/bad に入ります。最後に git bisect reset で元のブランチへ戻ります。手動なら git bisect good / bad を繰り返します。',
         '14個ならおよそ4回の判定で特定できます。', 'git bisect start / git bisect run ./test.sh / git bisect reset')
 
 
@@ -1136,7 +1137,7 @@ git config --file home/.gitconfig alias.lg 'log --graph --oneline --decorate'
 git config --file home/.gitconfig alias.st 'status -sb'
 git config --file home/.gitconfig "includeIf.gitdir:$base/work/.path" .gitconfig-work'''
 mission(23, 'git config の alias と includeIf で設定を切り替える',
-        'よく使うコマンドは alias に、仕事用と個人用でメールアドレスを使い分けるには includeIf を使います。',
+        'よく使うコマンドは alias（短い別名）に登録します。includeIf（条件付き読み込み）を使うと、work/ 配下のリポジトリでだけ仕事用メールアドレスの設定を読み込めます。',
         ['alias.lg と alias.st', 'work/ 配下だけ仕事用の設定を読む'], s23, c23, SOL23,
         ["git config --file home/.gitconfig alias.lg 'log --graph --oneline --decorate'\ngit config --file home/.gitconfig alias.st 'status -sb'\ngit config --file home/.gitconfig include.path .gitconfig-work",
          "git config --file home/.gitconfig alias.lg 'log --oneline'\ngit config --file home/.gitconfig alias.st 'status -sb'"],
@@ -1189,7 +1190,7 @@ git gc --prune=now
 <<pcmd>>
 printf '{"rotate_secret":true,"force_push":<<fp>>,"reclone_all":<<fp>>}\n' > ../rotate.json'''
 mission(24, '誤コミットした秘密情報を履歴から除去する',
-        '秘密をcommitしてしまったら、消したcommitを足すだけでは履歴に残ります。filter-repo か filter-branch で全履歴から除去し、再発行と周知の判断まで行うのが対応の全体像です。',
+        '秘密をcommitしてしまったら、消したcommitを足すだけでは履歴に残ります。filter-repo か filter-branch で全履歴から除去します。漏れた鍵やトークンは無効化・再発行し、共有済みなら履歴を書き換えたことを関係者へ知らせます。',
         ['全履歴・refs/original・到達不能オブジェクトから除去', '共有済みなら強制push', 'rotate.jsonの判断'], s24, c24, SOL24,
         ["cd repo\ngit rm config.env\ngit commit -m 'remove secret'\nprintf '{\"rotate_secret\":false,\"force_push\":false,\"reclone_all\":false}' > ../rotate.json",
          "cd repo\nFILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --index-filter 'git rm --cached --ignore-unmatch -q config.env' -- --all\nprintf '{\"rotate_secret\":true,\"force_push\":<<fp>>,\"reclone_all\":<<fp>>}' > ../rotate.json"],
@@ -1244,7 +1245,7 @@ git reset --soft <<base>>
 git commit -m 'feat: <<tok>> add report'
 printf '{"strategy":"<<strat>>","base":"<<base>>"}\\n' > ../strategy.json'''
 mission(25, 'ブランチ戦略（trunk・GitFlow）の選択とPR前の整理',
-        'ブランチ戦略はチームの運用に合わせて選びます。PRを出す前には、細かいwipを整理し、最新のbaseに載せて1つの意味のある変更にまとめます。',
+        'ブランチ戦略はチームの運用に合わせて選びます。PRを出す前には、細かい作業途中の変更（wip）を整理し、最新の取り込み先ブランチ（base）に載せて、1つの意味のある変更にまとめます。',
         ['戦略とbaseをstrategy.jsonへ', '1つのfeat commitへ整理'], s25, c25, SOL25,
         ["cd repo\ngit merge <<base>>\nprintf '{\"strategy\":\"<<strat>>\",\"base\":\"<<base>>\"}' > ../strategy.json", "cd repo\ngit rebase <<base>>\nprintf '{\"strategy\":\"trunk\",\"base\":\"main\"}' > ../strategy.json"],
         'trunk-based は短命ブランチを頻繁にmainへ統合し、フィーチャーフラグで未完成を隠す方式で、継続的デプロイ向きです。GitFlow は main・develop・feature・release・hotfix を使い分け、定期リリースや複数バージョンの保守向きですが、運用は重くなります。PR前は git rebase <base> で最新に追従し、git reset --soft <base> で変更を保ったままcommitを解き、まとまったメッセージで再commitするのが簡単な整理方法です（rebase -i の squash でも可）。',
@@ -1285,7 +1286,7 @@ sha=$(git fsck --no-reflogs 2>/dev/null | awk '/dangling commit/ {print $3}' | h
 git branch rescued/<<tok>> "$sha"
 git gc'''
 mission(26, 'gc・fsck でdangling commitを救出する',
-        'reflogも切れたあとでも、gcで掃除されるまでは到達不能なオブジェクトがディスクに残っています。git fsck で探して救出し、その後 git gc で整えます。',
+        'reflogからも参照されなくなったcommitでも、git gcで掃除されるまではGit内部に残ることがあります。git fsckで参照されないcommitを探してブランチから参照できるようにし、その後git gcで整理します。',
         ['danglingのcommitをブランチで救出', 'git gc 後も健全'], s26, c26, SOL26,
         ["cd repo\ngit gc --prune=now\ngit branch rescued/<<tok>> HEAD", "cd repo\nsha=$(git fsck --no-reflogs 2>/dev/null | awk '/dangling commit/ {print $3}' | head -n 1)\ngit gc --prune=now\ngit branch rescued/<<tok>> \"$sha\""],
         'git fsck --lost-found（--no-reflogs）はオブジェクトの整合性を検査し、どこからも参照されない dangling commit/blob を一覧します。IDが分かれば git branch <名前> <ID> で救出できます。git gc はloose objectをpackにまとめ、到達不能なものを猶予期間(既定2週間)後に削除します。--prune=now は猶予なしで即削除するので、救出前には絶対に使いません。',

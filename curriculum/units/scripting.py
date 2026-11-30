@@ -1,29 +1,93 @@
-"""Script authoring in the safe terminal; execution is assessed by real bash in Stage 6.
-
-These lessons check saved source, not runtime behavior. They intentionally do not
-pretend that the guided terminal is a complete shell interpreter.
-"""
+# Copyright (c) 2026 leo0607y
+"""安全な仮想環境で複数ケースの動作を比較するスクリプト課題。完全なBashは実践Stage 6で扱う。"""
 import shlex
 
-from curriculum.lesson_kit import lesson
+from curriculum.lesson_kit import lesson_path, lesson
 
 UNIT_TITLE = "シェルスクリプトを書く・直す"
 ORDER = 60
 AUTHORING_NOTICE = (
-    "\nここではスクリプトの保存内容を確認します。実行結果は判定しません。"
+    "\nここでは保存したスクリプトを、複数の入力で仮想実行して確認します。実際のPCのファイルは操作しません。"
     "vim やテキスト加工で編集できます。入力例は本文の各行を引用して、1回の入力で保存する形です。"
-    "実際の実行・動作確認は実践モード Stage 6 で行います。"
+    "対応する構文は if・for・while・test・変数展開・printf・echo などです。未対応の構文は理由を表示します。本物のBashでの確認は実践モード Stage 6 で行えます。"
 )
 
 
-def source_goal(name, source):
-    """Allow indentation/trailing-space differences while checking the authored source."""
-    def lines(text):
-        return [line.strip() for line in text.splitlines() if line.strip()]
+def behavior_cases(number):
+    """通常入力・空入力・空白入りパス・異常入力を独立した仮想環境で確認する。"""
+    file_cases = [
+        {"args": ["input.txt"], "files": {"input.txt": "ready\nERROR first\nlast\n"}},
+        {"args": ["empty.txt"], "files": {"empty.txt": ""}},
+        {"args": ["space name.txt"], "files": {"space name.txt": "  first  \nback\\slash\n* literal\n"}},
+        {"args": ["missing.txt"]},
+        {"args": ["directory"], "directories": ["directory"]},
+        {"args": []},
+    ]
+    if number in (6, 7, 8, 11, 17):
+        return file_cases + [
+            {"args": ["matching.txt"], "files": {"matching.txt": "ERROR one\nok\nERROR two\n"}},
+            {"args": ["safe.txt"], "files": {"safe.txt": "all clear\n"}},
+            {"args": ["input.txt", "extra"], "files": {"input.txt": "ERROR first\n"}},
+        ]
+    if number == 12:
+        return [{"files": {}},
+                {"files": {"a.log": "a\n", "space name.log": "b\n", "keep.txt": "keep\n", "nested/no.log": "n\n"},
+                 "directories": ["folder.log"]}]
+    if number == 13:
+        return [case for case in file_cases if "input.txt" in case.get("files", {}) or "empty.txt" in case.get("files", {}) or "space name.txt" in case.get("files", {})]
+    if number == 16:
+        return [{}, {"mktemp_fails": True}, {"files": {"keep.txt": "keep\n"}}]
+    return [{"args": []}, {"args": [""]}, {"args": ["hello"]},
+            {"args": ["space name", "*", "-n", ""]}, {"args": ["-n"]},
+            {"args": ["日本語", "two"]}]
 
+
+_SCRIPT_HINTS = {
+    1: ["先頭行でBashを指定し、次の行以降に表示する処理を書きます。echoでもprintfでも、末尾の改行を含む表示が同じなら構いません。",
+        "保存後は引数なしの場合を考え、ready以外の案内やデバッグ表示を加えていないか確認します。"],
+    2: ["参照する位置引数は $1 です。空白を含む値を分割しないよう、展開を二重引用符で囲みます。",
+        "空文字、空白入り文字列、先頭が - の文字列も確認します。printfでは書式と値を分けて渡します。"],
+    3: ["${1:-guest} は未指定と空文字の両方に既定値を使います。空かどうかを調べて分岐する方法でも構いません。",
+        "引数なしと空文字の場合はguest、それ以外は受け取った文字列を空白も含めて表示する必要があります。"],
+    4: ["繰り返しを使うなら、対象を二重引用符付きの $@ にします。$* で1本の文字列にまとめてはいけません。",
+        "引数が0個なら出力は0行、空の引数が1個なら空行が1行です。ループ変数名は自由です。"],
+    5: ["引数の個数を表す $# を1と比較します。不一致なら通常の表示処理へ進む前に終了します。",
+        "引数0個・1個・2個を分けて確認します。1個の空文字も、個数としては1個です。"],
+    6: ["-f に引用した第1引数を渡して通常ファイルか判定します。ディレクトリはこの条件に入りません。",
+        "ファイルが存在する場合・空ファイル・ディレクトリ・存在しないパスで、2種類の表示を使い分けます。"],
+    7: ["最初に -d の条件を調べ、満たさないときは終了コード1で終えます。満たす場合だけ表示処理へ進みます。",
+        "ディレクトリの代わりに通常ファイルや存在しないパスを渡しても、readyを表示してはいけません。"],
+    8: ["-s の条件は、対象が存在しサイズが0より大きい場合に成功します。test自体の終了コードを使う方法もあります。",
+        "中身のあるファイル、0バイトのファイル、存在しないパスの3種類で終了コードを確認します。"],
+    9: ["表示処理の標準出力を、ファイル記述子2へ転送します。表示してから明示的に終了コード2で終えます。",
+        "文字列と末尾の改行は標準エラーだけへ出し、標準出力は空にします。"],
+    10: ["失敗する処理の直後に $? を変数へ保存します。その後の表示処理が $? を0へ変える点に注意します。",
+         "最後は保存した値で終了します。画面にfinishedが出ることと、終了コードが1であることの両方を確認します。"],
+    11: ["検索コマンドをifの条件にするか、成功時と失敗時の処理を && と || で分けます。",
+         "検索語がある場合、ない場合、読み取れない場合で確認します。最後の2つは同じ案内にまとめます。"],
+    12: ["ワイルドカードに一致しないと、パターン自体が残ることがあります。各候補が通常ファイルかを確かめてから表示します。",
+         ".logで終わるディレクトリは出力せず、サブディレクトリ内へも入りません。名前に空白があっても1行に保ちます。"],
+    13: ["whileを使う場合、条件に IFS= と read の -r を置きます。do と done の間で、読み取った変数を引用して表示します。",
+         "done の後ろの入力リダイレクトで、引用した第1引数を開きます。catなど、同じ内容を保つ別の方法でも構いません。"],
+    14: ["引数の総数は $# で取得できます。数えるループを作る方法でも、同じ個数なら正解です。",
+         "引数0個なら0、空文字を含む4個の引数なら4です。表示するのは個数だけで、最後に改行します。"],
+    15: ["未設定変数の検査はsetの -u、またはnounsetを有効にする指定です。検査を有効にしても省略可能な引数は既定値で処理します。",
+         "引数なしと空文字をguestにし、値がある場合は引用してそのまま表示します。"],
+    16: ["mktempの出力を変数へ保存し、作成に失敗した場合は || 側で終了します。成功した後でだけ後片付けを登録します。",
+         "trapの対象はEXITです。削除するパスは変数を引用して渡し、変数の展開を終了時まで遅らせるため処理全体を一重引用符で囲みます。"],
+    17: ["最初の分岐で $# が1以外なら2で終了し、次の分岐で -f を満たさなければ1で終了します。残りが検索処理です。",
+         "検索の直後に終了コードを保存します。0と1はどちらも全体を0にし、2以上の値はそのまま返します。",
+         "ERRORあり・0件・ファイルなし・引数なし・空白入りパスを別々に確認します。検索が0件であることは、この課題ではエラーではありません。"],
+}
+
+def source_goal(name, behavior):
+    """入力例のソース文字列ではなく、複数入力での動作を比較する。"""
+    from engine.script_eval import check_behavior
     def check(terminal):
-        path = terminal.path(name)
-        return path.is_file() and lines(path.read_text(encoding="utf-8")) == lines(source)
+        path = lesson_path(terminal, name)
+        if not path.is_file():
+            return False
+        return check_behavior(path.read_text(encoding="utf-8"), behavior)[0]
     return check
 
 
@@ -33,13 +97,22 @@ def write_command(name, source):
 
 def L(number, name, title, explanation, task, source, success, thinking, tool, **extra):
     command = write_command(name, source)
+    behavior = {"reference": source, "cases": behavior_cases(number), "require_shebang": True}
+    if number == 15:
+        behavior["require_nounset"] = True
+    if number == 11:
+        behavior["check_stderr"] = False  # 検索エラーの診断表示は課題の必須条件ではない。
+    if number == 18:
+        goal = lambda t: lesson_path(t, name).is_file() and lesson_path(t, name).read_text(encoding="utf-8").splitlines() == source.splitlines()
+    else:
+        goal = source_goal(name, behavior)
     return lesson(
         f"ex-scripting-{number:02d}", title, explanation + AUTHORING_NOTICE,
-        task, command, success + " 保存内容を確認しました。実行確認は Stage 6 へ進みましょう。",
+        task, command, success + " 指定された確認ケースで動作が一致しました。" if number != 18 else success,
         cwd="scripting", files={name: "#!/bin/bash\n# TODO: 要件を満たす処理をここに書く\n"},
-        goal=source_goal(name, source),
-        hints=[thinking, tool, "入力例: " + command],
-        source_file=name, source=source, **extra,
+        goal=goal,
+        hints=[thinking, tool, *_SCRIPT_HINTS.get(number, []), "入力例: " + command],
+        source_file=name, source=source, script_behavior=behavior if number != 18 else None, **extra,
     )
 
 
@@ -73,7 +146,7 @@ LESSONS = [
       '"$@" は、それぞれの引数の境界を保ったまま全引数を渡します。for の変数の後ろに in と対象を並べ、'
       "do と done の間に繰り返す処理を書きます。引用符なしの $@ や $* では、空白入りの名前が壊れます。",
       "arguments.sh を、受け取ったすべての引数を、1引数につき1行ずつ順番に表示するスクリプトにしましょう。"
-      "繰り返し変数の名前は item とします。",
+      "変数名は自由です。空白を含む引数も1つとして扱ってください。",
       '#!/bin/bash\nfor item in "$@"; do\n    printf "%s\\n" "$item"\ndone\n',
       "引数の境界を維持した繰り返しを書けました。空白を含むファイル名にも使える基本形です。",
       "全体を1本の文字列にせず、受け取った引数の区切りを保ったまま順に処理します。",
@@ -122,7 +195,7 @@ LESSONS = [
     L(10, "status.sh", "直前の終了コードを保存する",
       "$? は直前のコマンドの終了コードです。別のコマンドを実行すると値が変わるため、"
       "必要なら直後に変数へ保存します。変数への代入では = の前後に空白を入れません。",
-      "status.sh を、false を実行した直後の終了コードを変数 status に保存し、"
+      "status.sh を、false を実行した直後の終了コードを保存し、"
       "finished と1行表示してから、保存したコードで終了するスクリプトにしましょう。",
       '#!/bin/bash\nfalse\nstatus=$?\nprintf "%s\\n" "finished"\nexit "$status"\n',
       "途中の表示処理が成功しても、元の失敗を呼び出し側へ返す形にできました。",
@@ -142,7 +215,7 @@ LESSONS = [
       "ワイルドカードに一致するものがないと、既定のBashではパターン文字列がそのまま残ります。"
       "for で *.log を処理するときは、各対象が実在する通常ファイルかを確かめると安全です。",
       "logs.sh を、現在のフォルダの *.log のうち通常ファイルの名前だけを1行ずつ表示し、"
-      "一致するものがなくても架空の名前を表示しないスクリプトにしましょう。変数は file とします。",
+      "一致するものがなくても何も表示しないスクリプトにしましょう。変数名は自由です。",
       '#!/bin/bash\nfor file in *.log; do\n    if [ -f "$file" ]; then\n        printf "%s\\n" "$file"\n    fi\ndone\n',
       "対象が0件の場合まで考えた繰り返しを書けました。結果0件は必ずしも異常ではありません。",
       "繰り返しの中で、展開された候補が本物のファイルか確かめます。",
@@ -152,7 +225,7 @@ LESSONS = [
       "IFS= は行頭・行末の空白を取り除かない指定、read の -r はバックスラッシュを文字として保つ指定です。"
       "入力元のファイルは done の後ろのリダイレクトで渡します。この課題の入力は各行末に改行がある前提です。",
       "lines.sh を、最初の引数のテキストを1行ずつ読み、各行をそのまま表示するスクリプトにしましょう。"
-      "行の変数は line、読み取りは空白とバックスラッシュを保つ形にします。",
+      "行頭・行末の空白とバックスラッシュも、そのまま残してください。",
       '#!/bin/bash\nwhile IFS= read -r line; do\n    printf "%s\\n" "$line"\ndone < "$1"\n',
       "単語単位への分割を避け、1行の内容を保った読み取りを書けました。",
       "空白で単語に分ける繰り返しではなく、行をそのまま読み進めます。",
@@ -160,8 +233,7 @@ LESSONS = [
     L(14, "count.sh", "数を増やしながら繰り返す",
       "Bash の算術式は $(( 式 )) と書けます。外部コマンドを呼ばずに数値を足せます。"
       "for の変数は引数を順に受け取り、別の変数で個数を数えられます。",
-      "count.sh を、count を0から始め、全引数を item として順に処理するたびに1を足し、"
-      "最後に合計個数だけを1行表示するスクリプトにしましょう。",
+      "count.sh に、受け取った引数の合計個数だけを1行表示する処理を書きましょう。空の引数も1個と数え、引数がなければ0と表示してください。変数名や数え方は自由です。",
       '#!/bin/bash\ncount=0\nfor item in "$@"; do\n    count=$((count + 1))\ndone\nprintf "%s\\n" "$count"\n',
       "値を積み上げる繰り返しを書けました。この例では引数0個なら0を表示します。",
       "最初の値を決め、ループ内で更新し、表示はすべて終えてから1回だけ行います。",
@@ -191,8 +263,8 @@ LESSONS = [
       "ここではERROR行が0件の終了コード1を正常な結果として扱い、読み取りエラーなどの2以上は失敗として残します。"
       "grep の終了コードは直後に保存します。数値の「より大きい」は -gt です。",
       "report.sh を、引数が1個でなければ2で終了し、指定先が通常ファイルでなければ1で終了し、"
-      "ERRORを含む行を表示するスクリプトにしましょう。検索のコードを status に保存し、"
-      "2より小さければ0で終了し、2以上ならそのコードで終了します。",
+      "ERRORを含む行を表示するスクリプトにしましょう。検索結果が見つかった場合と見つからなかった場合は0で終了し、"
+      "検索処理に問題があれば、その終了コードを返します。",
       '#!/bin/bash\nif [ "$#" -ne 1 ]; then\n    exit 2\nfi\nif [ ! -f "$1" ]; then\n    exit 1\nfi\ngrep ERROR "$1"\nstatus=$?\nif [ "$status" -gt 1 ]; then\n    exit "$status"\nfi\nexit 0\n',
       "0件と実行失敗を区別するログ抽出の骨組みを作れました。次は複数の入力で実行確認します。",
       "個数、存在、検索の順に進めます。検索に一致しないことと、検索できないことを区別します。",

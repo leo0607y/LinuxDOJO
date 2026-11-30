@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """サービス管理の模擬コマンド（systemctl / journalctl / dmesg / crontab / apt-get / dpkg / top / htop / lsof）。
 
 実際の PC のサービス・ログ・パッケージ・プロセスには一切触れない。すべて固定の架空データと
@@ -528,6 +529,7 @@ def _check_crontab(text):
 @command("crontab")
 def crontab(terminal, rest, stdin=None, admin=False):
     state = _state(terminal)
+    state["cron_rejected_text"] = None
     if rest == ["-l"]:
         if state["cron"] is None:
             return Result("no crontab for learner", 1)
@@ -540,13 +542,17 @@ def crontab(terminal, rest, stdin=None, admin=False):
     if rest == ["-e"]:
         return Result("この模擬ターミナルでは編集画面（crontab -e）は開けません。\n"
                       "代わりに、cron の行を書いたファイルを作って、そのファイル名を crontab に渡して登録します。", 1)
-    if len(rest) == 1 and not rest[0].startswith("-"):
-        path = terminal.path(rest[0])
-        if not path.is_file():
-            return Result(f"{rest[0]}: No such file or directory", 1)
-        text = path.read_text(encoding="utf-8")
+    if len(rest) == 1 and (rest[0] == "-" or not rest[0].startswith("-")):
+        if rest[0] == "-":
+            text = stdin or ""
+        else:
+            path = terminal.path(rest[0])
+            if not path.is_file():
+                return Result(f"{rest[0]}: No such file or directory", 1)
+            text = path.read_text(encoding="utf-8")
         problem = _check_crontab(text)
         if problem:
+            state["cron_rejected_text"] = text
             return Result(f"crontab: errors in crontab file, can't install.\n{problem}", 1)
         state["cron"] = text.splitlines()
         return Result()

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """全課題の「ヒント・判定」の品質を静的に守る回帰テスト（tools/audit_lessons.py の軽量版）。"""
 import re
 import sys
@@ -34,17 +35,16 @@ class HintQualityTest(unittest.TestCase):
                     bad.append((step["id"], "完全な正解がヒントにある: " + audit.leak(h, answers)))
         self.assertEqual(bad, [])
 
-    def test_no_festival_hint_contains_a_solution_line(self):
+    def test_no_festival_hint_contains_the_complete_solution(self):
         bad = []
         scenarios = [sc for _name, _title, items in festival.packs() for sc in items]
         self.assertGreater(len(scenarios), 200)
         for scenario in scenarios:
             solution = scenario["solution"]
-            answers = solution if isinstance(solution, list) else [solution]
+            complete = "\n".join(solution) if isinstance(solution, list) else solution
             for h in readiness.advice_hints(scenario):
-                lk = audit.leak(h, answers)
-                if lk:
-                    bad.append((scenario["id"], lk))
+                if guidance.contains_full_solution(h, [complete]):
+                    bad.append((scenario["id"], h))
         self.assertEqual(bad, [])
 
 

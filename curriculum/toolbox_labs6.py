@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """常用時の事故を防ぐ実ツール実習。専用フォルダの外は変更しない。"""
 import hashlib
 from pathlib import Path

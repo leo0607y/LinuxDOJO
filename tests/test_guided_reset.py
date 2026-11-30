@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """同じ端末で解いた後のresetが、自力で解き直せる初期状態へ戻すこと。"""
 from pathlib import Path
 import sys

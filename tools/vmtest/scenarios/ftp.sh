@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 # Run only through verify_scenario.py in a dedicated app VM.
 set -euo pipefail
 test "$(hostname -s)" = linuxdojo-app

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """管理系/Docker シミュレーターの回帰テスト（全状態を一時ディレクトリに隔離）。"""
 import json
 import os

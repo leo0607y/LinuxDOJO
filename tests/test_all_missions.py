@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """全ミッションの自動検証スイート。
 
 各ミッションについて:

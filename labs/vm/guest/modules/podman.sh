@@ -1,5 +1,6 @@
 # title: rootless Podman・Quadlet常駐・ボリュームのsubuid所有権障害の復旧
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated user dojo-pod; no image pull (rootfs tarball built locally); no registry access.
 
 _pod_paths() {

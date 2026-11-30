@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """osupdate lab: context guard before any write, plus unprivileged repo/signature building."""
 from pathlib import Path
 import shutil

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """RHEL-family labs (selinux, dnf, firewalld): guard behavior and static properties only.
 Nothing here executes SELinux, dnf, rpm or firewalld; none of these labs has been run on a real RHEL-family VM."""
 from pathlib import Path

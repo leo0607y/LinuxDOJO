@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """学習用 root 権限コマンド・シミュレーター（Stage 7: サーバー運用）。
 
 本物の systemctl / journalctl / useradd などには一切触れず、root 権限も使わない。

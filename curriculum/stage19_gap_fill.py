@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 19: 補完・性能計測・ログ・暗号基盤の総点検。サンドボックス内の偽データと、どの環境にもある道具だけを使う。"""
 import calendar
 import gzip
@@ -8,6 +9,7 @@ import shutil
 from pathlib import Path
 
 from engine.runner import register
+from engine.command_spec import normalized_words
 
 S = 19
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・サービス・カーネル・ネットワークは変更せず、rootも使いません。"
@@ -37,7 +39,7 @@ def lines(ctx, name):
 
 def toks(ctx, line):
     try:
-        return shlex.split(line)
+        return normalized_words(line)
     except ValueError:
         ctx.fail('コマンドの引用符が閉じていません。')
 
@@ -90,7 +92,7 @@ def s1(ctx):
 
 SOL1 = r'''{ echo "ll=$(awk '/^ll is aliased/{print "alias"}' type.txt)"; echo "cd=$(awk '/^cd is a shell builtin/{print "builtin"}' type.txt)"; echo "run=$(awk '/^<<tn>> is \//{print $3; exit}' type.txt)"; echo "man=$(grep -o '[^ ]*\.1\.gz' whereis.txt)"; } > answer.txt'''
 mission(1, 'whereis・which・typeの違いを使い分ける',
-        'whereis、which、type は似ていますが、見ているものが違います。type はシェルが解釈する種類（alias・builtin・ファイル）を、which はPATH上の実行ファイルだけを、whereis はバイナリ・man・ソースの場所を答えます。記録を読み、aliasやbuiltinを which が見落とすことと、同名コマンドの優先順位を確かめてください。',
+        'whereis、which、type は似ていますが、見ているものが違います。type はシェルが解釈する種類（alias・builtin・ファイル）を、この課題の which はPATH上の実行ファイルを、whereis はバイナリ・man・ソースの場所を答えます。記録を読み、aliasやbuiltinを which が見落とすことと、同名コマンドの優先順位を確かめてください。',
         ['typeの出力からllとcdの種類を答える', '実際に実行されるパスとmanの場所を答える'], s1, check_kv, SOL1,
         [r'''{ echo "ll=alias"; echo "cd=builtin"; echo "run=/usr/bin/<<tn>>"; echo "man=/usr/share/man/man1/<<tn>>.1.gz"; } > answer.txt''',
          r'''{ echo "ll=file"; echo "cd=builtin"; echo "run=/usr/local/bin/<<tn>>"; echo "man=/usr/share/man/man1/<<tn>>.1.gz"; } > answer.txt'''],
@@ -308,7 +310,7 @@ def s7(ctx):
 SOL7 = r'''{ echo "missing=$(awk -F'"' '/ENOENT/{print $2}' strace.txt)"; echo "secret=$(awk -F'"' '/^strcmp/{print $4}' ltrace.txt)"; echo "systool=strace"; echo "libtool=ltrace"; } > answer.txt'''
 mission(7, 'ltraceとstraceの違いで原因を絞る',
         'ライセンス確認で失敗する偽プログラムがあります。strace はカーネルへのシステムコール（open, read, write）を、ltrace は共有ライブラリの関数呼び出し（strcmp, getenv）を追跡します。どちらで何が見えるのかを記録から確かめ、足りないファイルと比較されている鍵を特定してください。',
-        ['stracheから開けないファイルを特定', 'ltraceから比較文字列を特定'], s7, check_kv, SOL7,
+        ['straceから開けないファイルを特定', 'ltraceから比較文字列を特定'], s7, check_kv, SOL7,
         [r'''{ echo "missing=/etc/ld.so.cache"; echo "secret=trial-key"; echo "systool=ltrace"; echo "libtool=strace"; } > answer.txt''',
          r'''{ echo "missing=$(awk -F'"' '/ENOENT/{print $2}' strace.txt)"; echo "secret=$(awk -F'"' '/^strcmp/{print $2}' ltrace.txt)"; echo "systool=strace"; echo "libtool=ltrace"; } > answer.txt'''],
         'strace は ENOENT などのエラーでファイルや権限の問題を見つけるのに向き、ltrace は strcmp の引数などで認証ロジックやライブラリ呼び出しの挙動を見ます。ltraceは静的リンクやセキュリティ設定で使えないことがあり、本番プロセスへのアタッチは性能影響があるので注意します。',

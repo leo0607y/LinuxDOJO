@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Native workflows reject incomplete/wrong outcomes and run against fresh data.
 
 Unavailable executables are explicit skips, never simulated as a successful lab.

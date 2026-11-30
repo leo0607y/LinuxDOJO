@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 /* Original LinuxDOJO simulation, running in a browser worker. No server execution. */
 // Pyodide は同じサイトの /pyodide/ から読む (第三者への依存なし)。
 const PYODIDE_BASE = new URL('./pyodide/', self.location.href).href;

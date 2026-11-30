@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Shell syntax regressions for the safe training terminal."""
 from pathlib import Path
 import sys
@@ -36,8 +37,8 @@ class TrainingShellTests(unittest.TestCase):
         self.assertEqual(self.ok("echo '>' ';' '&&' '<'"), "> ; && <")
         self.ok("echo 'a|b' > note.txt")
         self.assertEqual(self.terminal.path("note.txt").read_text(), "a|b\n")
-        self.assertNotEqual(self.terminal.execute("echo a;touch unexpected").code, 0)
-        self.assertFalse(self.terminal.path("unexpected").exists())
+        self.assertEqual(self.ok("echo a;touch expected"), "a")
+        self.assertTrue(self.terminal.path("expected").exists())
 
     def test_redirects_still_cannot_escape_training_root(self):
         result = self.terminal.execute("cat </etc/passwd >copy.txt")

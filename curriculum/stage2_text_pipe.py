@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 2: テキスト処理・検索・パイプとリダイレクトの極意（8問）"""
 import os
 import random
@@ -69,19 +70,19 @@ def c21(ctx):
         ctx.fail("`result.txt` がまだありません（`./noisy.sh` の正常な結果だけを保存）。")
     if res.strip() != "RESULT: 42 items processed":
         ctx.fail("`result.txt` には `./noisy.sh` の **標準出力だけ**（RESULT の1行）を入れてください。")
-    if not ctx.used("2>/dev/null", "2> /dev/null", "2>>/dev/null"):
+    if not ctx.used("/dev/null"):
         ctx.fail("`./noisy.sh` 実行時のエラー出力を `2>/dev/null` で捨てて、画面をスッキリさせてみましょう。")
 
 
 register(
     id="2-1", stage=S, title="リダイレクトの使い分け",
     story="""
-デプロイスクリプトの実行結果を、運用ログ `deploy.log` に **追記** で残したい。
+`deploy.sh` の実行結果を、運用ログ `deploy.log` に **追記** で残したい。
 ただしデプロイスクリプトは通常メッセージ（標準出力）と警告（標準エラー出力）の両方を出す。**両方とも** 記録すること。
-もう1つのスクリプトは大量の警告で画面を汚すので、警告は捨てて正常な結果だけ `result.txt` に保存したい。
+`noisy.sh` は大量の警告で画面を汚すので、警告は捨てて正常な結果だけ `result.txt` に保存したい。
 """,
-    objectives=["デプロイスクリプトの標準出力と標準エラー出力の **両方** を、既存の記録を消さずに `deploy.log` へ追記する",
-                "大量の警告を出すスクリプトのエラー出力を `/dev/null` に捨て、標準出力だけを `result.txt` に保存する"],
+    objectives=["`deploy.sh` の標準出力と標準エラー出力の **両方** を、既存の記録を消さずに `deploy.log` へ追記する",
+                "`noisy.sh` のエラー出力を `/dev/null` に捨て、標準出力だけを `result.txt` に保存する"],
     hints=["出力には「標準出力(1番)」と「標準エラー出力(2番)」の2系統があります。`>` は上書き、`>>` は追記です。",
            "`2>&1` は「2番（エラー）を1番（標準出力）と同じ行き先へ」。`2>/dev/null` は「エラーをブラックホールへ捨てる」。",
            "`./deploy.sh >> deploy.log 2>&1` と `./noisy.sh 2>/dev/null > result.txt`。順番に注意！"],
@@ -135,13 +136,10 @@ def c22(ctx):
 
 register(
     id="2-2", stage=S, title="大文字も小文字もまとめて grep",
-    story="""
-アプリのログには `ERROR` `error:` `Error` と、表記ゆれのあるエラーが混在している。
-開発チームから「**エラー系の行を全部**抜き出して送って」「ついでに **警告(warn)系が何行あるか** も教えて」と頼まれた。
-""",
-    objectives=["アプリのログから、大文字小文字を問わず `error` を含む行をすべて `errors.txt` に保存する",
+    story='\n「app.log」には `ERROR` `error:` `Error` と、表記ゆれのあるエラーが混在している。\n開発チームから「**エラー系の行を全部**抜き出して送って」「ついでに **警告(warn)系が何行あるか** も教えて」と頼まれた。\n',
+    objectives=['「app.log」から、大文字小文字を問わず `error` を含む行をすべて `errors.txt` に保存する',
                 "大文字小文字を問わず `warn` を含む行の **行数** を数えて `submit` する"],
-    hints=["`grep 文字列 ファイル` で一致する行を抽出できます。ただし標準では大文字小文字を区別します。",
+    hints=['`grep 文字列 ファイル` で一致する行を抽出できます。ただし標準では大文字小文字を区別します。',
            "ls でログの名前を調べます。`-i` (ignore-case) で大文字小文字を無視。行数を数えるなら `-c`（count）か `| wc -l`。",
            "`grep -i error app.log > errors.txt` と `grep -ic warn app.log` → 出た数字を `submit`。"],
     answer="grep -i error app.log > errors.txt\ngrep -ic warn app.log      # または grep -i warn app.log | wc -l\nsubmit <<warn>>",
@@ -228,24 +226,17 @@ def c23(ctx):
 register(
     id="2-3", stage=S, title="ソースコードに埋まった秘密を暴け",
     story="""
-セキュリティ監査で「**パスワードのハードコード**」が見つかった。ソースコードのディレクトリ配下のどのファイルに `PASSWORD=` という文字列が
+セキュリティ監査で「**パスワードのハードコード**」が見つかった。`src/` 配下のどのファイルに `PASSWORD=` という文字列が
 書かれているかを洗い出し、該当ファイルの一覧を作って開発チームに渡したい。
 なお権限がなく読めない場所もあるので、エラーが出ても気にせず捨ててよい。
 """,
-    objectives=["ソースコードのディレクトリ配下を再帰的に検索し、`PASSWORD=` を含む **ファイルのパスだけ** を `leaked.txt` に1行ずつ保存する",
+    objectives=["`src/` 配下を再帰的に検索し、`PASSWORD=` を含む **ファイルのパスだけ** を `leaked.txt` に1行ずつ保存する",
                 "読めないディレクトリの Permission denied エラーは `2>/dev/null` で捨てる"],
     hints=["`grep` はディレクトリの中身をまるごと再帰的に検索することもできます。ファイル名だけを出すオプションもあります。",
            "`-r`（recursive）で再帰検索、`-l`（files-with-matches）で一致したファイル名だけを表示。",
            "`grep -rl 'PASSWORD=' src 2>/dev/null > leaked.txt`"],
     answer="grep -rl 'PASSWORD=' src 2>/dev/null > leaked.txt\ncat leaked.txt",
-    explanation="""
-・`grep -r パターン ディレクトリ` … ディレクトリ配下の全ファイルを再帰的に検索
-・`-l` … 一致したファイル名だけ（中身は出さない）／ `-L` は逆に「一致しなかったファイル」
-・`-n` … 一致行の行番号付き（どこを直せばいいか一目で分かる）
-・`--include='*.py'` … 対象ファイルを絞り込み、`--exclude-dir=node_modules` … 除外
-・`2>/dev/null` … 読めないディレクトリの `Permission denied` エラーを捨てる
-大文字小文字を区別するので `password_hint` にはマッチしません（`-i` を付ければマッチします）。
-""",
+    explanation="\n・`grep -r パターン ディレクトリ` … ディレクトリ配下の全ファイルを再帰的に検索\n・`-l` … 一致したファイル名だけ（中身は出さない）／ `-L` は逆に「一致しなかったファイル」\n・`-n` … 一致行の行番号付き（どこを直せばいいか一目で分かる）\n・`--include='*.py'` … 対象ファイルを絞り込み、`--exclude-dir=node_modules` … 除外\n・`2>/dev/null` … 読めないディレクトリの `Permission denied` エラーを捨てる\n大文字小文字を区別するので `password_hint` にはマッチしません（`-i` を付ければマッチします）。\n",
     tip="""
 実務では `grep -rn 'TODO' --include='*.py' .` のようにソースを横断検索する場面が非常に多いです。
 大規模リポジトリでは高速な `git grep` や `ripgrep (rg)` もよく使われます。
@@ -300,11 +291,8 @@ def c24(ctx):
 
 register(
     id="2-4", stage=S, title="コメントと空行を取り除け（grep -v と正規表現）",
-    story="""
-アプリの設定ファイルはコメントだらけで、**実際に有効な設定がどれか** 分かりにくい。
-コメント行と空行を取り除いた「有効な設定だけ」の一覧 `clean.conf` を作って、レビューに回したい。
-""",
-    objectives=["アプリの設定ファイルから、コメント行（行頭や **インデント後** が `#` の行）と空行を取り除いた結果を `clean.conf` に保存する"],
+    story='\n「app.conf」はコメントだらけで、**実際に有効な設定がどれか** 分かりにくい。\nコメント行と空行を取り除いた「有効な設定だけ」の一覧 `clean.conf` を作って、レビューに回したい。\n',
+    objectives=['「app.conf」から、コメント行（行頭や **インデント後** が `#` の行）と空行を取り除いた結果を `clean.conf` に保存する'],
     hints=["「マッチした行を **除外** する」オプションが grep にはあります。行頭は正規表現で `^` と書きます。",
            "`grep -v`（invert）で除外。`-E` で拡張正規表現。`^\\s*#` は「行頭から空白の後に #」、`^$` は空行。",
            "`grep -Ev '^\\s*(#|$)' app.conf > clean.conf` または `grep -v '^\\s*#' app.conf | grep -v '^$' > clean.conf`"],
@@ -364,7 +352,7 @@ register(
 深夜3時のバッチが `OutOfMemoryError` で落ちた。エラー行そのものだけでなく、
 **直前に何が起きていて、直後にどうなったか** が原因究明のカギになる。
 """,
-    objectives=["バッチのログから `OutOfMemoryError` を含む行と、その **前後2行ずつ**（計5行）を `context.txt` に保存する"],
+    objectives=["`batch.log` から `OutOfMemoryError` を含む行と、その **前後2行ずつ**（計5行）を `context.txt` に保存する"],
     hints=["grep には一致した行の「前」「後」「前後」の行も一緒に表示するオプションがあります。",
            "`-A n`（After）、`-B n`（Before）、`-C n`（Context: 前後）。",
            "`grep -C 2 OutOfMemoryError batch.log > context.txt`"],
@@ -434,12 +422,12 @@ register(
     id="2-6", stage=S, title="find で探して、古いものを片付ける",
     story="""
 ディスク使用率が 90% を超えたとアラートが鳴った！
-まずプロジェクトのディレクトリ配下で **1MB を超える巨大な .log ファイル** を洗い出してリストにまとめ、
-さらにバックアップのディレクトリにある **7日より古いバックアップ (*.tar.gz)** を削除して空き容量を確保せよ。
+まず`project/` 配下で **1MB を超える巨大な .log ファイル** を洗い出してリストにまとめ、
+さらに`backups/`にある **7日より古いバックアップ (*.tar.gz)** を削除して空き容量を確保せよ。
 """,
-    objectives=["プロジェクトのディレクトリ配下から「通常ファイル」かつ「名前が `.log` で終わる」かつ「1MB 超」のものを探し、パス一覧を `big_logs.txt` に保存する",
-                "バックアップのディレクトリの `*.tar.gz` のうち、最終更新が **7日より前** のものを削除する（新しいものと案内ファイルは残す）"],
-    hints=["`find 探す場所 条件...` で条件に合うファイルを探せます。種類・名前・サイズ・更新日時を条件にできます。",
+    objectives=["`project/` 配下から「通常ファイル」かつ「名前が `.log` で終わる」かつ「1MB 超」のものを探し、パス一覧を `big_logs.txt` に保存する",
+                "`backups/`の `*.tar.gz` のうち、最終更新が **7日より前** のものを削除する（新しいものと案内ファイルは残す）"],
+    hints=['`find 探す場所 条件...` で条件に合うファイルを探せます。種類・名前・サイズ・更新日時を条件にできます。',
            "`-type f`（ファイルのみ）、`-name '*.log'`、`-size +1M`（1MB超）、`-mtime +7`（7日より前）、`-delete`（削除）。",
            "`find project -type f -name '*.log' -size +1M > big_logs.txt` / まず `find backups -name '*.tar.gz' -mtime +7` で確認 → 末尾に `-delete`。"],
     answer="find project -type f -name '*.log' -size +1M > big_logs.txt\nfind backups -name '*.tar.gz' -mtime +7          # まず確認！\nfind backups -name '*.tar.gz' -mtime +7 -delete",
@@ -506,12 +494,8 @@ def c27(ctx):
 
 register(
     id="2-7", stage=S, title="【実践】500エラーの犯人IPランキング",
-    story="""
-「ECサイトで 500 Internal Server Error が多発している。**どのIPからのアクセスでエラーが起きているか**、
-多い順のランキングを出してくれ！」とリーダーから緊急依頼。
-アクセスログ（1000行、Nginx の combined 形式）を集計パイプラインで料理せよ。
-""",
-    objectives=["アクセスログのうちステータスコードが **500** の行だけを対象にする",
+    story='\n「ECサイトで 500 Internal Server Error が多発している。**どのIPからのアクセスでエラーが起きているか**、\n多い順のランキングを出してくれ！」とリーダーから緊急依頼。\n「access.log」（1000行、Nginx の combined 形式）を集計し、指定形式の結果ファイルを作成してください。パイプでの処理も、別の集計方法も使えます。\n',
+    objectives=['「access.log」のうちステータスコードが **500** の行だけを対象にする',
                 "IPアドレスごとの件数を数え、**件数の多い順** に「件数 IP」の形式で `report.txt` に保存する"],
     hints=["「500の行を絞る → IPだけ取り出す → 並べる → 重複を数える → 件数で並べ直す」とパイプで段階的に加工します。まず `head -3 access.log` で形式を確認！",
            "`awk '$9 == 500 {print $1}'` で9列目が500の行の1列目を表示。`sort` → `uniq -c` → `sort -rn`。",
@@ -600,12 +584,12 @@ register(
     id="2-8", stage=S, title="CSV の列抽出と設定の一括置換",
     story="""
 2つの依頼が同時に来た。
-① 人事から「メンバー一覧のCSV から **開発部(dev)** のメンバーのメールアドレス一覧が欲しい」。※ `devops` 部署もあるので注意！
-② 本番リリースに向けてアプリのYAML設定の **DBホストを `localhost` → `db.prod.internal` に一括置換**、デバッグモードも OFF にしたい。
+① 人事から「`users.csv` から **開発部(dev)** のメンバーのメールアドレス一覧が欲しい」。※ `devops` 部署もあるので注意！
+② 本番リリースに向けて`config.yaml`の **DBホストを `localhost` → `db.prod.internal` に一括置換**、デバッグモードも OFF にしたい。
 """,
-    objectives=["メンバー一覧のCSVから、department が **ちょうど** `dev` の人の email だけを `dev_emails.txt` に保存する",
-                "アプリのYAML設定の `db_host: localhost` をすべて `db_host: db.prod.internal` に置換する（`cache_host` は変えない）",
-                "アプリのYAML設定の `debug: true` を `debug: false` にする（ファイルを直接書き換える）"],
+    objectives=["`users.csv`から、department が **ちょうど** `dev` の人の email だけを `dev_emails.txt` に保存する",
+                "`config.yaml`の `db_host: localhost` をすべて `db_host: db.prod.internal` に置換する（`cache_host` は変えない）",
+                "`config.yaml`の `debug: true` を `debug: false` にする（ファイルを直接書き換える）"],
     hints=["CSV はカンマ区切りの「列」データ。列を指定して取り出すコマンドと、文字列を置換してファイルを書き換えるコマンドがあります。",
            "`awk -F, '$4 == \"dev\" {print $3}'`（-F で区切り文字指定）や `cut -d, -f3`。置換は `sed -i 's/旧/新/g' ファイル`。",
            "`awk -F, '$4==\"dev\"{print $3}' users.csv > dev_emails.txt` / `sed -i 's/db_host: localhost/db_host: db.prod.internal/; s/debug: true/debug: false/' config.yaml`"],

@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: 専用BINDで権威ゾーンを書き、named-checkzone・rndc・digで検証してAXFR開放を塞ぐ
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated named instance on 127.0.0.1:5354 (rndc 127.0.0.1:9531) with its own
 # config dir, zone dir, key and user. The system named.conf / port 53 / user bind are never touched.
 # Requires: bind9 bind9-utils dnsutils (not in the base image; the learner installs them).

@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // クライアントでも node のテストでも使える検索。外部サービスなし。日本語は部分一致 (空白区切りは AND)。
 export function normalize(text) {
   return String(text || '').normalize('NFKC').toLowerCase();

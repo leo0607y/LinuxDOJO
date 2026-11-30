@@ -1,8 +1,9 @@
+# Copyright (c) 2026 leo0607y
 """達人モードのユニット：ユーザー・グループ・所有者と権限。
 
 コマンドの模擬は engine/commands/users.py にある。ここでは状態で判定する goal を使う。
 """
-from curriculum.lesson_kit import lesson, executable, content, all_of
+from curriculum.lesson_kit import at_lesson_start, lesson_path, lesson, executable, content, all_of
 
 UNIT_TITLE = "ユーザー・グループ・権限"
 ORDER = 30
@@ -14,11 +15,11 @@ def _u():
 
 
 def owner_is(name, owner, group=None):
-    return lambda t: _u().owner_of(t, name)[0] == owner and (group is None or _u().owner_of(t, name)[1] == group)
+    return at_lesson_start(lambda t: _u().owner_of(t, name)[0] == owner and (group is None or _u().owner_of(t, name)[1] == group))
 
 
 def mode_is(name, mode):
-    return lambda t: t.mode_of(t.path(name)) & 0o7777 == mode
+    return lambda t: t.mode_of(lesson_path(t, name)) & 0o7777 == mode
 
 
 def has_user(name, **fields):
@@ -147,15 +148,15 @@ LESSONS = [
                   "道具は getent、台帳の種類は passwd、その後ろに調べたい名前を付けます。", "入力例: getent passwd alice"]),
     lesson("ex-users-10", "passwd の控えから alice の行を探す",
            '手元に /etc/passwd の控えがあります。台帳の行頭はユーザー名です。全体を読むだけでなく、必要な人の情報を選んで調べましょう。',
-           'アカウント台帳の控えから、alice の行だけを抜き出しましょう。', "grep alice passwd.sample",
+           'passwd.sample から、alice のアカウント情報の行だけを表示しましょう。', "grep alice passwd.sample",
            "台帳もただのテキストです。grep で行を探せることを覚えておくと、調査の幅が広がります。",
            files={"passwd.sample": PASSWD},
            accept=["grep ^alice passwd.sample", "grep alice: passwd.sample", "cat passwd.sample | grep alice", "grep -E ^alice: passwd.sample"],
            hints=["ファイルから特定の文字を含む行だけを探したいときの道具を使います。",
-                  'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。道具は grep です。探す文字と、ファイル名を並べます。', "入力例: grep alice passwd.sample"]),
+                  'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。道具は grep です。探す文字と、ファイル名を並べます。', "入力例: grep alice passwd.sample"]),
     lesson("ex-users-11", "ユーザー名だけを一覧にする",
            "台帳の1項目目（名前）だけを全員分並べたいときは、区切り文字を指定して列を切り出します。区切りはコロンです。",
-           'アカウント台帳の控えから、ユーザー名の列だけを表示しましょう。', "cut -d: -f1 passwd.sample",
+           'コロン区切りの passwd.sample から、1列目のユーザー名だけを全行分表示しましょう。', "cut -d: -f1 passwd.sample",
            "root から bob まで6名が並びました。区切り文字（-d）と取り出す列（-f）を指定する形は、/etc/group や CSV にも使えます。",
            files={"passwd.sample": PASSWD},
            accept=["cut -f1 -d: passwd.sample", "cat passwd.sample | cut -d: -f1", "cut -d : -f 1 passwd.sample"],
@@ -165,7 +166,7 @@ LESSONS = [
     lesson("ex-users-12", "ログインできないユーザーを探す",
            "7項目目はログインシェルです。/usr/sbin/nologin や /bin/false が設定されたユーザーは、人間がログインできません。"
            "www-data や daemon のような、サービス専用のユーザーがこれにあたります。",
-           'アカウント台帳の控えから、ログインできない設定（nologin）のユーザーの行を探しましょう。', "grep nologin passwd.sample",
+           'passwd.sample から、ログインシェルに nologin が設定されているユーザーの行を表示しましょう。', "grep nologin passwd.sample",
            "daemon と www-data がログイン不可です。サービス用ユーザーを人間用にしないのは、侵入されたときの被害を小さくする基本です。",
            files={"passwd.sample": PASSWD},
            accept=["cat passwd.sample | grep nologin", "grep -n nologin passwd.sample"],
@@ -182,7 +183,7 @@ LESSONS = [
     lesson("ex-users-14", "所有者とグループの列まで読む",
            "ls -l の2〜4列目は「権限・リンク数・所有者・グループ」です。本物の ls -l は所有者とグループも出しますが、この練習の ls -l は簡略版です。"
            "代わりに、所有者・グループ・サイズ・日付を省略せず出す、ll という道具を使います（Ubuntu でも ll は ls を詳しくする別名です）。",
-           "フォルダの中身を、所有者とグループの列まで含めて詳しく一覧表示しましょう。", "ll",
+           '現在のディレクトリのファイルを、権限・所有者・グループが分かる詳しい形式で一覧表示しましょう。', "ll",
            "先頭の10文字が種類と権限（- はファイル、d はフォルダ）、続いてリンク数・所有者・グループ・サイズ・日時・名前です。build.sh が root のものだと読み取れます。",
            files=OWNED, owners=OWNERS, accept=["ll ."],
            hints=["所有者とグループの列を含む詳しい一覧を出したいときです。",
@@ -190,7 +191,7 @@ LESSONS = [
     lesson("ex-users-15", "一覧から所有者を読み取る",
            "一覧を「見る」だけでなく「読む」練習です。誰のものかは、3列目に書かれています。調べた結果を、ファイルに書いて報告しましょう。"
            "文字を書き出すには、echo の出力を > でファイルに保存する形が使えます。",
-           "フォルダ内のファイルのうち、所有者が root のファイルの名前を answer.txt に書き残しましょう。", "echo build.sh > answer.txt",
+           "現在のディレクトリにあるファイルのうち、所有者が root のファイル名を answer.txt に書き残しましょう。", "echo build.sh > answer.txt",
            "build.sh が root 所有です。ファイル名を一行だけ書いた answer.txt ができました。",
            files=OWNED, owners=OWNERS, remove=["answer.txt"], goal=content("answer.txt", "build.sh\n"),
            hints=["まず、所有者の列が見える一覧を出して、どれが root のものか確かめます。そのあと、名前を保存します。",
@@ -198,7 +199,7 @@ LESSONS = [
                   "入力例: echo build.sh > answer.txt"]),
     lesson("ex-users-16", "ファイルの詳しい身元を見る",
            "ls は一覧向きですが、1つのファイルの権限を「数字（8進）と記号の両方」、所有者の名前と番号、更新日時まで知りたいときは別の道具があります。名前は「状態」を意味する英単語です。",
-           '売上レポートのファイルを見つけ、その詳細情報（権限・所有者・グループ・日時）を表示しましょう。', "stat report.txt",
+           'report.txt の権限・所有者・グループ・タイムスタンプを含む詳細情報を表示しましょう。', "stat report.txt",
            "Access: (0644/-rw-r--r--) の0644が数字表記、続くのが記号表記です。Uid・Gid で所有者とグループの名前と番号が分かります。",
            files=OWNED, owners=OWNERS,
            hints=["1つのファイルを、一覧より詳しく調べる道具です。",
@@ -206,8 +207,8 @@ LESSONS = [
     lesson("ex-users-17", "権限を数字だけで取り出す",
            "stat には -c で出力の書式を決める機能があり、%a は「数字の権限」、%U は「所有者名」を表します。"
            "スクリプトが権限を検査するときにとても便利です。",
-           '売上レポートのファイルの権限を、数字（8進）だけで表示しましょう。', "stat -c %a report.txt",
-           "644 と出ました。数字は 4=読み、2=書き、1=実行 の足し算で、所有者・グループ・その他の順に並びます。6=4+2、つまり所有者は読み書き、他は読み取りだけです。",
+           'report.txt の権限を、8進数の数字だけで表示しましょう。', "stat -c %a report.txt",
+           '644 と出ました。数字は 4=読み、2=書き、1=実行の足し算で、所有者・グループ・その他の順に並びます。6=4+2、つまり所有者は読み書き、他は読み取りだけです。',
            files=OWNED, owners=OWNERS,
            accept=["stat -c '%a' report.txt", 'stat -c "%a" report.txt', "stat --format=%a report.txt"],
            hints=["詳細を出す道具に、出力の形を指定して、権限の数字の欄だけにします。",
@@ -215,7 +216,7 @@ LESSONS = [
     lesson("ex-users-18", "ls -l の権限の文字列を読む",
            "詳しい一覧表示の先頭10文字は、1文字目が種類（- ファイル / d フォルダ）、残り9文字が rwx の3組です。順に「所有者・グループ・その他」の権限を表します。"
            "r=読む w=書く x=実行（フォルダでは「中に入る」）、- は権限なしです。",
-           "フォルダの中身を、権限の文字列つきで詳しく表示しましょう。", "ls -l",
+           "現在のディレクトリの中身を、各項目の権限を表す文字列つきで詳しく表示しましょう。", "ls -l",
            "-rw-r--r-- は「所有者は読み書き、グループとその他は読むだけ」です。build.sh のように x が付いていれば実行できます。",
            files={"report.txt": "a\n", "run.sh": "#!/bin/bash\n"}, modes={"run.sh": 0o755},
            accept=["ls -la", "ls -al"],
@@ -224,7 +225,7 @@ LESSONS = [
     lesson("ex-users-19", "スクリプトに実行権を付ける",
            "シェルスクリプトは、実行権（x）がないと ./ で動かせません。chmod は、記号の指定（誰に + − = 何を）で権限を足し引きします。"
            "誰は u（所有者）・g（グループ）・o（その他）・a（全員）、何は r・w・x です。",
-           'セットアップ用のスクリプトを見つけ、自分が実行できるようにしましょう。', "chmod u+x setup.sh",
+           'setup.sh の所有者に実行権限を追加しましょう。既存の権限は残します。', "chmod u+x setup.sh",
            "u+x で「所有者に実行権を足す」ことができました。+ は足す、- は引く、= はそのとおりに決める、です。",
            files={"setup.sh": "#!/bin/bash\necho setup\n"}, goal=executable("setup.sh"),
            accept=["chmod +x setup.sh", "chmod a+x setup.sh", "chmod 755 setup.sh", "chmod 744 setup.sh", "chmod 700 setup.sh", "chmod 750 setup.sh"],
@@ -232,15 +233,15 @@ LESSONS = [
                   'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。chmod を使います。誰（u=所有者）に、足す（+）、何を（x=実行）の順に書きます。', "入力例: chmod u+x setup.sh"]),
     lesson("ex-users-20", "秘密のファイルを自分専用にする",
            "パスワードや鍵の入ったファイルは、自分以外に読ませてはいけません。8進数の指定（3桁）は、所有者・グループ・その他の順に、r=4 w=2 x=1 を足した値です。",
-           '秘密情報を収めたテキストファイルを見つけ、自分だけが読み書きでき、他の人には何の権限も与えない状態にしましょう。', "chmod 600 secrets.txt",
-           "600 は 所有者 rw-（4+2）、グループ ---、その他 --- です。SSH の秘密鍵が 600 でないと拒否されるのも同じ考えです。",
+           'secrets.txt の権限を600に設定しましょう。所有者だけが読み書きでき、グループとその他には権限を与えません。', "chmod 600 secrets.txt",
+           '600 は所有者 rw-（4+2）、グループ ---、その他 --- です。SSH の秘密鍵が 600 でないと拒否されるのも同じ考えです。',
            files={"secrets.txt": "TRAINING_ONLY_NOT_A_SECRET\n"}, goal=mode_is("secrets.txt", 0o600),
            accept=["chmod u=rw,go= secrets.txt", "chmod go-rwx secrets.txt", "chmod u=rw,g=,o= secrets.txt", "chmod og-r secrets.txt"],
            hints=["所有者に読み書き、それ以外は何もなし、という状態を数字か記号で表します。",
                   'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。chmod に3桁の数字を渡します。読み4・書き2・実行1の足し算で、所有者の桁は 4+2 です。他の2桁は 0 です。', "入力例: chmod 600 secrets.txt"]),
     lesson("ex-users-21", "その他のユーザーから読み取りを外す",
            "既に 644 のファイルから、「その他」の読み取りだけを外すなら、数字を計算し直すより、記号で「引く」ほうが安全です。",
-           '共有用のテキストファイルから、「その他」の人の権限だけを取り除き、所有者とグループの権限はそのままにしましょう。', "chmod o-r share.txt",
+           'share.txt の「その他」の権限をすべて取り除きましょう。所有者とグループの権限は変えません。', "chmod o-r share.txt",
            "o-r で「その他」から読み取りを引き、644 が 640 になりました。数字より、記号は現状を見ずに安全に変えられるのが長所です。",
            files={"share.txt": "共有メモ\n"}, goal=mode_is("share.txt", 0o640),
            accept=["chmod 640 share.txt", "chmod o= share.txt", "chmod o-rwx share.txt", "chmod u=rw,g=r,o= share.txt"],
@@ -249,17 +250,17 @@ LESSONS = [
     lesson("ex-users-22", "フォルダの権限は「入れるか」を決める",
            "フォルダの r は「中身の一覧が見える」、w は「中でファイルを作る・消す」、x は「中に入れる（cd できる）」です。"
            "x がないフォルダは、中身が見えても入れません。チーム用フォルダは、所有者に全部、グループに読みと入る権限、その他には何もなし、とするのが定番です。",
-           'チーム用フォルダを見つけ、所有者は全部、グループは読みと入るだけ、その他は無しの権限にしましょう。', "chmod 750 team",
+           'team ディレクトリの権限を750にしましょう。所有者は一覧表示・変更・中の項目へのアクセスができ、グループは一覧表示と中の項目へのアクセスができる状態にします。その他には権限を与えません。', "chmod 750 team",
            "750 は rwxr-x---。フォルダに実行(x)がないと中に入れないことが、ファイルとの大きな違いです。",
            dirs=["team"], modes={"team": 0o755}, goal=mode_is("team", 0o750),
            accept=["chmod u=rwx,g=rx,o= team", "chmod o-rwx team", "chmod 0750 team"],
            hints=["所有者・グループ・その他の3つの桁を、それぞれ決めます。フォルダは「入る」権限が大切です。",
                   'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。chmod で3桁の数字です。所有者は全部(4+2+1)、グループは読み+実行(4+1)、その他は0です。', "入力例: chmod 750 team"]),
-    lesson("ex-users-23", "一般ユーザーは他人にファイルを譲れない",
+    lesson("ex-users-23", "一般ユーザーではグループを変更できない",
            "chown（所有者を変える）や chgrp（グループを変える）は、安全のため一般ユーザーにはほぼ許されません。"
            "chgrp は自分のファイルを「自分が所属するグループ」に変える場合だけ可能です。learner は developers に入っていないので、失敗するはずです。"
            "まず、失敗する様子を実際に見ておきましょう。エラーも読む練習です。",
-           '管理者権限を使わずに、売上レポートのファイルのグループを developers に変えようとしてみましょう（失敗が正解です）。', "chgrp developers report.txt",
+           '管理者権限を使わずに report.txt のグループを developers に変更しようとし、権限不足で拒否されることを確認しましょう。', "chgrp developers report.txt",
            "Operation not permitted。自分が入っていないグループには変えられません。次の課題で、正しい解決（管理者の力を借りる）を学びます。",
            files={"report.txt": "売上レポート\n"}, expected_code=1,
            accept=["chown :developers report.txt", "chown learner:developers report.txt"],
@@ -268,15 +269,15 @@ LESSONS = [
     lesson("ex-users-24", "管理者権限でグループを変える",
            "sudo は、1コマンドだけ root（管理者）として実行する仕組みです。前の課題と同じ変更が、今度は成功します。"
            "変更の結果は ll や stat で必ず確かめる習慣をつけましょう。",
-           '管理者権限を借りて、売上レポートのファイルのグループを developers にしましょう。', "sudo chgrp developers report.txt",
-           "developers グループのメンバー（alice, bob）は、グループ権限でこのファイルを使えます。chgrp は chown :グループ とも書けます（コロンの前を省略）。",
+           'report.txt のグループを developers に変更しましょう。管理者権限が必要です。', "sudo chgrp developers report.txt",
+           'developers グループのメンバー（alice, bob）は、グループ権限でこのファイルを使えます。chgrp は chown :グループとも書けます（コロンの前を省略）。',
            files={"report.txt": "売上レポート\n"}, goal=owner_is("report.txt", "learner", "developers"),
            accept=["sudo chown :developers report.txt", "sudo chown learner:developers report.txt"],
            hints=["前の課題と同じ変更を、権限を借りて実行します。",
                   'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。先頭に sudo を付けます。グループを変える道具は chgrp、または chown のグループだけ指定する形です。', "入力例: sudo chgrp developers report.txt"]),
     lesson("ex-users-25", "所有者を変える",
-           "chown は所有者を変える道具です。書式は「chown 新しい所有者 ファイル」。デプロイ用のスクリプトを、専用ユーザー deploy に渡す場面です。",
-           'デプロイ用スクリプトの所有者を deploy ユーザーに変えましょう（管理者権限が必要です）。', "sudo chown deploy deploy.sh",
+           'chown は所有者を変える道具です。書式は「chown 新しい所有者 ファイル」。デプロイ用のスクリプトを、専用ユーザー deploy に渡す場面です。',
+           'deploy.sh の所有者を deploy に変更しましょう。管理者権限が必要です。', "sudo chown deploy deploy.sh",
            "所有者が deploy になりました。chown の変更には root の権限が要るので、sudo が必要でした。",
            files={"deploy.sh": "#!/bin/bash\necho deploy\n"}, goal=owner_is("deploy.sh", "deploy"),
            accept=["sudo chown deploy:learner deploy.sh", "sudo chown deploy: deploy.sh", "sudo chown deploy:deploy deploy.sh"],
@@ -285,7 +286,7 @@ LESSONS = [
     lesson("ex-users-26", "所有者とグループを同時に変える",
            "chown は「所有者:グループ」とコロンでつなぐと、2つを同時に変えます。:の前だけなら所有者のみ、:の後ろだけならグループのみです。"
            "「所有者:」と後ろを空にすると、そのユーザーの基本グループになります。",
-           'アプリの設定ファイルの所有者を alice、グループを developers に、1回の操作で変えましょう。', "sudo chown alice:developers app.conf",
+           'app.conf の所有者を alice、グループを developers に変更しましょう。', "sudo chown alice:developers app.conf",
            "alice:developers で2つを同時に設定できました。古い書き方の alice.developers も動きますが、: が推奨です。",
            files={"app.conf": "port=8080\n"}, goal=owner_is("app.conf", "alice", "developers"),
            accept=["sudo chown alice.developers app.conf"],
@@ -294,7 +295,7 @@ LESSONS = [
     lesson("ex-users-27", "フォルダごと所有者を変える",
            "フォルダの中身まですべて持ち主を変えたいときは、-R（recursive：再帰的）を付けます。Web サイトの公開フォルダを www-data に渡すような場面です。"
            "-R を付け忘れると、フォルダ自体だけが変わり、中身は元のままです。",
-           'Web サイトの公開フォルダと、その中身すべての所有者を www-data に変えましょう。', "sudo chown -R www-data:www-data site",
+           'site ディレクトリとその全内容の所有者・グループを、両方とも www-data に変更しましょう。', "sudo chown -R www-data:www-data site",
            "フォルダとその下すべてが www-data になりました。大きなフォルダでは影響範囲が広いので、パスをよく確認してから実行しましょう。",
            files={"site/index.html": "<h1>hello</h1>\n", "site/css/style.css": "body{}\n"},
            goal=all_of(owner_is("site", "www-data"), owner_is("site/index.html", "www-data"), owner_is("site/css/style.css", "www-data")),
@@ -303,7 +304,7 @@ LESSONS = [
                   'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。sudo chown に、再帰を意味する大文字のオプションを付けます。所有者名の後に、フォルダ名です。', "入力例: sudo chown -R www-data:www-data site"]),
     lesson("ex-users-28", "グループの詳細を確認する",
            "所有者・グループ・その他それぞれの権限を、ACL 形式で表示する getfacl という道具もあります。stat より「誰にどの権限か」が読みやすい表示です。",
-           '売上レポートのファイルの所有者・グループ・権限を、user / group / other の形式で表示しましょう。', "getfacl report.txt",
+           'report.txt の所有者・グループ・権限を、user / group / other の項目がある形式で表示しましょう。', "getfacl report.txt",
            "user::rw- がファイルの所有者の権限、group:: がグループ、other:: がその他です。# owner と # group の行で、誰のものかも分かります。",
            files=OWNED, owners=OWNERS,
            hints=["権限を、誰向けかが分かる形で出す道具です。ACL に関する名前です。",
@@ -341,7 +342,7 @@ LESSONS = [
            "権限には 9 ビットのほかに、特別な3つがあります。setuid（実行中は所有者の権限で動く）は所有者の x の位置に s、"
            "setgid はグループの x の位置に s、sticky（自分のファイルしか消せない）はその他の x の位置に t と表示されます。"
            "passwd コマンドが一般ユーザーでもパスワード変更できるのは、root の setuid が付いているからです。",
-           "一覧で権限を確かめて、所有者の実行権の位置が s になっているファイルの名前を、answer.txt に書き残しましょう。", "echo tool.bin > answer.txt",
+           "一覧で権限を確かめ、所有者の権限3文字のうち実行位置が s のファイル名を answer.txt に書き残しましょう。", "echo tool.bin > answer.txt",
            "-rwsr-xr-x の s が setuid です。セキュリティ監査では、想定外の setuid ファイルが無いかを探すのが基本です。",
            files={"tool.bin": "bin\n", "plain.sh": "sh\n", "data.txt": "d\n"},
            modes={"tool.bin": 0o4755, "plain.sh": 0o755}, owners={"tool.bin": "root:root"},
@@ -351,7 +352,7 @@ LESSONS = [
     lesson("ex-users-34", "sticky ビットのフォルダを数字で確認する",
            "/tmp のように全員が書き込めるフォルダには、sticky ビットが付いています。ファイルの削除・名前変更は、そのファイルの持ち主かフォルダの持ち主だけ可能になり、他人のファイルを消せません。"
            "特殊ビットは、数字では4桁目として表されます（setuid=4、setgid=2、sticky=1）。",
-           '公開用フォルダを見つけ、その権限を特殊ビットも含めた数字（8進）で表示しましょう。', "stat -c %a pub",
+           'pub ディレクトリの権限を、特殊ビットも含む8進数で表示しましょう。', "stat -c %a pub",
            "1777 と出ました。先頭の 1 が sticky、続く 777 は全員が読み書きできることを表します。ls -l では drwxrwxrwt と、末尾の t で表示されます。",
            dirs=["pub"], modes={"pub": 0o1777},
            accept=["stat -c '%a' pub", 'stat -c "%a" pub'],
@@ -401,7 +402,7 @@ LESSONS = [
                   "sudo usermod に、追加の -a とグループの -G、グループ名、ユーザー名を並べます。", "入力例: sudo usermod -aG qa bob"]),
     lesson("ex-users-40", "グループからメンバーを外す",
            "メンバーを外すには gpasswd -d が簡単です。usermod には「外す」専用の指定がないので、残したいグループを -G で全部指定し直す方法になります。",
-           "alice を developers グループから外しましょう。", "sudo gpasswd -d alice developers",
+           'alice を developers グループから外しましょう。管理者権限が必要です。', "sudo gpasswd -d alice developers",
            "alice は developers から外れました。ただし、すでにログイン中のセッションには反映されず、次回ログインからです。",
            goal=in_group("alice", "developers", present=False), accept=["sudo usermod -G alice alice"],
            hints=["グループのメンバーを1人だけ減らします。「置き換え」ではなく「削除」です。",
@@ -431,7 +432,7 @@ LESSONS = [
     lesson("ex-users-44", "パスワードを非対話で設定する",
            "passwd は対話式（2回入力）ですが、スクリプトや大量のアカウントには chpasswd が便利です。標準入力から「ユーザー名:パスワード」の行を受け取ります。"
            "この練習では、必ず明らかなダミー値を使います（実際のパスワードは決して入力しないこと）。",
-           "alice のパスワードを TRAINING_ONLY_NOT_A_SECRET に設定しましょう。入力は対話せず、1行で渡します。",
+           '練習用ユーザー alice のパスワードを TRAINING_ONLY_NOT_A_SECRET に設定しましょう。練習用の値をコマンドの標準入力で渡します。管理者権限が必要です。',
            "echo alice:TRAINING_ONLY_NOT_A_SECRET | sudo chpasswd",
            "alice のパスワードが設定され、ロックも解除されました。コマンド履歴にパスワードが残るので、本番では標準入力をファイルから渡す等の工夫が必要です。",
            users_setup=_alice_no_pw, goal=has_user("alice", pw=True),
@@ -441,7 +442,7 @@ LESSONS = [
     lesson("ex-users-45", "ユーザーを削除する",
            "userdel でアカウントを削除します。-r（remove）を付けると、ホームフォルダとメールも一緒に消えます。付けなければ、ファイルは残ります。"
            "-r は元に戻せないので、バックアップを確認してから使いましょう。",
-           "deploy ユーザーを、ホームフォルダごと削除しましょう。", "sudo userdel -r deploy",
+           "管理者権限で deploy ユーザーのアカウントを削除し、ホームフォルダも削除しましょう。", "sudo userdel -r deploy",
            "deploy は削除されました。同名のグループも、他に使う人がいなければ自動で消えます。",
            goal=no_user("deploy"), accept=["sudo userdel --remove deploy"],
            hints=["アカウントを削除する道具があります。ホームも消すオプションが必要です。",
@@ -457,19 +458,19 @@ LESSONS = [
     lesson("ex-users-47", "alice として1つだけコマンドを実行する",
            "管理者なら、パスワードなしで別のユーザーとして動けます。-c を付けると、その人としてコマンドを1つだけ実行して戻ります。"
            "ハイフン（-）を付けると、その人のログイン環境（ホーム、環境変数）も再現されます。権限の問題を調べるとき、「その人から見たらどう動くか」を確かめるのに使います。",
-           "alice になりきって、whoami を1回だけ実行し、alice と表示させましょう。", "sudo su - alice -c whoami",
+           'alice として、whoami を1回だけ実行し、alice と表示させましょう。', "sudo su - alice -c whoami",
            "alice と表示されました。sudo の su で、alice 視点の動作確認ができます。",
            accept=["sudo su alice -c whoami", "sudo su -l alice -c whoami"],
            hints=["管理者の力で別人に切り替え、1つだけ命令を実行します。",
                   "sudo su に、ユーザー名、命令を渡すオプション -c、命令を並べます。", "入力例: sudo su - alice -c whoami"]),
     lesson("ex-users-48", "sudoers を読む：誰が何を許されるか",
            'sudo を使える人は /etc/sudoers で決まります。1行は「誰 ホスト=(実行する人) 実行できるコマンド」です。% で始まる名前はグループを表し、%sudo は sudo グループ全員の意味です。NOPASSWD: を付けるとパスワードなしになります。練習用の控えで、グループ全員に与えている行を探しましょう。',
-           '管理者権限の設定の控えから、sudo グループのメンバー全員に権限を与えている行を探して表示しましょう。', "grep %sudo sudoers.sample",
+           'sudoers.sample から、sudo グループ全員に管理者権限を与える %sudo の行を表示しましょう。', "grep %sudo sudoers.sample",
            "%sudo ALL=(ALL:ALL) ALL は「sudo グループの人は、どのホストでも、誰としても、どんなコマンドでも実行できる」の意味です。",
            files={"sudoers.sample": SUDOERS},
            accept=["grep '%sudo' sudoers.sample", 'grep "%sudo" sudoers.sample', "cat sudoers.sample | grep %sudo"],
            hints=["ファイルから、グループを表す記号で始まる行を探します。",
-                  'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。grep でファイルを検索します。sudo グループを表す表記は % を頭に付けます。', "入力例: grep %sudo sudoers.sample"]),
+                  'ls（隠し項目も見るときは ls -a）と cat で対象を確かめます。grep でファイルを検索します。sudo グループを表す表記は % を頭に付けます。', "入力例: grep %sudo sudoers.sample"]),
     lesson("ex-users-49", "sudoers を安全に点検する",
            "sudoers を直接編集して書式を間違えると、誰も sudo できなくなり、締め出されます。そのため専用の道具（編集時は visudo）を使い、保存前に文法を検査します。"
            "編集せずに文法だけ確かめる -c というオプションもあります。",

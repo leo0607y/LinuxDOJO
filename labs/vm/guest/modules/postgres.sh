@@ -1,5 +1,6 @@
 # title: PostgreSQL専用クラスタ: 最小権限・pg_hba・reload/restart・pg_dump/restore・pg_basebackup
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Dedicated cluster "16/dojo" on port 5433 (own data dir). The default "main" cluster is never touched.
 # postgresql / postgresql-client are NOT part of the base image: setup refuses with an install instruction when missing.
 

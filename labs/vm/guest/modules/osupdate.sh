@@ -1,5 +1,6 @@
 # title: 署名付きリポジトリの署名エラーと依存不整合から復旧する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # No action is permitted outside the dispatcher-provisioned app VM.
 
 _osu_guard() {

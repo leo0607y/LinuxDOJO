@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """課題まつり：リモート作業と障害対応。
 
 前半は模擬サーバー training-server への SSH / scp（指紋の照合・ポート・鍵・接続先の確認・転送の向き）。
@@ -232,7 +233,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "サーバーで読んだ内容は、手元に戻ってから手元のファイルに書きます。プロンプトのホスト名に注目しましょう。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。まず管理者の指紋の記録を cat で読み、ssh で接続して表示と一致を確かめてから yes と答えます。接続したら掲示を読み、読み終えたら exit で戻ります。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。まず管理者の指紋の記録を cat で読み、ssh で接続して表示と一致を確かめてから yes と答えます。接続したら掲示を読み、読み終えたら exit で戻ります。',
                   "掲示の MT- で始まる値は、手元に戻ってから echo とリダイレクトで maint-id.txt に書きます。サーバーにいるまま書くと、サーバー側にファイルができます。",
                  ],
         "explanation": "SSH で接続している間のコマンドは、すべて相手のサーバーで動きます。同じ「ファイルを作る」でも、"
@@ -257,7 +258,7 @@ SCENARIOS = [
         "checks_commands": [_FP_CHECK, _ssh_forms(port="2222"), "hostname"],
         "require_disconnected": True,
         "hints": ["ポートの指定は ssh のオプションで行います。戻ったあとの確認も条件です。",
-                  'ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。ssh -p ポート番号 ユーザー@ホスト の形です。接続後は hostname、戻るのは exit です。',
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。ssh に -p とポート番号、ユーザー名@ホスト名を、それぞれ半角スペースで区切って指定します。接続後は hostname、戻るのは exit です。',
                   "cat fingerprint.txt → ssh -p 2222 learner@training-server → yes → hostname → exit → hostname。"],
         "explanation": "外部からの攻撃を減らすため、SSH を 22 番以外のポートで受け付けるサーバーは珍しくありません。"
                        "ポートを間違えると Connection refused になります。また、戻ったつもりで本番サーバーに残っている事故を防ぐため、"
@@ -287,7 +288,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "鍵の名前や場所も自分で調べます。対象と権限を確かめてから接続し、接続先と手元を取り違えないようにしましょう。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。秘密鍵は「自分だけ読み書きできる」600 にします。鍵の指定は ssh の -i オプションです。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。秘密鍵は「自分だけ読み書きできる」600 にします。鍵の指定は ssh の -i オプションです。',
                   "鍵ファイルの権限を先に絞ります。所有者だけが読み書きできる数字の権限にしてから、ssh の -i で鍵を指定して接続します。指紋の確認のあと、最後は exit で手元に戻ります。",
                  ],
         "explanation": "ssh は、ほかの人も読める秘密鍵を危険とみなして使いません（UNPROTECTED PRIVATE KEY FILE）。"
@@ -317,13 +318,11 @@ SCENARIOS = [
         "checks_commands": [_FP_CHECK],
         "require_disconnected": True,
         "hints": [
-                  "scp は「コピー元 → コピー先」の順に書き、サーバー側だけに ユーザー@ホスト: を付けます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。受け取るときはサーバー側が先です。送り先にフォルダを書くと、同じ名前でその中に入ります。",
-                  "接続して中身を確かめ exit したあと、手元から scp を実行します。サーバー側のパスは ユーザー@ホスト:パス の形で書き、送り先は手元の incoming フォルダです。",
+                  'scp は「コピー元 → コピー先」の順に書き、サーバー側だけにユーザー@ホスト: を付けます。',
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。受け取るときはサーバー側が先です。送り先にフォルダを書くと、同じ名前でその中に入ります。',
+                  '接続して中身を確かめ exit したあと、手元から scp を実行します。サーバー側のパスはユーザー@ホスト:パスの形で書き、送り先は手元の incoming フォルダです。',
                  ],
-        "explanation": "scp は cp と同じく「元 先」の順で、遠い側を ユーザー@ホスト:パス で表します。"
-                       "向きを逆にすると、取り寄せるつもりが送ってしまったり、手元のファイルを上書きしたりします。"
-                       "置き場所を決めておくと、あとで調査資料を探しやすくなります。",
+        "explanation": 'scp は cp と同じく「元 先」の順で、遠い側をユーザー@ホスト:パスで表します。向きを逆にすると、取り寄せるつもりが送ってしまったり、手元のファイルを上書きしたりします。置き場所を決めておくと、あとで調査資料を探しやすくなります。',
         "practice": ["4-8", "1-4"],
     },
     {
@@ -346,7 +345,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "接続確認の質問には、指紋が一致すると確認できたときだけ yes と答えます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。一覧に training-server の指紋がないなら、yes ではなく no で中止します。表示された値は画面に残っています。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。一覧に training-server の指紋がないなら、yes ではなく no で中止します。表示された値は画面に残っています。',
                   "確認の質問には no と答えて接続を中止します。そのあと、いま画面に表示された指紋の値を echo とリダイレクトで hold.txt に保存します。cat で見た一覧にある値ではありません。",
                  ],
         "explanation": "初回接続の指紋確認は、なりすましサーバーにつながっていないかを見分ける唯一の機会です。"
@@ -376,7 +375,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "送るときは、手元のファイルが先、サーバー側が後ろです。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。scp 手元のパス learner@training-server:サーバーのパス の形です。scp は手元で実行します。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。scp 手元のパス learner@training-server:サーバーのパスの形です。scp は手元で実行します。',
                   "接続して内容を確かめ、exit で手元に戻ってから scp を実行します。手元の release フォルダの中のファイルを先に、サーバー側の送り先を後ろに書きます。",
                  ],
         "explanation": "アップロードとダウンロードは、引数の順番が入れ替わるだけです。逆向きに打つと、"
@@ -387,7 +386,7 @@ SCENARIOS = [
         "id": "fes-incident-07",
         "level": 1,
         "title": "エラー行を行番号つきで抜き出す",
-        "brief": 'アプリのログから、大文字の ERROR を含む行だけを行番号つきで errors.txt に保存してください。小文字の error を含むだけの行は入れず、元のログは変更しません。',
+        "brief": '「logs/app.log」から、大文字の ERROR を含む行だけを行番号つきで errors.txt に保存してください。小文字の error を含むだけの行は入れず、元のログは変更しません。',
         "files": {"logs/app.log": _LOG07},
         "solution": ["grep -n ERROR logs/app.log > errors.txt", "cat errors.txt"],
         "alt_solutions": [
@@ -402,7 +401,7 @@ SCENARIOS = [
         "expected_files": {"errors.txt": _grep_n(_LOG07, "ERROR"), "logs/app.log": _LOG07},
         "hints": [
                   "文字を含む行を探すのは grep です。行番号を付けるオプションがあります。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。grep の -n で「行番号:行」の形になります。大文字小文字を無視する -i は今回は使いません。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。grep の -n で「行番号:行」の形になります。大文字小文字を無視する -i は今回は使いません。',
                   "ログのパスと検索語を grep の引数に渡し、結果は > でファイルに保存します。そのあと cat で中身を確かめましょう。検索語は大文字で書かれています。",
                  ],
         "explanation": "障害報告では「何行目に出ていたか」が重要な手がかりになります。行番号があれば、"
@@ -429,7 +428,7 @@ SCENARIOS = [
         "expected_files": {"incident-note.txt": _NOTE_HEAD + "".join(x + "\n" for x in _NOTE_LINES)},
         "hints": [
                   "> は上書き、>> は書き足しです。空白を含む文は引用符で囲みます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。echo '文' >> ファイル を3回、書く順番どおりに実行します。vim で末尾に書き足しても構いません。",
+                  "ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。echo '文' >> ファイルを3回、書く順番どおりに実行します。vim で末尾に書き足しても構いません。",
                   "3つの時刻と内容を、それぞれ別の行として書き足します。1行ずつ echo と >> を使い、最後に cat で確かめましょう。> を使うと前の行が消えてしまいます。",
                  ],
         "explanation": "障害対応中のメモは、時刻順に事実を積み上げていく記録です。> と >> を取り違えると、それまでの記録が一瞬で消えます。"
@@ -465,7 +464,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "鍵の名前や場所も自分で調べます。対象と権限を確かめてから接続し、接続先と手元を取り違えないようにしましょう。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。hostname と pwd の結果は > と >> でファイルに残せます。ssh の -p と -i は同時に使えます。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。hostname と pwd の結果は > と >> でファイルに残せます。ssh の -p と -i は同時に使えます。',
                   "まず鍵の権限を絞り、指紋を確認してからポートと鍵を指定して接続します。サーバー上で hostname と pwd の結果をファイルに残し、exit で戻ってから scp で手元に受け取ります。手元での名前は remote-whereami.txt です。",
                  ],
         "explanation": "「確かにそのサーバーで作業した」という証拠を残すのは、変更作業の記録の基本です。"
@@ -477,7 +476,7 @@ SCENARIOS = [
         "id": "fes-incident-10",
         "level": 2,
         "title": "サーバーの最新ログでエラーを数える",
-        "brief": '手元のアプリのログは昨日の写しなので比較用に残します。training-server に learner として接続し、最新のアプリのログで ERROR を含む行数を調べ、数字だけを手元の error-count.txt に保存してください。接続先は管理者から届いた指紋と照合し、最後は手元へ戻ります。',
+        "brief": '手元の「app.log」は昨日の写しなので比較用に残します。training-server に learner として接続し、最新の「app.log」で ERROR を含む行数を調べ、数字だけを手元の error-count.txt に保存してください。接続先は管理者から届いた指紋と照合し、最後は手元へ戻ります。',
         "files": {"fingerprint.txt": _FP, "app.log": _LOG_STALE},
         "remote_files": {"app.log": _LOG_FRESH},
         "solution": ["cat fingerprint.txt", f"ssh {_T}", "yes", "grep -c ERROR app.log > error-count.txt", "exit",
@@ -498,8 +497,8 @@ SCENARIOS = [
         "checks_commands": [_FP_CHECK],
         "require_disconnected": True,
         "hints": [
-                  "同じ名前の 対象のファイル が手元とサーバーの両方にあります。どちらを数えるべきでしょうか。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。サーバー上で数えて結果を持ち帰るか、サーバーのログを別名で取り寄せて手元で数えます。数えるのは grep -c です。",
+                  '同じ名前の対象のファイルが手元とサーバーの両方にあります。どちらを数えるべきでしょうか。',
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。サーバー上で数えて結果を持ち帰るか、サーバーのログを別名で取り寄せて手元で数えます。数えるのは grep -c です。',
                   "サーバーに接続して ERROR の行数を数え、結果をサーバー側のファイルに保存します。exit で手元に戻ってから scp で受け取り、cat で中身を確かめます。数える対象は、サーバー側の app.log です。",
                  ],
         "explanation": "障害調査で一番多い失敗の一つが「古いコピーを調べていた」です。同じ名前のファイルが複数の機械にあるときは、"
@@ -510,7 +509,7 @@ SCENARIOS = [
         "id": "fes-incident-11",
         "level": 2,
         "title": "アクセスの多い IP 上位3件を出す",
-        "brief": 'アクセスログの各行の先頭は、アクセス元 IP です。IP ごとのアクセス回数を数え、多い順の上位3件を top-ip.txt に保存してください。各行は「回数 IP」の形（uniq -c の表示のまま）にします。',
+        "brief": '「access.log」の各行の先頭は、アクセス元 IP です。IP ごとのアクセス回数を数え、多い順の上位3件を top-ip.txt に保存してください。各行は「回数 IP」の形（uniq -c の表示のまま）にします。',
         "files": {"access.log": _ACCESS11},
         "solution": ["head -3 access.log", "cut -d ' ' -f 1 access.log | sort | uniq -c | sort -rn | head -3 > top-ip.txt",
                      "cat top-ip.txt"],
@@ -526,7 +525,7 @@ SCENARIOS = [
         "expected_files": {"top-ip.txt": _TOP3, "access.log": _ACCESS11},
         "hints": [
                   "列を取り出す → 並べる → 数える → 多い順に並べ直す → 先頭だけ、をパイプでつなぎます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。cut -d ' ' -f 1 で IP、uniq -c は隣り合う同じ行しかまとめないので、その前に sort が必要です。",
+                  "ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。cut -d ' ' -f 1 で IP、uniq -c は隣り合う同じ行しかまとめないので、その前に sort が必要です。",
                   "uniq -c と sort -rn で「回数 IP」の多い順に並べたあと、先頭の3行だけを取り、> で top-ip.txt に保存します。最後に cat で確かめましょう。",
                  ],
         "explanation": "sort | uniq -c | sort -rn は、ログから「何が一番多いか」を出す定番の組み合わせです。"
@@ -537,7 +536,7 @@ SCENARIOS = [
         "id": "fes-incident-12",
         "level": 2,
         "title": "エラーが集中した時間帯を突き止める",
-        "brief": '管理者から届いた接続先の指紋を確認し、training-server（SSH port 22）の表示と照合してから learner として接続してください。アプリのログを探して手元に取り寄せ、ERROR がいちばん多かった「時」を調べます。各行は「日付 時:分:秒 レベル …」です。「日付 時」ごとの ERROR 件数ランキングの1位だけを、uniq -c の表示のまま peak.txt に保存します。最後は手元へ戻ります。',
+        "brief": '管理者から届いた接続先の指紋を確認し、training-server（SSH port 22）の表示と照合してから learner として接続してください。「logs/app.log」を探して手元に取り寄せ、ERROR がいちばん多かった「時」を調べます。各行は「日付 時:分:秒 レベル …」です。「日付 時」ごとの ERROR 件数ランキングの1位だけを、uniq -c の表示のまま peak.txt に保存します。最後は手元へ戻ります。',
         "files": {"fingerprint.txt": _FP},
         "remote_files": {"logs/app.log": _LOG12},
         "solution": ["cat fingerprint.txt", f"ssh {_T}", "yes", "exit", f"scp {_T}:logs/app.log server-app.log",
@@ -560,7 +559,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "「時」までを取り出すには、: を区切りにした1列目が使えます。全体の行数ではなく ERROR だけを数えます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。grep ERROR → cut -d ':' -f 1 → sort → uniq -c → sort -rn → head -1 の順につなぎます。",
+                  "ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。grep ERROR → cut -d ':' -f 1 → sort → uniq -c → sort -rn → head -1 の順につなぎます。",
                   "exit で手元に戻り、scp でサーバーの logs フォルダのログを server-app.log という名前で取り寄せます。そのあと手元で ERROR の行を絞り、時の部分を数えて、最多の1行だけを peak.txt に保存します。",
                  ],
         "explanation": "エラーが「いつ」増えたかが分かると、その時刻に何が起きたか（リリース、バッチ、アクセス集中）と結び付けられます。"
@@ -603,7 +602,7 @@ SCENARIOS = [
         "id": "fes-incident-14",
         "level": 2,
         "title": "ローテートされた古いログだけを片付ける",
-        "brief": 'ディスクの空きが少なくなっています。まず全体の空きを確認してください。アプリのログ用フォルダを見つけ、書き込み中のログと直近の1世代は残し、それより古い世代だけを削除してください。',
+        "brief": 'ディスクの空きが少なくなっています。まず全体の空きを確認してください。アプリの「logs」を見つけ、書き込み中のログと直近の1世代は残し、それより古い世代だけを削除してください。',
         "files": dict(_ROTATED),
         "solution": ["df -h", "du -sh logs", "ls -l logs", "rm logs/app.log.2 logs/app.log.3 logs/app.log.4", "du -sh logs"],
         "alt_solutions": [
@@ -620,7 +619,7 @@ SCENARIOS = [
         "checks_commands": [["df -h", "df"]],
         "hints": [
                   "消す前に容量を確かめ、消す対象を ls で一覧して、残すものが含まれないか考えます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。app.log.* は app.log.1 も含みます。番号を並べるか、[2-4] のような範囲指定を使います。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。app.log.* は app.log.1 も含みます。番号を並べるか、[2-4] のような範囲指定を使います。',
                   "先に df や du で容量を確かめ、消すのは古い世代のログだけです。rm に消すファイル名を並べるか範囲指定を使い、最新の世代は残します。消したあと du で減ったことを確かめます。",
                  ],
         "explanation": "ログは日ごとに app.log.1、app.log.2 … と名前を変えて保管されます（ローテート）。"
@@ -650,7 +649,7 @@ SCENARIOS = [
         "expected_files": {"app.conf": _CONF15_FIXED, "app.conf.bak": _CONF15},
         "hints": [
                   "順番は「退避 → 編集」です。行の削除と文字の置き換えの2つの操作が必要です。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。vim では /文字 で行を探し、dd でその行を削除、:%s/前/後/ で置き換え、:wq で保存します。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。vim では /文字で行を探し、dd でその行を削除、:%s/前/後/ で置き換え、:wq で保存します。',
                   "まず cp で app.conf のバックアップを作ります。次に vim で開き、検索で debug_dump の行を見つけて1行削除し、続けて置換コマンドで log_level を debug から warn に変え、保存して終了します。",
                  ],
         "explanation": "調査のために入れたデバッグ設定は、消し忘れるとディスクを埋めたり、内部情報をログに出したりします。"
@@ -688,7 +687,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "取り寄せ → 退避 → 編集 → 送り返す、の4段階です。それぞれ向きと順番を意識します。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。scp でサーバー側を先に書けば取り寄せ、後ろに書けば送り返しです。退避は cp、編集は vim が使えます。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。scp でサーバー側を先に書けば取り寄せ、後ろに書けば送り返しです。退避は cp、編集は vim が使えます。',
                   "まず scp でサーバー側の site.conf を手元へ取り寄せ、cp で .orig の名前を付けて退避します。vim で max_clients の値を書き換えて保存し、最後に scp で向きを逆にしてサーバーへ送り返します。",
                  ],
         "explanation": "本番サーバーの上で直接編集せず、手元に取り寄せて直してから戻す運用はよくあります。"
@@ -719,7 +718,7 @@ SCENARIOS = [
         "checks_commands": [["ps aux", "ps aux | grep node", "ps aux | grep leak", "ps aux | grep leak-server"]],
         "hints": [
                   "%MEM の列を見て、どのプロセスかを決めます。止めてしまうと記録は取れません。",
-                  "プロセスの一覧を取り、メモリの使用率の列で犯人を決めます。grep で対象の1行に絞り、> で evidence.txt に保存します。そのあと kill で止め、最後にもう一度一覧で止まったことを確かめます。",
+                  'プロセスの一覧を取り、メモリ使用率の列で対象のプロセスを特定します。grep で対象の1行に絞り、> で evidence.txt に保存します。そのあと kill で止め、最後にもう一度一覧で止まったことを確かめます。',
                   "証拠は止める前に残します。保存したら cat で中身を確かめ、kill には先ほどの一覧で見つけた PID を渡します。最後の一覧には、そのプロセスが残っていないはずです。",
                  ],
         "explanation": "止めたプロセスの情報は二度と取れません。メモリ使用量や起動コマンドを記録してから止めれば、"
@@ -749,7 +748,7 @@ SCENARIOS = [
                                              "du -sh data cache logs"]],
         "hints": [
                   "df は全体、du はフォルダごとの大きさです。いきなり消さず、まず原因を特定します。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。du -sh にフォルダ名を並べると比べられます。消すのは .tmp で終わるものだけです。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。du -sh にフォルダ名を並べると比べられます。消すのは .tmp で終わるものだけです。',
                   "まず全体の空きを確かめ、次に各フォルダの大きさを比べて原因を見つけます。原因のフォルダの中身を ls で見て、.tmp で終わるファイルだけをワイルドカードで指定して消し、最後にそのフォルダの大きさを測り直します。",
                  ],
         "explanation": "「ディスクがいっぱい」と言われたら、df で全体を見て、du で犯人のフォルダを絞り込むのが定石です。"
@@ -762,7 +761,7 @@ SCENARIOS = [
         "id": "fes-incident-19",
         "level": 3,
         "title": "深夜2時のアラート：応答しない Web アプリ",
-        "brief": '深夜に「Web が遅い」と連絡が来ました。(1) アプリのログの ERROR 行を行番号つきで errors.txt に保存する。(2) ERROR の種類（各行の3列目）ごとの件数を多い順に、uniq -c の表示のまま error-rank.txt に保存する。(3) CPU を使い切るプロセスを通常の停止要求で、止まらなければ強制終了で止める。Web アプリと rsync は止めない。(4) incident.txt に時刻・原因・対応を上書きせず追記し、3行以上の報告にする。',
+        "brief": '深夜に「Web が遅い」と連絡が来ました。(1) 「logs/app.log」の ERROR 行を行番号つきで errors.txt に保存する。(2) ERROR の種類（各行の3列目）ごとの件数を多い順に、uniq -c の表示のまま error-rank.txt に保存する。(3) CPU を使い切るプロセスを通常の停止要求で、止まらなければ強制終了で止める。Web アプリと rsync は止めない。(4) incident.txt に時刻・原因・対応を上書きせず追記し、3行以上の報告にする。',
         "files": {"logs/app.log": _LOG19},
         "processes": [_BATCH, _WEBAPP, _RSYNC],
         "solution": ["grep -n ERROR logs/app.log > errors.txt",
@@ -799,8 +798,8 @@ SCENARIOS = [
         "checks_commands": [["kill 7001", "kill -15 7001", "kill -TERM 7001", "kill -SIGTERM 7001", "kill -s TERM 7001"]],
         "hints": [
                   "調査（行番号つき抽出・ランキング）→ 復旧（段階的な停止）→ 報告（追記）の3段で考えます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。種類は grep ERROR のあと cut -d ' ' -f 3、数えるのは sort | uniq -c | sort -rn。停止は kill → 確認 → kill -9。",
-                  "調査では、行番号つきの抽出を保存したあと、エラーの種類ごとの回数を多い順に並べて別ファイルに保存します。復旧では、穏やかな kill を試して一覧で確認し、残っていれば -9 を使います。報告は、3行を1行ずつ echo と >> で incident.txt に書き足し、cat で確かめます。",
+                  "ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。種類は grep ERROR のあと cut -d ' ' -f 3、数えるのは sort | uniq -c | sort -rn。停止は kill → 確認 → kill -9。",
+                  '調査では、行番号つきの抽出を保存したあと、エラーの種類ごとの回数を多い順に並べて別ファイルに保存します。復旧では、通常の終了要求（SIGTERM） を試して一覧で確認し、残っていれば -9 を使います。報告は、3行を1行ずつ echo と >> で incident.txt に書き足し、cat で確かめます。',
                  ],
         "explanation": "実際の当番では、調べる・止める・記録するを同時並行でこなします。どのエラーが最も多いかを数字で示し、"
                        "止めたプロセスと手順を時刻つきで残しておけば、朝に引き継ぐ人が状況をすぐ把握できます。"
@@ -811,7 +810,7 @@ SCENARIOS = [
         "id": "fes-incident-20",
         "level": 3,
         "title": "ディスク満杯：ログが書けない夜",
-        "brief": 'ディスクがいっぱいでログが書けません。(1) 全体の空きとフォルダの大きさを調べる。(2) アプリのログは書き込み中と直近の1世代を残し、それより古い世代だけ削除する。(3) アプリ設定を app.conf.bak に退避し、log_level=info に直す（vim はまだありません）。ほかの行は変えない。(4) incident.txt に追記し、3行以上の報告を残す。',
+        "brief": 'ディスクがいっぱいでログが書けません。(1) 全体の空きとフォルダの大きさを調べる。(2) 「logs/app.log」は書き込み中と直近の1世代を残し、それより古い世代だけ削除する。(3) アプリ設定を app.conf.bak に退避し、log_level=info に直す（vim はまだありません）。ほかの行は変えない。(4) incident.txt に追記し、3行以上の報告を残す。',
         "files": {**_LOGS20, "app.conf": _CONF20},
         "solution": ["df -h", "du -sh logs", "ls -l logs", "rm logs/app.log.2 logs/app.log.3", "du -sh logs",
                      "cp app.conf app.conf.bak", "sudo apt update", "sudo apt install vim", "vim app.conf",
@@ -843,7 +842,7 @@ SCENARIOS = [
         "checks_commands": [["df -h", "df"], ["du -sh logs", "du -sh logs/", "du -sh *", "du -sh ."]],
         "hints": [
                   "応急処置（容量を空ける）と根本対策（設定を直す）の両方が必要です。設定は退避してから触ります。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。容量は df と du で確認し、番号の大きい古いログだけ rm で消します。設定は cp で退避してから、apt で vim を入れて置換し、報告は >> で書き足します。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。容量は df と du で確認し、番号の大きい古いログだけ rm で消します。設定は cp で退避してから、apt で vim を入れて置換し、報告は >> で書き足します。',
                   "応急処置は、容量を確かめて古い世代のログを2つ消し、減ったことを確認します。根本対策は、設定のバックアップを作り、vim が無ければ管理者権限でパッケージを更新して導入し、log_level を debug から info に置換して保存します。最後に3行を1行ずつ報告します。",
                  ],
         "explanation": "ログを消すだけでは、数時間後にまたディスクが埋まります。応急処置で時間を稼ぎ、原因の設定を直してはじめて障害が終わります。"
@@ -854,7 +853,7 @@ SCENARIOS = [
         "id": "fes-incident-21",
         "level": 3,
         "title": "遠隔の障害：サーバーに入って原因を持ち帰る",
-        "brief": 'training-server でエラーが多発しています。管理者から届いた指紋を表示と照合し、learner として2222番ポートへ接続してください。用意された訓練用の鍵を探して指定します。(1) サーバーのアプリのログから ERROR を行番号つきで抜き出し、手元へ server-errors.txt として持ち帰る。(2) 種類（行番号つき表示で3列目）ごとの件数を多い順に、uniq -c の表示のまま rank.txt に保存する。(3) incident.txt に追記して3行以上の報告を書く。手元の同名ログは昨日の写しなので使いません。最後は手元へ戻ります。',
+        "brief": 'training-server でエラーが多発しています。管理者から届いた指紋を表示と照合し、learner として2222番ポートへ接続してください。用意された訓練用の鍵を探して指定します。(1) 「logs/app.log」から ERROR を行番号つきで抜き出し、手元へ server-errors.txt として持ち帰る。(2) 種類（行番号つき表示で3列目）ごとの件数を多い順に、uniq -c の表示のまま rank.txt に保存する。(3) incident.txt に追記して3行以上の報告を書く。手元の同名ログは昨日の写しなので使いません。最後は手元へ戻ります。',
         "files": {"fingerprint.txt": _FP, "keys/oncall_key": _KEY, "logs/app.log": _LOG21_STALE},
         "remote_files": {"logs/app.log": _LOG21_REMOTE},
         "solution": ["chmod 600 keys/oncall_key", "cat fingerprint.txt", f"ssh -p 2222 -i keys/oncall_key {_T}", "yes",
@@ -893,7 +892,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "鍵の名前や場所も自分で調べます。対象と権限を確かめてから接続し、接続先と手元を取り違えないようにしましょう。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。サーバー上で grep -n の結果を > で保存し、exit してから scp で受け取ります。集計は cut -d ' ' -f 3 | sort | uniq -c | sort -rn。",
+                  "ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。サーバー上で grep -n の結果を > で保存し、exit してから scp で受け取ります。集計は cut -d ' ' -f 3 | sort | uniq -c | sort -rn。",
                   "まず鍵の権限を絞り、指紋を確認してからポートと鍵を指定して接続します。サーバー上でエラーの行をファイルに保存して exit し、scp で手元に受け取ってから、手元で種類別の回数を多い順に並べて rank.txt に保存します。最後に報告の3行を追記し、手元にいることを確かめます。",
                  ],
         "explanation": "遠隔のサーバーでは、重い集計をせず必要な行だけを抜き出して持ち帰るのが、相手の負荷を増やさないやり方です。"
@@ -940,7 +939,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "壊れた版・正しい版・これから使う版の3つを区別します。mv で動かすと元の名前のファイルがなくなります。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。壊れた版を cp で残し、bak から cp で戻して cache=on を >> で足すか、vim で打ち間違いだけを直します。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。壊れた版を cp で残し、bak から cp で戻して cache=on を >> で足すか、vim で打ち間違いだけを直します。',
                   "壊れた版は cp で .broken の名前を付けて残し、前日の .bak から cp で元の名前に戻します。そこに cache=on の行を >> で足し、指紋を確認して接続してサーバーでも内容を確かめ、exit してから scp で手元の app.conf を送ります。最後に報告を3行追記します。",
                  ],
         "explanation": "ロールバック（元に戻す）は障害対応の最速の手段ですが、壊れた版を残さないと原因の検証ができず、"
@@ -952,7 +951,7 @@ SCENARIOS = [
         "id": "fes-incident-23",
         "level": 3,
         "title": "ログイン失敗の嵐：攻撃元を遮断リストへ",
-        "brief": 'ログイン画面へのアクセスが急増しています。アクセスログを調べ、(1) ステータス401の行だけをIPごとに数え、多い順に uniq -c の表示で suspect.txt に保存する。(2) 401が最多のIPを遮断するため deny.conf に「deny IP;」の1行を書く（例: deny 192.0.2.1;）。普通の利用者を遮断しない。(3) deny.conf を training-server の learner のホーム直下に送り、管理者から届いた指紋で接続先を確かめる。(4) incident.txt に追記で3行以上の報告を書き、最後は手元へ戻る。',
+        "brief": 'ログイン画面へのアクセスが急増しています。「access.log」を調べ、(1) ステータス401の行だけをIPごとに数え、多い順に uniq -c の表示で suspect.txt に保存する。(2) 401が最多のIPを遮断するため deny.conf に「deny IP;」の1行を書く（例: deny 192.0.2.1;）。普通の利用者を遮断しない。(3) deny.conf を training-server の learner のホーム直下に送り、管理者から届いた指紋で接続先を確かめる。(4) incident.txt に追記で3行以上の報告を書き、最後は手元へ戻る。',
         "files": {"fingerprint.txt": _FP, "access.log": _ACCESS23},
         "solution": ["head -3 access.log", "grep ' 401 ' access.log | cut -d ' ' -f 1 | sort | uniq -c | sort -rn > suspect.txt",
                      "cat suspect.txt", "echo 'deny 203.0.113.66;' > deny.conf", "cat fingerprint.txt", f"ssh {_T}", "yes",
@@ -988,7 +987,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "「アクセスが多い」と「認証失敗が多い」は別物です。まず 401 の行だけに絞ってから数えます。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。grep で 401 の行 → cut で IP → sort | uniq -c | sort -rn。; を含む文は引用符で囲んで echo します。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。grep で 401 の行 → cut で IP → sort | uniq -c | sort -rn。; を含む文は引用符で囲んで echo します。',
                   "まず 401 の行だけを取り出して IP を数え、最多の IP を見つけます。遮断の設定は、deny とその IP を書いた1行を > で deny.conf に作ります。接続確認して exit したあと、scp で deny.conf をサーバーに送り、最後に報告を3行追記します。",
                  ],
         "explanation": "攻撃対応で怖いのは、正しい利用者を巻き込んで遮断することです。単純なアクセス数ではなく、"
@@ -999,7 +998,7 @@ SCENARIOS = [
         "id": "fes-incident-24",
         "level": 3,
         "title": "夜明けまでの総仕上げ：当番の一晩",
-        "brief": '書き出しバッチが止まらず、サービスが重くなっています。(1) 訓練用の鍵を探し、使える権限にして、管理者から届いた指紋を照合し、learner として2222番ポートで training-server に接続する。(2) サーバーのアプリのログを手元に server-app.log として取り寄せ、ERROR の種類（3列目）ごとの件数を多い順に uniq -c の表示で rank.txt に保存する。(3) root の書き出しプロセスを通常の停止要求で、止まらなければ強制終了で止める。nginx・sshd・cron は止めない。(4) 手元の書き出しログは使用中と直近の1世代を残し、それより古い世代だけ削除する。(5) 書き出し設定を export.conf.bak に退避し、max_connections=100 に直す（vim はまだありません）。(6) incident.txt に追記して5行以上の報告を書く。最後は手元のコンピューターであることを確かめる。',
+        "brief": '書き出しバッチが止まらず、サービスが重くなっています。(1) 訓練用の鍵を探し、使える権限にして、管理者から届いた指紋を照合し、learner として2222番ポートで training-server に接続する。(2) 「logs/app.log」を手元に server-app.log として取り寄せ、ERROR の種類（3列目）ごとの件数を多い順に uniq -c の表示で rank.txt に保存する。(3) root の書き出しプロセスを通常の停止要求で、止まらなければ強制終了で止める。nginx・sshd・cron は止めない。(4) 手元の書き出しログは使用中と直近の1世代を残し、それより古い世代だけ削除する。(5) 書き出し設定を export.conf.bak に退避し、max_connections=100 に直す（vim はまだありません）。(6) incident.txt に追記して5行以上の報告を書く。最後は手元のコンピューターであることを確かめる。',
         "files": {"fingerprint.txt": _FP, "keys/night_key": _KEY, "export.conf": _CONF24, **_LOGS24},
         "remote_files": {"logs/app.log": _LOG24_REMOTE},
         "processes": [_EXPORT, _NGINX],
@@ -1077,7 +1076,7 @@ SCENARIOS = [
         "require_disconnected": True,
         "hints": [
                   "鍵の名前や場所も自分で調べます。対象と権限を確かめてから接続し、接続先と手元を取り違えないようにしましょう。",
-                  "ls -a で隠れた項目も調べ、ls フォルダ名 や cat で用途と内容を確かめます。鍵は chmod 600、接続は -p と -i、取り寄せは exit 後の scp、集計は grep | cut | sort | uniq -c | sort -rn、停止は sudo kill → sudo kill -9、設定は退避してから apt で vim を入れて置換、報告は >>。",
+                  'ls -a で隠れた項目も調べ、ls フォルダ名や cat で用途と内容を確かめます。鍵は chmod 600、接続は -p と -i、取り寄せは exit 後の scp、集計は grep | cut | sort | uniq -c | sort -rn、停止は sudo kill → sudo kill -9、設定は退避してから apt で vim を入れて置換、報告は >>。',
                   "大きく5つの段階です。接続（鍵の権限・ポート・鍵）、ログの取り寄せと集計、プロセスの停止、容量の確保と設定変更、最後に報告と手元での確認。段階ごとに、どちらの機械にいるかを確かめましょう。",
                  ],
         "explanation": "ここまでの操作をすべて組み合わせると、実際の当番の一晩になります。接続先を確かめ、証拠を残し、"

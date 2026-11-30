@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """追加のネイティブ実習(第2群)。toolbox_labs.py の add とヘルパーを使う。"""
 from curriculum.toolbox_labs import add, put, read, require, run, remember, fixture  # noqa: F401
 

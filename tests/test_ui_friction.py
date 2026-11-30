@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """メニュー操作の分かりやすさ（無効入力の案内・戻り方の表示・絵文字なし）の回帰テスト。"""
 import contextlib
 import io

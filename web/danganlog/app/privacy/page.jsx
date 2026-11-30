@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import Link from 'next/link';
 import { loadCourse } from '../../lib/course-data.js';
 import { support } from '../../lib/support.js';
@@ -14,12 +15,13 @@ export default function PrivacyPage() {
     <article className={styles.article}>
       <p className={styles.crumbs}><Link href="/">DANGAN LOG</Link> / サイト情報</p>
       <h1>サイト情報・プライバシーポリシー</h1>
-      <p>最終更新日: 2026年11月27日</p>
+      <p>最終更新日: 2026年11月29日</p>
 
       <section>
         <h2>運営者・お問い合わせ</h2>
         <p>運営者: LinuxDOJOプロジェクト（DANGAN LOG）</p>
-        <p>教材やサイトについての連絡は、<a href="https://github.com/leo0607y/LinuxDOJO/issues" target="_blank" rel="noopener noreferrer">LinuxDOJOのGitHub Issues</a>からお願いします。個人情報や支援決済に関する問い合わせは、公開の課題に書かず、{support.contactEmail ? <>次のメールアドレスへお送りください: <a href={`mailto:${support.contactEmail}`}>{support.contactEmail}</a>。</> : '各サービスの窓口をご利用ください。'}</p>
+        {support.contactEmail ? <p>教材やサイトについての連絡は、<a href={`mailto:${support.contactEmail}`}>{support.contactEmail}</a>へお願いします。</p> : null}
+        <p>支援決済に関する問い合わせは、Buy Me a Coffeeの窓口をご利用ください。</p>
       </section>
 
       <section>
@@ -35,14 +37,12 @@ export default function PrivacyPage() {
             <thead><tr><th>送信先</th><th>送信・処理される情報</th><th>目的と現在の状態</th></tr></thead>
             <tbody>
               <tr><td>Cloudflare Pages</td><td>ページ配信に伴うIPアドレス、ブラウザー情報、リクエスト先など</td><td>サイトの配信・保護。現在使用中です。</td></tr>
-              <tr><td>GitHub</td><td>リンクを開く際のIPアドレス・ブラウザー情報など。投稿時はアカウント情報・投稿内容など</td><td>連絡・不具合報告。リンクを開くとGitHubへ接続します。</td></tr>
-              <tr><td>Google AdSense</td><td>広告配信時のIPアドレス、Cookie等の識別子、ブラウザー・広告表示情報など</td><td>{support.adsLive ? '広告配信と測定。学習画面を広い画面で開いたときだけ、GoogleのスクリプトとCookie等を読み込みます。同意が必要な地域では、同意メッセージで選択するまで個人情報に基づく広告は配信されません。' : '広告配信と測定。現在は広告コードを設定しておらず、送信はありません。広告を開始する前にこの案内を更新します。'}</td></tr>
-              <tr><td>Buy Me a Coffee</td><td>リンク先を開いた後、同サービスがページ表示・支援決済に必要とする情報</td><td>{support.coffeeUrl ? '任意の支援受付。学習画面の右側のリンクを開いたときだけ接続します。埋め込みウィジェットは使いません。' : '任意の支援受付。現在リンクは未設定です。埋め込みウィジェットは使わず、外部ページへのリンクを予定しています。'}</td></tr>
+              <tr><td>Google AdSense</td><td>スクリプトの読み込み・広告配信時のIPアドレス、ブラウザー情報、Cookie等の識別子など</td><td>{support.adsenseClient ? 'サイトの所有権確認と広告配信の準備のため、各ページでGoogleのスクリプトを読み込みます。広告の表示は、審査状況と広告設定によって異なります。' : '現在はAdSenseコードを設定していません。'}</td></tr>
+              <tr><td>Buy Me a Coffee</td><td>リンク先を開いた後、同サービスがページ表示・支援決済に必要とする情報</td><td>{support.coffeeUrl ? '任意の支援受付。共通メニューや学習画面の支援リンクを開いたときだけ接続します。埋め込みウィジェットは使いません。' : '任意の支援受付。現在リンクは未設定です。埋め込みウィジェットは使わず、外部ページへのリンクを予定しています。'}</td></tr>
             </tbody>
           </table>
         </div>
         <p>Cloudflareによるデータの取扱いは<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflareのプライバシーポリシー</a>をご確認ください。</p>
-        <p>GitHubを利用する場合は<a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">GitHubのプライバシーに関する声明</a>をご確認ください。</p>
       </section>
 
       <section>
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>掲載内容</h2>
-        <p>このサイトはLinuxコマンドを学ぶための教材です。現在、常用コースに{topics.length}トピックを掲載しています。教材の誤りや表示上の問題は上記のGitHub Issuesへお知らせください。</p>
+        <p>このサイトはLinuxコマンドを学ぶための教材です。現在、常用コースに{topics.length}トピックを掲載しています。</p>
       </section>
     </article>
   );

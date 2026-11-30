@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: 専用sshdを鍵認証のみに堅牢化し、拒否を実接続で確認してProxyJumpで中継する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Dedicated sshd on 127.0.0.1:22223 with its own config dir and host key.
 # The system sshd and /root/.ssh are never touched.
 

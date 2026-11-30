@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 23: バックアップ・DB・ストレージ応用・ログ運用。サンドボックス内の偽データと採取済み出力・設定例だけを使う。"""
 import hashlib
 import json
@@ -211,7 +212,7 @@ mission(2, 'borg: init/create/prune/check/extract と暗号化リポジトリ',
         ["echo 'borg init --encryption=none <<repo>>' > borg.sh",
          "printf 'borg init -e repokey <<repo>>\\nborg create <<repo>> data\\nborg prune --keep-daily 3 <<repo>>\\nborg check <<repo>>\\nborg extract <<repo>>\\n' > borg.sh"],
         'borg init の --encryption で repokey（鍵をリポジトリ内に保存）か keyfile（鍵を手元に保存）を選びます。none は暗号化なしです。アーカイブは repo::name で指定し、prune は保持ポリシーの外を削除します。鍵とパスフレーズのバックアップ（borg key export）を別に保管しないと復元できなくなります。',
-        'resticとの違いは、アーカイブ名を repo::name で指定する点です。', 'borg init -e モード リポジトリ の形から始めます。')
+        'resticとの違いは、アーカイブ名を repo::name で指定する点です。', 'borg init -e モードリポジトリの形から始めます。')
 
 
 # ------------------------------------------------------------ 3 rsync + tar
@@ -260,7 +261,7 @@ mission(3, 'rsync --link-dest の世代管理と tar --listed-incremental の増
         ['rsync --link-dest の世代バックアップ行', 'tar のフルと増分（同じsnar）'], s3, c3, SOL3,
         ["echo 'rsync -a src/ backups/<<new>>/' > backup.sh",
          "printf 'rsync -a --delete --link-dest=backups/<<new>> src/ backups/<<new>>/\\ntar -cf <<full>> src\\ntar -cf <<inc>> src\\n' > backup.sh"],
-        '--link-dest=DIR は、DIRにある同一ファイルを新しい宛先へハードリンクし、変更分だけ実コピーします。相対パスは宛先からの相対なので ../前世代 と書きます。tarの --listed-incremental=FILE は、ファイルが無ければフル（レベル0）、同じFILEを再利用すると前回以降の変更だけの増分になります。増分を戻す時は古い順にextractします。',
+        '--link-dest=DIR は、DIRにある同一ファイルを新しい宛先へハードリンクし、変更分だけ実コピーします。相対パスは宛先からの相対なので ../前世代と書きます。tarの --listed-incremental=FILE は、ファイルが無ければフル（レベル0）、同じFILEを再利用すると前回以降の変更だけの増分になります。増分を戻す時は古い順にextractします。',
         'rsyncは前世代の指し方、tarは同じスナップショットファイルの再利用がポイントです。', 'rsync -a --delete --link-dest=../前世代 src/ 宛先/、tar --create --listed-incremental=SNAR --file=名前 src。')
 
 
@@ -349,7 +350,7 @@ def s5b(ctx):
 
 
 mission(5, 'mysqldump --single-transaction とbinlogによる時点復旧',
-        'MySQL/MariaDBの日次ダンプと、binlogを使った事故直前までの復旧手順を用意します。ダンプ先頭のコメントとSHOW BINARY LOGSの採取結果を読み、mysqldumpの行とmysqlbinlogの行を書いてください。',
+        'MySQL/MariaDBの日次ダンプと、binlog（データベースの変更履歴）を使って事故直前の状態へ戻す手順を用意します。ダンプ先頭のコメントとSHOW BINARY LOGSの採取結果を読み、mysqldumpの行とmysqlbinlogの行を書いてください。',
         ['dump.sh に一貫性のあるmysqldump', 'recover.sh にbinlogの時点指定再生'], s5b, c5, SOL5,
         ["echo 'mysqldump <<db>> > <<out>>' > dump.sh\necho 'mysqlbinlog <<f0>> | mysql' > recover.sh",
          "echo \"mysqldump --lock-all-tables <<db>> | gzip > <<out>>\" > dump.sh\necho \"mysqlbinlog --stop-datetime='<<stop>>' <<f0>> | mysql\" > recover.sh"],
@@ -449,7 +450,7 @@ mission(7, 'PostgreSQL: pg_dump/pg_restore で1テーブルを戻し psql で確
         ['pg_dump -Fc', 'pg_restore -t', 'psql -c で確認'], s7, c7, SOL7,
         ["echo 'pg_dump <<db>> > <<out>>' > cmds.sh", "printf 'pg_dump -Fc -f <<out>> <<db>>\\npg_restore -d <<new>> <<out>>\\npsql <<new>>\\n' > cmds.sh"],
         'pg_dump -Fc（カスタム形式）は圧縮され、pg_restore で -t（テーブル）や -l（一覧）の選択復元ができます。プレーンSQLはpsqlで流し込みます。psqlは -d でDB、-c で1つのSQLを実行できます。復元後に件数を確認するのは「戻せたか」の最低限の検証です。',
-        '形式は-Fc、復元は-d（先）と-t（対象）です。', 'pg_dump -Fc -f ファイル DB、pg_restore -d 新DB -t テーブル ファイル、psql -d 新DB -c "SQL"。')
+        '形式は-Fc、復元は-d（先）と-t（対象）です。', 'pg_dump -Fc -f ファイル DB、pg_restore -d 新DB -t テーブルファイル、psql -d 新DB -c "SQL"。')
 
 
 # ------------------------------------------------------------ 8 pg_hba / VACUUM / WAL
@@ -501,7 +502,7 @@ max_wal_size = 1GB
 EOF
 awk 'NR>1 && $3/($2+$3)>0.2 {print "VACUUM (ANALYZE) " $1 ";"}' pgstat.txt > maintenance.sql"""
 mission(8, 'PostgreSQL: pg_hba.conf・VACUUM・WALアーカイブ',
-        'PostgreSQLの設定点検です。pg_hba.conf の認証設定を締め、WALアーカイブでPITRできるようpostgresql.confを直し、dead tuple の多いテーブルだけ VACUUM を計画してください。',
+        'PostgreSQLの設定点検です。pg_hba.conf の認証設定を締め、WAL（データベースの変更履歴）を保存して任意の時点へ戻せるよう postgresql.conf を直します。更新や削除のあとに残った不要行（dead tuple）が多いテーブルだけ、不要領域を回収する VACUUM を計画してください。',
         ['pg_hba.confを締める', 'WAL設定を直す', 'VACUUM対象をmaintenance.sqlへ'], s8, c8, SOL8,
         ["echo 'host all all 0.0.0.0/0 md5' >> pg_hba.conf", "sed -i 's/archive_mode = off/archive_mode = on/' postgresql.conf\necho 'VACUUM FULL;' > maintenance.sql"],
         'pg_hba.conf は上から順に最初に一致した行が使われ、type/database/user/address/methodの順に書きます。trustは無認証なので使いません。VACUUM は更新・削除で残った不要タプルを回収し、ANALYZE で統計を更新します（FULLは排他ロック）。WALは更新ログで、archive_mode と archive_command でアーカイブするとベースバックアップ+WALによる時点復旧ができます。',
@@ -662,7 +663,7 @@ mission(11, 'autofs(auto.master/auto.nfs) と NFSv4 の fstab',
         ['auto.masterに行を追加', 'auto.nfsを作る', 'fstabにnfs4行を追加'], s11, c11, SOL11,
         ["echo '/mnt/nfs auto.nfs' >> auto.master", "echo '<<srv>>:<<fx>> <<fm>> nfs defaults 0 0' >> fstab"],
         'autofs は auto.master の「マウントポイント マップ オプション」行で管理し、マップ（auto.nfs）の「キー -オプション 場所」で、アクセス時に自動マウント、--timeout 秒の無通信でアンマウントします。NFS v4 のfstab行は type を nfs4（または nfs と vers=4.x）にし、_netdev でネットワーク起動後に回します。',
-        'auto.masterは親の設定、auto.nfsは各キーの設定です。', 'fstabは6フィールド: 場所 マウント先 種別 オプション dump pass。')
+        'auto.masterは親の設定、auto.nfsは各キーの設定です。', 'fstabは6フィールド: 場所マウント先種別オプション dump pass。')
 
 
 # ------------------------------------------------------------ 12 btrfs / ZFS
@@ -798,7 +799,7 @@ journalctl --disk-usage
 journalctl --vacuum-size=<<vac>>
 EOF"""
 mission(14, 'journald の永続化・容量制限と journalctl の絞り込み',
-        'journaldのログが再起動で消え、逆にディスクを圧迫しています。journald.conf で永続化と容量制限を設定し、journalctl での絞り込み・容量確認・整理コマンドを用意してください。',
+        'journaldのログが再起動前には増え続ける一方、再起動すると失われます。journald.conf で永続化と容量制限を設定し、journalctl での絞り込み・容量確認・整理コマンドを用意してください。',
         ['journald.confを編集', 'journalctlの3行をcmds.shへ'], s14, c14, SOL14,
         ["echo 'Storage=persistent' > journald.conf", "echo 'journalctl -u x' > cmds.sh"],
         'journald.conf の Storage=persistent は /var/log/journal に保存して再起動後も残します（autoだとこのディレクトリが無い時は揮発）。SystemMaxUse・SystemKeepFree・MaxRetentionSec で容量と保存期間を制限します。journalctl は -u（ユニット）、-p（優先度）、--since/--until（期間）で絞り、--disk-usage で使用量、--vacuum-size で削減できます。',

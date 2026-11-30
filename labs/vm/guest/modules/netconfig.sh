@@ -1,5 +1,6 @@
 # title: NIC・固定IP・静的経路・DNSクライアント・IPv6を設定し、再起動後も保つ
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Uses a dedicated dummy interface (dojo0); the main NIC, default route and netplan are never touched.
 
 _nc_paths() {

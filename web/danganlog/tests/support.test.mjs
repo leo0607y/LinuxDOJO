@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveSupport } from '../lib/support.js';

@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import Link from 'next/link';
 import styles from '../course.module.css';
 

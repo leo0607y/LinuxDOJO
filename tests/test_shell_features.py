@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """応用練習で使う模擬シェルの機能（パイプ・ワイルドカード・変数・プロセス・置換）の回帰テスト。"""
 import contextlib
 import io
@@ -43,10 +44,22 @@ class ShellFeatureTests(unittest.TestCase):
         self.assertIn("最後", result.output)
         self.assertFalse((self.term.root / "a.txt").exists())
 
-    def test_command_chaining_is_still_rejected(self):
-        for command in ("ls && whoami", "ls ; whoami", "ls || whoami", "ls | | wc"):
+    def test_chains_follow_bash_short_circuit_rules(self):
+        self.assertEqual(self.ok("false && touch skipped; echo done"), "done")
+        self.assertFalse(self.term.path("skipped").exists())
+        self.assertEqual(self.ok("false || echo recovered"), "recovered")
+        self.assertEqual(self.ok("echo ok || touch skipped"), "ok")
+        self.assertEqual(self.ok("mkdir work && cd work; pwd"), "/home/learner/work")
+        self.assertEqual(self.ok("echo 'a;b&&c||d'"), "a;b&&c||d")
+        self.assertEqual(self.ok("echo first\necho second"), "first\nsecond")
+        self.assertEqual(self.ok("echo first &&\n echo second"), "first\nsecond")
+        self.assertEqual(self.ok(r"echo a\;b"), "a;b")
+
+    def test_invalid_chains_do_not_execute_a_partial_line(self):
+        for command in ("touch nope &&", "touch nope ; ; echo x", "touch nope & echo x", "ls | | wc"):
             with self.subTest(command=command):
                 self.assertNotEqual(self.term.execute(command).code, 0)
+                self.assertFalse(self.term.path("nope").exists())
 
     def test_pipes_follow_quotes_like_bash(self):
         self.assertEqual(self.ok("grep -c 404 access.log|wc -l"), "1")

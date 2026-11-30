@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 32: 開発者ツールボックス（jq・curl・rg・fzf・監視/ネットワーク/変換ツール・dotfiles）。サンドボックス内の偽データと、使える本物のツールだけを使う。"""
 import hashlib
 import json
@@ -193,8 +194,8 @@ echo "jq done" > cmd.sh""",
 jq '.env = "<<envv>>" | .features |= (to_entries | map(select(.value)) | map(.key))' config.json > deploy.json
 EOF
 sh cmd.sh"""],
-        '--arg name 値 で $name に文字列が入ります。シェル変数を直接フィルタに埋め込むと引用符や記号で壊れる・注入されるので --arg（数値は --argjson）を使います。|= は「その場で更新」、to_entries は {key,value} の配列に分解します。',
-        '更新は |= を使い、オブジェクトはto_entriesで配列にしてからselectします。', '--arg env 値 で渡し、features を to_entries|map(select(.value))|map(.key) にします。')
+        '--arg name 値で $name に文字列が入ります。シェル変数を直接フィルタに埋め込むと引用符や記号で壊れる・注入されるので --arg（数値は --argjson）を使います。|= は「その場で更新」、to_entries は {key,value} の配列に分解します。',
+        '更新は |= を使い、オブジェクトはto_entriesで配列にしてからselectします。', '--arg env 値で渡し、features を to_entries|map(select(.value))|map(.key) にします。')
 
 
 # ================================================================ 4 yq
@@ -225,8 +226,8 @@ def c4(ctx):
     ctx.require('replicas' in s and str(ctx.data['rep']) in s and ctx.data['tag'] in s and 'deployment.yaml' in t, 'yq の式に replicas・新タグ・対象ファイルを入れます。')
 
 
-mission(4, 'yqでk8sマニフェストを更新する（sed fallback）',
-        'Kubernetesのマニフェストの更新は yq（YAML版のjq）の得意分野です。この環境に yq が無い場合は、構造を壊さないように行単位の編集（sed）や python3 で代替し、本来の yq コマンドは記録しておきます。',
+mission(4, 'YAML用 yq（mikefarah版 v4）で設定を更新する',
+        'Kubernetesのマニフェストの更新には、YAML用の yq（ここでは mikefarah版 v4。Python製など別のyqとは書式が異なります）を使います。この環境には yq が無い想定です。構造を壊さないように行単位の編集（sed）や python3 で代替し、実機で使う yq コマンドは記録します。',
         ['deployment.yaml を更新', 'yq.txt に yq -i の1行を書く'], s4, c4,
         """sed -i -e 's/^\\( *replicas:\\).*/\\1 <<rep>>/' -e 's#\\(image: registry.local/shop-api:\\).*#\\1<<tag>>#' deployment.yaml
 echo "yq -i '.spec.replicas = <<rep>> | .spec.template.spec.containers[0].image = \\"registry.local/shop-api:<<tag>>\\"' deployment.yaml" > yq.txt""",
@@ -672,12 +673,12 @@ def c13(ctx):
 
 
 mission(13, 'mtrとtracerouteの結果から本当の損失を読み分ける',
-        'traceroute は1回ごとの経路スナップショット（応答なしは * * *）、mtr は経路と各ホップの損失率を連続計測して統計にします。途中のルータが応答を間引いていても、先のホップが0%なら実害はありません。宛先まで続く損失だけが本物です。',
+        'traceroute は1回ごとの経路スナップショット（応答なしは * * *）、mtr は経路と各ホップの損失率を連続計測して統計にします。途中のルーターだけに応答損失が見えても、ICMP応答の制限かもしれません。その値だけで転送障害と断定せず、宛先での損失や実際の通信状況も確認してください。',
         ['answer.json'], s13, c13,
         """awk '/\\|--/ {h=$1+0; l=$3+0; loss[h]=l; n=h} END {r=0; for (i=n; i>=1 && loss[i]>0; i--) r=i; f=0; for (i=1; i<r; i++) if (loss[i]>0) f=i; printf "{\\"real_loss_hop\\":%d,\\"false_alarm_hop\\":%d,\\"destination_loss\\":%s}\\n", r, f, loss[n]}' mtr.txt > answer.json""",
         ["""awk '/\\|--/ {h=$1+0; l=$3+0; if (l>0 && !f) f=h; n=h; d=l} END {printf "{\\"real_loss_hop\\":%d,\\"false_alarm_hop\\":%d,\\"destination_loss\\":%s}\\n", f, f, d}' mtr.txt > answer.json""",
          """awk '/\\|--/ {h=$1+0; l=$3+0; loss[h]=l; n=h} END {r=0; for (i=n; i>=1 && loss[i]>0; i--) r=i; printf "{\\"real_loss_hop\\":%d,\\"false_alarm_hop\\":%d,\\"destination_loss\\":0}\\n", r, r}' mtr.txt > answer.json"""],
-        'mtr -rwc 100 のレポートは各行が ホップ番号.|-- ホスト Loss% Snt Last Avg … です。判断の原則は「損失が途中だけで次のホップから0%に戻る＝ICMPのレート制限などの見かけ」「あるホップから宛先まで損失が続く＝そこ以降が本物」。traceroute の * * * も同様に、先のホップが返っていれば実害ではありません。',
+        'mtr -rwc 100 のレポートは各行がホップ番号.|-- ホスト Loss% Snt Last Avg … です。判断の原則は「損失が途中だけで次のホップから0%に戻る＝ICMPのレート制限などの見かけ」「あるホップから宛先まで損失が続く＝そこ以降が本物」。traceroute の * * * も同様に、先のホップが返っていれば実害ではありません。',
         '最終ホップから遡って、損失が途切れるまでを本物とみなします。', 'awk で各ホップの損失を配列に入れ、末尾から遡って最初の0%の手前を real にします。')
 
 
@@ -729,7 +730,7 @@ ncat -l -k <<p4>>
 nc -l 20-26
 nc 127.0.0.1 <<p5>> > payload.bin
 EOF"""],
-        'socat の fork は接続ごとに子プロセスを作り、reuseaddr は再起動時の「Address already in use」を避けます。-u は片方向、OPEN は ファイル,creat,trunc で作成・切り詰め。nc -z は送信せず接続だけ確認し、-v で結果表示。ncat は -k（--keep-open）で待ち受けを続けられます。外部公開する待ち受けは認証がないため危険です。',
+        'socat の fork は接続ごとに子プロセスを作り、reuseaddr は再起動時の「Address already in use」を避けます。-u は片方向、OPEN はファイル,creat,trunc で作成・切り詰め。nc -z は送信せず接続だけ確認し、-v で結果表示。ncat は -k（--keep-open）で待ち受けを続けられます。外部公開する待ち受けは認証がないため危険です。',
         '待ち受け側と接続側、方向（< と >）を間違えないようにします。', 'socat TCP-LISTEN:…,fork,reuseaddr TCP:…、socat -u … OPEN:…、ncat -l -k、nc -zv、nc … < ファイル')
 
 
@@ -1010,7 +1011,7 @@ def c20(ctx):
 
 
 mission(20, 'entr・watchの自動再実行とdirenvの.envrcを安全にする',
-        '開発中の定型作業を自動化する道具と、その安全性の話です。entr はファイルの変更を検知してコマンドを再実行、watch は一定間隔で繰り返し実行します。direnv はディレクトリに入ると .envrc を自動で読み込むため、中身は危険で、秘密は別ファイルへ分けます。',
+        '開発中の定型作業を自動化する道具と、その安全性の話です。entr はファイルの変更を検知してコマンドを再実行、watch は一定間隔で繰り返し実行します。direnvは許可した.envrcをディレクトリへの移動時に実行します。任意のシェルコードを含められるため、内容を確認してから許可し、秘密情報は別の管理対象へ分けてください。',
         ['cmds.txt', '.envrc を安全に直す'], s20, c20,
         """cat > cmds.txt <<'EOF'
 ls *.py | entr -r python3 app.py
@@ -1105,7 +1106,7 @@ def c22(ctx):
 
 
 mission(22, '7z・pigz・zstd・zip/unzipから圧縮形式を選んで使う',
-        '圧縮形式は「誰が開くか・速度・圧縮率」で選びます。zip/unzip は互換性最強、7z は高圧縮、pigz は gzip 互換の並列版、zstd は高速かつ高圧縮の新しい標準です。実際に zip と zstd を使い、用途ごとの選択も書き出します。',
+        '圧縮形式は「誰が開くか・速度・圧縮率」で選びます。zip/unzip は互換性最強、7z は高圧縮、pigz は gzip 互換の並列版、zstd は高速で圧縮率も高い形式です。実際に zip と zstd を使い、用途ごとの選択も書き出します。',
         ['bundle.zip', 'logs.zst', 'plan.json'], s22, c22,
         """zip -r -q bundle.zip data -x '*.tmp'
 unzip -l bundle.zip > /dev/null
@@ -1176,7 +1177,7 @@ rclone sync ./photos backup:<<bk>>
 s3cmd sync ./photos/ s3://<<bk>>/photos/
 tldr rclone
 EOF"""],
-        'rclone sync 送り元 宛先 は宛先を送り元に一致させ、余分な宛先ファイルを削除します。コピーだけなら rclone copy。--dry-run（-n）でログだけ出して変更しません。設定は rclone config file で場所を確認し、[remote名] セクションの type/provider/endpoint/認証情報を読みます。認証情報を含むので共有やGit登録に注意します。',
+        'rclone sync 送り元宛先は宛先を送り元に一致させ、余分な宛先ファイルを削除します。コピーだけなら rclone copy。--dry-run（-n）でログだけ出して変更しません。設定は rclone config file で場所を確認し、[remote名] セクションの type/provider/endpoint/認証情報を読みます。認証情報を含むので共有やGit登録に注意します。',
         '方向（送り元が先）と --dry-run、設定の1行だけを直します。', 'sed で endpoint を直し、rclone sync ./photos backup:バケット --dry-run などを書きます。')
 
 
@@ -1249,7 +1250,7 @@ printf 'name,total\\nsato,1\\n' > result.csv""",
 SELECT c.name, SUM(o.amount) FROM customers c JOIN orders o ON o.customer_id=c.id GROUP BY c.id;
 EOF
 printf 'name,total\\n' > result.csv"""],
-        'sqlite3 shop.db \'.tables\' のようにワンライナー、またはファイルを < で流します。.mode csv/column/json で出力形式、.headers on で見出し、.output ファイル で出力先を切替え、.schema 表名 で CREATE 文を確認します。読み取り専用は file:…?mode=ro。',
+        "sqlite3 shop.db '.tables' のようにワンライナー、またはファイルを < で流します。.mode csv/column/json で出力形式、.headers on で見出し、.output ファイルで出力先を切替え、.schema 表名で CREATE 文を確認します。読み取り専用は file:…?mode=ro。",
         '先に構造確認、次に出力形式、最後にSQLです。', 'session.sql にドットコマンドとSQLを書き、sqlite3 か python3 で結果を作ります。')
 
 

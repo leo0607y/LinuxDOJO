@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Restore lab rejects wrong contexts before writes; non-privileged helpers are exercised."""
 from pathlib import Path
 import shutil

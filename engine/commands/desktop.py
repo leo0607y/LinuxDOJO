@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """デスクトップ周辺機器（Wi-Fi・Bluetooth・音声・印刷）の【模擬】コマンド。
 
 これは模擬です。本物の無線機器・音声機器・プリンターには一切触れず、terminal.progress["desktop"] の

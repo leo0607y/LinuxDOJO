@@ -1,4 +1,5 @@
 # title: systemdのサービス・timerを導入し、ログから設定故障を復旧する
+# Copyright (c) 2026 leo0607y
 
 _software_paths() {
     [[ ${LAB_ID:-} == software && ${LAB_VM_ROLE:-} == app && ${LAB_STATE:-} == /var/lib/linuxdojo-vm-lab/state/software ]] || { echo 'software: unexpected lab context' >&2; return 1; }

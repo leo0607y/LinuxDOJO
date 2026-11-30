@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import styles from './course.module.css';
 
 const CLASS = { verified: styles.ok, unit: styles.warn, new: styles.warn, real: styles.ok, static: styles.ng };

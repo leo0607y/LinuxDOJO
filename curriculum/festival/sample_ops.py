@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """課題まつり：運用の基本3題（ほかのパックを書くときの見本も兼ねる）。"""
 from curriculum.advanced_lessons import APP_CONF
 
@@ -15,7 +16,7 @@ SCENARIOS = [
         "id": "fes-sample_ops-01",
         "level": 2,
         "title": "vim を入れてポート番号を直す",
-        "brief": 'アプリの設定ファイル の port=8080 を port=80 に直してください。直す前に、元の内容を app.conf.bak に残します。この環境にはまだ vim が入っていないので、使えるようにしてから編集してください。ほかの行は変えません。',
+        "brief": '「app.conf」の port=8080 を port=80 に直してください。直す前に、元の内容を app.conf.bak に残します。編集方法は問いません。vimを使う場合は先にインストールしてください。ほかの行は変えません。',
         "files": {"app.conf": APP_CONF},
         "solution": ["sudo apt update", "sudo apt install vim", "cp app.conf app.conf.bak", "vim app.conf",
                      ":%s/8080/80/g", ":wq"],
@@ -45,7 +46,7 @@ SCENARIOS = [
         "process_kept": ["rsync", "cron"],
         "hints": ["まず一覧を見て、%CPU が大きいものを探します。",
                   "ps の aux 表示で PID を調べて kill します。止まったかも ps で確かめます。",
-                  "穏やかな kill で止まらなければ、-9 を付けて強く止めます。rsync（4400）は止めません。"],
+                  '通常の終了要求（SIGTERM） で止まらなければ、-9 を付けて強く止めます。rsync（4400）は止めません。'],
         "explanation": "kill は合図を送るだけで、止まったかどうかは別に確かめます。TERM で止まらないときだけ -9 を使い、無関係なプロセスは巻き込みません。",
         "practice": ["3-5", "3-7"],
     },
@@ -53,7 +54,7 @@ SCENARIOS = [
         "id": "fes-sample_ops-03",
         "level": 1,
         "title": "古いログを片付けて容量を空ける",
-        "brief": 'ディスクが逼迫しています。ログ用フォルダを探し、古いログだけを削除してください。使用中のログは残します。作業の前にディスク全体の空き容量を確認してください。',
+        "brief": 'ディスクが逼迫しています。「logs」を探し、古いログだけを削除してください。使用中のログは残します。作業の前にディスク全体の空き容量を確認してください。',
         "files": dict(_LOGS),
         "solution": ["df -h", "du -sh logs", "rm logs/old-*.log"],
         "alt_solutions": [["df -h", "rm logs/old-2024-01.log logs/old-2024-02.log"], ["df -h", "cd logs", "rm old-*", "cd .."]],

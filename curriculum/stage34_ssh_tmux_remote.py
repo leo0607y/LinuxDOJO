@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 34: SSH・tmux・リモート作業の実践。サンドボックス内の偽データと使える本物のツール（ssh -G・ssh-keygen）だけを使う。"""
 import fnmatch
 import hashlib
@@ -203,7 +204,7 @@ mission(1, 'ssh_configのHostワイルドカードとUser/Port・優先順位を
         '共通設定の Host * を先頭に書いたせいで、web* 用の User/Port が効きません。ssh_config は上から順に読まれ、同じキーは最初に得た値が優先されます。個別 > ワイルドカード > Host * の順に並べ替え、ssh -F ssh_config -G で解決結果を確かめてください。',
         ['ssh_config.orig は変更せず ssh_config を修正', 'ssh -G で web01・web*・その他が要件どおり解決される'], s1, c1, SOL1,
         ["sed -i 's/^Host \\*/Host db*/' ssh_config", "printf 'Host *\\n    User <<du>>\\n    Port 22\\n' > ssh_config"],
-        'ssh_config は上から読み、各項目は最初に一致して得た値が採用されます（IdentityFileなど一部は累積）。そのため具体的な Host を先、ワイルドカードを後、全体既定の Host * を最後に置きます。ssh -G ホスト は実際に接続せず最終的な値（user・port・hostname）を表示するので、設定変更の検証に最適です。-F で別の設定ファイルを指定できます。',
+        'ssh_config は上から読み、各項目は最初に一致して得た値が採用されます（IdentityFileなど一部は累積）。そのため具体的な Host を先、ワイルドカードを後、全体既定の Host * を最後に置きます。ssh -G ホストは実際に接続せず最終的な値（user・port・hostname）を表示するので、設定変更の検証に最適です。-F で別の設定ファイルを指定できます。',
         '先に得た値が勝つので、特殊なものを上に書きます。', 'Host web01、Host web*、Host * の順に書き、ssh -F ssh_config -G web01 で確認します。')
 
 
@@ -246,7 +247,7 @@ mission(2, 'MatchとIdentityFile・IdentitiesOnlyで接続先ごとに鍵を固�
         ['Match host と Host ワイルドカードを使い分ける', 'ssh -G で identityfile と identitiesonly を確認'], s2, c2, SOL2,
         ["printf 'Host *\\n    IdentitiesOnly yes\\n    IdentityFile ~/.ssh/id_work\\n' > ssh_config", "printf 'Host git.<<dom>>\\n    IdentityFile ~/.ssh/id_git\\n' > ssh_config"],
         'IdentityFile は鍵の候補を指定するだけで、IdentitiesOnly yes がないと ssh-agent の鍵も提示されます。Host は接続時に指定した名前、Match は host・user・exec・localnetwork など複数条件を AND で評価でき、Match all で全体になります。IdentityFile は累積、他の多くは最初の値が優先です。ssh -G で identityfile の並びを確認します。',
-        'Match host ホスト名 のブロックに鍵と IdentitiesOnly を入れます。', 'Match host、Host *.corp.…、Host * の順に書き、ssh -G で確認します。')
+        'Match host ホスト名のブロックに鍵と IdentitiesOnly を入れます。', 'Match host、Host *.corp.…、Host * の順に書き、ssh -G で確認します。')
 
 
 # ================================================================ 3
@@ -295,7 +296,7 @@ Host *
 EOF
 printf 'restrict,port-forwarding,permitopen="%s:22",permitopen="%s:22" %s\\n' <<ip1>> <<ip2>> "$(cat jump.pub)" > bastion_authorized_keys"""
 mission(3, 'ProxyJumpと踏み台サーバ運用（ssh -J・踏み台は中継専用に絞る）',
-        '内部サーバーには踏み台（bastion）経由でしか入れません。毎回 ssh -J jump@bastion:ポート 内部ホスト と打つ代わりに ProxyJump を設定し、踏み台側の authorized_keys は中継（permitopen）だけ許す運用にします。scp や rsync でも -J や ProxyJump がそのまま使えます。',
+        '内部サーバーには踏み台（bastion）経由でしか入れません。毎回 ssh -J jump@bastion:ポート 内部ホスト と打つ代わりに ProxyJump を設定し、踏み台側の authorized_keys は中継（permitopen）だけ許す運用にします。scpでは-Jを使えます。rsyncでは-eでsshの中継オプションを渡すか、ssh_configのProxyJumpを利用します。',
         ['ProxyJump を設定し bastion 自身はループさせない', 'bastion_authorized_keys に restrict,port-forwarding,permitopen を設定'], s3, c3, SOL3,
         ["printf 'Host *\\n    ProxyJump bastion\\n' > ssh_config", "echo \"$(cat jump.pub)\" > bastion_authorized_keys"],
         'ProxyJump（-J）は踏み台に接続してそこから目的地へ中継する方式で、秘密鍵を踏み台に置かずに済みます（ForwardAgent より安全）。Host bastion を先に書いて ProxyJump を継承させない点が重要です。踏み台の authorized_keys は restrict で既定の機能をすべて止め、port-forwarding と permitopen で許可先だけ通します。踏み台の操作ログは監査に使えます。',
@@ -378,7 +379,7 @@ mission(5, 'ssh-keygenの鍵の種類（ed25519とrsa）を使い分けて作る
         ['ed25519 鍵を作る', 'RSA 4096bit 鍵を作る'], s5, c5, SOL5,
         ["ssh-keygen -q -t ed25519 -N '' -f keys/id_ed25519_<<tag>>\nssh-keygen -q -t rsa -N '' -f keys/id_rsa_<<tag>>", "ssh-keygen -q -t rsa -b 4096 -N '' -C '<<c1>>' -f keys/id_ed25519_<<tag>>"],
         'ed25519 は固定長（256bit）で鍵が小さく署名が速い現在の推奨です。RSA は互換性のため残し、3072bit以上（実務では4096）を使います。-C はコメント（誰の鍵かの識別）、-f は出力ファイル、-N は新しいパスフレーズ（本番では必ず設定し ssh-agent で運用）。秘密鍵は 600、公開鍵は .pub で配布します。',
-        '種類は -t、RSAのビット数は -b です。', 'ssh-keygen -t ed25519 -C コメント -f 出力先 を2種類分実行します。')
+        '種類は -t、RSAのビット数は -b です。', 'ssh-keygen -t ed25519 -C コメント -f 出力先を2種類分実行します。')
 
 
 # ================================================================ 6 -p -l -y
@@ -499,7 +500,7 @@ mission(8, 'ssh-copy-idで公開鍵を登録し、使えない時の手作業も
         '新しいCI用の公開鍵をサーバーに登録します。通常は ssh-copy-id で安全に追記できますが、使えない環境では authorized_keys への追記と権限設定を手でやります。ここでは実際の接続はせず、コマンドの組み立てと、サンドボックス内の疑似ホームでの手作業を練習します。',
         ['ssh-copy-id のコマンドを copy.txt へ', '疑似ホームに追記し権限を設定'], s8, c8, SOL8,
         ["echo \"ssh-copy-id keys/id_ci.pub <<user>>@<<host>>\" > copy.txt\ncp keys/id_ci.pub remote_home/.ssh/authorized_keys", "echo \"ssh-copy-id -i keys/id_ci.pub -p <<port>> <<user>>@<<host>>\" > copy.txt\ncat keys/id_ci.pub >> remote_home/.ssh/authorized_keys"],
-        'ssh-copy-id -i 公開鍵 [-p ポート] ユーザー@ホスト は、対象の ~/.ssh を作成して authorized_keys に追記し、権限（.ssh 700・authorized_keys 600）も整えます。重複登録はスキップされます。手作業では必ず > ではなく >> で追記します（既存の鍵が消えてログインできなくなる事故を防ぐ）。-i は公開鍵（または秘密鍵）、-o で ssh オプションも渡せます。',
+        'ssh-copy-id -i 公開鍵 [-p ポート] ユーザー@ホストは、対象の ~/.ssh を作成して authorized_keys に追記し、権限（.ssh 700・authorized_keys 600）も整えます。重複登録はスキップされます。手作業では必ず > ではなく >> で追記します（既存の鍵が消えてログインできなくなる事故を防ぐ）。-i は公開鍵（または秘密鍵）、-o で ssh オプションも渡せます。',
         'まずCI用の公開鍵と、接続先に見立てたホームを探しましょう。', 'ls と ls -a で用意されたフォルダを調べ、cat で鍵のコメントを確認します。ssh-copy-id は -i と -p を取り、手作業は cat 公開鍵 >> authorized_keys と chmod 700/600 です。')
 
 
@@ -547,8 +548,8 @@ mission(9, 'SSH証明書認証（ssh-keygen -s でCA署名し、サーバーはC
         '社員が増えるたびに全サーバーの authorized_keys を更新するのは大変です。CA（認証局）鍵で利用者の公開鍵に有効期限付きの証明書を署名し、サーバーはCAだけを信頼する方式にします。署名は ssh-keygen -s、内容確認は ssh-keygen -L です。',
         ['-s -I -n -V で証明書を発行', 'TrustedUserCAKeys の行を sshd_ca.conf へ'], s9, c9, SOL9,
         ["ssh-keygen -s keys/ca -I '<<kid>>' keys/user_key.pub\necho 'TrustedUserCAKeys /etc/ssh/ca.pub' > sshd_ca.conf", "ssh-keygen -s keys/user_key -I '<<kid>>' -n '<<princ>>' -V '<<val>>' keys/ca.pub\necho 'TrustedUserCAKeys /etc/ssh/ca.pub' > sshd_ca.conf"],
-        'ssh-keygen -s CA秘密鍵 -I 識別名 -n プリンシパル -V 有効期間 利用者公開鍵 で *-cert.pub が作られます。-n はログインを許す名前（sshd 側の AuthorizedPrincipalsFile や対象ユーザー名と照合）、-V +4h のような短い期限が運用の肝で、失効管理が楽になります。サーバーは sshd_config に TrustedUserCAKeys を書くだけで、利用者側は ssh -i 鍵 で同名の -cert.pub を自動的に使います。ssh-keygen -L -f で内容を確認します。',
-        '署名するのはCAの秘密鍵、署名される対象は利用者の公開鍵です。', 'ls で鍵を探し、cat で公開鍵のコメントからCA用と利用者用を区別します。ssh-keygen -s CA秘密鍵 -I ID -n 名前 -V +期間 利用者公開鍵 の形です。')
+        'ssh-keygen -s CA秘密鍵 -I 識別名 -n プリンシパル -V 有効期間利用者公開鍵で *-cert.pub が作られます。-n はログインを許す名前（sshd 側の AuthorizedPrincipalsFile や対象ユーザー名と照合）、-V +4h のような短い期限が運用の肝で、失効管理が楽になります。サーバーは sshd_config に TrustedUserCAKeys を書くだけで、利用者側は ssh -i 鍵で同名の -cert.pub を自動的に使います。ssh-keygen -L -f で内容を確認します。',
+        '署名するのはCAの秘密鍵、署名される対象は利用者の公開鍵です。', 'ls で鍵を探し、cat で公開鍵のコメントからCA用と利用者用を区別します。ssh-keygen -s CA秘密鍵 -I ID -n 名前 -V +期間利用者公開鍵の形です。')
 
 
 # ================================================================ 10 権限
@@ -583,7 +584,7 @@ mission(10, '~/.sshは700・鍵は600: 権限エラー（too open・bad ownershi
         '鍵認証がなぜか通りません。クライアント側の採取記録には "UNPROTECTED PRIVATE KEY FILE"、サーバー側の採取記録には "bad ownership or modes" があります。メッセージから原因を読み、疑似ホームの権限を直してください。',
         ['2つのログから原因を特定', 'ホーム・.ssh・鍵・authorized_keys・config の権限を修正'], s10, c10, SOL10,
         ["chmod -R 600 home/trainee/.ssh", "chmod 600 home/trainee/.ssh/id_ed25519"],
-        '秘密鍵が他人に読めると ssh はその鍵を無視します（クライアント側）。サーバーは StrictModes yes で、ホーム・~/.ssh・authorized_keys が他人に書き込み可能だと鍵を拒否します。目安は ~/.ssh が700、秘密鍵・config・authorized_keys が600、ホームは755以下（group/other 書き込み不可）です。chmod -R 600 は ディレクトリの実行権を奪うので不可です。',
+        '秘密鍵が他人に読めると ssh はその鍵を無視します（クライアント側）。サーバーは StrictModes yes で、ホーム・~/.ssh・authorized_keys が他人に書き込み可能だと鍵を拒否します。目安は ~/.ssh が700、秘密鍵・config・authorized_keys が600、ホームは755以下（group/other 書き込み不可）です。chmod -R 600 はディレクトリの実行権を奪うので不可です。',
         'まずエラーの採取記録を探し、示された対象の権限を調べましょう。', 'ls -a と ls -l で疑似ホーム内を調べ、ログのパスと対応づけます。ディレクトリは700、ファイルは600、ホームは go-w です。')
 
 
@@ -698,7 +699,7 @@ mission(13, 'sshfsのマウント出力を読み、固まったマウントを�
         'リモートのディレクトリを sshfs でローカルにマウントして使っています。ノートPCのスリープ後に "Transport endpoint is not connected" となりました。mount の出力から fuse.sshfs だけを抜き出し、固まったものを fusermount -u で外して、自動再接続付きで再マウントします。',
         ['mounts.json に sshfs のマウント先一覧', 'fusermount -u と sshfs 再マウントを記述'], s13, c13, SOL13,
         ["grep sshfs mount.txt > mounts.json\necho \"umount -f /\" > umount.txt\necho \"sshfs <<rs>> <<stale>>\" > remount.txt", "echo \"fusermount -u <<other>>\" > umount.txt"],
-        'mount の type 列が fuse.sshfs のものがsshfsです（他にnfs4やtmpfsが混じる）。sshfs 利用者 @ ホスト:パス マウント先 -o reconnect,ServerAliveInterval=15 で切断後の再接続と生存確認が有効になります。FUSE のマウントは一般ユーザーが fusermount -u（-z で遅延）で外せ、rootは不要です。大量ファイルのI/OはNFSやrsyncより遅いことがあります。',
+        'mount の type 列が fuse.sshfs のものがsshfsです（他にnfs4やtmpfsが混じる）。sshfs 利用者 @ ホスト:パスマウント先 -o reconnect,ServerAliveInterval=15 で切断後の再接続と生存確認が有効になります。FUSE のマウントは一般ユーザーが fusermount -u（-z で遅延）で外せ、rootは不要です。大量ファイルのI/OはNFSやrsyncより遅いことがあります。',
         'type が fuse.sshfs の行だけを見ます。', 'fusermount -u と sshfs ... -o reconnect,ServerAliveInterval=15 です。')
 
 
@@ -730,7 +731,7 @@ mission(14, 'moshとautosshの用途（ローミング耐性と自動再接続�
         ['mosh のポート指定コマンド', 'autossh と tmux の組み合わせ'], s14, c14, SOL14,
         ["echo \"mosh trainee@<<host>>\" > mosh.txt\necho \"autossh trainee@<<host>>\" > autossh.txt", "echo \"mosh -p <<port>> trainee@<<host>>\" > mosh.txt\necho \"autossh -M 0 -p <<port>> trainee@<<host>> 'tmux new -A -s main'\" > autossh.txt"],
         'mosh は最初に ssh で認証して mosh-server を起動し、以後はUDP（既定 60000〜61000）で通信するためIP変更・スリープから復帰できますが、サーバー側にも mosh のインストールとUDP開放が必要です。-p でUDPポートを固定できます。autossh は -M 0 で監視用ポートを使わず ssh 自身の ServerAlive で切断を検知して再接続します。tmux new -A -s main は既存セッションがあれば attach、なければ新規作成です。',
-        'moshはUDP、autosshは自動再接続です。', 'mosh --ssh="ssh -p ポート" -p UDPポート ホスト、autossh -M 0 -o ... です。')
+        'moshはUDP、autosshは自動再接続です。', 'mosh --ssh="ssh -p ポート" -p UDPポートホスト、autossh -M 0 -o ... です。')
 
 
 # ================================================================ 15 リモート実行
@@ -763,7 +764,7 @@ mission(15, 'sshでのリモートコマンド実行・heredoc・パイプ・標
         'ssh は単なるログイン手段ではなく、リモートでコマンドを実行し、標準入出力をパイプでつなぐ道具です。tar をパイプで流し込む、手元のファイルをリモートのコマンドへ標準入力で渡す、ヒアドキュメントで複数行を実行する、の3つの書き方を整理します。',
         ['tar | ssh tar の転送', '標準入力転送', '引用符付き heredoc'], s15, c15, SOL15,
         ["echo \"scp -r site <<host>>:/srv\" > remote.sh", "cat > remote.sh <<'END'\ntar czf - site | ssh <<host>> 'tar xzf - -C /srv'\nssh <<host>> sort < data.txt > sorted.txt\nssh -T <<host>> <<EOF\necho $HOSTNAME\nEOF\nEND"],
-        'ssh ホスト \'コマンド\' はリモートで実行して終了します。標準入力はそのままリモートコマンドに渡るため、tar czf - | ssh ... tar xzf - のストリーム転送や、ssh ホスト sort < ファイル が成立します。<<\'EOF\'（引用符付き）にすると $変数 が手元で展開されずリモートで評価されます。引用符なしの <<EOF は先に手元で展開されてしまいます。while read ループ内では ssh -n で標準入力を奪われないようにします。',
+        "ssh ホスト 'コマンド' はリモートで実行して終了します。標準入力はそのままリモートコマンドに渡るため、tar czf - | ssh ... tar xzf - のストリーム転送や、ssh ホスト sort < ファイルが成立します。<<'EOF'（引用符付き）にすると $変数が手元で展開されずリモートで評価されます。引用符なしの <<EOF は先に手元で展開されてしまいます。while read ループ内では ssh -n で標準入力を奪われないようにします。",
         'コマンド全体をクォートしないと手元のシェルが先に解釈します。', 'パイプ、<、<<\'EOF\' の3パターンを順に書きます。')
 
 
@@ -795,7 +796,7 @@ mission(16, 'ssh-keyscanでホスト鍵を取得しknown_hostsを作る',
         '初回接続の "authenticity of host can\'t be established" に備え、必要な種類のホスト鍵だけを集める復習です。取得できた鍵でも、中間者の可能性は残ります。以前学んだ接続相手の確認を行ってから、信頼する鍵として登録する運用にしてください。',
         ['ssh-keyscan の取得コマンド', '採取済みのホスト鍵から ed25519 だけを抽出'], s16, c16, SOL16,
         ["echo \"ssh-keyscan <<host>>\" > cmd.txt\ncp scan.txt known_hosts_new", "echo \"ssh-keyscan -p <<port>> <<host>>\" > cmd.txt\ngrep ssh scan.txt > known_hosts_new"],
-        'ssh-keyscan -t 種類 -p ポート ホスト でホスト鍵を取得します。-H を付けるとホスト名をハッシュ化できます。標準ポート以外は known_hosts に [ホスト]:ポート の形式で記録されます。出力のコメント行（#）と他の鍵種別を除き、ssh-keygen -l -f で得たフィンガープリントを公式の値と照合してから追記します。盲目的に >> ~/.ssh/known_hosts するとTOFUの保護が失われます。',
+        'ssh-keyscan -t 種類 -p ポートホストでホスト鍵を取得します。-H を付けるとホスト名をハッシュ化できます。標準ポート以外は known_hosts に [ホスト]:ポートの形式で記録されます。出力のコメント行（#）と他の鍵種別を除き、ssh-keygen -l -f で得たフィンガープリントを公式の値と照合してから追記します。盲目的に >> ~/.ssh/known_hosts するとTOFUの保護が失われます。',
         '取得結果から、コメントと不要な種類の鍵を除きます。登録前の指紋照合も忘れないでください。', 'ssh-keyscan は種類を -t、ポートを -p で指定します。ls と cat で採取記録を見つけ、grep -v "^#" と grep " ssh-ed25519 " をつないで抽出します。')
 
 
@@ -836,7 +837,7 @@ mission(17, 'Windows/WSLからのssh利用とsshファイルの改行（CRLFと�
         'Windows側で編集した ssh の設定ファイルに CRLF 改行が混じり、"garbage at end of line" で ssh が動きません。また /mnt/c 上の鍵は権限が 777 に見えて "too open" になります。WSL からの利用で定番のこの2つの問題を、改行の変換と wsl.conf の metadata オプションで解消します。',
         ['3つのファイルを LF に変換', 'wsl.conf と .gitattributes を設定'], s17, c17, SOL17,
         ["sed -i 's/\\r$//' ssh/config\nchmod 600 ssh/config", "dos2unix ssh/config 2>/dev/null; chmod 777 ssh/config"],
-        'CRLF は sed -i "s/\\r$//" ファイル または dos2unix で除去します（スクリプトは shebang に \\r が付くと bad interpreter になります）。WSL の /mnt/c は既定では全ファイルが 777 風に見えるため、[automount] options = "metadata" で Linux 権限を保存させるか、鍵は WSL 側のホーム（~/.ssh）に置くのが安全です。Git の autocrlf による混入は .gitattributes の eol=lf で防ぎます。',
+        'CRLF は sed -i "s/\\r$//" ファイルまたは dos2unix で除去します（スクリプトは shebang に \\r が付くと bad interpreter になります）。WSL の /mnt/c は既定では全ファイルが 777 風に見えるため、[automount] options = "metadata" で Linux 権限を保存させるか、鍵は WSL 側のホーム（~/.ssh）に置くのが安全です。Git の autocrlf による混入は .gitattributes の eol=lf で防ぎます。',
         '\\r を取り除くのが先、権限はその後です。', 'sed -i で \\r を削除、wsl.conf は sed の a で options 行を追加します。')
 
 
@@ -945,7 +946,7 @@ mission(19, 'tmuxのセッション・ウィンドウ・ペインをtmux new -d�
         'tmux は、セッション（作業単位）→ ウィンドウ（タブ）→ ペイン（分割画面）という階層を持ち、detach しても中のプロセスは動き続けます。接続を切っても残したいビルドを、人が操作せずスクリプトから立ち上げる手順を書いてみましょう。この環境に tmux が無くても、コマンドの組み立てを練習できます。',
         ['new -d と send-keys', 'new-window・split-window・attach を順に'], s19, c19, SOL19,
         ["echo \"tmux new -s <<sess>>\" > remote_build.sh", "cat > remote_build.sh <<'EOF'\ntmux attach -t <<sess>>\ntmux new -d -s <<sess>>\ntmux send-keys -t <<sess>> './build.sh' Enter\nEOF"],
-        'tmux new -d -s 名前 はデタッチ状態で作成するのでスクリプトに向きます。send-keys -t 対象 \'文字列\' Enter はキー入力を送るので、既存のペイン内のシェルでコマンドを実行できます（対象は セッション:ウィンドウ.ペイン）。new-window -n 名前 でウィンドウ、split-window -h で左右分割（-v は上下）。最後に attach で人が接続します。切断は prefix(Ctrl-b) d の detach で、プロセスは生き続けます。',
+        "tmux new -d -s 名前はデタッチ状態で作成するのでスクリプトに向きます。send-keys -t 対象 '文字列' Enter はキー入力を送るので、既存のペイン内のシェルでコマンドを実行できます（対象はセッション:ウィンドウ.ペイン）。new-window -n 名前でウィンドウ、split-window -h で左右分割（-v は上下）。最後に attach で人が接続します。切断は prefix(Ctrl-b) d の detach で、プロセスは生き続けます。",
         'まずデタッチで作って、中身を送り込み、最後に attach します。', 'tmux new -d -s、send-keys -t ... Enter、new-window -n、split-window -h、attach -t の順です。')
 
 
@@ -992,7 +993,7 @@ mission(20, 'tmux lsの出力を読み、detach/attach・ウィンドウ・ペ�
         '共有開発サーバーの tmux の状態を tmux ls と tmux list-panes -a の出力で把握し、誰かが接続中か、どのセッションにウィンドウとペインがいくつあるかを集計します。あわせて、日常操作に使う prefix キー（detach・新ウィンドウ・分割・コピーモード）を整理します。',
         ['state.json に接続状況・ウィンドウ数・ペイン数', 'keys.json に prefix 後のキー'], s20, c20, SOL20,
         ["echo '{\"attached\": [], \"target_windows\": 1, \"total_panes\": 1}' > state.json\necho '{}' > keys.json", "grep -c panes tmux_ls.txt > state.json"],
-        'tmux ls は「セッション名: N windows (created ...) (attached)」を表示し、attached が付いたものは誰かが接続中です。list-panes -a は全ペインを セッション:ウィンドウ.ペイン で列挙します。prefix の後のキーは d（detach）、c（新ウィンドウ）、%（左右分割）、"（上下分割）、[（コピーモード。スクロールや選択、vi/emacs キーで操作）、]（貼り付け）です。接続し直すには tmux attach -t 名前（a）、再接続で他の接続を外すには -d です。',
+        'tmux ls は「セッション名: N windows (created ...) (attached)」を表示し、attached が付いたものは誰かが接続中です。list-panes -a は全ペインをセッション:ウィンドウ.ペインで列挙します。prefix の後のキーは d（detach）、c（新ウィンドウ）、%（左右分割）、"（上下分割）、[（コピーモード。スクロールや選択、vi/emacs キーで操作）、]（貼り付け）です。接続し直すには tmux attach -t 名前（a）、再接続で他の接続を外すには -d です。',
         'ls の attached と、pane の行数を数えます。', 'python3 か grep/awk で集計し、キーは tmux の基本操作を思い出します。')
 
 
@@ -1053,7 +1054,7 @@ set -g status-right "%H:%M"
 setw -g mode-keys vi
 EOF"""
 mission(21, '.tmux.confでprefixの変更・マウス有効化・status設定を行う',
-        '.tmux.conf を使いやすく整えます。prefix を Ctrl-a に変更し、マウント操作（スクロール・ペイン選択）を有効にし、ステータスバーに情報を表示します。tmux が無くても、設定ファイルの記述として読み書きを練習できます。反映は tmux source-file ~/.tmux.conf です。',
+        '.tmux.conf を使いやすく整えます。prefix（tmux操作を始める合図のキー）を Ctrl-a に変更し、古い Ctrl-b の割当を解除します。入れ子のtmuxでも Ctrl-a を送れる設定を加え、マウス操作（スクロール・ペイン選択）とステータスバー表示も有効にします。tmux が無くても設定ファイルを練習できます。反映は tmux source-file ~/.tmux.conf です。',
         ['prefix と unbind と send-prefix', 'mouse・status・history・mode-keys'], s21, c21, SOL21,
         ["sed -i 's/C-b/C-a/' .tmux.conf", "echo 'set -g mouse on' >> .tmux.conf"],
         'set -g はグローバルオプション、setw はウィンドウオプションです。prefix を変えたら旧キーを unbind し、入れ子（SSH先のtmux）に prefix を送る bind C-a send-prefix を併記します。同じオプションは後の行が有効なので、既存行の書き換えか末尾への追記で上書きできます。mouse on でスクロール・リサイズ、status-interval で更新間隔、status-left/right で表示（#S=セッション名）、mode-keys vi でコピーモードのキーを変更します。tmux source-file ~/.tmux.conf で再読込します。',
@@ -1123,7 +1124,7 @@ SOL23 = """echo '{"<<jn>>": "nohup", "<<jt>>": "tmux", "<<js>>": "systemd-run"}'
 echo "nohup ./nightly.sh > nightly.log 2>&1 &" > nohup.txt
 echo "systemd-run --user --collect --unit=<<un>> -p MemoryMax=<<mem>> ./heavy.sh" > sdrun.txt"""
 mission(23, '長時間ジョブをnohup・tmux・systemd-runで使い分ける',
-        'SSH が切れるとシェルの子プロセスは SIGHUP で終了します。長時間ジョブを残す方法には nohup、tmux、systemd-run があり、向き不向きがあります。ジョブの性質を読んで適切な手段を選び、それぞれのコマンドを正しく書いてください。',
+        'SSH接続が切れると、端末に結び付いたジョブがSIGHUPなどで終了することがあります。長時間ジョブを残す方法には nohup、tmux、systemd-run があり、向き不向きがあります。ジョブの性質を読んで適切な手段を選び、それぞれのコマンドを正しく書いてください。',
         ['plan.json に手段を選択', 'nohup と systemd-run のコマンドを記述'], s23, c23, SOL23,
         ["echo '{\"A\": \"tmux\", \"B\": \"tmux\", \"C\": \"tmux\"}' > plan.json\necho \"nohup ./nightly.sh &\" > nohup.txt\necho \"systemd-run ./heavy.sh\" > sdrun.txt", "echo \"nohup ./nightly.sh > nightly.log &\" > nohup.txt"],
         'nohup は SIGHUP を無視させるだけの手軽な方法で、ログは自分でリダイレクトします（> log 2>&1 &）。tmux は後から画面に戻れて対話できます。systemd-run --user はcgroupによる資源制限（MemoryMaxなど）・状態確認（systemctl --user status 名前）・停止ができ、--collect で終了後に自動で片付きます。ログアウト後も動かすなら loginctl enable-linger が必要な場合があります。',
@@ -1167,7 +1168,7 @@ mission(24, 'リモートでの安全なファイル編集（vimのスワップ�
         'ssh 越しに設定ファイルを編集中に回線が切れ、再度開くと vim が E325 の警告を出しました。スワップファイルは「誰かが編集中」か「前回の異常終了」の印です。警告の内容から、読み取り専用で開くか vim -r で復旧するかを判断し、手順を書いてください。',
         ['警告文から状況を判定', 'steps.txt に安全な手順'], s24, c24, SOL24,
         ["echo '{\"pid\": 1, \"still_running\": false, \"action\": \"recover\"}' > decision.json\necho 'rm .app.conf.swp' > steps.txt", "echo 'vim app.conf' > steps.txt"],
-        'process ID に (STILL RUNNING) があれば、そのプロセスが編集中です。無視して開くと二重編集で内容が壊れるため vim -R（読み取り専用）で見ます。無い場合は異常終了の残りで、vim -r ファイル でスワップから復旧し、:w で保存してから diff -u で元ファイルとの差分を確認し、不要なスワップを削除します。編集前に cp -p で控えを取る習慣が、リモートでは特に重要です。',
+        'process ID に (STILL RUNNING) があれば、そのプロセスが編集中です。無視して開くと二重編集で内容が壊れるため vim -R（読み取り専用）で見ます。無い場合は異常終了の残りで、vim -r ファイルでスワップから復旧し、:w で保存してから diff -u で元ファイルとの差分を確認し、不要なスワップを削除します。編集前に cp -p で控えを取る習慣が、リモートでは特に重要です。',
         'process ID の行を読みます。', 'STILL RUNNING なら vim -R、それ以外は cp -p → vim -r → diff -u → rm です。')
 
 
@@ -1206,4 +1207,4 @@ mission(25, '作業ログを残す（scriptとhistoryのHISTTIMEFORMAT）',
         ['HISTTIMEFORMAT・HISTSIZE・histappend を設定', 'script で追記記録するコマンド'], s25, c25, SOL25,
         ["echo 'export HISTSIZE=<<n>>' >> bashrc_work\necho \"script ops_<<tag>>.log\" > script.txt", "echo 'HISTTIMEFORMAT=%F' >> bashrc_work\necho \"script -q -a\" > script.txt"],
         'HISTTIMEFORMAT を設定すると history の各行に strftime 形式の日時が付きます（例 "%F %T "）。HISTSIZE は保持件数、shopt -s histappend は複数セッションの履歴が上書きでなく追記されるようにします。script は端末の入出力をファイルへ記録し、-a で追記、-q で開始・終了メッセージを抑え、exit で終了します。記録にはパスワード入力が含まれうるのでファイルの扱いに注意します。',
-        '履歴は環境変数、記録は script です。', 'export HISTTIMEFORMAT=... と script -q -a ファイル です。')
+        '履歴は環境変数、記録は script です。', 'export HISTTIMEFORMAT=... と script -q -a ファイルです。')

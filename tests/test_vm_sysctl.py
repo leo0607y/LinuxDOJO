@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Sysctl/modprobe lab rejects wrong contexts before any write and is syntactically valid."""
 from pathlib import Path
 import shutil

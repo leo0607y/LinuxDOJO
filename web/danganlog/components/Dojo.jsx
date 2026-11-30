@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 'use client';
 /* 学習画面全体。worker.js (Pyodide) との通信と保存はここだけで行う。 */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -26,7 +27,7 @@ const HELP_TEXT = [
   'restart        このコースの進捗を消して最初からやり直す (確認あり)',
   'theme          dark / light 切り替え (theme auto で端末の設定に従う)',
   'simple         シンプル表示 (大きな文字とボタン)',
-  'completion     Tab 補完の入/切 (打つ練習のため、初期は切。completion on で入る)',
+  'completion     Tab 補完の入/切 (初期は入。completion off で切る)',
   'data           学習データの書き出し・読み込み',
   'course         講座ページへ',
   'clear          画面を消す (Ctrl-L)',
@@ -78,7 +79,7 @@ export default function Dojo() {
   const [loadInfo, setLoadInfo] = useState({ loaded: 0, total: 0 });
   const [theme, setThemeState] = useState('');
   const [simple, setSimpleState] = useState(false);
-  const [completionOn, setCompletionState] = useState(false);
+  const [completionOn, setCompletionState] = useState(true);
   const [focused, setFocused] = useState(false);
 
   const clientRef = useRef(null);
@@ -252,7 +253,7 @@ export default function Dojo() {
         echo();
         const want = args[0] === 'on' ? true : args[0] === 'off' ? false : !completionOn;
         setCompletion(want);
-        say('OK', 'Tab 補完を' + (want ? '入れました。コマンドやファイル名の途中で Tab を押すと補完します。' : '切りました。打つ練習のため、初期は切です。'));
+        say('OK', 'Tab 補完を' + (want ? '入れました。コマンドやファイル名の途中で Tab を押すと補完します。' : '切りました。completion on で再び使えます。'));
         return true;
       }
       case 'data': echo(); openDialog(dataRef); return true;
@@ -484,7 +485,7 @@ export default function Dojo() {
     const p = readPrefs();
     if (p.theme === 'dark' || p.theme === 'light') setThemeState(p.theme);
     if (p.simple) setSimpleState(true);
-    if (p.completion) setCompletionState(true);
+    setCompletionState(p.completion !== false);
   }, []);
 
   /* 実行中に無効化された入力欄は、有効に戻ったとき、操作中なら自動で戻す (キーボードだけでも続けて入力できる) */

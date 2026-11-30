@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 15: ストレージ構築（パーティション設計・mkfs/fstab・LVM・RAID・swap・fsck・quota・dd・SMART）。
 
 すべて作業フォルダ内の採取済みデータ・設定控え・ダミーファイルで行い、
@@ -11,6 +12,7 @@ import secrets
 import uuid as uuidlib
 
 from engine.runner import register
+from engine.command_spec import normalized_words, plan_commands
 
 S = 15
 NOTE = ("この課題は作業フォルダ内の採取データと設定控え・ダミーファイルだけを扱います。"
@@ -46,12 +48,10 @@ def unchanged(ctx, *paths):
 
 
 def cmds(ctx, path):
-    out = []
-    for ln in ctx.need_file(path).splitlines():
-        ln = ln.strip()
-        if ln and not ln.startswith('#'):
-            out.append(ln.split())
-    return out
+    try:
+        return [normalized_words(command) for command in plan_commands(ctx.need_file(path))]
+    except ValueError as error:
+        ctx.fail(str(error))
 
 
 def idx(lines, pred):
@@ -65,12 +65,48 @@ def fstab_rows(ctx, path='fstab'):
     return [x.split() for x in ctx.need_file(path).splitlines() if x.strip() and not x.lstrip().startswith('#')]
 
 
+_QUESTION_HINTS = {1: ['capture/fdisk-l.txtの各行から最後のパーティションを見つけ、Endの次のセクタを空き開始位置にします。',
+     'セクタ番号は0始まりでEndを含みます。空き開始=End+1、空き数=資料の全セクタ数-空き開始です。',
+     '1セクタ512バイトなのでMiBへの換算はセクタ数÷2048です。requirements.txtのキーに、番号付きデバイス名と計算値を区別して記録します。'],
+ 2: ['capture/blkid.txtでラベルとUUIDを読みます。計画では対象デバイスを指定してext4を作り、マウント先を用意してからmountします。',
+     'mkfs.ext4では-Lにラベル、mkdirでは-p/--parents、mountでは接続元とマウント先を指定します。計画ファイル内は改行・;・&&で順序を表せます。',
+     'fstabはroot行を残して1行追加します。接続元はUUID指定、種類ext4、オプションdefaults/noatime、dump=0/pass=2です。'],
+ 3: ['2台をそれぞれPVとして初期化し、その両方を同じVGへ所属させてからLVを作ります。',
+     'LVの名前とMiB単位のサイズはrequirements.txtにあります。LVのデバイスパスは /dev/VG名/LV名 です。',
+     'LVにext4を作ってから、マウント先ディレクトリを用意し、最後にmountする順序にします。計画書なので実際のデバイス操作はしません。'],
+ 4: ['capture/vgs.txtのVFreeと要求増加量を比べます。今回は空きが足りないので、新しいディスクをVGへ追加する工程が先です。',
+     '新ディスクのPV作成→VGへ追加→LVへ増加量を加算→ext4拡張の順です。lvextendの-Lでは全体サイズではなく+付きの増加量を指定します。',
+     'resize2fsはディスクやVGではなく、拡張したLVのパスへ適用する計画にします。原本の採取データは変更しません。'],
+ 5: ['captureのmdstat記録で[UU]なら両方、[U_]や[_U]なら片方が欠けた状態です。メンバー名に(F)が付いていないかも見ます。',
+     '復旧計画では障害メンバーを--removeした後、交換先の新しいメンバーを--addします。',
+     '配列の名前とディスクの名前を混同しないよう、各行で操作対象のRAIDデバイスとメンバーを対にしてください。'],
+ 6: ['通常ファイルとして要求サイズのswapfileを作り、他のユーザーから読めない権限600にします。実ホストのswapは変更しません。',
+     '計画はswap領域としての初期化を先に、有効化を後に書きます。fstabはswap用の行で、通常のext4マウントとは形式が異なります。',
+     'swappinessはsysctl.confの控えに指定値を保存します。ファイルの作成と、OSへ反映する計画を分けて確認してください。'],
+ 7: ['各デバイスについて、ファイルシステムの種類と、現在マウントされているかを先に確認します。',
+     '使用中のファイルシステムへ強制修復をかけず、アンマウントの調整や読取専用の確認を選びます。ext系とXFSでは修復ツールが異なります。',
+     'result.jsonの各デバイスに対し、requirements.txtの選択肢から次の操作を記録します。原本データは編集しません。'],
+ 8: ['fstabの各行をマウント先で見分け、root行を変更しないで対象のオプションだけを修正します。',
+     'noexecは実行、nosuidはsetuid/setgid、roは書き込みに関わる指定です。NFSの接続元はホスト名:共有パスの形です。',
+     '既存行を置換するところと、新しい共有の行を追加するところを分けます。dump/pass欄まで含め、6列の構成を確認してください。'],
+ 9: ['requirements.txtで対象ユーザーとsoft/hardの上限値を確認し、fstabの/home行でquotaを有効にする設定を考えます。',
+     '設定変更→quota情報の検査/初期化→有効化→ユーザー上限設定の順です。保存する値と、後で実行するコマンドを区別してください。',
+     'softは猶予期間付きの警告基準、hardは超えられない上限です。ブロック使用量とinode数の欄を取り違えないようにします。'],
+ 10: ['容量の使用率ではなくinode使用率が高いので、ファイル数が最も多いディレクトリを資料から選びます。',
+      '対象ディレクトリ内の.tmp通常ファイルだけを削除し、別の拡張子や他のディレクトリは残します。',
+      'result.txtにはrequirements.txtが指定するディレクトリ名を記録します。名前の一覧と削除後の保持対象を確認してください。'],
+ 11: ['原本イメージを読み込み元、backup.imgを保存先として取り違えないようにします。ddのif/ofがそれぞれ何を表すか確認してください。',
+      '作成したイメージのSHA-256値とファイル名を、sha256sumが読み込める書式のbackup.sha256へ保存します。',
+      '照合は作成した一覧を-c/--checkで読み込む操作です。本文の一致だけでなく、照合の成否も確認します。'],
+ 12: ['SMARTの総合結果だけでなく、代替処理待ち・回復不能セクタ・インターフェースCRCエラーを分けて読みます。',
+      'メディアに関する継続的なエラーと、ケーブル/接続に由来するエラーを混同しないようにします。',
+      'result.jsonにはデバイス名と、どの採取項目を根拠に交換または接続確認を選んだかを、requirements.txtの形式で記録します。']}
+
+
 def add(n, title, story, objectives, setup, check, solution, wrong, explanation, tip=None, hints=None):
     register(id=f'15-{n}', stage=S, title=title, story=story + '\n' + NOTE,
              objectives=objectives,
-             hints=hints or ['まず要件と観測した事実を分け、必要な値と出力先を整理します。',
-                    'ls で資料を一覧し、cat で要件書と採取記録を読みます。元の採取データは変更せず、値はデータから読み取ります。',
-                    'answer で入力例を確認できます。形式は requirements.txt に従います。'],
+             hints=[*_QUESTION_HINTS[n], *(hints or [])],
              answer=solution, explanation=explanation,
              tip=tip or '実機では実行前に対象デバイスを必ず確認し、まず控えや計画書で手順と順序をレビューします。',
              setup=setup, check=check, solution=solution, wrong=wrong)
@@ -140,7 +176,7 @@ def s2(ctx):
     ctx.write('fstab', 'UUID=root-fixture / ext4 defaults 0 1\n')
     ctx.data['root'] = 'UUID=root-fixture / ext4 defaults 0 1'
     ctx.write('requirements.txt', f'新しいディスク /dev/{dev} (ファイルシステム未作成) を /mnt/{lab} にext4で永続マウントする。\n'
-              'plan.txt に実行順のコマンドを1行ずつ(mkfs.ext4 -L <label>, mkdir -p, mount)書く。mkfsは作成後blkidで得たUUIDが分かる想定で、'
+              'plan.txt に実行順のコマンドを順番に（改行・;・&&で区切って）(mkfs.ext4 -L <label>, mkdir -p, mount)書く。mkfsは作成後blkidで得たUUIDが分かる想定で、'
               'fstab(控え)にはroot行を残し、UUID指定・ext4・defaults,noatime・dump=0・pass=2 の行を追加する。実行はしない。\n')
     preserve(ctx, 'capture/blkid.txt')
 
@@ -178,7 +214,7 @@ def s3(ctx):
     d1, d2 = random.sample(['sdb', 'sdc', 'sdd', 'sde'], 2); size = random.choice([512, 768, 1024, 2048])
     ctx.data.update(vg=vg, lv=lv, d1=d1, d2=d2, size=size)
     ctx.write('requirements.txt', f'/dev/{d1} と /dev/{d2} から、VG {vg}、LV {lv}({size}MiB, ext4) を作り /srv/{lv} へマウントする手順を plan.txt に書く'
-              '(1行1コマンド): pvcreate(2台) → vgcreate → lvcreate -L <size>M -n → mkfs.ext4 /dev/<vg>/<lv> → mkdir -p → mount。実行はしない。\n')
+              '(操作順（改行・;・&&で区切れます）): pvcreate(2台) → vgcreate → lvcreate -L <size>M -n → mkfs.ext4 /dev/<vg>/<lv> → mkdir -p → mount。実行はしない。\n')
 
 
 def c3(ctx):
@@ -214,7 +250,7 @@ def s4(ctx):
     ctx.data.update(vg=vg, lv=lv, nd=nd, grow=grow)
     ctx.write('capture/vgs.txt', f'VG   #PV #LV VSize VFree\n{vg} 1 1 2.00g {free}.00m\n')
     ctx.write('capture/lsblk.txt', f'NAME SIZE TYPE\nsdb 2G disk\n  {vg}-{lv} lvm\n{nd} 4G disk (未使用・PV未作成)\n')
-    ctx.write('requirements.txt', f'LV /dev/{vg}/{lv}(ext4) を {grow}MiB 拡張したい。VFreeは足りない。未使用の /dev/{nd} を使う手順を plan.txt に1行1コマンドで書く: '
+    ctx.write('requirements.txt', f'LV /dev/{vg}/{lv}(ext4) を {grow}MiB 拡張したい。VFreeは足りない。未使用の /dev/{nd} を使う手順を plan.txt に操作順（改行・;・&&で区切れます）で書く: '
               'pvcreate → vgextend → lvextend -L +<size>M → resize2fs。実行はしない。\n')
     preserve(ctx, 'capture/vgs.txt', 'capture/lsblk.txt')
 
@@ -233,7 +269,7 @@ def c4(ctx):
 
 
 SOL4 = """printf '%s\\n' 'pvcreate /dev/<<nd>>' 'vgextend <<vg>> /dev/<<nd>>' 'lvextend -L +<<grow>>M /dev/<<vg>>/<<lv>>' 'resize2fs /dev/<<vg>>/<<lv>>' > plan.txt"""
-add(4, 'LVの拡張手順を計画する', 'VGの空きが足りないとき、ディスク追加からファイルシステム拡張までの順序を計画します。',
+add(4, '論理ボリューム（LV）の拡張手順を計画する', 'ボリュームグループ（VG）の空きが足りないとき、ディスクの追加からファイルシステムの拡張までの順序を計画します。',
     ['VGの空きを確認', 'pvcreate→vgextend→lvextend→resize2fs の plan.txt を作る'], s4, c4, SOL4,
     ["printf '%s\\n' 'lvextend -L +<<grow>>M /dev/<<vg>>/<<lv>>' 'resize2fs /dev/<<vg>>/<<lv>>' > plan.txt",
      "printf '%s\\n' 'pvcreate /dev/<<nd>>' 'vgextend <<vg>> /dev/<<nd>>' 'resize2fs /dev/<<vg>>/<<lv>>' 'lvextend -L +<<grow>>M /dev/<<vg>>/<<lv>>' > plan.txt"],
@@ -247,7 +283,7 @@ def s5(ctx):
     ctx.data.update(md=f'md{n}', bad=f'sd{bad}1', spare=f'sd{spare}1')
     mem = [f'sd{bad}1[1](F)', f'sd{good}1[0]'] if random.random() < .5 else [f'sd{good}1[0]', f'sd{bad}1[1](F)']
     ctx.write('capture/mdstat.txt', f'Personalities : [raid1]\nmd{n} : active raid1 {" ".join(mem)}\n      1046528 blocks super 1.2 [2/1] [U_]\n\nunused devices: <none>\n')
-    ctx.write('requirements.txt', f'result.json: array, state(degraded|clean), failed(故障デバイス名 sdXN)。recovery.txt: 故障メンバを --remove し、新ディスク /dev/{ctx.data["spare"]} を --add する1行1コマンド(mdadm /dev/<md> --remove/--add)。実行はしない。\n')
+    ctx.write('requirements.txt', f'result.json: array, state(degraded|clean), failed(故障デバイス名 sdXN)。recovery.txt: 故障メンバを --remove し、新ディスク /dev/{ctx.data["spare"]} を --add する操作順（改行・;・&&で区切れます）(mdadm /dev/<md> --remove/--add)。実行はしない。\n')
     preserve(ctx, 'capture/mdstat.txt')
 
 
@@ -310,7 +346,7 @@ chmod 600 swapfile
 printf '%s\\n' 'mkswap /swapfile' 'swapon /swapfile' > plan.txt
 echo '/swapfile none swap sw 0 0' >> fstab
 echo 'vm.swappiness=<<sw>>' > sysctl.conf"""
-add(6, 'swapファイルとswappinessを設定する', 'ダミーのswapファイルを作り、永続化設定と swappiness の控えを用意します。',
+add(6, 'swapファイルと使用優先度を設定する', 'ダミーのswapファイルを作り、再起動後も有効にする設定と、メモリ不足時にswapをどの程度使うかを表す swappiness の設定控えを用意します。',
     ['ゼロ埋め・権限600のswapfile', 'plan.txtの順序、fstab、sysctl.conf'], s6, c6, SOL6,
     ["dd if=/dev/zero of=swapfile bs=1M count=<<mb>> status=none; printf '%s\\n' 'mkswap /swapfile' 'swapon /swapfile' > plan.txt; echo '/swapfile none swap sw 0 0' >> fstab; echo 'vm.swappiness=<<sw>>' > sysctl.conf",
      "dd if=/dev/zero of=swapfile bs=1M count=1 status=none; chmod 600 swapfile; printf '%s\\n' 'swapon /swapfile' 'mkswap /swapfile' > plan.txt; echo '/swapfile none swap sw 0 0' >> fstab; echo 'vm.swappiness=<<sw>>' > sysctl.conf"],
@@ -388,7 +424,7 @@ def c8(ctx):
 
 SOL8 = """sed -i -E '/ \\/tmp /s/defaults/defaults,noexec,nosuid,nodev/; / \\/srv\\/archive /s/defaults/ro,nosuid,nodev/' fstab
 echo '<<srv>>:<<ex>> /mnt/nfs nfs4 defaults,_netdev,nosuid 0 0' >> fstab"""
-add(8, 'マウントオプションとNFSのfstab', 'noexec・nosuid・roを使い分け、NFSマウントの行も追加します。',
+add(8, 'マウントの制限設定とNFSのfstab', 'noexec（実行を禁止）・nosuid（setuid/setgidによる権限変更を無効化）・ro（読み取り専用）を使い分け、NFS共有をマウントする行も追加します。',
     ['/tmp と /srv/archive のオプション修正', 'NFS行の追加'], s8, c8, SOL8,
     ["sed -i -E '/ \\/tmp /s/defaults/defaults,noexec/; / \\/srv\\/archive /s/defaults/defaults,ro/' fstab; echo '<<srv>>:<<ex>> /mnt/nfs nfs4 defaults 0 0' >> fstab",
      "echo '<<srv>>:<<ex>> /mnt/nfs nfs <<ex>> 0 0' >> fstab"],
@@ -403,7 +439,7 @@ def s9(ctx):
     ctx.data.update(user=user, soft=soft, hard=hard, u=u, root='UUID=root-fixture / ext4 defaults 0 1')
     ctx.write('fstab', f'{ctx.data["root"]}\nUUID={u} /home ext4 defaults 0 2\n')
     ctx.write('requirements.txt', f'/home でユーザ/グループquotaを有効にする設計。fstabの/home行に usrquota,grpquota を追加し、defaultsは残す。'
-              f'plan.txt に1行1コマンドで手順を書く。対象ユーザは {user}、ブロック上限は soft={soft}, hard={hard}、inode上限は無制限。'
+              f'plan.txt に操作順（改行・;・&&で区切れます）で手順を書く。対象ユーザは {user}、ブロック上限は soft={soft}, hard={hard}、inode上限は無制限。'
               'softは警告の基準、hardは超えられない上限。計画だけ作り、コマンドは実行しない。\n')
 
 
@@ -460,7 +496,7 @@ def c10(ctx):
 
 SOL10 = """for d in fs/*/; do echo "$(ls "$d" | wc -l) $(basename $d)"; done | sort -rn | head -1 | awk '{print $2}' > result.txt
 find fs/$(cat result.txt) -name '*.tmp' -delete"""
-add(10, 'inode枯渇の原因ディレクトリを片付ける', 'IUse%が100%です。小さいファイルが集中しているディレクトリを見つけ、安全に掃除します。',
+add(10, 'inode枯渇の原因ディレクトリを片付ける', 'inode使用率が100%です。inode（ファイルを管理する番号）の不足が原因か調べるため、小さいファイルが集中しているディレクトリを見つけ、対象の .tmp ファイルだけを削除します。',
     ['最多ファイルのディレクトリ名を result.txt へ', '*.tmp のみ削除'], s10, c10, SOL10,
     ["rm -rf fs/*/*.tmp; echo cache > result.txt", "rm -rf fs/<<big>>; echo <<big>> > result.txt"],
     'df -i でinode枯渇を確認し、find / ls | wc -l でファイル数の多い場所を特定します。削除は find -delete で対象を絞り、保持すべきファイルを巻き込まないようにします。')

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Dedicated lynis lab: guards reject wrong context before any write; offline helper logic is exercised."""
 from pathlib import Path
 import shutil

@@ -1,5 +1,6 @@
 # title: Btrfs（ループバック）: サブボリューム・スナップショット・send/receive・ロールバック
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Two sparse images under the lab state dir, attached with losetup. Never touches real disks or the root fs.
 
 _bt_paths() {

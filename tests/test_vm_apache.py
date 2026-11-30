@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """The apache lab refuses wrong contexts before any write and keeps its safety invariants."""
 from pathlib import Path
 import shutil

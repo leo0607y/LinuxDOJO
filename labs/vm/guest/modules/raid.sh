@@ -1,5 +1,6 @@
 # title: mdadmソフトウェアRAID1（ループバック）: 障害・交換・再同期・設定永続化
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Every member is a sparse file under the lab state dir attached with losetup. Never touches real disks or the root fs.
 # Dispatcher-guarded. No device argument is ever accepted; only lab loop devices are ever passed to mdadm/mkfs.
 

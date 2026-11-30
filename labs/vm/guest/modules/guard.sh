@@ -1,5 +1,6 @@
 # title: fail2banによる自動遮断とauditdによる監査証跡
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Lab-owned log, lab-owned jail/filter/action and a watched lab file. Only 192.0.2.0/24 (documentation range) is ever used.
 # fail2ban and auditd are NOT part of the base image: setup refuses with an install instruction when missing.
 

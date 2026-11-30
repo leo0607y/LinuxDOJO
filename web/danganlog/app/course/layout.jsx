@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import Masthead from '../../components/Masthead.jsx';
 import styles from './course.module.css';
 

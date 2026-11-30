@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """ネットワークの模擬コマンド（ping / curl / wget / dig / nslookup / ip / ss / hostname / traceroute / getent / ufw）。
 
 実際の通信は一切しない（socket も subprocess も使わない）。固定の架空データだけを返す。

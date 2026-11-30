@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """セーブデータ (save_data.json) の読み書きとランク・称号・スコア計算。"""
 import json
 import os

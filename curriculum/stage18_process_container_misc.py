@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 18: プロセス管理・暗号・コンテナ基盤・構成管理。サンドボックス内の偽データと使える本物のツールだけを使う。"""
 import hashlib
 import json
@@ -10,6 +11,7 @@ import subprocess
 from pathlib import Path
 
 from engine.runner import register
+from engine.command_spec import command_equivalent
 
 S = 18
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSのプロセス・サービス・コンテナ・設定は変更せず、rootも使いません。"
@@ -134,11 +136,11 @@ def c2(ctx):
 
 SOL2 = 'echo "systemd-run --user --scope -p MemoryMax=<<mem>> -p CPUQuota=<<cpu>> -p TasksMax=<<tasks>> ./job.sh" > cmd.txt'
 mission(2, 'systemd-runで制限付きに一時実行する',
-        'バッチ処理が他のサービスのメモリを圧迫しないよう、一時的なユニットとして資源制限を付けて動かします。実行要件の資料の設定例（ユニットとプロパティ）を読み、systemd-runコマンドを組み立てます。',
-        ['実行要件の資料を読む', '指定の制限を全て含むsystemd-runをcmd.txtへ'], s2, c2, SOL2,
+        'バッチ処理が他のサービスのメモリを圧迫しないよう、一時的なユニットとして資源制限を付けて動かします。`requirements.txt`の設定例（ユニットとプロパティ）を読み、systemd-runコマンドを組み立てます。',
+        ['`requirements.txt`を読む', '指定の制限を全て含むsystemd-runをcmd.txtへ'], s2, c2, SOL2,
         ['echo "./job.sh" > cmd.txt', 'echo "sudo systemd-run -p MemoryMax=<<mem>> ./job.sh" > cmd.txt'],
         'systemd-runはcgroup上に一時ユニットを作って実行します。MemoryMaxは上限、CPUQuotaは使用率の上限、TasksMaxはプロセス数の上限です。--userはユーザーマネージャー配下で実行でき、完了後の確認はsystemctl --user showやsystemd-cgtopで行います。実機では実行中のcgroup制限を検証してください。',
-        '制限はコマンドではなくsystemdのプロパティで与えます。', 'systemd-run --user --scope -p プロパティ=値 コマンド の形です。')
+        '制限はコマンドではなくsystemdのプロパティで与えます。', 'systemd-run --user --scope -p プロパティ=値コマンドの形です。')
 
 
 # ---------------------------------------------------------------- 3 loginctl
@@ -309,8 +311,8 @@ def c6(ctx):
     d = ctx.data
     a = rj(ctx, 'audit.json')
     n = lambda s: ' '.join(str(s).split())
-    ctx.require(a.get('flatpak_app') == d['risky'] and n(a.get('flatpak_fix')) == f'flatpak override --user --nofilesystem=host {d["risky"]}', 'host全体にアクセスできるFlatpakと、権限を外す--nofilesystemを確認します。')
-    ctx.require(a.get('snap') == d['snap'] and n(a.get('snap_fix')) == f'snap disconnect {d["snap"]}:ssh-keys', 'ssh-keysを手動接続しているsnapと切断コマンドを確認します。')
+    ctx.require(a.get('flatpak_app') == d['risky'] and command_equivalent(a.get('flatpak_fix'), f'flatpak override --user --nofilesystem=host {d["risky"]}'), 'host全体にアクセスできるFlatpakと、権限を外す--nofilesystemを確認します。')
+    ctx.require(a.get('snap') == d['snap'] and command_equivalent(a.get('snap_fix'), f'snap disconnect {d["snap"]}:ssh-keys'), 'ssh-keysを手動接続しているsnapと切断コマンドを確認します。')
 
 
 SOL6 = """python3 - <<'PYCODE'
@@ -469,7 +471,7 @@ def c10(ctx):
 SOL10 = """echo '{"cause":"privileged-port-rootless"}' > diagnosis.json
 echo "podman run -d --name <<name>> -p 8080:80 -v ./data:/usr/share/nginx/html:Z <<image>>" > run.sh"""
 mission(10, 'rootless podmanへの読み替え',
-        'docker composeの定義をrootless podmanで動かします。podmanはデーモンなしで一般ユーザーのまま動き、podman-composeやquadletでも同様に扱えます。エラーログとpodmanの環境情報を読み、動くコマンドに直してください。',
+        'docker composeの定義をrootless podmanで動かします。podmanはデーモンなしで一般ユーザーのまま動き、Compose定義を扱うpodman-composeや、systemdと連携するQuadletも運用の選択肢です。エラーログとpodmanの環境情報を読み、動くコマンドに直してください。',
         ['エラーの原因を診断', 'rootlessで動くpodman runをrun.shへ'], s10, c10, SOL10,
         ['echo "docker run -d --name <<name>> -p 80:80 <<image>>" > run.sh', 'echo "sudo podman run -d --name <<name>> -p 80:80 <<image>>" > run.sh\necho \'{"cause":"privileged-port-rootless"}\' > diagnosis.json'],
         'rootless podmanは1024未満のポートへの割り当てにsysctl net.ipv4.ip_unprivileged_port_startの変更が必要ですが、通常は高番号ポートに公開し、前段のプロキシで受けます。SELinux有効環境ではボリュームに:Zを付けます。dockerとの違いは常駐デーモンがないこと、rootless、podman generate/quadletでsystemd統合できることです。',

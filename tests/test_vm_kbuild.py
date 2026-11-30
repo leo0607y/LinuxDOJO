@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """kbuild lab: wrong-context rejection before writes, static safety properties."""
 from pathlib import Path
 import shutil

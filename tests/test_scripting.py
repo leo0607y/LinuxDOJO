@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Validate authored examples with real bash separately from guided simulation."""
 from pathlib import Path
 import os

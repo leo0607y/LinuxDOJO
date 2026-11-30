@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Exercise actual deb conffile semantics in an unprivileged private dpkg root.
 
 These tests do not install host packages, run systemd, or claim VM runtime validation.

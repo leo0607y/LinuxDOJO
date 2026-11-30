@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """The tuned lab rejects wrong contexts before any write, is valid Bash, and checks real tool output."""
 from pathlib import Path
 import shutil

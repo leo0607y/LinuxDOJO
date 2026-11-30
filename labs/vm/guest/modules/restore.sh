@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: バックアップから別VMへサービス全体（設定・データ・unit・実行ユーザー）を復元する
 # roles: app client
+# Copyright (c) 2026 leo0607y
 # Same module on both VMs. app builds the original service, client restores it from a transferred backup.
 # The owner UID intentionally differs between VMs so tar ownership has to be handled by the learner.
 

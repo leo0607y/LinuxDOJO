@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Loopback-only HTTP configuration fixture for defensive security exercises.
 
 All accounts and documents are synthetic. There are no arbitrary file, command,

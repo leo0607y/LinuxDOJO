@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // /course/ 用データ (public/course-data.json, course-search.json) を tools/build_course_data.py で生成する。
 // 単体実行: node scripts/build-course.mjs。lib/course-data.js も、ファイルが無いとき自動で呼ぶ。
 import { dirname, join } from 'node:path';

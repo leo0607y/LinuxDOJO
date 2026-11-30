@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """総合復習の状態判定・自力達成の保存を一時領域で検証する。"""
 import contextlib
 import io
@@ -24,6 +25,14 @@ class ReadinessTests(unittest.TestCase):
 
     def scenario(self, scenario_id):
         return next(s for s in readiness.scenarios() if s["id"] == scenario_id)
+
+    def test_path_list_accepts_dot_and_learner_home_prefix_without_escaping(self):
+        from collections import Counter
+        relative = readiness._path_lines("./records/target.txt\nother.txt\n")
+        absolute = readiness._path_lines("/home/learner/other.txt\n/home/learner/records/target.txt\n")
+        self.assertEqual(Counter(relative), Counter(absolute))
+        self.assertIsNone(readiness._path_lines("/etc/passwd\n"))
+        self.assertIsNone(readiness._path_lines("../../etc/passwd\n"))
 
     def prepare(self, scenario):
         return readiness.prepare(scenario, self.root)
@@ -196,7 +205,8 @@ class ReadinessTests(unittest.TestCase):
         scenario = {**self.scenario("ready-01"),
                     "hints": [f"助言その{i}" for i in range(1, 6)]}
         scenario["hints"].append("入力例: " + " → ".join(scenario["solution"]))
-        output = self.play_commands(scenario, ["hint"] * 7 + ["menu"])
+        count = len(readiness.advice_hints(scenario))
+        output = self.play_commands(scenario, ["hint"] * (count + 1) + ["menu"])
         for number in range(1, 6):
             self.assertEqual(output.count(f"助言その{number}"), 1)
         self.assertIn("助言はここまで", output)
@@ -213,7 +223,7 @@ class ReadinessTests(unittest.TestCase):
     def test_partial_solution_examples_remain_available_as_advice(self):
         scenario = self.scenario("ready-01")
         partial = "まず " + scenario["solution"][0] + " で保存先を作れます。"
-        self.assertEqual(readiness.advice_hints({**scenario, "hints": [partial]}), [partial])
+        self.assertIn(partial, readiness.advice_hints({**scenario, "hints": [partial]}))
 
     def test_wrapped_complete_solution_is_removed_from_hints(self):
         scenario = self.scenario("ready-01")

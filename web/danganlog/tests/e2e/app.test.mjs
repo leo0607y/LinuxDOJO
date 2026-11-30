@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 /* 実ブラウザー (Chromium) で out/ を静的配信して操作する。事前に npm run build が必要。 */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,6 +11,25 @@ import { setup, openApp, run, progressLine, SHOT_DIR } from './helpers.mjs';
 const env = await setup();
 test.after(() => env.close());
 const TASK = '「こんにちは」を画面に表示してみましょう。';
+
+test('Coffee支援リンクは画面サイズを問わず見える', async () => {
+  const page = await env.browser.newPage();
+  await page.goto(env.url);
+  const coffee = page.getByRole('link', { name: /Buy Me a Coffeeで作者を支援/ });
+  for (const viewport of [
+    { width: 320, height: 740 },
+    { width: 768, height: 1024 },
+    { width: 1280, height: 500 },
+    { width: 1920, height: 1080 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await assert.doesNotReject(() => coffee.waitFor({ state: 'visible' }));
+    const rect = await coffee.boundingBox();
+    assert.ok(rect && rect.x + rect.width > 0 && rect.x < viewport.width,
+      `Coffee link is inside the viewport at ${viewport.width}x${viewport.height}`);
+  }
+  await page.close();
+});
 
 test('起動 → モードとレッスン選択 → 誤答でも課題は見えたまま → ヒント → 正解 → リロード後も保持', async () => {
   const { context, page } = await openApp(env.browser, env.url);
@@ -116,7 +136,7 @@ test('総合復習 (festival) モード: 課題が出て、check の失敗でも
   await context.close();
 });
 
-test('CDN を使わない: ネットワークを遮断しても (自サイト以外はすべて拒否) 動く', async () => {
+test('外部通信をすべて遮断しても、自サイト配信の学習機能が動く', async () => {
   const external = [];
   const context = await env.browser.newContext({ viewport: { width: 1280, height: 720 } });
   await context.route('**/*', (route) => {
@@ -129,7 +149,9 @@ test('CDN を使わない: ネットワークを遮断しても (自サイト以
   await page.waitForSelector('.rt.ready', { timeout: 120000 });
   await run(page, 'echo こんにちは');
   await page.waitForSelector('.tag-ok');
-  assert.deepEqual(external, []);
+  // 所有権確認用のAdSenseスクリプトも遮断する。教材・Pyodideは外部CDNへ取得しに行かない。
+  const adScript = await page.locator('#adsense-script').getAttribute('src').catch(() => null);
+  assert.deepEqual(external, adScript ? [adScript] : []);
   await context.close();
 });
 
@@ -223,12 +245,18 @@ test('ls は本物のファイル一覧として動く (道場のメニューに
   await context.close();
 });
 
-test('Tab 補完は初期で切 (打つ練習のため)。切のあいだ Tab は補完せず、入力は変わらない', async () => {
+test('Tab 補完は初期で入。明示的に切った設定も再読み込み後に残る', async () => {
   const { context, page } = await openApp(env.browser, env.url);
   await page.waitForFunction(() => document.querySelector('#lesson-title').textContent.includes('お願いする'));
   await page.focus('#terminal-input');
   await page.keyboard.type('cat wel'); await page.keyboard.press('Tab');
-  await page.waitForTimeout(500);
+  await page.waitForFunction(() => document.querySelector('#terminal-input').value === 'cat welcome.txt ');
+  await page.fill('#terminal-input', '');
+  await run(page, 'completion off');
+  await page.reload();
+  await page.waitForSelector('.rt.ready', { timeout: 120000 });
+  await page.fill('#terminal-input', 'cat wel');
+  await page.keyboard.press('Tab');
   assert.equal(await page.inputValue('#terminal-input'), 'cat wel');
   assert.equal(await page.locator('.kbtn', { hasText: /^Tab$/ }).count(), 0, '切のときは Tab ボタンを出さない');
   await context.close();

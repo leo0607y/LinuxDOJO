@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 4: ネットワーク・通信デバッグ・アーカイブ操作（8問）"""
 import io
 import json
@@ -226,15 +227,7 @@ register(
            "`-s` 進捗表示を消す、`-o ファイル` 保存、`-I` ヘッダだけ（HEADリクエスト）、`-i` ヘッダ＋本文、`-v` 通信の詳細。",
            "`curl -s http://localhost:<<port>>/api/status -o status.json` / `curl -I http://localhost:<<port>>/api/health`"],
     answer="curl -s http://localhost:<<port>>/api/status -o status.json\ncat status.json\ncurl -I http://localhost:<<port>>/api/health\nsubmit <<ver>>",
-    explanation="""
-curl の必修オプション:
-  ・`-s` (silent) … 進捗メーターやエラーを消す（スクリプトで使うとき必須）／ `-S` と併用するとエラーだけは表示
-  ・`-o file` … 本文をファイルへ保存（`> file` でも可）／ `-O` … URL の末尾の名前で保存
-  ・`-I` (head) … **レスポンスヘッダだけ** を取得 ／ `-i` … ヘッダ＋本文
-  ・`-v` (verbose) … リクエスト・レスポンスの詳細（TLS や リダイレクトのデバッグに）
-  ・`-L` … リダイレクト（301/302）を追いかける ／ `-w '%{http_code}\\n'` … ステータスコードだけ表示
-ヘッダには `Content-Type`・`Server`・キャッシュ制御・独自ヘッダ（`X-` で始まるもの）などの重要情報が詰まっています。
-""",
+    explanation="\ncurl の必修オプション:\n  ・`-s` (silent) … 進捗メーターやエラーを消す（スクリプトで使うとき必須）／ `-S` と併用するとエラーだけは表示\n  ・`-o file` … 本文をファイルへ保存（`> file` でも可）／ `-O` … URL の末尾の名前で保存\n  ・`-I` (head) … **レスポンスヘッダだけ** を取得 ／ `-i` … ヘッダ＋本文\n  ・`-v` (verbose) … リクエスト・レスポンスの詳細（TLS やリダイレクトのデバッグに）\n  ・`-L` … リダイレクト（301/302）を追いかける ／ `-w '%{http_code}\\n'` … ステータスコードだけ表示\nヘッダには `Content-Type`・`Server`・キャッシュ制御・独自ヘッダ（`X-` で始まるもの）などの重要情報が詰まっています。\n",
     tip="""
 ヘルスチェックの定番ワンライナー: `curl -s -o /dev/null -w '%{http_code}\\n' https://example.com` → 200 なら正常。
 JSON を見やすく整形するには `curl -s URL | python3 -m json.tool` や `| jq .`（要インストール）が便利です。
@@ -426,7 +419,7 @@ register(
     objectives=["`127.0.0.1` へ **3回だけ** ping を送り、結果を `ping.txt` に保存する",
                 "`dig` で `nonexistent-penguin.invalid` を問い合わせ、ヘッダの `status:` に表示される値を `submit` する"],
     hints=["Linux の ping は止めるまで永遠に送り続けます（Ctrl+C で停止）。回数を指定するオプションがあります。",
-           "`ping -c 回数 宛先`。`dig ドメイン名` の出力の `->>HEADER<<-` 行の `status:` に注目（NOERROR / NXDOMAIN / SERVFAIL）。",
+           '`ping -c 回数 宛先`。`dig ドメイン名` の出力の `->>HEADER<<-` 行の `status:` に注目（NOERROR / NXDOMAIN / SERVFAIL）。',
            "`ping -c 3 127.0.0.1 > ping.txt` / `dig nonexistent-penguin.invalid | grep status`（オフラインで status が出ない場合、正常時に返るのは `NXDOMAIN`）"],
     answer="ping -c 3 127.0.0.1 > ping.txt\ncat ping.txt\ndig nonexistent-penguin.invalid | grep status\nsubmit NXDOMAIN\n# 参考: getent hosts localhost / cat /etc/hosts / dig +short example.com",
     explanation="""
@@ -578,7 +571,7 @@ def c48(ctx):
 
 
 register(
-    id="4-8", stage=S, title="【実践】隠されたサーバーからトークンを奪取せよ",
+    id="4-8", stage=S, title="【実践】隠れた配布サーバーからトークンを取得する",
     story="""
 極秘指令: このマシンのどこか（ポート 20000〜29999 のどれか）で、**トークン配布サーバー** がひっそり動いている。
 ポート番号は記録されていない。配布サーバーからトークンを取得して `token.txt` に保存し、

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """ブラウザー版が使う Python ソースを web/danganlog/dist/python-source.json にまとめる。
 
 読み取り専用: engine/ と curriculum/ は変更しない。
@@ -25,7 +26,7 @@ root = Path(sys.argv[1]).resolve()
 sys.path.insert(0, str(root))
 package = types.ModuleType('curriculum'); package.__path__ = [str(root / 'curriculum')]
 sys.modules['curriculum'] = package
-from engine import guided, readiness, vim_sim
+from engine import guided, readiness, vim_sim, script_eval
 from curriculum.beginner_lessons import LESSONS
 readiness.scenarios()
 from engine import commands

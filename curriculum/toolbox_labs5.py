@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """追加のネイティブ実習(第5群): クラウドCLI(ローカルエミュレータ)、zsh、fish、dotfiles。"""
 import configparser
 import hashlib

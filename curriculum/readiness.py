@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """説明付き基礎から自力の実践へ進む、状態判定型の総合復習。
 
 既存59ミッションとは別枠。engine.readiness が模擬ターミナルで使う。
@@ -10,7 +11,7 @@ SCENARIOS = [
     {
         "id": "ready-01",
         "title": "引き継ぎメモを整理する",
-        "brief": "散らかった引き継ぎメモを整理してください。メモのコピーを handover/note.txt に置き、元のメモは archive.txt へ名前を変えます。最後に handover/status.txt を作り、ready という1行を保存してください。",
+        "brief": 'draft.txt を整理してください。内容を handover/note.txt にコピーし、元の draft.txt は archive.txt に名前を変更します。最後に handover/status.txt を作り、「ready」の1行を保存してください。',
         "files": {"draft.txt": "サーバーの確認をお願いします。\n"},
         "solution": ["mkdir handover", "cp draft.txt handover/note.txt", "mv draft.txt archive.txt", "echo ready > handover/status.txt"],
         "expected_files": {"handover/note.txt": "サーバーの確認をお願いします。\n", "archive.txt": "サーバーの確認をお願いします。\n", "handover/status.txt": "ready\n"},
@@ -22,18 +23,18 @@ SCENARIOS = [
     {
         "id": "ready-02",
         "title": "障害ログだけを報告に残す",
-        "brief": "アプリのログファイルを探し、大文字の ERROR を含む行だけを抜き出して errors.txt に保存してください。正常な行と警告の行は報告に含めません。元のログはそのまま残します。",
+        "brief": 'app.log から大文字の ERROR を含む行だけを抜き出し、元の順序で errors.txt に保存してください。app.log は変更しません。',
         "files": {"app.log": "INFO start\nERROR database unavailable\nWARN retrying\nERROR request failed\nINFO stopped\n"},
         "solution": ["grep ERROR app.log > errors.txt"],
         "expected_files": {"app.log": "INFO start\nERROR database unavailable\nWARN retrying\nERROR request failed\nINFO stopped\n", "errors.txt": "ERROR database unavailable\nERROR request failed\n"},
-        "hints": ["ls でアプリのログを探します。行を探すコマンドの出力を、報告用ファイルへ保存します。", "cat でログの役割を確認し、grep 文字列 ファイル で一致する行を表示して、> で保存できます。"],
+        "hints": ['ls で「app.log」を探します。行を探すコマンドの出力を、報告用ファイルへ保存します。', 'cat でログの役割を確認し、grep に検索文字列と対象ファイル名を指定して一致する行を表示し、> で保存できます。'],
         "explanation": "検索と出力先の切り替えを組み合わせると、必要な行だけをファイルへ保存できます。grep に -i を付けると大文字小文字の区別が変わるため、報告の条件を先に確認します。",
         "practice": ["2-1", "2-2", "2-5"],
     },
     {
         "id": "ready-03",
         "title": "公開してよい権限に直す",
-        "brief": "秘密設定ファイルは所有者だけが読み書きできる600にしてください。実行用スクリプトは所有者に実行権限を追加し、744にしてください。中身は変更せず、実行する必要もありません。設定値は訓練用のダミーです。",
+        "brief": 'secret.conf の権限を600（所有者だけが読み書き可能）、run.sh の権限を744（所有者は読み書きと実行、それ以外は読み取りのみ）にしてください。両方の内容は変更しません。設定値は練習用のダミーです。',
         # パスワードではなく、秘密設定を扱う手順のための無効なダミー文字列。
         "files": {"secret.conf": "TRAINING_VALUE=not-a-real-secret\n", "run.sh": "#!/bin/sh\necho training\n"},
         "solution": ["chmod 600 secret.conf", "chmod u+x run.sh"],
@@ -46,7 +47,7 @@ SCENARIOS = [
     {
         "id": "ready-04",
         "title": "設定変更の前に退避する",
-        "brief": "訓練用の設定ファイルを探し、元の内容を app.conf.bak に残してから、本体を mode=training という1行へ変更してください。退避したファイルには mode=old が残っている必要があります。",
+        "brief": 'app.conf の変更前の内容を app.conf.bak に保存してから、app.conf の内容を「mode=training」の1行に変更してください。app.conf.bak には変更前の「mode=old」を残します。',
         "files": {"app.conf": "mode=old\n"},
         "solution": ["cp app.conf app.conf.bak", "echo mode=training > app.conf"],
         "expected_files": {"app.conf.bak": "mode=old\n", "app.conf": "mode=training\n"},
@@ -70,7 +71,7 @@ SCENARIOS = [
     {
         "id": "ready-06",
         "title": "接続先を確かめて成果物を受け取る",
-        "brief": "管理者から別経路で受け取った訓練用指紋を、training-server（SSH port 22）の接続確認表示と比べてください。一致する場合だけ learner として接続し、接続先の名前と案内メモの内容を確認します。接続を閉じて手元へ戻り、サーバーにある成果物を手元の received.txt としてコピーしてください。実通信は行いません。",
+        "brief": 'server-fingerprint.txt の指紋を、training-server（SSHポート22）の接続確認画面と照合してください。一致を確認してから learner として接続し、接続先のホスト名と server-note.txt の内容を表示します。手元へ戻り、接続先の download.txt を手元の received.txt にコピーしてください。最後は手元の環境で終了します。通信は模擬です。',
         "files": {"server-fingerprint.txt": "training-server: " + _FINGERPRINT + "\nこれは教材専用の架空の指紋です。\n"},
         "remote_files": {"server-note.txt": "接続先は training-server です。\n", "download.txt": "訓練サーバーの成果物です。\n"},
         "solution": ["cat server-fingerprint.txt", "ssh -p 22 learner@training-server", "yes", "hostname", "cat server-note.txt", "exit", "scp -P 22 learner@training-server:download.txt received.txt"],
@@ -87,15 +88,16 @@ SCENARIOS = [
         "brief": "今いる場所の下から、本文に『探す対象の資料です』と書かれたファイルを見つけ、そのパスを found.txt に保存してください。資料の中身は変更しません。担当者が次に同じ場所を見つけられる報告を作る練習です。",
         "files": {"records/target.txt": "探す対象の資料です。\n", "records/other.txt": "別の資料です。\n"},
         "solution": ["grep -l '探す対象の資料です' records/*.txt > found.txt"],
-        "expected_files": {"records/target.txt": "探す対象の資料です。\n", "found.txt": "records/target.txt\n"},
-        "hints": ["ls と cat でファイルの本文を確認し、指定の文がある場所を探します。", "find は名前で探せます。本文の文字を探すなら grep -rl を使い、その結果を > found.txt で保存します。"],
+        "expected_files": {"records/target.txt": "探す対象の資料です。\n"},
+        "expected_path_files": {"found.txt": "records/target.txt\n"},
+        "hints": ["ls と cat でファイルの本文を確認し、指定の文がある場所を探します。", 'find は名前で探せます。本文を探す場合は grep の -l で、一致したファイル名だけを表示できます。この環境では records/*.txt を検索対象にして結果を保存できます。'],
         "explanation": "find の検索結果も、標準出力を持つコマンドの結果です。> を組み合わせれば報告用に残せます。先頭の ./ は、現在地を基準にしたパスであることを表します。",
         "practice": ["2-1", "2-6", "EX-2"],
     },
     {
         "id": "ready-08",
         "title": "変更・退避・確認をひと通り行う",
-        "brief": "サービス設定を探し、元の内容を service.conf.bak へ退避してから、本体を environment=training に変更してください。作業記録を探して started を残し、completed を次の行へ追記します。不要な練習メモだけを削除し、設定本体の権限を600にします。最後に手元側のコンピューター名を確認して、作業を終えてください。",
+        "brief": 'service.conf の内容を service.conf.bak に保存してから、本体を「environment=training」の1行に変更してください。work.log の既存の「started」の次の行に「completed」を追記し、scratch.txt だけを削除します。service.conf の権限を600にし、最後に手元のホスト名を確認してください。',
         "files": {"service.conf": "environment=old\n", "work.log": "started\n", "scratch.txt": "消してよい練習用メモです。\n"},
         "solution": ["cp service.conf service.conf.bak", "echo environment=training > service.conf", "echo completed >> work.log", "rm scratch.txt", "chmod 600 service.conf", "hostname"],
         "expected_files": {"service.conf.bak": "environment=old\n", "service.conf": "environment=training\n", "work.log": "started\ncompleted\n"},

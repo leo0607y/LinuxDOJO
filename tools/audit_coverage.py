@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """この環境にインストール済みのコマンドのうち、教材に一度も出てこないものを列挙する。
 
 使い方: python3 tools/audit_coverage.py [--list]

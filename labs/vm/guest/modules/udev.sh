@@ -1,6 +1,7 @@
 #!/bin/bash
 # title: udevルールで仮想デバイスに固定名・ENV・TAG・RUNを設定する
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Guest-only. Only a lab loop device and a lab dummy NIC are used. No scsi_debug, no real hardware.
 
 _ud_ctx() {

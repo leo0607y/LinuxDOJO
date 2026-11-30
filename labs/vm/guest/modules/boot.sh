@@ -1,4 +1,5 @@
 # title: 専用systemdサービスの起動失敗から復旧し、再起動後も確認する
+# Copyright (c) 2026 leo0607y
 # The guest root filesystem, bootloader and real fstab are never modified.
 
 _boot_paths() {

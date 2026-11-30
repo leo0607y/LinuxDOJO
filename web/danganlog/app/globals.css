@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 /*
  * DANGAN LOG のスタイル。実際の Ubuntu 24.04 の GNOME Terminal (Yaru-dark) を基準にした見た目。
  * - フォント: Ubuntu Mono 13pt 相当 (Ubuntu Mono は同梱、日本語は端末の等幅フォントへフォールバック)
@@ -51,9 +52,10 @@ code { font-family: var(--mono); }
 .masthead-inner { min-height: 1.7rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.25rem; }
 .wordmark { display: inline-flex; gap: .5rem; align-items: center; color: var(--dim); text-decoration: none; font: 400 .8rem/1 var(--mono); letter-spacing: 0; white-space: nowrap; }
 .shell-mark { display: none; }
-.masthead-nav { display: flex; align-items: stretch; align-self: stretch; gap: 1.2rem; font-size: .8rem; }
+.masthead-nav { display: flex; flex-wrap: wrap; align-items: stretch; align-self: stretch; justify-content: flex-end; gap: .2rem 1.2rem; font-size: .8rem; min-width: 0; }
 .masthead-nav > * { display: inline-flex; align-items: center; padding: .3rem 0; text-underline-offset: .35em; text-decoration: none; color: var(--dim); }
 .masthead-nav [aria-current] { color: var(--fg); font-weight: 400; box-shadow: none; }
+.masthead-nav .masthead-coffee { flex: none; color: var(--user); font-weight: 700; white-space: nowrap; }
 .masthead a:hover { color: var(--user); }
 .masthead :focus-visible { outline-color: var(--focus); outline-offset: -2px; }
 

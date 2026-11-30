@@ -1,5 +1,6 @@
 # title: 代替ブートローダ: extlinux(ループ画像)・PXE(dnsmasq DHCP/TFTP+pxelinux.cfg)・UEFI/BIOS知識確認
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Never touches the real boot path: extlinux goes into a loop-mounted image file; PXE runs in a namespace pair (dojo-pxe-a/b).
 # Packages are NOT in the base image: setup prints the apt line and exits without writing when something is missing.
 

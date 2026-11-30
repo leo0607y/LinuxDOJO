@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Tab 補完 (模擬ターミナル側の候補計算) の回帰テスト。状態を変えず、実環境に触れない。"""
 from pathlib import Path
 import sys
@@ -21,6 +22,30 @@ class CompletionTests(unittest.TestCase):
         start, found = self.term.complete("ec")
         self.assertEqual((start, found), (0, ["echo"]))
         self.assertIn("cat", self.term.complete("c")[1])
+
+    def test_completion_after_chaining_pipeline_and_sudo(self):
+        self.assertEqual(self.term.complete("ls && cat wel"), (10, ["welcome.txt"]))
+        start, candidates = self.term.complete("cat welcome.txt | gr")
+        self.assertEqual(start, 18)
+        self.assertIn("grep", candidates)
+        self.assertEqual(self.term.complete("sudo ec"), (5, ["echo"]))
+
+    def test_terminal_readline_completer_uses_training_files_and_restores_settings(self):
+        try:
+            import readline
+        except ImportError:
+            self.skipTest("readline is not available")
+        from unittest.mock import patch
+        previous = readline.get_completer()
+        delimiters = readline.get_completer_delims()
+        with guided.tab_completion(self.term):
+            with patch.object(readline, 'get_line_buffer', return_value='cat wel'), \
+                 patch.object(readline, 'get_endidx', return_value=7):
+                complete = readline.get_completer()
+                self.assertEqual(complete('wel', 0), 'welcome.txt')
+                self.assertIsNone(complete('wel', 1))
+        self.assertIs(readline.get_completer(), previous)
+        self.assertEqual(readline.get_completer_delims(), delimiters)
 
     def test_files_and_directories(self):
         self.assertEqual(self.term.complete("cat wel"), (4, ["welcome.txt"]))

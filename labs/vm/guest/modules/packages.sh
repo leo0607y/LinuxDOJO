@@ -1,4 +1,5 @@
 # title: 本物のdebを導入・設定・更新・故障復旧・remove・purgeする
+# Copyright (c) 2026 leo0607y
 # No action is permitted outside the dispatcher-provisioned app VM.
 
 _packages_paths() {

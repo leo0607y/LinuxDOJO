@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """raid lab rejects wrong context before any write and keeps its anti-cheat checks."""
 from pathlib import Path
 import re

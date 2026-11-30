@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """hardening lab: wrong context refused before writes; host-wide settings are never modified."""
 from pathlib import Path
 import shutil

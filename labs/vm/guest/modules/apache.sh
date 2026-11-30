@@ -1,5 +1,6 @@
 # title: Apache専用インスタンス: 名前ベースvhost・.htaccess・Basic認証・書き換え・障害復旧
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Dedicated apache2 process on 127.0.0.1:8088 with its own config root (/srv/dojo-apache). The OS apache2 service is never touched.
 # apache2 and apache2-utils are NOT part of the base image: setup refuses with an install instruction when missing.
 

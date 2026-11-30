@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """追加のネイティブ実習(第4群): X11/xauth、デスクトップ統合、Flatpak。"""
 import json
 import os

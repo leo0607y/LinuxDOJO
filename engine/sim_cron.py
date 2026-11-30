@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """学習用 crontab シミュレーター。
 
 本物のユーザー crontab には一切触れず、テーブルを $LQ_STATE/sim_crontab に保存する。

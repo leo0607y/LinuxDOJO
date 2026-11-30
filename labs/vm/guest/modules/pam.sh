@@ -1,5 +1,6 @@
 # title: PAMスタック設計: faillock・pwquality・access・listfile・制御フラグ(専用サービスdojo-lab)
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Only the lab-owned PAM service /etc/pam.d/dojo-lab and dedicated users are used; sshd/login/sudo stacks are never touched.
 # pamtester is NOT part of the base image: setup refuses with an install instruction when missing.
 

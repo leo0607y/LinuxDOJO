@@ -1,5 +1,6 @@
 # title: Lynis監査とハードニング: 自動更新(APT::Periodic)・ログインバナー・umask 027で指標を上げる
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Runs lynis with its OWN report/log files under the lab state (host /var/log/lynis*.{dat,log} are not overwritten).
 # Only three lab-listed, harmless fixes are judged: apt.conf.d drop-in, /etc/issue.net banner, /etc/profile.d umask drop-in.
 # lynis is NOT part of the base image: setup prints the apt line and exits without writing when missing.

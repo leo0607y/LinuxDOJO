@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """作成したバックアップを検査し、元のデータを保ちながら復元・整理する。"""
 
 PACK_TITLE = "バックアップの検証と復元"
@@ -20,7 +21,7 @@ def task(number, title, brief, solution, alt_solutions, traps, thinking, tools, 
 
 SCENARIOS = [
     task(1, '設定のバックアップを作り、内容の一覧を残す',
-         '設定用フォルダ以下の2ファイルを、元のフォルダからのパスを保った gzip 圧縮アーカイブ config.tar.gz に保存してください。設定以外のメモは含めません。元ファイルをすべて保ち、アーカイブ内の一覧を list.txt に保存します。',
+         '「config」以下の2ファイルを、元のフォルダからのパスを保った gzip 圧縮アーカイブ config.tar.gz に保存してください。設定以外のメモは含めません。元ファイルをすべて保ち、アーカイブ内の一覧を list.txt に保存します。',
          ['tar -czf config.tar.gz config', 'tar -tf config.tar.gz > list.txt'],
          [['tar --create --gzip --file config.tar.gz config', 'tar -tf config.tar.gz > list.txt']],
          [['touch config.tar.gz', 'echo config > list.txt'],
@@ -34,7 +35,7 @@ SCENARIOS = [
          expected_archives={'config.tar.gz': CONFIG}, min_lines={'list.txt': 3},
          checks_commands=['tar -tf config.tar.gz > list.txt']),
     task(2, '現行設定を上書きせずに、古いバックアップを復元する',
-         '受け取った圧縮バックアップに古い設定があります。まず一覧を確認し、その後、新しく作る restore フォルダに復元してください。現行の設定用フォルダは変更しません。復元したアプリ設定を読み、restored-setting.txt に内容を保存します。アーカイブ自体も残します。',
+         'received.tar.gz の一覧を確認してから、新しく作る restore ディレクトリへ展開してください。展開した restore/config/app.ini の内容を restored-setting.txt に保存します。現行の config と received.tar.gz は変更しません。',
          ['tar -tf received.tar.gz', 'mkdir restore', 'tar -xf received.tar.gz -C restore',
           'cat restore/config/app.ini > restored-setting.txt'],
          [['tar -tf received.tar.gz', 'mkdir -p restore', 'tar -xzf received.tar.gz -C restore',
@@ -52,7 +53,7 @@ SCENARIOS = [
          ordered_commands=['tar -tf received.tar.gz', ['tar -xf received.tar.gz -C restore',
                                                      'tar -xzf received.tar.gz -C restore']]),
     task(3, '記録を退避してから、空の一時ファイルだけを整理する',
-         'ログ用フォルダ 以下を logs-before.tar.gz に丸ごとバックアップしてから、全階層の「0バイトかつ拡張子 .tmp」の通常ファイルだけを削除してください。中身のある .tmp、空の .log、監査用アクセスログ、フォルダは残します。削除前に候補を確認してください。',
+         'logs 以下を logs-before.tar.gz に丸ごとバックアップしてください。その後、削除候補を確認し、logs 以下の0バイトかつ名前が .tmp で終わる通常ファイルだけを削除します。内容のある .tmp、空の .log、logs/access.log、ディレクトリは残します。',
          ['tar -czf logs-before.tar.gz logs', "find logs -type f -name '*.tmp' -size 0c",
           "find logs -type f -name '*.tmp' -size 0c -delete"],
          [['tar -czf logs-before.tar.gz logs', "find logs -type f -name '*.tmp' -size 0c",

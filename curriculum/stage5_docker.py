@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 5: Docker & コンテナ実践テクニック（7問）
 
 本物の Docker デーモンが使える場合は実際のコンテナで、使えない場合は模擬 docker CLI
@@ -395,16 +396,7 @@ Web（nginx）と DB（PostgreSQL）の2つのコンテナを、毎回 `docker r
            "`environment:` の下に `POSTGRES_PASSWORD: 好きな値` を追加。ports は `- \"8088:80\"`。YAML は **スペースでインデント**（タブ禁止）。",
            "`sed -i 's/\"8080:80\"/\"8088:80\"/' compose.yaml` と、`POSTGRES_DB: shop` の下に `      POSTGRES_PASSWORD: secret` を追記 → `docker compose up -d` → `docker compose ps`"],
     answer="docker compose up -d\ndocker compose ps -a\ndocker compose logs db        # → POSTGRES_PASSWORD を指定せよ、と言っている\nvim compose.yaml              # (nano でもOK) 以下のように編集\n#   ports:\n#     - \"8088:80\"\n#   environment:\n#     POSTGRES_USER: penguin\n#     POSTGRES_DB: shop\n#     POSTGRES_PASSWORD: secret\ndocker compose up -d          # 変更があったサービスだけ作り直される\ndocker compose ps",
-    explanation="""
-`compose.yaml`（旧名 `docker-compose.yml`）は、複数コンテナの構成（イメージ・ポート・環境変数・ボリューム・依存関係）を宣言的に書くファイルです。
-  ・`docker compose up -d` … 全サービスを作成・起動（設定が変わったサービスだけ再作成）
-  ・`docker compose ps [-a]` … サービスの状態 ／ `docker compose logs [-f] サービス` … ログ
-  ・`docker compose down` … 全コンテナとネットワークを削除（`-v` でボリュームも削除 注意: データ消失）
-  ・`docker compose restart web` / `stop` / `start` … サービス単位の操作
-  ・`docker compose exec db psql -U penguin shop` … サービスのコンテナ内でコマンド実行
-同じ compose ファイル内のサービス同士は **サービス名で通信** できます（web から `db:5432` で接続可能）。
-`depends_on` は起動 **順序** を制御するだけで、DB の準備完了までは待たない点に注意（`healthcheck` + `condition: service_healthy` を使う）。
-""",
+    explanation='\n`compose.yaml`（旧名 `docker-compose.yml`）は、複数コンテナの構成（イメージ・ポート・環境変数・ボリューム・依存関係）を宣言的に書くファイルです。\n  ・`docker compose up -d` … 全サービスを作成・起動（設定が変わったサービスだけ再作成）\n  ・`docker compose ps [-a]` … サービスの状態 ／ `docker compose logs [-f] サービス` … ログ\n  ・`docker compose down` … 全コンテナとネットワークを削除（`-v` でボリュームも削除注意: データ消失）\n  ・`docker compose restart web` / `stop` / `start` … サービス単位の操作\n  ・`docker compose exec db psql -U penguin shop` … サービスのコンテナ内でコマンド実行\n同じ compose ファイル内のサービス同士は **サービス名で通信** できます（web から `db:5432` で接続可能）。\n`depends_on` は起動 **順序** を制御するだけで、DB の準備完了までは待たない点に注意（`healthcheck` + `condition: service_healthy` を使う）。\n',
     tip="""
 YAML のインデントミスは compose トラブルの最多原因。`docker compose config` で、解釈された最終的な設定を確認できます。
 パスワードは compose.yaml に直書きせず、同じディレクトリの `.env` ファイルに書いて `${POSTGRES_PASSWORD}` で参照し、

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Dedicated Samba lab rejects wrong contexts before writing and has sane static shape."""
 from pathlib import Path
 import shutil

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Guards and static checks for the nmcli VM lab (not verified in a real VM)."""
 from pathlib import Path
 import re

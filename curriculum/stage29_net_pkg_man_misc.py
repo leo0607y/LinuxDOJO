@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 29: ネットワーク低レベル・パッケージ・マニュアル・SSH補助・FHS・時刻の総ざらい。サンドボックス内の偽データだけを使う。"""
 import hashlib
 import ipaddress
@@ -126,7 +127,7 @@ mission(1, 'arptables・ebtables・ip6tablesを使い分ける',
         ["printf '%s\\n' 'iptables -A INPUT -s <<ip>> -j DROP' 'iptables -A FORWARD -d <<ip2>> -j DROP' 'iptables -A INPUT -p tcp --dport <<p>> -j ACCEPT' > fw.sh",
          "printf '%s\\n' 'arptables -A INPUT -s <<ip2>> -j DROP' 'ebtables -A FORWARD -p IPv4 --ip-dst <<ip>> -j DROP' 'ip6tables -A INPUT -p tcp --dport <<p>> -j ACCEPT' > fw.sh"],
         'arptablesはARP、ebtablesはEthernetブリッジのフレーム、ip6tablesはIPv6を扱います。いずれもテーブル/チェーン/-jターゲットの書式はiptablesと似ています。この課題では実行せず、規則の書式だけを組み立てます。',
-        '三者の担当層を思い出します。', '-A チェーン -s/--ip-dst/--dport -j ターゲット の形で書きます。')
+        '三者の担当層を思い出します。', '-A チェーン -s/--ip-dst/--dport -j ターゲットの形で書きます。')
 
 
 # ---------------------------------------------------------------- 2
@@ -446,7 +447,7 @@ def c9(ctx):
 
 
 mission(9, 'ssh-keyscan・ssh-copy-id・sloginで接続を準備する',
-        '初回接続の確認をスクリプトで済ませるには ssh-keyscan でホスト鍵を集めて known_hosts に登録し、ssh-copy-id で公開鍵を authorized_keys へ置き、slogin(ssh の別名)で入ります。採取済みのホスト鍵から対象ホストのed25519鍵だけを known_hosts に入れ、2つのコマンドを書いてください。',
+        '初回接続の準備では ssh-keyscan でホスト鍵を収集できますが、信頼性は別経路で得た指紋と照合して確認します。この課題では採取記録から対象の鍵を known_hosts に抽出し、ssh-copy-id で公開鍵を authorized_keys へ置き、slogin(ssh の別名)で入ります。採取済みのホスト鍵から対象ホストのed25519鍵だけを known_hosts に入れ、2つのコマンドを書いてください。',
         ['known_hostsを作る', 'ssh-copy-idとsloginを書く'], s9, c9,
         "grep '^<<host>> ssh-ed25519 ' keyscan.txt > known_hosts\necho 'ssh-copy-id -i keys/id_ed25519.pub -p <<port>> <<user>>@<<host>>' > copy.txt\necho 'slogin -i keys/id_ed25519 -p <<port>> <<user>>@<<host>>' > slogin.txt",
         ["grep '<<host>>' keyscan.txt > known_hosts\necho 'ssh-copy-id <<user>>@<<host>>' > copy.txt\necho 'slogin <<user>>@<<host>>' > slogin.txt",
@@ -525,7 +526,7 @@ mission(11, 'apt-cache・apt-configで候補版と設定を調べる',
         ["echo '{\"installed\":\"<<cand>>\",\"candidate\":\"<<inst>>\"}' > answer.json\nmkdir -p apt.conf.d\necho 'APT::Install-Recommends false' > apt.conf.d/99local\necho 'apt-cache dump' > dump.txt",
          "i=$(awk '/Installed:/{print $2}' policy.txt)\nc=$(awk '/Candidate:/{print $2}' policy.txt)\necho \"{\\\"installed\\\":\\\"$i\\\",\\\"candidate\\\":\\\"$c\\\"}\" > answer.json\nmkdir -p apt.conf.d\necho 'APT::Install-Recommends \"false\";' > apt.conf.d/99local\necho 'apt-config dump' > dump.txt"],
         '番号の大きいファイルが後勝ちなので、独自設定は99で始まる名前にします。apt-cache policy の *** は現在の版、500などは優先度(pin priority)です。Default-Release は特定スイートを優先させます。apt-config dump は反映後の全設定を表示します。',
-        '設定は 末尾に ; が必要です。', 'awkで抽出し、printfで設定を作ります。')
+        '設定は末尾に ; が必要です。', 'awkで抽出し、printfで設定を作ります。')
 
 
 # ---------------------------------------------------------------- 12
@@ -554,7 +555,7 @@ def c12(ctx):
 
 
 mission(12, 'apt-key廃止後のキーリングとsources.list・apt-cdrom',
-        'apt-key は廃止予定です。全リポジトリが同じ鍵束を信頼するためで、現在は鍵を /etc/apt/keyrings/ 等に置き、sources.list の signed-by= でリポジトリごとに結びつけます。ASCII armor鍵は gpg --dearmor でバイナリ化します。物理メディアからの導入は apt-cdrom add です。requirements.txtのとおりに作成してください。',
+        'この課題ではapt-keyに依存せず、リポジトリごとに信頼する鍵を分離します。鍵を /etc/apt/keyrings/ 等に置き、sources.list の signed-by= でリポジトリごとに結びつけます。ASCII armor鍵は gpg --dearmor でバイナリ化します。物理メディアからの導入は apt-cdrom add です。requirements.txtのとおりに作成してください。',
         ['dearmorコマンド', 'signed-by付きsources.list', 'apt-cdrom add'], s12, c12,
         "echo 'gpg --dearmor -o /etc/apt/keyrings/<<name>>.gpg key.asc' > dearmor.txt\necho 'deb [signed-by=/etc/apt/keyrings/<<name>>.gpg] <<url>> <<suite>> main' > sources.list\necho 'apt-cdrom add' > cdrom.txt",
         ["echo 'apt-key add key.asc' > dearmor.txt\necho 'deb [trusted=yes] <<url>> <<suite>> main' > sources.list\necho 'apt-cdrom' > cdrom.txt",
@@ -669,7 +670,7 @@ def c15(ctx):
 
 
 mission(15, 'dpkg-divert・dpkg-statoverride・dpkg-realpath',
-        'パッケージ管理下のファイルを上書き・権限変更してもアップグレードで元に戻されます。dpkg-divert はファイルの置き場所を迂回し、dpkg-statoverride は所有者・モードの変更を保持します。usrmergeで/binが/usr/binへのリンクになると実体の解決も重要で、dpkg-realpath が使えます。requirements.txtのとおりに書き、採取済みの迂回一覧を診断してください。',
+        'パッケージ管理下のファイルを上書き・権限変更してもアップグレードで元に戻されます。dpkg-divert はファイルの置き場所を迂回し、dpkg-statoverride は所有者・権限の変更を保持します。usrmerge（/binなどを/usr/binへのリンクにまとめる仕組み）で実体のパスを解決するときは dpkg-realpath が使えます。requirements.txtのとおりに書き、採取済みの迂回一覧を診断してください。',
         ['3つのdpkgコマンドを書く', '迂回一覧を診断'], s15, c15,
         "p=/usr/bin/<<tool>>\necho \"dpkg-divert --local --rename --divert $p.orig --add $p\" > divert.txt\necho \"dpkg-statoverride --update --add <<usr>> <<usr>> <<mode>> $p\" > statover.txt\necho 'dpkg-realpath /bin/<<tool>>' > realpath.txt\n"
         "n=$(grep -c '^local diversion' diversions.txt)\no=$(grep ' <<dpath>> to ' diversions.txt | awk '{print $NF}')\necho \"{\\\"local_count\\\":\\\"$n\\\",\\\"owner\\\":\\\"$o\\\"}\" > answer.json",
@@ -751,7 +752,7 @@ mission(17, 'mandb・whatis・apropos・manpath・accessdb・catmanで索引を�
         ["echo '{\"section\":\"1\"}' > answer.json\nprintf '%s\\n' 'mandb' 'apropos <<kw>>' 'manpath' 'accessdb' 'catman' > cmds.txt",
          "echo '{\"section\":\"<<sec>>\"}' > answer.json\nprintf '%s\\n' 'mandb -q' 'whatis -s 8 <<kw>>' 'manpath' 'accessdb' 'catman' > cmds.txt"],
         'セクション1=コマンド、5=ファイル形式、8=管理コマンドです。新しいmanページを入れたら mandb でDBを更新しないと apropos/whatis に出ません。accessdb は索引の確認、catman は事前整形でページ表示を高速化します。',
-        'セクション番号は括弧の中です。', 'apropos -s 8 キーワード を使います。')
+        'セクション番号は括弧の中です。', 'apropos -s 8 キーワードを使います。')
 
 
 # ---------------------------------------------------------------- 18
@@ -877,8 +878,8 @@ def c20(ctx):
     ctx.require(kv.get('Type') == 'Application' and kv.get('Name') == d['job'] and kv.get('Exec') == run, '.desktopは [Desktop Entry] 内に Type/Name/Exec を書きます。')
 
 
-mission(20, '/etc/cron.d・logrotate.d・xdg・/var/spool/cronの書式',
-        'ジョブや自動起動の設定は置き場所ごとに書式が違います。/etc/cron.d は「分 時 日 月 曜 ユーザー コマンド」、/var/spool/cron の利用者別crontabはユーザー欄なし、/etc/logrotate.d は「パス { 指示 }」、/etc/xdg/autostart は .desktop 形式です。それぞれサンドボックス内に正しく作ってください。',
+mission(20, 'cron・logrotate・デスクトップ自動起動の設定書式',
+        '定期実行・ログ整理・デスクトップへのログイン時に起動する設定は、置き場所ごとに書式が違います。/etc/cron.d は「分 時 日 月 曜 ユーザー コマンド」、/var/spool/cron の利用者別crontabはユーザー欄なし、/etc/logrotate.d は「パス { 指示 }」、/etc/xdg/autostart はアプリを自動起動する .desktop 形式です。それぞれサンドボックス内に正しく作ってください。',
         ['4つの設定ファイルを作る'], s20, c20,
         "printf '%s\\n' '*/<<n>> * * * * root /opt/<<job>>/run.sh' > etc/cron.d/<<job>>\nprintf '%s\\n' '<<m>> <<h>> * * * /opt/<<job>>/run.sh' > var/spool/cron/crontabs/trainee\n"
         "printf '%s\\n' '/var/log/<<job>>/*.log {' '    weekly' '    rotate <<k>>' '    compress' '    missingok' '}' > etc/logrotate.d/<<job>>\n"
@@ -1051,4 +1052,4 @@ mission(24, 'hwclock・rtc・rdateで時刻のずれを診断する',
         ["echo '{\"drift_sec\":\"0\",\"rtc_name\":\"rtc0\"}' > answer.json\nprintf '%s\\n' 'rdate <<host>>' 'rdate <<host>>' 'hwclock' 'hwclock' > cmds.txt",
          "echo '{\"drift_sec\":\"-<<drift>>\",\"rtc_name\":\"<<rtc>>\"}' > answer.json\nprintf '%s\\n' 'rdate -p <<host>>' 'rdate -s <<host>>' 'hwclock --systohc --utc' 'hwclock --show --rtc=/dev/rtc0' > cmds.txt"],
         'RTCはUTCで保持するのが一般的で、ローカル時刻にするとサマータイムや複数OSで混乱します。hwclock --systohc はシステム→RTC、--hctosys は RTC→システムです。rdate -p でまず確認してから -s で設定するのが安全で、通常はchronyやsystemd-timesyncdで同期します。',
-        'ずれは システム - RTC で、RTCの値は since_epoch です。', 'awkでエポック秒を取り、$(( )) で引き算します。')
+        'ずれはシステム - RTC で、RTCの値は since_epoch です。', 'awkでエポック秒を取り、$(( )) で引き算します。')

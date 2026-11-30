@@ -1,5 +1,6 @@
 # title: Linuxの基本ハードニング監査 SUID・world-writable・孤児ファイル・空パスワード・umask・sudoers・sshd設定
 # roles: app
+# Copyright (c) 2026 leo0607y
 # Fixes happen only on lab-owned paths (/srv/dojo-hardening, user dojo-hard). Host files are inspected read-only.
 # Note: /srv/dojo-audit belongs to the guard lab, so this lab uses /srv/dojo-hardening.
 

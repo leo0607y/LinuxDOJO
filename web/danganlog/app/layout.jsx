@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import './globals.css';
 import { support } from '../lib/support.js';
 
@@ -17,6 +18,14 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ja" suppressHydrationWarning>
+      <head>
+        {support.adsenseClient ? <script
+          id="adsense-script"
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${support.adsenseClient}`}
+          crossOrigin="anonymous"
+        /> : null}
+      </head>
       <body>{children}</body>
     </html>
   );

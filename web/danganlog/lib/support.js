@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 // 広告(AdSense)と支援(Buy Me a Coffee)の設定を検証する。
 // 値はビルド時の環境変数から渡す。形式が不正な値は「未設定」として扱い、推測で補わない。
 const CLIENT = /^ca-pub-\d{10,20}$/;
@@ -24,10 +25,13 @@ export function resolveSupport({ client = '', slot = '', bmc = '', preview = '',
   };
 }
 
+export const defaultAdsenseClient = 'ca-pub-6959435544135829';
+export const defaultCoffeeUrl = 'https://buymeacoffee.com/danganlog';
+
 export const support = resolveSupport({
-  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT,
+  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? defaultAdsenseClient,
   slot: process.env.NEXT_PUBLIC_ADSENSE_SLOT,
-  bmc: process.env.NEXT_PUBLIC_BMC_URL,
+  bmc: process.env.NEXT_PUBLIC_BMC_URL ?? defaultCoffeeUrl,
   preview: process.env.NEXT_PUBLIC_ADSENSE_PREVIEW,
   contact: process.env.NEXT_PUBLIC_CONTACT_EMAIL
 });

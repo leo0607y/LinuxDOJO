@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """達人モードのユニット。1テーマ1ファイルで、ここに置くだけで自動的に読み込まれる。
 
 各ファイルは次を定義する（見本: curriculum/units/sample_unit.py）。

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """mounts lab refuses wrong contexts before any write and keeps its destructive scope narrow."""
 from pathlib import Path
 import shutil

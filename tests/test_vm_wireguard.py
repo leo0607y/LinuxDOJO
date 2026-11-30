@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """The wireguard lab rejects wrong contexts before writing, and exits cleanly when its package is absent."""
 from pathlib import Path
 import shutil

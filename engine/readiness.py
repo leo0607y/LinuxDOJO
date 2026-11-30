@@ -1,10 +1,15 @@
+# Copyright (c) 2026 leo0607y
 """基本操作を組み合わせて解く総合復習。実践ミッションとは別枠で進捗を保存する。"""
 from pathlib import Path
+from collections import Counter
+import posixpath
+import re
 import shlex
 import shutil
+from pathlib import PurePosixPath
 
 from engine import guided, runner, save, ui
-from engine.guidance import advice_only
+from engine.guidance import advice_only, staged_hints
 
 
 def scenarios():
@@ -39,12 +44,9 @@ def _ordered(terminal, steps):
     for step in steps:
         options = [step] if isinstance(step, str) else step
         while position < len(events):
-            try:
-                typed = shlex.split(events[position]["line"])
-            except ValueError:
-                typed = None
+            event = events[position]
             position += 1
-            if typed is not None and any(typed == shlex.split(option) for option in options):
+            if any(_event_matches(terminal, event, option, "dojo-local", historical=True) for option in options):
                 break
         else:
             return False
@@ -57,13 +59,93 @@ def _ran(terminal, alternatives, host):
     for event in terminal.progress.get("command_events", []):
         if event["code"] != 0 or event["host"] != host:
             continue
-        try:
-            typed = shlex.split(event["line"])
-        except ValueError:
-            continue
-        if any(typed == shlex.split(option) for option in options):
+        if any(_event_matches(terminal, event, option, host, historical=True) for option in options):
             return True
     return False
+
+
+def _event_matches(terminal, event, example, host, historical=False):
+    """確認した時の結果で別解を認める。未実行の確認を現在の状態だけで代用しない。"""
+    progress = dict(terminal.progress)
+    try:
+        terminal.progress.update(event.get("context", {}))
+        terminal.progress["remote"] = host == "training-server"
+        origin = terminal.progress.get("_lesson_cwd", {})
+        same_origin = all(terminal.progress.get(key) == value for key, value in origin.items() if key != "remote")
+        # These schemas also ask for observations *before* repair/deletion.
+        # Such an observation proves what was inspected then, not the final state.
+        if ((historical or not guided.read_only(example))
+                and (same_origin or not guided.read_only(example))
+                and guided.matches(event["line"], {"command": example}, terminal)):
+            return True
+    finally:
+        terminal.progress.clear()
+        terminal.progress.update(progress)
+    if not event.get("output_digest") or not guided.read_only(event["line"]):
+        return False
+    context = {**terminal.progress.get("_lesson_cwd", {"cwd": ".", "remote_cwd": "."}),
+               "remote": host == "training-server"}
+    words = guided.shell_words(example)
+    if (words and words[0] == "ls"
+            and all(not w.startswith("-") or set(w[1:]) <= set("alh") for w in words[1:])):
+        return guided.listing_satisfies(terminal, event.get("listing"), example, context, historical=historical)
+    result = guided.probe_read(terminal, example, context)
+    if result is None or result.code != event["code"] or not result.output:
+        return False
+    if guided.output_digest(result.output) == event["output_digest"]:
+        return True
+    words = guided.shell_words(guided.split_pipes(example)[-1])
+    return bool(words and words[0] == "wc" and guided.count_output(result.output) is not None
+                and guided.count_output(result.output) == event.get("output_counts"))
+
+
+def _count_lines(text):
+    groups = []
+    for line in text.splitlines():
+        # `wc -l file` and several course tools may print a bare number.
+        # Labels remain part of the comparison when present, but are optional.
+        match = re.fullmatch(r"\s*(\d+)(?:\s+(.+?))?\s*", line)
+        if not match:
+            # Summary reports can contain a fixed heading before count rows.
+            # Preserve headings exactly while still normalizing numeric rows.
+            groups.append(("literal", line))
+            continue
+        number, label = int(match[1]), match[2] or ""
+        if groups and len(groups[-1]) == 3 and groups[-1][0] == "count" and groups[-1][1] == number:
+            groups[-1][2][label] += 1
+        else:
+            groups.append(("count", number, Counter([label])))
+    return groups
+
+
+def _numbered_lines(text):
+    lines = []
+    for line in text.splitlines():
+        match = re.fullmatch(r"\s*(\d+)(?::|\t| +)(.*)", line)
+        if not match:
+            return None
+        lines.append((int(match[1]), match[2]))
+    return lines
+
+
+def _path_lines(text, cwd="."):
+    """Normalize path-list rows relative to the learner home, preserving row order."""
+    result = []
+    for line in text.splitlines():
+        if not line:
+            return None
+        path = PurePosixPath(line)
+        if path.is_absolute():
+            try:
+                normalized = path.relative_to("/home/learner").as_posix()
+            except ValueError:
+                return None
+        else:
+            normalized = posixpath.normpath(posixpath.join(cwd, line))
+        if normalized in ("", ".", "..") or normalized.startswith("../") or normalized.startswith("/"):
+            return None
+        result.append(normalized)
+    return result
 
 
 def check(scenario, terminal):
@@ -82,6 +164,36 @@ def check(scenario, terminal):
                 return False, f"{name} がありません。目的文の保存先を確認しましょう。"
             if path.read_text(encoding="utf-8") != content:
                 return False, f"{name} の内容が要件と違います。cat で確認しましょう。"
+        for key, normalize, detail in (
+                ("expected_unordered_files", lambda text: Counter(text.splitlines()), "必要な行と件数"),
+                ("expected_count_files", _count_lines, "件数・対象・件数順"),
+                ("expected_numbered_files", _numbered_lines, "行番号と行の内容")):
+            for name, content in scenario.get(key, {}).items():
+                path = terminal._side_path("/home/learner/" + name, False)
+                if not path.is_file():
+                    return False, f"{name} がありません。保存先を確認しましょう。"
+                actual, expected = normalize(path.read_text(encoding="utf-8")), normalize(content)
+                if expected is None or actual != expected:
+                    return False, f"{name} の{detail}が条件と違います。"
+        for name, content in scenario.get("expected_path_files", {}).items():
+            path = terminal._side_path("/home/learner/" + name, False)
+            if not path.is_file():
+                return False, f"{name} がありません。保存先を確認しましょう。"
+            cwd = scenario.get("cwd", ".")
+            actual_rows = _path_lines(path.read_text(encoding="utf-8"), cwd)
+            expected_rows = _path_lines(content, cwd)
+            actual = Counter(actual_rows) if actual_rows is not None else None
+            expected = Counter(expected_rows) if expected_rows is not None else None
+            if expected is None or actual != expected:
+                return False, f"{name} のパス一覧が条件と違います。対象・順序・保存先を確認しましょう。"
+        for name, behavior in scenario.get("expected_scripts", {}).items():
+            from engine.script_eval import check_behavior
+            path = terminal._side_path("/home/learner/" + name, False)
+            if not path.is_file():
+                return False, f"{name} がありません。"
+            good, reason = check_behavior(path.read_text(encoding="utf-8"), behavior)
+            if not good:
+                return False, f"{name}: {reason}"
         for name, count in scenario["min_lines"].items():
             path = terminal._side_path("/home/learner/" + name, False)
             if not path.is_file():
@@ -159,7 +271,7 @@ def advice_hints(scenario):
     """全文の手本を含むヒントを除き、部分的な助言だけを返す。"""
     solution = scenario.get("solution", [])
     complete = "\n".join(solution) if isinstance(solution, list) else solution
-    return advice_only(scenario.get("hints", []), [complete])
+    return staged_hints(scenario.get("hints", []), [complete], objective=scenario.get("brief", ""), context=scenario)
 
 
 def play(scenario):

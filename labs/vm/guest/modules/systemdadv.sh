@@ -1,5 +1,6 @@
 # title: systemd応用 ソケット起動・テンプレート・依存循環・timer・再起動制限・サンドボックス
 # roles: app
+# Copyright (c) 2026 leo0607y
 # All units are lab-named dojo-adv-*; nothing else under /etc/systemd is touched. Guest-only.
 
 # Calibrated on Ubuntu 24.04 (systemd 255) with a real VM: ProtectSystem=strict+ProtectHome+PrivateTmp+NoNewPrivileges

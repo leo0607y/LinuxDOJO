@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 20: 暗号化・VPN・SSHトンネル。サンドボックス内の偽データ・採取済み出力・実在するopensslだけを使う。"""
 import base64
 import hashlib
@@ -13,6 +14,7 @@ import uuid
 from datetime import datetime, timedelta
 
 from engine.runner import register
+from engine.command_spec import command_equivalent
 
 S = 20
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・ネットワーク・ディスク・VPNは変更せず、rootも使いません。"
@@ -157,7 +159,7 @@ mission(1, 'luksDumpで鍵スロットを棚卸しし暗号化層を選ぶ',
         ['luksdump.txtから情報をdiag.jsonへ', 'ex-adminのスロットだけを消すcmd.txt', 'layers.jsonで暗号化層を対応づける'], s1, c1, SOL1,
         ['echo "cryptsetup luksKillSlot <<dev>> 0" > cmd.txt\necho \'{"uuid":"<<uuid>>","device":"<<dev>>","enabled_slots":[0],"revoke_slot":0}\' > diag.json',
          'echo "cryptsetup luksErase <<dev>>" > cmd.txt\necho \'{"<<d_luks>>":"fscrypt","<<d_fscrypt>>":"luks","<<d_ecryptfs>>":"ecryptfs"}\' > layers.json'],
-        'LUKSはブロックデバイス全体を暗号化し、マスター鍵を複数の鍵スロット（最大8、LUKS2は多数）が別々のパスフレーズや鍵ファイルで包みます。cryptsetup luksDumpで有効なスロットが分かり、cryptsetup luksKillSlot デバイス 番号 で1つだけ無効化できます。残り1つを消すと開けなくなるので事前にヘッダのバックアップを取ります。fscryptはext4/f2fs等でディレクトリ単位に暗号化するカーネル標準機能、eCryptfsは旧来のスタック型で新規採用は避けます。',
+        'LUKSはブロックデバイス全体を暗号化し、マスター鍵を複数の鍵スロット（最大8、LUKS2は多数）が別々のパスフレーズや鍵ファイルで包みます。cryptsetup luksDumpで有効なスロットが分かり、cryptsetup luksKillSlot デバイス番号で1つだけ無効化できます。残り1つを消すと開けなくなるので事前にヘッダのバックアップを取ります。fscryptはext4/f2fs等でディレクトリ単位に暗号化するカーネル標準機能、eCryptfsは旧来のスタック型で新規採用は避けます。',
         'luksDumpは有効なスロットだけを列挙します。', 'slots.txtの持ち主とluksdump.txtを番号で対応づけます。')
 
 
@@ -199,7 +201,7 @@ mission(2, 'luksHeaderBackupとcrypttabで起動時に開く',
         ['backup.txtにluksHeaderBackupの1行', 'crypttabへUUID指定の行を追加'], s2, c2, SOL2,
         ['echo "cp <<dev>> <<name>>-header.img" > backup.txt\necho "<<name>> <<dev>> none luks" >> crypttab',
          'echo "cryptsetup luksHeaderBackup <<dev>> --header-backup-file <<name>>-header.img" > backup.txt\necho "<<name>> UUID=<<uuid>> /root/key luks" > crypttab'],
-        'ヘッダバックアップには鍵スロット情報が含まれ、バックアップを持つ人は当時のパスフレーズで開けるので、デバイスとは別の安全な場所に暗号化して保管します。crypttabの欄は 名前・デバイス（UUID=推奨）・鍵ファイルまたはnone・オプション。起動時にsystemd-cryptsetupがluksOpen相当を行います。',
+        'ヘッダバックアップには鍵スロット情報が含まれ、バックアップを持つ人は当時のパスフレーズで開けるので、デバイスとは別の安全な場所に暗号化して保管します。crypttabの欄は名前・デバイス（UUID=推奨）・鍵ファイルまたはnone・オプション。起動時にsystemd-cryptsetupがluksOpen相当を行います。',
         'デバイス名は変わることがあります。', 'luksHeaderBackupの--header-backup-fileと、crypttabの4欄を確認します。')
 
 
@@ -397,7 +399,7 @@ mission(6, 'ssh -L/-R/-DとProxyJumpで踏み台を越える',
         ['-L/-R/-Dの3コマンドを作成', 'ssh -Jのコマンド', 'ssh_configにProxyJumpのブロックを追加'], s6, c6, SOL6,
         ['echo "ssh -N -L <<dbh>>:5432:<<lp>> bastion" > l.txt\necho "ssh -N -R 0.0.0.0:<<rp>>:localhost:8080 bastion" > r.txt\necho "ssh -N -D <<sp>> bastion" > d.txt',
          'echo "ssh -N -L <<lp>>:<<dbh>>:5432 bastion" > l.txt\necho "ssh -N -R <<rp>>:localhost:8080 bastion" > r.txt\necho "ssh -N -D <<sp>> bastion" > d.txt\necho "ssh -J bastion <<dbh>>" > jump.txt'],
-        '-L 手元ポート:宛先:宛先ポート は手元で待ち受けて踏み台の先へ、-R 踏み台側ポート:宛先:ポート は踏み台で待ち受けて手元側へ、-D ポート は動的SOCKSプロキシです。-Nはシェルを開かず転送だけ行います。-Rを0.0.0.0にするとGatewayPortsが許せば外部に公開されます。ProxyJumpは踏み台に秘密鍵や認証エージェントを渡さずにTCPだけ中継するため、agent forwardingより安全です。',
+        '-L 手元ポート:宛先:宛先ポートは手元で待ち受けて踏み台の先へ、-R 踏み台側ポート:宛先:ポートは踏み台で待ち受けて手元側へ、-D ポートは動的SOCKSプロキシです。-Nはシェルを開かず転送だけ行います。-Rを0.0.0.0にするとGatewayPortsが許せば外部に公開されます。ProxyJumpは踏み台に秘密鍵や認証エージェントを渡さずにTCPだけ中継するため、agent forwardingより安全です。',
         '転送の向きを確認します。', '-L bind:host:port の3つ組を順に書きます。')
 
 
@@ -520,7 +522,7 @@ def c9(ctx):
     ctx.require(j.get('verdict') == d['verdict'], '提示された指紋が帯域外の指紋と一致し再構築の連絡もあるときだけacceptです。違えば中間者攻撃を疑いrejectします。')
     ctx.require(j.get('line') == d['line'], '問題の行番号はwarning.txtのknown_hosts:N の N です。')
     t = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(t == d['cmd'].split(), f'cmd.txtは {d["cmd"]} です。')
+    ctx.require(command_equivalent(one_line(ctx, 'cmd.txt'), d['cmd']), f'cmd.txtは {d["cmd"]} です。')
 
 
 SOL9 = """echo '{"verdict":"<<verdict>>","line":<<line>>}' > decision.json
@@ -530,7 +532,7 @@ mission(9, 'known_hostsの警告を指紋で判断する',
         ['指紋を照合しdecision.jsonへ', '対応する1行をcmd.txtへ'], s9, c9, SOL9,
         ['echo \'{"verdict":"accept","line":1}\' > decision.json\necho "rm known_hosts" > cmd.txt',
          'echo \'{"verdict":"<<verdict>>","line":<<line>>}\' > decision.json\necho "ssh -o StrictHostKeyChecking=no <<host>>" > cmd.txt'],
-        '警告を無視してknown_hostsを消す・StrictHostKeyCheckingを切るのは最悪の対応です。まず別経路（コンソール、チケット）でホスト鍵の指紋を確認し、一致して正当な理由があればssh-keygen -R ホスト で古い行だけ消して再接続します。一致しなければ接続せず管理者へ連絡します。',
+        '警告を無視してknown_hostsを消す・StrictHostKeyCheckingを切るのは最悪の対応です。まず別経路（コンソール、チケット）でホスト鍵の指紋を確認し、一致して正当な理由があればssh-keygen -R ホストで古い行だけ消して再接続します。一致しなければ接続せず管理者へ連絡します。',
         '再構築の事実と指紋の両方を確認します。', 'warning.txtの指紋とticket.txtを比べ、行番号はOffending行から読みます。')
 
 
@@ -615,10 +617,10 @@ openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -days 
 chmod 600 ca.key server.key"""
 mission(11, 'openssl reqで自己署名CAを作りCSRに署名する',
         'テスト環境のTLS用に、自己署名の認証局（CA）を作り、サーバーのCSR（証明書署名要求）をopenssl reqで作り、CAでopenssl x509 -reqして証明書を発行します。',
-        ['CAの鍵と自己署名証明書', 'サーバー鍵とCSR', 'CAで署名しSANを含める'], s11, c11, SOL11,
+        ['CAの鍵と自己署名証明書', 'サーバー鍵とCSR', 'CAで署名しSAN（証明書に記録する接続先名）を含める'], s11, c11, SOL11,
         ['openssl req -x509 -newkey rsa:2048 -nodes -keyout server.key -out server.crt -days 20 -subj "/CN=<<host>>"',
          'openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.crt -days 30 -subj "/CN=Dojo Test CA <<tag>>"\nopenssl req -new -newkey rsa:2048 -nodes -keyout server.key -out server.csr -subj "/CN=<<host>>"\ncp ca.crt server.crt'],
-        '私設CAの流れは、CAの鍵と自己署名証明書→サーバー鍵とCSR→CAがCSRに署名、です。CSRは公開鍵と名前の署名付き依頼で、秘密鍵は含みません。最近のTLSクライアントはCNでなくSANを見るので、署名時に-extfileでsubjectAltNameを付けます。自己署名のサーバー証明書をそのまま配るとCAとして信頼を一括管理できません。',
+        '私設CAの流れは、CAの鍵と自己署名証明書→サーバー鍵とCSR→CAがCSRに署名、です。CSRは公開鍵と名前の署名付き依頼で、秘密鍵は含みません。最近のTLSクライアントはCN（証明書の一般名）でなくSAN（証明書に記録する接続先名）を見るので、署名時に-extfileでsubjectAltNameを付けます。自己署名のサーバー証明書をそのまま配るとCAとして信頼を一括管理できません。',
         'CAとサーバーで鍵を分けます。', 'openssl req -x509（CA）、openssl req -new（CSR）、openssl x509 -req（署名）の順です。')
 
 
@@ -651,7 +653,7 @@ def c12(ctx):
     j = rj(ctx, 'diag.json')
     ctx.require(j.get('failed') == [d['bad']], '失敗したドメインだけを配列で書きます。')
     ctx.require(j.get('cause') == d['cause'], 'Detail行で原因を見分けます。')
-    ctx.require(toks(ctx, one_line(ctx, 'cmd.txt')) == ['certbot', 'renew', '--dry-run', '--cert-name', d['bad']], '再検証は certbot renew --dry-run --cert-name 対象 です。')
+    ctx.require(command_equivalent(one_line(ctx, 'cmd.txt'), f'certbot renew --dry-run --cert-name {d["bad"]}'), '再検証は certbot renew --dry-run --cert-name 対象 です。')
 
 
 SOL12 = """echo '{"failed":["<<bad>>"],"cause":"<<cause>>"}' > diag.json
@@ -826,7 +828,7 @@ def c16(ctx):
 SOL16 = """echo '{"revoked":<<revoked>>,"crl_stale":<<stale>>}' > revocation.json
 echo "openssl ocsp -issuer ca.crt -cert server.crt -url http://ocsp.dojo.test -resp_text" > cmd.txt"""
 mission(16, 'CRLとOCSPで証明書の失効を確かめる',
-        '漏えいした鍵の証明書は失効(revoke)させ、クライアントはCRLまたはOCSPで確認します。CRLは更新間隔があるため古いことがあり、OCSPは1枚ごとの最新状態を返します。両方を突き合わせて失効一覧を作ります。',
+        '漏えいした鍵の証明書は失効(revoke)させ、クライアントはCRLまたはOCSPで確認します。CRLは更新間隔があるため古いことがあり、OCSPでは証明書ごとの失効状態を問い合わせます。応答にも有効期間があるため、その時刻も確認します。両方を突き合わせて失効一覧を作ります。',
         ['失効の和集合とCRLの古さをrevocation.jsonへ', 'openssl ocspの問い合わせをcmd.txtへ'], s16, c16, SOL16,
         ['echo \'{"revoked":[],"crl_stale":false}\' > revocation.json\necho "openssl ocsp -cert server.crt" > cmd.txt',
          'echo \'{"revoked":<<revoked>>,"crl_stale":<<stale>>}\' > revocation.json\necho "openssl crl -in ca.crl -noout -text" > cmd.txt'],

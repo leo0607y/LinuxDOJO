@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Firewall lab refuses wrong contexts before any write and keeps to its own nft table."""
 from pathlib import Path
 import shutil

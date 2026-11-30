@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Exercise actual filesystem and tar with hostile filenames; reject loss and symlink shortcuts."""
 from pathlib import Path
 import shutil

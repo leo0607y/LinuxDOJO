@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 26: ファイルシステム・ブロックデバイス工具の総ざらい。サンドボックス内の偽データと採取済み出力だけを使う。"""
 import hashlib
 import json
@@ -117,7 +118,7 @@ mission(1, 'badblocks・blkdiscard・blockdevで不良ブロック診断を読�
         ['printf \'%s\\n\' "badblocks -wsv -b 4096 <<d>>" "blockdev --setro <<d>>" > cmd.txt',
          'printf \'%s\\n\' "blkdiscard <<d>>" "blockdev --setro <<d>>" > cmd.txt'],
         'blockdev --getsize64 はバイト数、--getbsz はブロックサイズ、--setro は読み取り専用化(--setrwで戻す)です。badblocksは既定が読み取りテスト、-nは非破壊の読書き、-wは破壊的な書込みテストです。blkdiscardはTRIM/DISCARDを全域に発行しデータが失われるため、診断ではなく処分・初期化の最後に使います。',
-        '読み取り専用と破壊的の差を見ます。', 'badblocks -sv -b 4096 デバイス と blockdev --setro デバイス。')
+        '読み取り専用と破壊的の差を見ます。', 'badblocks -sv -b 4096 デバイスと blockdev --setro デバイス。')
 
 
 # ---------------------------------------------------------------- 2 cfdisk / sfdisk / partprobe
@@ -198,8 +199,8 @@ mission(3, 'partx・addpart・delpart・resizepartでカーネルのパーティ
         ['4つのコマンドの引数をcmd.txtへ'], s3, c3, SOL3,
         ['printf \'%s\\n\' "partx --show <<d>>" "addpart <<d>> <<n>> <<start>> <<ln>>" "delpart <<d>> <<n>>" "resizepart <<d>> <<n>> <<new>>" > cmd.txt',
          'printf \'%s\\n\' "partx --show <<d>>" "addpart <<d>> <<n>> <<ln>> <<start>>" "resizepart <<d>> <<n>> <<new>>" "delpart <<d>> <<n>>" > cmd.txt'],
-        'これらはディスク上のパーティション表は書き換えず、カーネルの認識だけを変えます。使用中のパーティションに対する操作は拒否されます。パーティション表を実際に変えるには sfdisk/fdisk/parted を使い、その後 partprobe や partx -u で反映します。addpartの引数は 開始 長さ の順です。',
-        '引数の順序（開始→長さ）に注意します。', 'addpart dev 番号 開始 長さ / resizepart dev 番号 新長さ / delpart dev 番号。')
+        'これらはディスク上のパーティション表は書き換えず、カーネルの認識だけを変えます。使用中のパーティションに対する操作は拒否されます。パーティション表を実際に変えるには sfdisk/fdisk/parted を使い、その後 partprobe や partx -u で反映します。addpartの引数は開始長さの順です。',
+        '引数の順序（開始→長さ）に注意します。', 'addpart dev 番号開始長さ / resizepart dev 番号新長さ / delpart dev 番号。')
 
 
 # ---------------------------------------------------------------- 4 dumpe2fs / e2label
@@ -255,7 +256,7 @@ mission(4, 'dumpe2fs -hのスーパーブロックを読みe2labelでラベル�
         ['info.jsonにまとめる', 'e2labelコマンドをcmd.txtへ'], s4b, c4, SOL4,
         ['echo "e2label <<new>> <<d>>" > cmd.txt', 'echo "tune2fs -U <<new>> <<d>>" > cmd.txt'],
         'dumpe2fs -h はヘッダだけ（グループ情報を省略）を表示します。e2label は ext2/3/4 のラベルの表示と変更ができ、16文字までです。内容は tune2fs -L と同じ効果です。ラベル変更だけならアンマウント不要ですが、fstab が LABEL= で参照していないか先に確認します。',
-        'Filesystem features の has_journal に注目します。', 'e2label デバイス ラベル の順序です。')
+        'Filesystem features の has_journal に注目します。', 'e2label デバイスラベルの順序です。')
 
 
 # ---------------------------------------------------------------- 5 debugfs
@@ -350,7 +351,7 @@ mission(7, 'e2imageとe2undoで変更前に退避し元へ戻す',
         ['3行の手順をcmd.txtへ'], s7, c7, SOL7,
         ['printf \'%s\\n\' "e2image <<d>> meta.raw" "tune2fs -L <<new>> <<d>>" "e2undo undo.e2undo <<d>>" > cmd.txt',
          'printf \'%s\\n\' "e2image -r <<d>> meta.raw" "tune2fs -z undo.e2undo -L <<new>> <<d>>" "e2undo <<d>> undo.e2undo" > cmd.txt'],
-        'e2image -r は debugfs で開ける raw のメタデータイメージで、障害解析の送付にも使います（データ本体は含まない）。-z undoファイル を付けた変更は e2undo で元に戻せ、環境変数 E2FSPROGS_UNDO_DIR で自動作成もできます。ただし戻せるのはその書込みだけで、undoファイルを失うと戻せません。',
+        'e2image -r は debugfs で開ける raw のメタデータイメージで、障害解析の送付にも使います（データ本体は含まない）。-z undoファイルを付けた変更は e2undo で元に戻せ、環境変数 E2FSPROGS_UNDO_DIR で自動作成もできます。ただし戻せるのはその書込みだけで、undoファイルを失うと戻せません。',
         '引数の順序は undoファイル、デバイスの順です。', 'e2image -r / tune2fs -z / e2undo。')
 
 
@@ -556,7 +557,7 @@ def s13b(ctx):
 
 
 mission(13, 'mkfs.ext2・mkfs.ext3・mkfs.ext4の違いとジャーナル・バリア',
-        'mkfs.ext2 はジャーナル無し、mkfs.ext3 はジャーナル付き、mkfs.ext4 はさらに extent など新機能を使います。ジャーナルは更新の途中で電源が落ちても整合を保つ仕組みで、バリア(barrier)は書込み順序をディスクのキャッシュ越しに守る設定です。',
+        'mkfs.ext2 はジャーナル無し、mkfs.ext3 はジャーナル付き、mkfs.ext4 はさらにextent（連続したブロック範囲をまとめて管理する方式）などの機能を使います。ジャーナルは更新の途中で電源が落ちても整合を保つ仕組みで、バリア(barrier)は書込み順序をディスクのキャッシュ越しに守る設定です。',
         ['記録から種別をmap.jsonへ', 'mkfs.ext4とmountの行をcmd.txtへ'], s13b, c13, SOL13,
         ['python3 -c "import json;json.dump({\'A\':\'ext4\',\'B\':\'ext4\',\'C\':\'ext4\'},open(\'map.json\',\'w\'))"\nprintf \'%s\\n\' "mkfs.ext4 -J size=<<jm>> <<d>>" "mount -o data=ordered,barrier=1 <<d>> /mnt/x" > cmd.txt',
          'python3 - <<\'PY\'\nimport json\njson.dump(<<map_py>>,open("map.json","w"))\nPY\nprintf \'%s\\n\' "mkfs.ext4 -J size=<<jm>> <<d>>" "mount -o nobarrier <<d>> /mnt/x" > cmd.txt'],
@@ -617,13 +618,13 @@ def c15(ctx):
 
 
 SOL15 = 'printf \'%s\\n\' "mkfs.cramfs -n <<nm>> rootdir out.cramfs" "fsck.cramfs out.cramfs" "mkfs.minix -n 30 mini.img 1440" "mkfs.bfs -N <<ino>> -V <<vol>> bfs.img" > cmd.txt'
-mission(15, 'mkfs.cramfs・fsck.cramfs・mkfs.minix・mkfs.bfsで特殊FSを作る',
-        'cramfs は圧縮した読み取り専用FSで、組込みの初期RAMDISKなどで使われました。minix と bfs は歴史的なFSです。いずれも util-linux のmkfs系で、通常ファイルをイメージにして試せます。',
+mission(15, '特殊なファイルシステムのイメージを作る',
+        'cramfs は圧縮した読み取り専用のファイルシステムで、組込み機器の初期RAMディスクなどで使われました。minix と bfs は歴史的なファイルシステムです。いずれも util-linux の mkfs 系ツールで、通常ファイルをイメージにして試せます。',
         ['4行をcmd.txtへ'], s15, c15, SOL15,
         ['printf \'%s\\n\' "mkfs.cramfs out.cramfs rootdir" "fsck.cramfs out.cramfs" "mkfs.minix -n 30 mini.img 1440" "mkfs.bfs -N <<ino>> -V <<vol>> bfs.img" > cmd.txt',
          'printf \'%s\\n\' "mkfs.cramfs -n <<nm>> rootdir out.cramfs" "fsck.cramfs out.cramfs" "mkfs.minix mini.img 1440" "mkfs.bfs -V <<vol>> bfs.img" > cmd.txt'],
         'mkfs.cramfs は入力ディレクトリを先に、出力ファイルを後に指定し、-n でFS名を付けます。fsck.cramfs は検査専用です。mkfs.minix の -n は名前長（14か30）、末尾のブロック数でサイズを決めます。mkfs.bfs は -N でinode数、-V でボリューム名を指定します。cramfsは新規には squashfs が主流です。',
-        'cramfsは 入力ディレクトリ→出力ファイル の順です。', 'mkfs.cramfs -n / fsck.cramfs / mkfs.minix -n / mkfs.bfs -N -V。')
+        'cramfsは入力ディレクトリ→出力ファイルの順です。', 'mkfs.cramfs -n / fsck.cramfs / mkfs.minix -n / mkfs.bfs -N -V。')
 
 
 # ---------------------------------------------------------------- 16 swaplabel / swapoff
@@ -671,11 +672,11 @@ def c17(ctx):
 
 SOL17 = 'printf \'%s\\n\' "wipefs -n -o <<off>> <<d>>" "wipefs --backup -o <<off>> <<d>>" > cmd.txt'
 mission(17, 'wipefsでシグネチャを確認し退避してから消す',
-        'mkfs の前に古いファイルシステムの印が残っていると、blkid が誤認識します。wipefs は引数なしで一覧、-n で試行、-o でオフセット指定、--backup で消す前の内容を保存できます。',
+        'mkfs の前に古いファイルシステムの印が残っていると、blkid が誤認識します。wipefs は消去オプションを付けずにデバイス名を指定すると一覧を表示し、-n で試行、-o でオフセット指定、--backup で消す前の内容を保存できます。',
         ['2行をcmd.txtへ'], s17, c17, SOL17,
         ['printf \'%s\\n\' "wipefs -n -a <<d>>" "wipefs -a <<d>>" > cmd.txt', 'printf \'%s\\n\' "wipefs -o <<off>> <<d>>" "wipefs --backup -o <<off>> <<d>>" > cmd.txt'],
         'wipefs -a は全シグネチャを消します。パーティションテーブルは別デバイス（ディスク全体）側のシグネチャなので、パーティションのシグネチャだけなら -o（オフセット）や -t（種別）で絞ります。--backup は ~/wipefs-名前-オフセット.bak に消した領域を保存し、dd で書き戻せます。',
-        '先に -n、消す前に --backup。', 'wipefs -n -o オフセット デバイス。')
+        '先に -n、消す前に --backup。', 'wipefs -n -o オフセットデバイス。')
 
 
 # ---------------------------------------------------------------- 18 zramctl / isosize
@@ -783,7 +784,7 @@ mission(20, '/etc/fstabの6列とオプション、/proc/mounts・/proc/partitio
         ['fstab.fixedを書く', 'info.jsonに実測値'], s20, c20, SOL20,
         ['printf \'UUID=<<ru>> / ext4 errors=remount-ro 0 1\\nUUID=<<du>> /data ext4 defaults 0 2\\nUUID=<<su>> none swap sw 0 0\\ntmpfs /tmp tmpfs size=256m,mode=1777 0 0\\n\' > fstab.fixed\necho \'{"size_gib":<<gib>>,"ro_mounts":["/boot"]}\' > info.json',
          'printf \'UUID=<<ru>> / ext4 errors=remount-ro 0 1\\nUUID=<<du>> /data ext4 noatime,nofail 0 2\\nUUID=<<su>> none swap sw 0 0\\ntmpfs /tmp tmpfs size=256m,mode=1777 0 0\\n\' > fstab.fixed\necho \'{"size_gib":<<gib>>,"ro_mounts":["/boot","/data"]}\' > info.json'],
-        'fstab の6列は デバイス・マウント先・種別・オプション・dump・fsck順序（rootは1、他は2、不要は0）です。nofail は起動時にデバイスが無くても止まらず、noatime はアクセス時刻の更新を省いて書込みを減らします。誤った fstab は起動不能を招くため、変更後は findmnt --verify と mount -a で確認します。/proc/mounts はカーネル視点の実状態で、ro/rw の最終確認に使います。',
+        'fstab の6列はデバイス・マウント先・種別・オプション・dump・fsck順序（rootは1、他は2、不要は0）です。nofail は起動時にデバイスが無くても止まらず、noatime はアクセス時刻の更新を省いて書込みを減らします。誤った fstab は起動不能を招くため、変更後は findmnt --verify と mount -a で確認します。/proc/mounts はカーネル視点の実状態で、ro/rw の最終確認に使います。',
         '列の数と、dump/pass の意味を確認します。', '6列そろえ、/proc/partitions の#blocksは1KiB単位。')
 
 

@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 11: captured storage/boot diagnosis and recovery planning.
 
 Host operations are never simulated as real mounts. The accompanying VM modules
@@ -5,10 +6,12 @@ perform actual loop-backed ext4 and dedicated systemd service exercises.
 """
 import hashlib
 import json
+import posixpath
 import secrets
 import uuid
 
 from engine.runner import register
+from engine.command_spec import command_equivalent
 
 S = 11
 NOTE = ("この課題は作業フォルダ内の採取済み診断データと設定控えを扱います。"
@@ -43,15 +46,73 @@ def preserve(ctx, *paths):
     ctx.data['originals'] = {p: hashlib.sha256(ctx.p(p).read_bytes()).hexdigest() for p in paths}
 
 
+_MEANINGS = {
+    'inodes': {'inode不足', 'inode枯渇', 'inode数不足'},
+    'many-small-files': {'多数の小さなファイル', '多数の小さいファイル'},
+    'missing-config': {'設定ファイルがない', '設定ファイルの欠落'},
+    'verify-config-then-restart-dedicated-service': {'設定確認後に専用サービスを再起動', '設定を確認してから専用サービスを再起動'},
+    'deleted-open-file': {'削除済みだがプロセスが開いたまま', '削除済みファイルをプロセスが開いたまま'},
+    'coordinate-log-reopen': {'担当者とログ再オープンを調整', '担当者とログの再オープンを調整'},
+}
+
+
+def _same_answer(actual, expected, key=''):
+    if isinstance(expected, dict):
+        return isinstance(actual, dict) and actual.keys() >= expected.keys() and all(
+            _same_answer(actual[k], value, k) for k, value in expected.items())
+    if isinstance(expected, list):
+        if not isinstance(actual, list) or len(actual) != len(expected):
+            return False
+        if key == 'verify':
+            return all(any(command_equivalent(candidate, wanted) for candidate in actual) for wanted in expected)
+        return all(_same_answer(a, e, key) for a, e in zip(actual, expected))
+    if isinstance(expected, str) and isinstance(actual, str):
+        actual = actual.strip()
+        if actual == expected or actual in _MEANINGS.get(expected, set()):
+            return True
+        if key in ('partition', 'parent_disk'):
+            return actual.removeprefix('/dev/') == expected.removeprefix('/dev/')
+        if key in ('path', 'cleanup', 'preserve', 'target') and expected.startswith('/'):
+            return posixpath.normpath(actual) == posixpath.normpath(expected)
+    return type(actual) is type(expected) and actual == expected
+
+
 def answer(ctx, expected):
-    ctx.require(obj(ctx, 'result.json') == expected, 'result.json の対象・根拠・対処が要件と一致しません。元の採取データと形式を確認しましょう。')
+    ctx.require(_same_answer(obj(ctx, 'result.json'), expected),
+                'result.json の対象・根拠・対処が要件と一致しません。資料に示した日本語の選択肢でも記録できます。')
+
+
+_QUESTION_HINTS = {1: ['capture/lsblk.json の blockdevices 配列を読み、各ディスクの children を確認します。mountpoints に /srv/data を含む子要素が対象です。',
+     'partition は対象の name、parent_disk はその親の name、filesystem は対象の fstype を使います。',
+     'stable_source は対象の uuid の先頭に UUID= を付けた文字列です。requirements.txt の4つのキーを result.json に記録し、採取データは変更しません。'],
+ 2: ['capture/blkid.txt の UUID を、fstab の /srv/data 行の先頭へ対応付けます。/ の行はそのまま残します。',
+     'fstab の6列は、接続元・マウント先・種類・オプション・dump・passです。オプションはカンマで区切ります。',
+     'データ行の種類はext4、オプションはdefaults/nodev/nosuid、最後の2列は0と2です。実際のmountは実行せず、控えだけを編集します。'],
+ 3: ['capture/df-h.txt の Avail と capture/df-i.txt の IFree を比べます。空き容量と新規ファイルを作れる数は別です。',
+     'capture/files.txt から、小さい一時ファイルが多数ある場所と、保持すべき報告書の場所を分けます。',
+     'resource は inodes（日本語のinode不足も可）、cause は many-small-files '
+     'を選ぶ場合、それぞれの根拠になる列を確認します。cleanup/preserveには資料中のパスを記録します。'],
+ 4: ['capture/lvm.json の extent_mib が容量換算の単位です。要求した増加量をその単位で割ります。',
+     '追加extent数=要求MiB÷extent_mib。最終LV容量=(既存extent数+追加数)×extent_mib。残りVG容量=(free_extents-追加数)×extent_mibです。',
+     'reserve_mib以上が残ることを確認します。LVを広げる操作と、その上のext4を広げる操作は別なので filesystem_action も記録します。'],
+ 5: ['capture/journal.txt で、依存サービスの失敗なのか、ConditionPathExists の条件不成立なのかを区別します。',
+     'units/dojo-app.service の Requires と ConditionPathExists を読みます。依存を削除して問題を隠さず、backup/config.ini の内容を '
+     'recovered/config.ini へ戻します。',
+     '復元ファイルは権限600にします。診断には起動できないunit・必要なdependency・設定確認後の再起動という順序を記録します。'],
+ 6: ['変更前の live/config.ini を evidence/before.ini に保存してから復元します。先に上書きすると変更前の証拠が失われます。',
+     'backup/SHA256SUMS を照合して結果を verification.txt に保存し、backup/config.ini と backup/metadata.json をそれぞれの復元先へ対応付けます。',
+     'ファイル本文と権限0640を確認します。owner/group/aclはこの課題ではmetadata.jsonの控えを戻す操作で、実ホストへのchownやsetfaclは行いません。'],
+ 7: ['dfの使用量がduの合計より大きい場合、削除済みのファイルをプロセスが開いたままの可能性があります。',
+     'capture/lsof.txt の NLINK=0 と末尾の(deleted)を確認し、その行のPIDとNAMEを記録します。',
+     '採取データのPIDを実際にkillしません。担当者とログの再オープンを調整する計画と、lsof/dfで解放を確かめるコマンドを記録してください。'],
+ 8: ['case.jsonからcase・scope・preserveを読み、操作可能な専用イメージと、触れてはいけない元ディスクを分けます。',
+     'requirements.txtのstepsは、スナップショット・読取専用の証拠収集・原因特定・戻し方の準備を、修復より前に行う流れです。',
+     '修復後はデータとサービスを確認し、さらに再起動して再確認してから記録を残します。単にサービスが一度起動したところで手順を終えないでください。']}
 
 
 def add(n, title, story, objectives, setup, check, solution, wrong, explanation):
     register(id=f'11-{n}', stage=S, title=title, story=story+'\n'+NOTE,
-             objectives=objectives, hints=['対象の層と証拠を分け、元のデータを変えずに確認します。',
-             'まず ls で資料を一覧し、cat で要件書と採取データを読み、必要な項目をJSONへ記録します。設定を直す課題は控えだけを編集します。',
-             'answer で入力例を確認できます。まず手元のデータから根拠を探しましょう。'],
+             objectives=objectives, hints=_QUESTION_HINTS[n],
              answer=solution, explanation=explanation,
              tip='調査しただけか、設定を変更したか、実機で再検証したかを区別して記録します。',
              setup=setup, check=check, solution=solution, wrong=wrong)
@@ -79,7 +140,7 @@ p,c=next((p,c) for p in b for c in p.get('children',[]) if '/srv/data' in c.get(
 json.dump(dict(partition=c['name'],parent_disk=p['name'],filesystem=c['fstype'],stable_source='UUID='+c['uuid']),open('result.json','w'))
 PYCODE"""
 add(1,'ディスク・パーティション・UUIDを読み分ける','lsblk --json相当の採取データから、アプリデータがどこにあるかを調査します。',
-    ['lsblkの採取データを変更しない','要件書の形式で /srv/data の構成を記録'],s1,c1,SOL1,["echo '{}' > result.json"],
+    ['lsblkの採取データを変更しない','`requirements.txt`の形式で /srv/data の構成を記録'],s1,c1,SOL1,["echo '{}' > result.json"],
     'ディスク、パーティション、その中のファイルシステム、マウント先は別の層です。UUIDはデバイスの列挙順に依存しない識別に使います。lsblkの列を指定して採取する習慣も大切です。')
 
 
@@ -108,7 +169,7 @@ u=re.search(r'UUID="([^"]+)"',Path('capture/blkid.txt').read_text()).group(1)
 p=Path('fstab'); p.write_text(p.read_text().splitlines()[0]+'\nUUID='+u+' /srv/data ext4 defaults,nodev,nosuid 0 2\n')
 PYCODE"""
 add(2,'fstabの控えをUUIDで修正する','デバイス名に頼らず、採取したUUIDと設定の対応を確認します。',
-    ['rootの行を維持','要件書に従いfstabのデータ行だけを修正'],s2,c2,SOL2,["sed -i 's/missing/guessed/' fstab",'printf "UUID=root-fixture / ext4 defaults 0 1\\n" > fstab'],
+    ['rootの行を維持','`requirements.txt`に従いfstabのデータ行だけを修正'],s2,c2,SOL2,["sed -i 's/missing/guessed/' fstab",'printf "UUID=root-fixture / ext4 defaults 0 1\\n" > fstab'],
     'fstabはsource・mountpoint・type・options・dump・passの6項目です。非rootのext4は通常pass=2で確認対象にします。この課題で実マウントの成功は検証していません。実機では構文、マウント状態、再起動後の結果を確認します。参考: https://www.man7.org/linux/man-pages/man5/fstab.5.html')
 
 
@@ -117,7 +178,7 @@ def s3(ctx):
     ctx.write('capture/df-h.txt','Filesystem Size Used Avail Use% Mounted on\n/dev/vdb1 4.0G 1.0G 3.0G 25% /srv/data\n')
     ctx.write('capture/df-i.txt','Filesystem Inodes IUsed IFree IUse% Mounted on\n/dev/vdb1 10000 10000 0 100% /srv/data\n')
     ctx.write('capture/files.txt','/srv/data/tmp/jobs: 9800 empty temporary files\n/srv/data/reports: 190 required files\nremaining inodes: directories and filesystem metadata\n')
-    ctx.write('requirements.txt','result.jsonには resource（容量不足 / inode不足）, mount, cause（少数の大きなファイル / 多数の小さなファイル）, cleanup（整理対象のパス）, preserve（保持するパス）を記録する。captureの記録から値を判断する。原本は変更しない。これは診断のみ。\n')
+    ctx.write('requirements.txt','result.jsonには resource（inode不足なら inodes。日本語の「inode不足」も可）, mount, cause（多数の小さなファイルなら many-small-files。日本語の選択肢も可）, cleanup（整理対象のパス）, preserve（保持するパス）を記録する。captureの記録から値を判断する。原本は変更しない。これは診断のみ。\n')
     preserve(ctx,'capture/df-h.txt','capture/df-i.txt','capture/files.txt')
 
 
@@ -129,7 +190,7 @@ def c3(ctx):
 SOL3="""cat capture/df-h.txt capture/df-i.txt capture/files.txt
 printf '%s\n' '{"resource":"inodes","mount":"/srv/data","cause":"many-small-files","cleanup":"/srv/data/tmp/jobs","preserve":"/srv/data/reports"}' > result.json"""
 add(3,'空き容量があるのに作れない理由','空きバイトはあるのに新規ファイルが作れません。容量とinodeを比較してください。',
-    ['df-hとdf-iを比較','削除候補と保持対象を分けた診断をresult.jsonへ記録'],s3,c3,SOL3,[SOL3.replace('"inodes"','"bytes"')],
+    ['`df -h`で容量、`df -i`でinode（ファイルを管理する番号）の使用状況を比較','削除候補と保持対象を分けた診断をresult.jsonへ記録'],s3,c3,SOL3,[SOL3.replace('"inodes"','"bytes"')],
     'ファイルシステムはデータ用領域だけでなくinodeにも上限があります。小さいファイルが大量にあるとinodeが先に枯渇します。実VM実習では専用ext4内で実際に新規作成が失敗する状態と復旧を確認します。')
 
 
@@ -150,8 +211,8 @@ import json
 x=json.load(open('capture/lvm.json')); n=x['requested_growth_mib']//x['extent_mib']
 json.dump(dict(target='/dev/'+x['vg']+'/'+x['lv'],add_extents=n,final_lv_mib=(x['lv_extents']+n)*x['extent_mib'],remaining_vg_mib=(x['free_extents']-n)*x['extent_mib'],filesystem_action='resize2fs'),open('result.json','w'))
 PYCODE"""
-add(4,'LVMとファイルシステムの拡張を分ける','VGの空きを全部使わず、必要量のLV拡張と、その上のext4拡張を計画します。',
-    ['extent単位へ換算','要求量と予備容量を満たす計画をresult.jsonへ記録'],s4,c4,SOL4,[SOL4.replace("n=x['requested_growth_mib']//x['extent_mib']","n=x['free_extents']")],
+add(4,'論理ボリュームとファイルシステムを別々に拡張する','ボリュームグループ（VG）の空きを全部使わず、必要な分だけ論理ボリューム（LV）を広げ、その上のext4ファイルシステムも広げる計画を立てます。容量は割り当て単位（extent）で計算します。',
+    ['必要量をextent単位へ換算','要求量と予備容量を満たす拡張計画をresult.jsonへ記録'],s4,c4,SOL4,[SOL4.replace("n=x['requested_growth_mib']//x['extent_mib']","n=x['free_extents']")],
     'PV・VG・LVと、その上にあるファイルシステムは別の層です。LVだけ大きくしてもファイルシステムの利用可能容量が増えるとは限りません。実機ではバックアップ、対応するFS拡張、拡張後の確認が必要です。参考: https://man7.org/linux/man-pages/man8/lvextend.8.html')
 
 
@@ -160,7 +221,7 @@ def s5(ctx):
     ctx.write('capture/journal.txt','dojo-data.service: Started.\ndojo-app.service: ConditionPathExists=/srv/dojo/config.ini was not met.\ndojo-app.service: Skipped due to failed condition.\n')
     ctx.write('backup/config.ini',ctx.data['config'],mode=0o600)
     ctx.write('units/dojo-app.service','[Unit]\nRequires=dojo-data.service\nAfter=dojo-data.service\nConditionPathExists=/srv/dojo/config.ini\n[Service]\nExecStart=/usr/bin/true\n')
-    ctx.write('requirements.txt','backup/config.iniをrecovered/config.iniへ復元し権限600。result.jsonには cause（missing-config / failed-dependency / permission）, unit（起動できないサービス）, dependency（必要なサービス）, next_check（設定確認後に専用サービスを再起動 / 権限を確認）を記録する。ログとユニット定義から判断し、依存関係を削除しない。\n')
+    ctx.write('requirements.txt','backup/config.iniをrecovered/config.iniへ復元し権限600。result.jsonには cause（missing-config / failed-dependency / permission）, unit（起動できないサービス）, dependency（必要なサービス）, next_check（設定確認後に専用サービスを再起動するなら verify-config-then-restart-dedicated-service。日本語でも可）を記録する。ログとユニット定義から判断し、依存関係を削除しない。\n')
     preserve(ctx,'capture/journal.txt','backup/config.ini','units/dojo-app.service')
 
 
@@ -214,7 +275,7 @@ def s7(ctx):
     ctx.write('capture/df.txt','/dev/vdb1 4G 3.8G 0.2G 95% /srv/data\n')
     ctx.write('capture/du.txt','400M /srv/data\n')
     ctx.write('capture/lsof.txt',f'COMMAND PID USER FD TYPE DEVICE SIZE/OFF NLINK NODE NAME\ndojo-log {pid} dojo-app 3w REG 7,0 3650722201 0 120 /srv/data/app.log (deleted)\n')
-    ctx.write('requirements.txt','result.jsonには cause（削除済みだがプロセスが開いたまま / 通常の大容量ファイル）, pid, path, action（担当者とログ再オープンを調整 / 安全なタイミングでプロセスを終了）を記録する。必要な確認コマンドの配列も含める。この診断データのPIDを実ホストでkillしない。\n')
+    ctx.write('requirements.txt','result.jsonには cause（削除済みだがプロセスが開いたままなら deleted-open-file。日本語でも可）, pid, path, action（担当者とログ再オープンを調整するなら coordinate-log-reopen。日本語でも可）を記録する。必要な確認コマンドの配列も含める。この診断データのPIDを実ホストでkillしない。\n')
     preserve(ctx,'capture/df.txt','capture/du.txt','capture/lsof.txt')
 
 
@@ -229,7 +290,7 @@ line=open('capture/lsof.txt').read().splitlines()[1].split()
 json.dump(dict(cause='deleted-open-file',pid=int(line[1]),path='/srv/data/app.log',action='coordinate-log-reopen',verify=['lsof +L1','df -h']),open('result.json','w'))
 PYCODE"""
 add(7,'削除済みなのに容量が戻らない','dfとduの差を、プロセスが開いている削除済みファイルと関連付けます。',
-    ['採取lsofのPIDとNLINKを読む','影響を確認してログ再オープンを調整する計画を記録'],s7,c7,SOL7,[SOL7.replace('coordinate-log-reopen','kill-all-processes')],
+    ['採取済みの lsofのPIDとNLINKを読む','影響を確認してログ再オープンを調整する計画を記録'],s7,c7,SOL7,[SOL7.replace('coordinate-log-reopen','kill-all-processes')],
     '名前を削除しても、プロセスがファイル記述子を保持していれば領域は残ることがあります。業務影響を確認してログ再オープンや対象サービスの再起動を調整し、開いた削除済みファイルと空き容量の両方を再確認します。')
 
 

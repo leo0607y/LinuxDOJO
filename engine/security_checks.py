@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Bounded fixture validators for host-security training.
 
 These parsers do not replace sshd -t, visudo, or systemd-analyze verify. They

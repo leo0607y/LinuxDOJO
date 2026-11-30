@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """追加のネイティブ実習(第3群): restic / ローカルCA / ansible / kubectl(オフライン)。
 
 実ツールだけで判定する。未導入なら tools 宣言により実習は skip され、模擬は使わない。

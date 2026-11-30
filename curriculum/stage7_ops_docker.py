@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Stage 7: サーバー運用と Docker 応用（7問）
 
 7-1〜7-4 … root 権限が必要な管理コマンド（systemctl / journalctl / useradd / usermod ...）を
@@ -568,17 +569,7 @@ register(
            "useradd は `-m`（ホーム作成）・`-s /bin/bash`（シェル）・`-G g1,g2`（補助グループ）を明示。既存ユーザーへのグループ追加は `usermod -aG`（**-a を忘れると置き換え**）。",
            "`sudo groupadd <<proj>>` → `sudo useradd -m -s /bin/bash -G developers,<<proj>> <<newu>>` → `sudo passwd <<newu>>` → `sudo usermod -aG docker,<<proj>> <<u2>>` → `id <<newu>>; id <<u2>>`"],
     answer="sudo groupadd <<proj>>\nsudo useradd -m -s /bin/bash -G developers,<<proj>> <<newu>>\nsudo passwd <<newu>>                     # 2回入力\nsudo usermod -aG docker,<<proj>> <<u2>>   # -a を忘れずに！\nid <<newu>>\nid <<u2>>\ngetent group <<proj>>\nls -la sysroot/home/<<newu>>",
-    explanation="""
-  ・`useradd [オプション] 名前` … 低レベルなユーザー作成コマンド。**既定ではホームを作らず、シェルは /bin/sh**（Debian/Ubuntu）
-      `-m` ホーム作成（/etc/skel の .bashrc などをコピー）、`-s /bin/bash` シェル、`-G a,b` 補助グループ、`-g` 主グループ、`-c "氏名"` コメント
-      ※ Debian/Ubuntu の `adduser 名前` は対話式の高水準版で、ホーム作成・bash・パスワード設定までまとめて行う
-  ・`passwd 名前` … パスワード設定。useradd 直後はパスワードがロック（/etc/shadow が `!`）でログインできない
-  ・`groupadd 名前` … グループ作成。存在しないグループを `-G` に書くと useradd は **何も作らずにエラー終了** する
-  ・`usermod -aG グループ 名前` … 補助グループに **追加**。**`-a` を忘れて `-G` だけにすると、列挙したグループ以外から外される**
-      （「docker を足したら sudo が使えなくなった」という事故の定番）。`gpasswd -a 名前 グループ` でも1つずつ追加できる
-  ・確認: `id 名前`、`groups 名前`、`getent passwd 名前`、`getent group グループ`
-グループの変更は **次回ログインから** 有効になります。本人には「一度ログアウトして入り直してください」と伝えましょう（`newgrp docker` で即時反映も可）。
-""",
+    explanation='\n  ・`useradd [オプション] 名前` … 低レベルなユーザー作成コマンド。**既定ではホームを作らず、シェルは /bin/sh**（Debian/Ubuntu）\n      `-m` ホーム作成（/etc/skel の .bashrc などをコピー）、`-s /bin/bash` シェル、`-G a,b` 補助グループ、`-g` 主グループ、`-c "氏名"` コメント\n      ※ Debian/Ubuntu の `adduser 名前` は対話式の高水準版で、ホーム作成・bash・パスワード設定までまとめて行う\n  ・`passwd 名前` … パスワード設定。useradd 直後はパスワードがロック（/etc/shadow が `!`）でログインできない\n  ・`groupadd 名前` … グループ作成。存在しないグループを `-G` に書くと useradd は **何も作らずにエラー終了** する\n  ・`usermod -aG グループ 名前` … 補助グループに **追加**。**`-a` を忘れて `-G` だけにすると、列挙したグループ以外から外される**\n      （「docker を足したら sudo が使えなくなった」という事故の定番）。`gpasswd -a 名前 グループ` でも1つずつ追加できる\n  ・確認: `id 名前`、`groups 名前`、`getent passwd 名前`、`getent group グループ`\nグループの変更は **次回ログインから** 有効になります。本人には「一度ログアウトして入り直してください」と伝えましょう（`newgrp docker` で即時反映も可）。\n',
     tip="""
 `docker` グループに入れると `sudo` なしで Docker を操作できますが、これは **実質 root 権限を渡すのと同じ** です
 （`docker run -v /:/host` でホスト全体を書き換えられるため）。付与は慎重に。
@@ -624,7 +615,7 @@ register(
     id="7-5", stage=S, title="専用ネットワークでコンテナをつなげ", docker=True,
     story="フロントとバックエンドが別々のコンテナで動いているが、名前で通信できない。既存の2台を専用ネットワークにつなぎ、内部 HTTP 通信を復旧しよう。",
     objectives=["lq-app-net というユーザー定義ネットワークを作る", "lq-front と lq-back を両方接続する", "ホストにポートを公開せず、lq-front から http://lq-back/ を取得する"],
-    hints=["デフォルトの bridge ではコンテナ名による名前解決ができません。専用のネットワークを作ります。", "docker network create で作成し、docker network connect ネットワーク コンテナ で既存コンテナを接続します。", "docker network create --label lq=1 lq-app-net → 両方に network connect → docker exec lq-front wget -qO- http://lq-back/"],
+    hints=["デフォルトの bridge ではコンテナ名による名前解決ができません。専用のネットワークを作ります。", 'docker network create で作成し、docker network connect ネットワークコンテナで既存コンテナを接続します。', "docker network create --label lq=1 lq-app-net → 両方に network connect → docker exec lq-front wget -qO- http://lq-back/"],
     answer=NET_SOLUTION,
     explanation="ユーザー定義 bridge には組み込み DNS があり、同じネットワークにいるコンテナを名前で参照できます。network connect は実行中のコンテナにも使えます。内部通信に -p は不要です。network inspect で接続先、exec で実際の HTTP 応答を確認しましょう。",
     tip="Compose ではプロジェクト用ネットワークが自動作成され、サービス名で通信できます。不要になった専用ネットワークは、コンテナを切り離してから docker network rm で削除します。",

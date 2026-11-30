@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """実 Docker の inspect 出力を使う判定を、デーモンなしで検証する。"""
 import json
 from pathlib import Path

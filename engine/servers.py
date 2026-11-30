@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 leo0607y
 """ミッション用のローカル HTTP サーバー（127.0.0.1 のみで待ち受け）。
 
 modes:

@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 leo0607y */
 import { chromium } from 'playwright';
 import { startServer } from './server.mjs';
 

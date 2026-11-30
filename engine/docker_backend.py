@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Docker 判定バックエンド。
 
 本物の Docker デーモンが使えれば real モード、使えなければ mock モード（模擬 docker CLI）。

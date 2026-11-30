@@ -1,4 +1,5 @@
 # title: SSH接続・ホスト鍵照合・scp/rsync転送・権限障害からの復旧
+# Copyright (c) 2026 leo0607y
 # Guest-only, dedicated loopback listener and dedicated account; no system sshd changes.
 
 _ssh_paths() {

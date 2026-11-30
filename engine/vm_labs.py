@@ -1,3 +1,4 @@
+# Copyright (c) 2026 leo0607y
 """Export a disposable-VM lab bundle without changing the host or launching VMs."""
 import argparse
 import base64
