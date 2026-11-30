@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:39:31.740834+00:00",
+  "updated_at": "2026-11-30T23:40:11.687556+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -5164,7 +5164,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 全階層で通常ファイルに絞る条件と対象ディレクトリが明確。"
+      }
     },
     "ex-archive_find-03": {
       "status": "verified",
@@ -5193,7 +5197,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 1024バイト超・通常ファイルという比較条件が具体的。"
+      }
     },
     "ex-archive_find-04": {
       "status": "verified",
@@ -5222,7 +5230,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 0バイト通常ファイルという対象条件を、不要と決めつけず調査する文脈。"
+      }
     },
     "ex-archive_find-05": {
       "status": "verified",
@@ -5251,7 +5263,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: logs以下の通常ファイルをinventory.txtへ行単位で記録する成果物が明確。"
+      }
     },
     "ex-archive_find-06": {
       "status": "verified",
@@ -5327,7 +5343,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: project全体をtarにまとめる課題。対象と出力名を指定。"
+      }
     },
     "ex-archive_find-07": {
       "status": "verified",
@@ -5403,7 +5423,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: アーカイブ化とgzip圧縮の違いを説明し、圧縮形式も指定。"
+      }
     },
     "ex-archive_find-08": {
       "status": "verified",
@@ -5432,7 +5456,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 壊れたtarを展開せず一覧し、失敗表示を確認する意図が明示される。"
+      }
     },
     "ex-archive_find-09": {
       "status": "verified",
@@ -5461,7 +5489,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: gzip圧縮後も元を保持する条件が明示。"
+      }
     },
     "ex-archive_find-10": {
       "status": "verified",
@@ -5490,7 +5522,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: logs直下のみという深さ条件とサブディレクトリ除外が自然。"
+      }
     },
     "ex-archive_find-11": {
       "status": "verified",
@@ -5519,7 +5555,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 展開せずに一覧を確認する課題で、次の復元へ順序がつながる。"
+      }
     },
     "ex-archive_find-12": {
       "status": "verified",
@@ -5548,7 +5588,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 安全な別場所へ展開する理由、復元後の期待パスを指定。"
+      }
     },
     "ex-archive_find-13": {
       "status": "verified",
@@ -5577,7 +5621,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 復元物を読む最終確認として前後の作業と一貫。"
+      }
     },
     "ex-archive_find-14": {
       "status": "verified",
@@ -5606,7 +5654,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: gzip圧縮ファイルを元名へ戻し.gzを消す状態を明示。"
+      }
     },
     "ex-network-01": {
       "status": "verified",
@@ -5635,7 +5687,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: インターフェースの状態/IP一覧という目的を接続口と説明し具体化。"
+      }
     },
     "ex-network-02": {
       "status": "verified",
@@ -5664,7 +5720,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: default経路の意味を先に説明し、そこからゲートウェイを読む課題。"
+      }
     },
     "ex-network-03": {
       "status": "verified",
@@ -5693,7 +5753,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 特定宛先で使う経路と送信元の確認という目的が明確。"
+      }
     },
     "ex-network-04": {
       "status": "verified",
@@ -5722,7 +5786,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 3回のICMP確認と、応答がサービス全体の正常性を証明しない限界を明示。"
+      }
     },
     "ex-network-05": {
       "status": "verified",
@@ -5751,7 +5819,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: DNSのIPv4回答だけをファイルに保存する成果と、DNS/サービス接続の区別が明確。"
+      }
     },
     "ex-network-06": {
       "status": "verified",
@@ -5780,7 +5852,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: NXDOMAINとタイムアウトの違いを説明し、全応答表示を求めている。"
+      }
     },
     "ex-network-07": {
       "status": "verified",
@@ -5809,7 +5885,11 @@
         "curriculum/units/network.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: DNS直接参照とOS名前解決経由を区別する目的が一貫。"
+      }
     },
     "ex-network-08": {
       "status": "verified",
@@ -12938,6 +13018,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 140,
-  "semantic_coherence_next": "guided expert ex-archive_find-02以降、registry順"
+  "semantic_coherence_completed": 160,
+  "semantic_coherence_next": "guided expert registry order, next ex-network-08"
 }
