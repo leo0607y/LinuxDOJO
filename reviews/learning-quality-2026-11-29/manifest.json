@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-11-30T23:38:26.442826+00:00",
+  "updated_at": "2026-11-30T23:39:31.747144+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 120,
+    "completed": 140,
     "total": 1142,
-    "last_checkpoint": "guided intro24 + basic66 + advanced-01〜30。計120問を確認。列/集計/grep/環境変数/プロセス課題の条件と成功結果を照合。",
-    "next": "guided advanced-31〜46、expert-01以降"
+    "last_checkpoint": "guided intro24 + basic66 + advanced46 + expertの先頭4問。計140問を個別確認。プロセスのTERM/KILL段階とvim設定変更の開始〜検証を照合。",
+    "next": "guided expert ex-archive_find-02以降、registry順"
   }
 }

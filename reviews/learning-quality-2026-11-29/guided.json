@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:38:26.436546+00:00",
+  "updated_at": "2026-11-30T23:39:31.740834+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -4470,7 +4470,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: runawayという対象名を手掛かりにPIDを探す要求が明確。"
+      }
     },
     "adv-32": {
       "status": "verified",
@@ -4499,7 +4503,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: TERMを送って停止を依頼し、即時停止と断定しない説明が正確。"
+      }
     },
     "adv-33": {
       "status": "verified",
@@ -4528,7 +4536,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 初期状態で対象が動いていると明記し、前課題のTERMが効かないことを確認する。"
+      }
     },
     "adv-34": {
       "status": "verified",
@@ -4557,7 +4569,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: TERM後に限る強制終了の手順とデータ破損リスクを明示。"
+      }
     },
     "adv-35": {
       "status": "verified",
@@ -4613,7 +4629,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 一般ユーザー権限でcron停止を試す理由と期待する拒否表示を説明。"
+      }
     },
     "adv-36": {
       "status": "verified",
@@ -4642,7 +4662,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: dfで調べる容量項目と読みやすい単位の要求が一致。"
+      }
     },
     "adv-37": {
       "status": "verified",
@@ -4671,7 +4695,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: logsの合計サイズを人が読みやすい単位で示す明確な課題。"
+      }
     },
     "adv-38": {
       "status": "verified",
@@ -4707,7 +4735,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 削除対象の名前パターンと残すcurrent.logを明示し、安全な削除課題として成立。"
+      }
     },
     "adv-39": {
       "status": "verified",
@@ -4736,7 +4768,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直後に残存対象・消去対象を一覧で検証する課題。"
+      }
     },
     "adv-40": {
       "status": "verified",
@@ -4765,7 +4801,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 編集前バックアップの目的、コピー先、元ファイル保持を明記。"
+      }
     },
     "adv-41": {
       "status": "verified",
@@ -4794,7 +4834,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: コピー取得後に対象設定をvimで開く順が自然。"
+      }
     },
     "adv-42": {
       "status": "verified",
@@ -4823,7 +4867,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: port行へカーソル移動する要求と確認対象が一致。"
+      }
     },
     "adv-43": {
       "status": "verified",
@@ -4852,7 +4900,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 今いる行だけで8080を80へ替える局所操作。"
+      }
     },
     "adv-44": {
       "status": "verified",
@@ -4881,7 +4933,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ファイル全体でdebugをinfoに置換する指定が局所置換と区別されている。"
+      }
     },
     "adv-45": {
       "status": "verified",
@@ -4910,7 +4966,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 2つの変更を保存して閉じる段階。"
+      }
     },
     "adv-46": {
       "status": "verified",
@@ -4939,7 +4999,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: コメントを除いて変更結果を表示する最終検証で、成功文にも値が明示される。"
+      }
     },
     "ex-sample_unit-01": {
       "status": "verified",
@@ -4968,7 +5032,11 @@
         "curriculum/units/sample_unit.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: OS名とカーネル情報をunameで確認する目的が説明と一致。"
+      }
     },
     "ex-sample_unit-02": {
       "status": "verified",
@@ -4997,7 +5065,11 @@
         "curriculum/units/sample_unit.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: dateコマンドを使う導入が自然で、ログ時刻確認の文脈も妥当。"
+      }
     },
     "ex-sample_unit-03": {
       "status": "verified",
@@ -5026,7 +5098,11 @@
         "curriculum/units/sample_unit.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: uid/gidを確認する課題で、所属と実際のsudo許可を混同しない補足が適切。"
+      }
     },
     "ex-archive_find-01": {
       "status": "verified",
@@ -5055,7 +5131,11 @@
         "curriculum/units/archive_find.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: logs以下の全階層・末尾.logという検索範囲が具体的。引用が必要な理由も説明。"
+      }
     },
     "ex-archive_find-02": {
       "status": "verified",
@@ -12858,6 +12938,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 120,
-  "semantic_coherence_next": "guided advanced-31〜46、expert-01以降"
+  "semantic_coherence_completed": 140,
+  "semantic_coherence_next": "guided expert ex-archive_find-02以降、registry順"
 }
