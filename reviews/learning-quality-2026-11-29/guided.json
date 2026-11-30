@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:37:52.235791+00:00",
+  "updated_at": "2026-11-30T23:38:26.436546+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -3774,7 +3774,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 回数を降順にしたランキングという目的と出力形式が具体的。"
+      }
     },
     "adv-12": {
       "status": "verified",
@@ -3803,7 +3807,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: CSVの各行の2列目を名前として取り出す条件が明確。"
+      }
     },
     "adv-13": {
       "status": "verified",
@@ -3832,7 +3840,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 部署列・昇順・重複除去の3条件が指定され、結果例も合う。"
+      }
     },
     "adv-14": {
       "status": "verified",
@@ -3861,7 +3873,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: IPごとにアクセス数を集計し多い順に出す結果が具体的。"
+      }
     },
     "adv-15": {
       "status": "verified",
@@ -3890,7 +3906,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前の集計結果を上位3件だけファイルに保存する課題として成立。"
+      }
     },
     "adv-16": {
       "status": "verified",
@@ -3919,7 +3939,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 自分で作ったtop.txtを表示して検証する明快な確認課題。"
+      }
     },
     "adv-17": {
       "status": "verified",
@@ -3948,7 +3972,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 大文字小文字を無視してerror行を絞る指定とデータ説明が合う。"
+      }
     },
     "adv-18": {
       "status": "verified",
@@ -3977,7 +4005,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ERRORの一致行に原行番号を付ける条件が一意。"
+      }
     },
     "adv-19": {
       "status": "verified",
@@ -4006,7 +4038,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: INFOを除外して元順を保つ出力を指定。"
+      }
     },
     "adv-20": {
       "status": "verified",
@@ -4035,7 +4071,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 行頭#のコメントだけを除き空行は残す結果を明示し、次の課題につながる。"
+      }
     },
     "adv-21": {
       "status": "verified",
@@ -4064,7 +4104,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: コメントと空行の除外、順序と原本保持、出力ファイル名を指定。"
+      }
     },
     "adv-22": {
       "status": "verified",
@@ -4100,7 +4144,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: globで選ぶ複数ログ、検索文字、ファイル名表示を明記。"
+      }
     },
     "adv-23": {
       "status": "verified",
@@ -4136,7 +4184,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: HOME環境変数の役割と表示する対象が一致。"
+      }
     },
     "adv-24": {
       "status": "verified",
@@ -4172,7 +4224,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: PATHの意味を説明した上で値の表示を要求している。"
+      }
     },
     "adv-25": {
       "status": "verified",
@@ -4201,7 +4257,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: exportの形式と環境変数名・値が指定される。"
+      }
     },
     "adv-26": {
       "status": "verified",
@@ -4237,7 +4297,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 直前課題の値を展開して表示する流れ。"
+      }
     },
     "adv-27": {
       "status": "verified",
@@ -4266,7 +4330,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 変数一覧から指定のキーを探す課題と成功例が一致。"
+      }
     },
     "adv-28": {
       "status": "reviewed",
@@ -4303,7 +4371,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: unsetによる削除対象が特定され、削除後の状態も説明。"
+      }
     },
     "adv-29": {
       "status": "verified",
@@ -4332,7 +4404,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 今の端末に結び付いたプロセスという範囲を提示し、ps結果の意味も示す。"
+      }
     },
     "adv-30": {
       "status": "verified",
@@ -4361,7 +4437,11 @@
         "curriculum/advanced_lessons.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 全ユーザーの詳細なプロセス一覧を対象にし、異常CPU使用を調べる文脈が明確。"
+      }
     },
     "adv-31": {
       "status": "verified",
@@ -12778,6 +12858,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 100,
-  "semantic_coherence_next": "guided advanced-11〜46、続けてexpert"
+  "semantic_coherence_completed": 120,
+  "semantic_coherence_next": "guided advanced-31〜46、expert-01以降"
 }

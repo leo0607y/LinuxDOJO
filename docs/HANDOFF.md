@@ -39,8 +39,8 @@
 
 利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
 
-- 進捗: guided intro24 + basic66 + advanced-01〜10、計100/1,142問。cp/mvの引数間空白2件を修正。SSHからVimの状態遷移、ワイルドカード・パイプ・並べ替えの各課題を個別確認。重大な不成立なし。
-- 次: guided advanced-11〜46、expert246。guided完了後festival259、practice501。
+- 進捗: guided intro24 + basic66 + advanced-01〜30、計120/1,142問。cp/mvの引数間空白2件を修正。基本導入からログ集計、環境変数、プロセス確認まで指示と結果を個別照合。重大な不成立なし。
+- 次: guided advanced-31〜46、expert246。guided完了後festival259、practice501。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）
