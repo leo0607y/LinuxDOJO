@@ -39,8 +39,8 @@
 
 利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
 
-- 進捗: guided382/382完了。festival ready-01〜08とdrills-01〜12を追加し、計402/1,142問。ready-03の題名を本文の600/744条件に合う表現へ修正。
-- 次: festival drills-13〜32を個別に確認。
+- 進捗: guided382/382 + festival ready08/drills32、計422/1,142。ready-03題名を修正。drillsの保持対象・境界・出力仕様は明確。
+- 次: festival drills-33〜40、続いてfiles pack。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）

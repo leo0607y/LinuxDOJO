@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T23:49:04.025010+00:00",
+  "updated_at": "2026-11-30T23:50:03.418007+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -3854,6 +3854,10 @@
         "status": "reviewed",
         "note": "既存内容を保持することと追加行を正確に指定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 既存内容を保持した追記文字列と行単位が具体的。"
       }
     },
     "fes-drills-14": {
@@ -4058,6 +4062,10 @@
         "status": "reviewed",
         "note": "対象語の大文字表記、順序、保存先、小文字warn除外を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: ERROR/WARNの大文字のみ、元順を保つ条件が明確。"
       }
     },
     "fes-drills-15": {
@@ -4238,6 +4246,10 @@
         "status": "reviewed",
         "note": "ERRORとdb両方を含む条件・大小文字・順序を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 同一行にERRORとdbの両方を求め、大小文字区別も明示。"
       }
     },
     "fes-drills-16": {
@@ -4418,6 +4430,10 @@
         "status": "reviewed",
         "note": "CSV列の意味、価格の数値比較、昇順、保存先を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 商品名/価格のCSV構造と数値昇順を指定。"
       }
     },
     "fes-drills-17": {
@@ -4598,6 +4614,10 @@
         "status": "reviewed",
         "note": "空白区切り各列、集計列、降順、出力形式を説明。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: ログの4列目を明記し、statusごとのカウントと降順書式が一意。"
       }
     },
     "fes-drills-18": {
@@ -4778,6 +4798,10 @@
         "status": "reviewed",
         "note": "404を列条件として指定し、上位2件とパス中の404誤認を防ぐ説明。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 404をステータス列に限定し、path中の404と混同しないよう明示。"
       }
     },
     "fes-drills-19": {
@@ -5037,6 +5061,10 @@
         "status": "reviewed",
         "note": "作成する階層、空ファイル、親未作成の状態を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 親が未作成の状況、階層、空ファイル名を明記。"
       }
     },
     "fes-drills-20": {
@@ -5224,6 +5252,10 @@
         "status": "reviewed",
         "note": "元ファイル不変更、コピー先、既存README保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: コピー元は不変、コピー先フォルダにREADME保持という条件を示す。"
       }
     },
     "fes-drills-21": {
@@ -5411,6 +5443,10 @@
         "status": "reviewed",
         "note": "変更後名、元名が残らない条件を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: rename後のファイル名と旧名の不在、内容保持を明記。"
       }
     },
     "fes-drills-22": {
@@ -5598,6 +5634,10 @@
         "status": "reviewed",
         "note": "対象拡張子/移動先と変更禁止のファイルを列挙。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 移動対象の.jpgと非対象の.png/notes/READMEを列挙。"
       }
     },
     "fes-drills-23": {
@@ -5785,6 +5825,10 @@
         "status": "reviewed",
         "note": "削除する拡張子と削除しない類似名を具体化。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: .tmp末尾のみ削除し、テキスト内容や中間一致を保護。"
       }
     },
     "fes-drills-24": {
@@ -5965,6 +6009,10 @@
         "status": "reviewed",
         "note": "再帰範囲、通常ファイル、末尾一致、1行1件、保存先、bak除外を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 再帰範囲、通常ファイル、末尾一致、1行1件、bak除外を指定。"
       }
     },
     "fes-drills-25": {
@@ -6145,6 +6193,10 @@
         "status": "reviewed",
         "note": "再帰範囲、末尾一致、通常ファイル総数、数字だけを明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 現在地以下の.log通常ファイルを総数だけ記録する条件。"
       }
     },
     "fes-drills-26": {
@@ -6350,6 +6402,10 @@
         "status": "reviewed",
         "note": "権限744の数字と各主体の意味を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: chmod 744の各権限主体の状態を説明し、ownerだけ実行可能。"
       }
     },
     "fes-drills-27": {
@@ -6555,6 +6611,10 @@
         "status": "reviewed",
         "note": "600の意味を所有者/他者で明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 600の各主体の許可を明記し、秘密鍵の文脈に沿う。"
       }
     },
     "fes-drills-28": {
@@ -6760,6 +6820,10 @@
         "status": "reviewed",
         "note": "444の意味を三主体で明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 444の各主体の読み取りのみを具体化。"
       }
     },
     "fes-drills-29": {
@@ -7060,6 +7124,10 @@
         "status": "reviewed",
         "note": "コピー元/先、出力権限、原本内容/権限維持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: 雛形の内容/権限を維持してコピー先だけ権限変更。"
       }
     },
     "fes-drills-30": {
@@ -7299,6 +7367,10 @@
         "status": "reviewed",
         "note": "移動/削除対象と保持対象を分けて明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: logsへ移す対象、消す対象、保つ対象を分けて指示。"
       }
     },
     "fes-drills-31": {
@@ -7493,6 +7565,10 @@
         "status": "reviewed",
         "note": "子プロセスにも見えるという環境変数のexport要件を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: APP_ENVの値と子プロセスへ伝わる環境変数という目的が明確。"
       }
     },
     "fes-drills-32": {
@@ -7687,6 +7763,10 @@
         "status": "reviewed",
         "note": "削除と空文字の違い、保持するLANGを明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味/成立確認: unsetを求め、空文字とは区別しLANGを保護する。"
       }
     },
     "fes-drills-33": {
@@ -76426,6 +76506,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 20,
-  "semantic_coherence_next": "festival drills-13〜32"
+  "semantic_coherence_completed": 40,
+  "semantic_coherence_next": "festival drills-33〜40, then files"
 }
