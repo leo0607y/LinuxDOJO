@@ -1,7 +1,7 @@
 {
   "group": "guided",
   "total": 382,
-  "updated_at": "2026-11-30T23:45:25.569664+00:00",
+  "updated_at": "2026-11-30T23:46:08.791284+00:00",
   "checkpoint_interval": 20,
   "completed_count": 382,
   "records": {
@@ -11719,7 +11719,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: usageをstderrへ出すことと終了コード2を返す仕様が明記。"
+      }
     },
     "ex-scripting-10": {
       "status": "verified",
@@ -11748,7 +11752,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: falseの終了値を先に保存し、その後の表示で上書きせず返す順序を示す。"
+      }
     },
     "ex-scripting-11": {
       "status": "verified",
@@ -11777,7 +11785,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 一致と非一致/読取失敗をまとめて扱う範囲を明記し、区別の必要な場面も補足。"
+      }
     },
     "ex-scripting-12": {
       "status": "verified",
@@ -11806,7 +11818,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: glob無一致時に文字列が残るBash挙動を説明し、存在する通常ファイルだけ処理する意図。"
+      }
     },
     "ex-scripting-13": {
       "status": "verified",
@@ -11835,7 +11851,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 行境界・行末改行の前提を明記し、空白とバックスラッシュ保持を具体的に要求。"
+      }
     },
     "ex-scripting-14": {
       "status": "verified",
@@ -11864,7 +11884,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 引数数だけ数え、空文字の引数も数えるという境界条件を明示。"
+      }
     },
     "ex-scripting-15": {
       "status": "verified",
@@ -11893,7 +11917,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: set -uと未指定/空引数の既定値処理の両立が課題の狙いとして説明。"
+      }
     },
     "ex-scripting-16": {
       "status": "verified",
@@ -11922,7 +11950,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: mktemp失敗時と終了時cleanupの両経路、削除対象を限定し成功文を出す要件。"
+      }
     },
     "ex-scripting-17": {
       "status": "verified",
@@ -11951,7 +11983,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 引数数・通常ファイル・検索結果0件/1件/エラーの終了コードを分けて指定。"
+      }
     },
     "ex-scripting-18": {
       "status": "verified",
@@ -11980,7 +12016,11 @@
         "curriculum/units/scripting.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: test-planの7ケースを順番通り保存する仕様。構文確認が全エラー発見ではない限界も明記。"
+      }
     },
     "ex-services-01": {
       "status": "verified",
@@ -12009,7 +12049,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: ssh状態の詳細出力が起動時刻とログを含むことを明示。enabledとactiveを区別。"
+      }
     },
     "ex-services-02": {
       "status": "verified",
@@ -12038,7 +12082,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: cronの現在状態のみ短く表示し、終了コードとの関係も説明。"
+      }
     },
     "ex-services-03": {
       "status": "verified",
@@ -12074,7 +12122,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: inactiveをfailedと混同しないよう状態表示の意味を補足。"
+      }
     },
     "ex-services-04": {
       "status": "verified",
@@ -12103,7 +12155,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: failed状態だけを一覧するフィルターと結果例を示す。"
+      }
     },
     "ex-services-05": {
       "status": "verified",
@@ -12139,7 +12195,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: demo-appの失敗状況とログからdisk quotaを候補として読む目的が一貫。"
+      }
     },
     "ex-services-06": {
       "status": "verified",
@@ -12168,7 +12228,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 権限不足で起動が拒否される状態が学習目標と明示される。"
+      }
     },
     "ex-services-07": {
       "status": "verified",
@@ -12197,7 +12261,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 管理者としてnginxを起動し、状態確認も促す明快な作業。"
+      }
     },
     "ex-services-08": {
       "status": "verified",
@@ -12226,7 +12294,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: 実行中nginxを停止する対象と自動起動設定は別に残る説明が正しい。"
+      }
     },
     "ex-services-09": {
       "status": "verified",
@@ -12255,7 +12327,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: restartで短時間接続断がある注意とreloadへの次段が自然。"
+      }
     },
     "ex-services-10": {
       "status": "verified",
@@ -12284,7 +12360,11 @@
         "curriculum/units/services.py",
         "engine/guidance.py"
       ],
-      "remaining_issues": []
+      "remaining_issues": [],
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "意味確認: restartとreloadの違い、reload非対応サービスの例外を説明。"
+      }
     },
     "ex-services-11": {
       "status": "verified",
@@ -13658,6 +13738,6 @@
     }
   },
   "next_action": "guided課題文382問がすべて個別確認済み。次にfestival259問を20問ずつ監査。",
-  "semantic_coherence_completed": 320,
-  "semantic_coherence_next": "guided expert ex-scripting-09〜, registry order"
+  "semantic_coherence_completed": 340,
+  "semantic_coherence_next": "guided expert ex-services-11〜, registry order"
 }

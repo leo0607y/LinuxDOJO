@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-11-30T23:45:25.576542+00:00",
+  "updated_at": "2026-11-30T23:46:08.798166+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 320,
+    "completed": 340,
     "total": 1142,
-    "last_checkpoint": "guided 320/382。Git運用とシェルスクリプト引数/終了コード課題を確認。例示用remote・mock制約・失敗時仕様が明記される。",
-    "next": "guided expert ex-scripting-09〜, registry order"
+    "last_checkpoint": "guided 340/382。スクリプト入力・終了値とsystemdサービス状態/操作を確認。成功・非該当・異常の扱いが明記されている。",
+    "next": "guided expert ex-services-11〜, registry order"
   }
 }
