@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T23:53:32.723786+00:00",
+  "updated_at": "2026-11-30T23:56:38.578116+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -13545,6 +13545,10 @@
         "status": "reviewed",
         "note": "写真名のパターン、1桁のみ、移動先作成、2桁保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "1桁番号だけという条件はIMG_?.jpgの一致範囲と合う。2桁番号を残す初期状態・合格条件も明確。"
       }
     },
     "fes-files-14": {
@@ -13857,6 +13861,10 @@
         "status": "reviewed",
         "note": "対象構成、tree未導入のため先に導入、出力保存、原本不変。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "課題文はprojectの構成を保存する指示。標準解のtree projectは実機では見出しがprojectになる一方、期待結果は対象内から実行した形。cd projectしてtreeを親へ保存する手順に修正。"
       }
     },
     "fes-files-15": {
@@ -14162,6 +14170,10 @@
         "status": "reviewed",
         "note": "年ごとの移動先、移動先作成、album_memo保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "撮影年で振り分ける対象名が2023_/2024_で識別でき、album_memo.txtを保持する指示も明確。"
       }
     },
     "fes-files-16": {
@@ -14623,6 +14635,10 @@
         "status": "reviewed",
         "note": "元のバックアップ、新内容の3行と順序、backup作成を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "旧内容を先に退避し、名簿を指定3行に置き換える順序と結果が具体的。"
       }
     },
     "fes-files-17": {
@@ -14910,6 +14926,10 @@
         "status": "reviewed",
         "note": "再帰範囲、CSV限定、移動先、その他とREADME保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "現在地以下の.csvを移動し名前を保つ要件。初期状態のcsv3件とREADME/非csv保持条件が一致。"
       }
     },
     "fes-files-18": {
@@ -15196,6 +15216,10 @@
         "status": "reviewed",
         "note": "対象configの全中身、隠しファイル含む、コピー先新規、元保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "隠しファイルを含むconfig内の全項目を新規フォルダへコピーし、原本保持する要件が具体的。"
       }
     },
     "fes-files-19": {
@@ -15502,6 +15526,10 @@
         "status": "reviewed",
         "note": "対象3ファイル、各移動先名、元から消すこと、index保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3週分のファイル名と日付の対応、移動、旧名消失、既存index保持を指定しており曖昧さがない。"
       }
     },
     "fes-files-20": {
@@ -16017,6 +16045,10 @@
         "status": "reviewed",
         "note": "作成先と3段階のコピー/文書作成、除外ファイル、原本保持を箇条書きで指定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "引き継ぎ先のファイル構成とREADME3行、除外対象、原本保持が明記され、初期ファイルと判定条件が合う。"
       }
     },
     "fes-files-21": {
@@ -16426,6 +16458,10 @@
         "status": "reviewed",
         "note": "仕分け条件（test_ prefix）、移動先、old_notes別移動、settings.sample保持、内容不変を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "old_notes.txtをbackupへ「移動」と指示する一方、標準解はコピー後削除だった。最終状態は同じだが操作説明と揃えるためmvに変更。分類対象を先に分ける手順は明確。"
       }
     },
     "fes-files-22": {
@@ -16883,6 +16919,10 @@
         "status": "reviewed",
         "note": "写真コピー/移動、tmp削除、枚数記録、隠しID保持を番号付きで明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "写真4枚の控え・本体移動・tmp削除・件数記録を順に指定。隠しID保持も明示されている。"
       }
     },
     "fes-files-23": {
@@ -17344,6 +17384,10 @@
         "status": "reviewed",
         "note": "対象月ログ移動、dump削除、移動後一覧出力、6月/README保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "5月ログ移動、core.ダンプ削除、名前一覧、6月分とREADMEの保持が条件化される。初期状態で対象は一意。"
       }
     },
     "fes-files-24": {
@@ -17930,6 +17974,10 @@
         "status": "reviewed",
         "note": "v1.0控え、差替元、追記内容、tree導入/出力、new原本保持を段階的に明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "バックアップ後の差し替え・履歴追記・tree記録が具体的。標準解のtree siteは実機でsite見出しとなるが期待結果はドット始まり。site内でtreeを実行し親へ記録する既存別解を標準解に採用。"
       }
     },
     "fes-logs-01": {
@@ -18094,6 +18142,10 @@
         "status": "reviewed",
         "note": "HTTPステータス列で404限定しパス/サイズ中の数字を誤認しない説明。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "404をステータス欄で抽出し、パスやサイズ中の数字を除く意図が具体的。初期ログには紛らわしい404表記も含まれる。"
       }
     },
     "fes-logs-02": {
@@ -18274,6 +18326,10 @@
         "status": "reviewed",
         "note": "大文字ERROR、行数だけ、余計な文字なし、小文字除外を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "大文字ERRORの該当行数を数字だけで保存する要件。小文字errorを含む別行があり、区別の意図も明確。"
       }
     },
     "fes-logs-03": {
@@ -18454,6 +18510,10 @@
         "status": "reviewed",
         "note": "表記揺れを大小文字無視で拾い、順序保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "WARN/warn/Warningの大小文字差を吸収し、元の順番で保存する条件が示される。"
       }
     },
     "fes-logs-04": {
@@ -18610,6 +18670,10 @@
         "status": "reviewed",
         "note": "検索語、行番号:内容形式、保存先、利用目的を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "timeoutを含む全行に行番号を付けて保存する形式が例示され、大小文字を限定する意図も解と一致。"
       }
     },
     "fes-logs-05": {
@@ -18790,6 +18854,10 @@
         "status": "reviewed",
         "note": "最新5行、追記順を保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "追記ログの末尾5行という最新の定義と順番保持が明確。初期状態で対象行が十分にある。"
       }
     },
     "fes-logs-06": {
@@ -18946,6 +19014,10 @@
         "status": "reviewed",
         "note": "対象ファイル数、ファイル名順、個別/合計の形式と空白許容を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3ファイルを名前順に行数化し、total行を加える形式を指定。wcの出力と合致し空白幅も許容。"
       }
     },
     "fes-logs-07": {
@@ -19152,6 +19224,10 @@
         "status": "reviewed",
         "note": "ログ3つのみ、日付順、説明書除外。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ISO日付名の3ログを古い順に連結し、READMEを除外する条件が明確。ワイルドカードの照合対象も.logに限定。"
       }
     },
     "fes-logs-08": {
@@ -19332,6 +19408,10 @@
         "status": "reviewed",
         "note": "重複除去・昇順・保存先・原本保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "重複を除いてアルファベット順に保存する要件。入力の重複があり課題目的も成立。"
       }
     },
     "fes-logs-09": {
@@ -76586,6 +76666,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 60,
-  "semantic_coherence_next": "festival files-13〜20, then next pack"
+  "semantic_coherence_completed": 80,
+  "semantic_coherence_next": "festival logs-09〜20, then next pack"
 }
