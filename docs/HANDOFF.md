@@ -42,6 +42,7 @@
 - 進捗: guided382/382 + festival ready08/drills40/files24/logs24/config24/system24/sample_ops03/incident24/scenarios40/backup_ops03/network_ops06/operations06/scripting02/desktop_hw12、計622/1,142。scenarios-01/07/11/13/15/24/25/33を修正。
 - 次: festival desktop_hw-13〜31 + practice 1-1。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
+- 停止時引き継ぎ（2026-12-01）: 利用者がPCを閉じるため安全停止。現在の作業ツリーは clean、監査・テスト等のバックグラウンド処理なし。未完了の20問バッチは未着手のまま。実際の意味監査は622/1,142完了、残り520問（desktop_hw-13〜31の19問 + practice全501問）。practice.jsonに501件の従来監査記録があるが、今回の意味・成立性監査を完了したことを示す記録ではないので、個別に本文・成果条件・ヒント・別解・判定を確認してから今回の監査記録を追加する。再開時はまずmanifest.jsonと本節を読み、desktop_hw-13〜31 + practice 1-1を20件として処理。利用者は所要時間短縮を希望しているため、定型的な記録は簡潔にしつつ、疑義がある課題は根拠を確認し、20問ごとの台帳・本書更新とcheckpointを続ける。全件監査完了後に関連テスト、サイト版の複数サイズでのコーヒー表示確認、push・デプロイを行う（push/デプロイは以前の依頼で承認済み）。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）
 
