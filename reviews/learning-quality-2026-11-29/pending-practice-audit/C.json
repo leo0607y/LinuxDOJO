@@ -1,0 +1,658 @@
+{
+ "20-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。課題文を具体化（鍵スロットの意味・やることを明記）。cmd.txtのsudo・-q/--batch-mode付きを受理。 別解を実行して確認: python3でのJSON出力+sudo付き--batch-mode、heredoc JSONとtee/キー順入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。sudo・--header-backup-file=値形式・引数順違いを受理（toks共通化）。 別解を実行して確認: --header-backup-file=形式、sudo付き、タブ区切り・オプション順入替のcrypttab追記。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。課題文のListenPortを要件(requirements.txt)参照に具体化。 別解を実行して確認: python正規表現置換+chmod u=rw,go=、awk置換+chmod 0600。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: &&連結・(umask 077; ...)のサブシェル形式、python JSON出力。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 handshakeの意味を補足。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python置換、sed 1本、grepでfindings生成。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。-NL等の結合フラグ、-Rのlocalhost/127.0.0.1の組合せを受理。 別解を実行して確認: bind付き-L、-NL結合、-R localhost:..:127.0.0.1:8080、ssh_config追記のタブ字下げ。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（toks共通化でsudo可）。 別解を実行して確認: 全文書き直し(Host *を後ろ)、sedとssh_config編集+ssh-add $HOME形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。AllowUsersが複数行に分かれても受理（sshdの累積挙動に合わせ統合）。 別解を実行して確認: python置換+AllowUsers複数行、sed 1本+forループ追記。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。cmd.txtの-f known_hosts指定を受理。 別解を実行して確認: -f known_hosts付与の2形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: -showcerts付き・オプション順入替、</dev/null付き。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: genrsa+req -new -x509+process substitutionのextfile、ECDSA鍵+CSRにaddext。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: オプション順入替、sudo+--cert-name=形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python正規表現置換、sed -Eでike/espに!付与。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。ssl_protocols順序違い(TLSv1.3 TLSv1.2)を受理。要件文のssl_cipher誤記をssl_ciphersに修正。 別解を実行して確認: python置換(TLS順序入替・HSTS 63072000)、sed -e別の暗号スイート。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: grep -v+cat、sed -i+cp/rm移動。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "20-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: オプション順入替、sudo+-url=形式のocsp。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage20_crypto_vpn_tunnel.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。named-checkconfのパスを./named.conf等でも受理。 別解を実行して確認: zone IN primary+./named.conf、順序入替+sudo -z。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。TTLとINの順序(app IN 60 A)・./db.zone・-q付きcheckzoneを受理。 別解を実行して確認: python置換+IN 60形式、sed+タブ区切り+named-checkzone -q。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: awk/read+python JSON、grep/sed+heredoc JSON、dig順序入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。--conf-file、dhcp-rangeのネットマスク付き形式、dhcp-host追加項目付きを受理。 別解を実行して確認: tee追記+--conf-file=、順序入替+netmask付きrange。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: 1行host定義+awk集計、python集計。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: 属性順入替・top追加・-H無し・ldapsearch -LLL等、-Wを先頭に置いた別順。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（toks共通化）。 別解を実行して確認: python置換(enumerate=False)+chmod u=rw,go=、sed別形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python置換(mynetworksカンマ区切り)、grep -vで除去+key=value追記+postconf -n|sort。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: awk/grep -oで集計+python JSON、printf一括+grep -c。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: grep -o/sed別抽出+python置換、sed別形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python置換(protocols順序入替)、sed -E+perl -0pi+sudo doveconf。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。空白・タブの違い、http-request denyの条件語順、-f ./haproxy.cfgを受理（HAProxy解析で空白を正規化）。 別解を実行して確認: インデント2・条件語順入替・-c -f順入替、タブ/二重空白+leastconn+./haproxy.cfg。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python置換+read/pythonでJSON、sed MASTER置換+awkでJSON。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。空白の違いとproxy_next_upstreamの追加項目(http_503付き)・順序違いを受理、-c ./nginx.confも受理。 別解を実行して確認: インデント2・server順入替・next_upstream拡張、pythonでlocation内順序入替+sudo nginx -c -t。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。DocumentRootの引用符付き、RewriteEngine on の大文字小文字違いを受理。 別解を実行して確認: python追記+Directory引用符なし+[L,R=301]+apachectl -t、sed解除+引用符付き+apache2ctl configtest。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "21-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python置換、awk挿入+printf/echo追記。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 NTPを時刻同期と補足。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage21_dns_mail_lb.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。virshの-c接続URL、--domain指定、sudo付きを受理。 別解を実行して確認: pythonのElementTreeでXML編集、sed|cat+sudo virsh+--domain。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。virshの-c qemu:///system付きを受理。 別解を実行して確認: 属性ダブルクォートXML+define/start順入替、python書込+virsh -c付き。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python JSONキー順入替+GiB単位、オプション順入替のcreate。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: pythonで鍵挿入+flow形式YAML、echo連結+genisoimage(cidata)。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。--dport=/--to-destination=の=形式、-d IP/32、-m stateを受理（コマンド行の共通正規化）。 別解を実行して確認: =形式・-m state、-m conntrack+/32+順序入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。--proto/--dport=形式を受理。 別解を実行して確認: python解析、awk解析+read+sudo conntrack --dport=。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: iifname/priority filter/set形式、タブ字下げ+集合順入替+sudo nft。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。ip netns delete、ping -c1の結合形式、ip -n形式を受理。 別解を実行して確認: ip -n形式+delete、sudo付き10行形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。Vagrantの:symbol構文、vagrant destroy --forceを受理。 別解を実行して確認: シンボル記法+provision sudo、pythonで書込+--force。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。kubectl describe pods/po、-nが前置・--namespace=形式を受理。 別解を実行して確認: python解析+logs -p/-n前置、JSON一括+--namespace=。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python置換+flow形式YAML、sed+インデント増。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。--values/--namespace長形式、sudo helm、引数順入替を受理。 別解を実行して確認: flow形式YAML+長オプション、4スペースYAML+sudo helm upgrade順入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 YAML全体をJSON形式(1行/複数行)で書いても読めるようparse_yamlを改善し、実行確認済み。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: printf+state show、JSON整形+apply -refresh-only -input=false。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。PromQLの(1 - avg())*100形式、100*(1-avg())形式、<thr/100比較を受理。 別解を実行して確認: 括弧付きexpr+flow labels、Memの<thr/100+100*(1-avg)。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。healthcheck test(CMD形式)・docker-compose config -qを受理。 別解を実行して確認: 全文YAML flow記法+CMD形式+--quiet、sed/pythonで差分編集。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "22-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python JSON+'on'クオートYAML、sedでci.orig.yml変換。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage22_virt_nat_k8s_iac.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。backup対象 ./data を受理。 別解を実行して確認: -r/--password-file直接指定、環境変数+./repo+順序入替+restic prune。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 対象をdata/と明記。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: -e repokey・環境変数、keyfile-blake2・オプション順入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。tarの結合オプション -cf を受理。 別解を実行して確認: rsync -av/-cf -g、--archive/--listed-incremental順入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python json.loads、整形JSON。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。mysqldump -R短縮を受理。 別解を実行して確認: -R+--master-data+--databases、--source-data 2+gzip -c。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: sed/追記+backtick付きGRANT、python置換+スロー集計。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。pg_dumpの出力先を > リダイレクトでも受理。 別解を実行して確認: 長オプション形式、-Fc > リダイレクト+--command=。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。VACUUM (VERBOSE, ANALYZE) や schema修飾名を受理。 別解を実行して確認: hostssl+VACUUM ANALYZE、wal_level=logical+VACUUM (VERBOSE, ANALYZE) public.。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。memcached OPTIONSの単引用符を受理。 別解を実行して確認: sed/追記+単引用符、python置換+maxmemoryバイト値。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。iscsiadm -t st（略記）を受理。 別解を実行して確認: python解析+長オプション、awk+sudo+順序入替。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。auto.masterのtimeout=形式・--timeout 値形式を受理。 別解を実行して確認: タブ区切りtimeout=、空白形式+オプション順入替+rw,_netdev,hard。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: python USED換算でdestroy行生成、sudo付き。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: ブロック順・ディレクティブ順入替、/bin/systemctl絶対パス。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし。 別解を実行して確認: 長オプション=形式、sed置換+sudo。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。at -f、here-string(<<<)、batch -f、sudo atrmを受理。 別解を実行して確認: at -f+タブ区切りanacron、<<<形式+sudo atrm。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "23-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: bashのwhile read実装、tail+awk gsub実装。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage23_backup_db_storage2.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行結果で判定）。 別解を実行して確認: [A-Z][A-Z]形式/[[:upper:]]、-e/-Ex形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。後方参照\\2等・[*+?]?形式の非貪欲量指定子を受理。 別解を実行して確認: -Ew/-P -o別順、\\2後方参照+[^<]*?形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。--regexp-extendedを受理。 別解を実行して確認: -e複数指定、-r+#区切り。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: FS=,をBEGINで指定+printf括弧、別変数名。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。FNR==NR順序を受理。 別解を実行して確認: FNR==NR+printf、if/else形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: 範囲終端を[web]|[cache]、{}ブロック+1!G;h;$!d。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: names=(...)再代入+printf、mapfile+set --。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: set -e -u -o pipefail分割+usage、set -eu/set -o pipefail+mktemp -d template。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: python正規表現置換、sed ${SRC}形式。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 shellcheckを導入し、fixed_deploy.shにSC2086が残らないことも実行で確認。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK; shellcheck/tmux/screenをユーザー領域(~/.local/bin)に導入して実行"
+ },
+ "24-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。perlの-lpe/-p -e分離/-pi.bak等のフラグ結合を受理。 別解を実行して確認: -lpe/-lne/-pi.bak、-p -e分離+正規表現。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。PHONYが複数行に分かれても受理。（makeを~/.local/binへ導入して実makeでも検証） 別解を実行して確認: =変数+patsubst+@mkdir+PHONY2行、$(dir $@)+POSIXクラス。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。dpkg-deb -b短縮を受理。 別解を実行して確認: Section/Priority付きcontrol+%{?dist}、printf生成+install -D。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。./configure --prefix 値(空白区切り)、sudo checkinstall、make -j$(nproc)を受理。 別解を実行して確認: --prefix空白・make -j2、sudo checkinstall+python .config編集。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。patch -p 1形式を受理。 別解を実行して確認: diff -ruN+patch -i、-u -r -N old/ new/+--dry-run -p 1。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。macro/regのキー列を文字列一致から、実際にvimで実行した結果で判定（qa$a;、999@a、gg等も受理）。 別解を実行して確認: 別キー列(qa$a;/gg)+長形式tmux、999@a+順序入替screenrc。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 tmux・screenを導入し、tmux.confはtmuxに実際に読み込ませて設定値を、screenrcはscreenが起動できることを確認。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK; shellcheck/tmux/screenをユーザー領域(~/.local/bin)に導入して実行"
+ },
+ "24-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: 代入+export後置+BASH_VERSION判定、1行export+~/.bashrc。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。変更なし（実行判定）。 別解を実行して確認: comm|cat+read -u読み出し、eval close+cat読出し。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ },
+ "24-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒントの日本語と判定(check)を読み、全課題共通でNOTEへ「条件・ファイル名・出力形式はフォルダのrequirements.txtにある」と明記した。date --date長形式を受理。 別解を実行して確認: --utc/--date=@/+%F %T、<ダブルクォート形式+$(( ))を二重引用。 追加対応: 課題文末尾に【使うファイル】【作る・直すファイル】【クリア条件】を全課題へ追加し、入出力ファイル名と判定条件を明記した。 課題文再精査(2026-12-02): story・目標・先行ヒントを全件再読し、状況/作業/成果条件の一致と初見での分かりやすさを確認。曖昧だった接続表現・qcow2のbacking file・multipathの障害経路を具体化。再実行した全82問テストがPASSし、checkとの一致と模範解の成立を確認。追加の本文修正なし。",
+  "changed_files": [
+   "curriculum/stage24_shell_regex_build.py"
+  ],
+  "validation": "test_all_missions 82/82 PASS; 別解163件(全課題2件以上)を実ランナーで実行し全件達成; unittest(practice_assistance/alternative_answers/lesson_self_contained)OK"
+ }
+}

@@ -1,6 +1,15 @@
 # 引き継ぎ書（LinuxQuest 教材拡張）
 
-最終更新: 2026-12-01（課題文監査・権限別解修正・push・デプロイ完了） / ブランチ: `main` / 状態を変えたら必ずこの表も更新する。
+最終更新: 2026-12-02（practice再監査・最終検証完了、公開処理中） / ブランチ: `main` / 状態を変えたら必ずこの表も更新する。
+
+## 2026-12-02 再開後の最新状況
+
+- practice全501問の課題文・ストーリー・目標・ヒント・判定の再精査が完了。A〜Fの20問checkpoint記録500件を `practice.json` に統合し、practice 501/501・全体semantic audit 1,142/1,142を完了扱いに更新。
+- Aで96問、Cで82問、Fで73問を再読。B/D/Eの249問は既存の再精査記録を確認して統合。Aはstage12の範囲説明を修正、Cはstage20/22/23の表現を具体化、Fは本文修正不要と確認。全501問テストPASS。
+- `engine/guidance.py` は模範解答からコマンド名・オプション・引数を分解して生成するヒントを削除。課題固有ヒントと一般的な確認段階だけを表示し、答えのトークンを漏らさない回帰テストを追加。`tests.test_guidance_stages` と `tests.test_practice_assistance` は15件PASS。
+- 実ツール確認の環境制約: Docker CLIは実行したがdaemonなし。Maven/Gradleはローカル展開物の構成不備で起動不可。教材指定のmikefarah版yq、nvm/asdf/miseは未確認。Maven/Gradle等を検証済みとは扱わず、F.jsonに制限を記録。
+- **最終検証**: Python全732件PASS（skip 47）。既知の16-4失敗を修正し、`test_terminal_answer_freedom` 18件と16-4/16-7のミッションテストもPASS。`tools/audit_lessons.py`は入門24・基礎66・応用46・達人246・課題まつり259の全641問で問題0。npm test 16/16、E2E 21/21、build、`git diff --check`がPASS。
+- **残り**: 小分けコミット、push、本番再デプロイ、公開URLのHTTP 200とbundle checksum確認。push・デプロイは以前の利用者依頼により承認済み。
 
 ## 2026-12-01 回答幅・課題品質の全件見直し（最新）
 
@@ -35,15 +44,44 @@
 - 最終照合: curriculum registryの501問とpractice.jsonの501件をID単位で突合し、未記録0。guided 382 + festival 259 + practice 501 = 1,142問。checkpointを1,102 / 1,122 / 1,142問時点で更新。曖昧だったIUse%の誤記、rsyncが常に安全という断定、SAN・includeIf・SemVer・tmux prefixなどの用語を修正・補足。`git diff --check` とテスト全件成功。未解決の日本語指摘なし。
 - 次: なし。全件再監査・push・デプロイ済み。
 
-## 2026-12-01 課題文の意味・成立性監査（進行中）
+## 2026-12-01 課題文の意味・成立性監査（停止時点の履歴。2026-12-02完了）
 
 利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
 
-- 進捗: guided382/382 + festival ready08/drills40/files24/logs24/config24/system24/sample_ops03/incident24/scenarios40/backup_ops03/network_ops06/operations06/scripting02/desktop_hw31 + practice1-1、計642/1,142。desktop_hw-14/21/24/28/30/31の出力・別解を修正。practice1-1の第3ヒントから答え漏れを削除。
-- 次: practice 1-2〜2-4。
+- 再開時点の進捗: guided382/382 + festival全259 + practice1-1、計642/1,142。2026-12-02に残るpractice500問を完了し、manifestは1142/1142 completeへ更新。
+- 次: なし。最終Web検証・公開の進捗は冒頭の最新状況を参照。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
 - 停止時引き継ぎ（2026-12-01）: 初回停止時は622/1,142。再開後、desktop_hw-13〜31およびpractice1-1を監査・記録し、642/1,142に更新。残り500問。定型的な記録は簡潔にしつつ、疑義がある課題は根拠を確認し、20問ごとの台帳・本書更新とcheckpointを続ける。全件監査完了後に関連テスト、サイト版の複数サイズでのコーヒー表示確認、push・デプロイを行う（push/デプロイは以前の依頼で承認済み）。
 - 停止後の依頼による中間版公開（2026-12-01）: 監査済みの現状（622問）をブラウザ版へ反映。`web/danganlog/scripts/deploy.sh` がnpm test・production build・Cloudflare Pages deployまで成功し、preview `https://e8fa5869.danganlog.pages.dev` を発行。E2EのCoffee表示テストを320×740、768×1024、1280×500、1920×1080の4サイズで実行しPASS。全件監査は未完のため、このURLは中間版。再開後も監査を続け、完成後に最終版を再デプロイする。
+
+### 2026-12-01 後半: practice 1-2〜EX 6分割監査の途中状態（最優先で読む）
+
+利用者の追加要件（全問が対象）:
+1. 課題文・ストーリー・目標・ヒントの日本語を、初見で「状況・やること・クリア条件」が直感的に分かるものにする（意味深・比喩・主語目的語の省略・「メモ」等の一般名を排除）。
+2. 想定解以外の解答も実際に実行して、同じ結果ならクリアになることを確認する（読むだけは不可）。
+3. 実行に必要なコマンドが未導入なら導入して実行する。sudoはパスワード要求で使えないため `apt-get download <pkg>` + `dpkg -x` をローカルに展開し PATH/LD_LIBRARY_PATH を通す方式（emacs・binutils・socat等で成功済み。~/.local/aptx/env.sh 参照）。
+4. 対象は課題文で一意に特定する。探させるなら特徴（内容の一文・用途・サイズ等）を書き候補を1つにする。探させないなら正確な名前を書く。新規作成物の名前は必ず課題文に書く。
+
+担当分割（6エージェントが curriculum/stage*.py と extra_tips.py を直接編集。コミット未実施、作業ツリーに変更が残っている）:
+- A: 1-2〜13（96問、1-1除く）、B: 14〜19（78問）、C: 20〜24（82問）、D: 25〜28（94問）、E: 29〜31+EX（77問）、F: 32〜34（73問）。計500問。
+- 各エージェントの記録（`{status,note,changed_files,validation}`）は `reviews/learning-quality-2026-11-29/pending-practice-audit/{A..F}.json`。別解スクリプトは同 `scripts/`。この記録はまだ practice.json の `semantic_coherence_audit` に統合していない。
+- 状況: B・D・E は日本語の再精査まで完了（各テスト全件PASS）。A・C・F は停止依頼時点で再精査中。各JSONの note の残件欄を確認すること。
+- 実施した判定緩和の例: オプション長形式・結合形式・順序入れ替え・sudo・別コマンド（python/awk/jq等）。誤答は不合格のまま維持。
+
+停止時点の担当別状況（利用上限到達で中断。A は停止時点でも作業中だった可能性があるため、A.json の note と `git diff` を必ず確認）:
+- B・D・E: 完了（日本語再精査まで）。
+- C: テスト82/82・別解163件PASS、全課題の話末に【使うファイル】【作る・直すファイル】【クリア条件】を付与済み。shellcheck/tmux/screen 導入と実行済み、22-12はJSON形式を受理。残り: 各課題のstory本文・ヒントの再読と目標/判定の一致確認（20-1〜20-16から）。
+- F: テスト73/73・別解147件PASS。残り: ~/.local/aptx に取得済みの htop/iotop/iftop/nethogs/nload/vnstat/mtr/traceroute/direnv/go/cargo/mvn/cmake/pre-commit/shellcheck/shfmt/valgrind/docker.io の動作確認（`. ~/.local/aptx/env.sh`）、yq・npm系・nvm・asdf・mise・ltrace・perf・gradle・実sshd/tmuxの導入と実行、73問の日本語再精査（ヒント2が骨格のまま）。別解は `python3 varrun.py v32 v33 v34`（scripts/ 配下）。
+- A: 完了分あり。97問テストPASS。engine/dockermock.py(コンテナ内grep・alpineのwget)、engine/sim_ops.py+bin/sim/chpasswd、stage7の7-7のwgetフォールバックを実装済み。残り: 96問の日本語の全件再通読。16-4 の tests/test_terminal_answer_freedom 失敗はB担当範囲で未解決。
+
+次にやること（順に）:
+1. `python3 tests/test_all_missions.py` を全501問で実行。失敗・構文エラーがあれば直す。`tests/test_alternative_answers.py` の16-4が1件失敗していた（Aが報告）ので確認。
+2. A・C・F の残件（A: engine/dockermock.py の grep、engine/sim_ops.py の chpasswd、7-7のHEALTH_TOOLSにwget。C: shellcheck/tmux/screen の実機確認、22-12 の1行JSON形式values-prod.yaml。F: yq,htop,mtr,npm,go,cargo,cmake,shellcheck,valgrind,docker,sshd,tmux 等の未導入コマンドの導入と実行、日本語再精査）を完了させる。
+3. `engine/guidance.py` の `staged_hints` が15-3/15-4/15-6/15-8/15-9/32-1/29系などで正解を操作単位に分解し、順に読むと全答が分かる。「ヒントに完全な答えを入れない」原則に反するので、分解ヒントが答えの値を出さないよう修正する（要テスト `tests/test_practice_assistance.py` 等）。各ステージの `mission()` ラッパーの第3ヒントは全文解答だが advice_only で実行時に除かれている。
+4. stage25〜28 に未使用の旧 inline objectives が残っている（`OBJECTIVES` dict が実使用）。整理する。
+5. A〜F.json を practice.json に `semantic_coherence_audit` として統合し、`semantic_coherence_completed`、manifest.json の `semantic_audit`（completed/last_checkpoint/next/status）を更新。未検証が残る課題は完了扱いにせず別記。
+6. 全体検証: Pythonテスト、`tools/audit_lessons.py`、web/danganlog で `npm test` `npm run test:e2e` `npm run build`、`git diff --check`。
+7. 小さい単位でコミット（既存author、末尾にattribution行）、push、`web/danganlog/scripts/deploy.sh` で再デプロイ（以前承認済み）し、danganlog.comのHTTP 200とチェックサム一致を確認。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）
 

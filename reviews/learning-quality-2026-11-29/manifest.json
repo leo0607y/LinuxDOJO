@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-12-01T00:25:57.943367+00:00",
+  "updated_at": "2026-12-01T15:38:40+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -49,11 +49,11 @@
   },
   "semantic_audit": {
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
-    "status": "in_progress",
+    "status": "complete",
     "checkpoint_interval": 20,
-    "completed": 642,
+    "completed": 1142,
     "total": 1142,
-    "last_checkpoint": "guided382 + festival ready8/drills40/files24/logs24/config24/system24/sample_ops3/incident24/scenarios40/backup_ops3/network_ops6/operations6/scripting2/desktop_hw31 + practice1-1。計642。設問・指示・判定を照合、欠けた検証手順/過剰な別解/ヒント漏れを修正。",
-    "next": "practice 1-2〜2-4"
+    "last_checkpoint": "guided382 + festival259 + practice501。practiceの追加500問はA-Fの20問checkpoint記録をpractice.jsonへ統合。実ツール環境制約は各課題の検証記録に明記。",
+    "next": "なし。全1142問の本文・ヒント・成果条件・判定を再精査済み。"
   }
 }

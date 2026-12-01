@@ -1,0 +1,768 @@
+{
+ "1-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・判定（cdで現在地を判定）が一致。変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [],
+  "validation": "python3 tests/test_all_missions.py 1-2 がPASS。別解を実際に実行して達成を確認: dirname+findでcd／絶対パスcd／cd warehouse後にfindでcd。既存の独立解も確認"
+ },
+ "1-3": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage1_basics.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 1-3 がPASS。別解を実際に実行して達成を確認: ls -1t|head／ls -ltr|tail|awk／cd logs後に ls -t"
+ },
+ "1-4": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage1_basics.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 1-4 がPASS。別解を実際に実行して達成を確認: ブレース展開+touch／cd myapp後に相対パス作成／for+: >"
+ },
+ "1-5": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え（cp -r のコピー先を事前に作らない旨を新ヒントに追加）。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage1_basics.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 1-5 がPASS。別解を実際に実行して達成を確認: cp -a / cp -p／mkdir+cp -r config/. +ブレース展開cp／cp -R + cat >"
+ },
+ "1-6": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。ストーリーの『一時ファイルの名前に .bak が付いた』を『.bak で終わるバックアップ』に具体化。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage1_basics.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 1-6 がPASS。別解を実際に実行して達成を確認: rm -r + rm -f ./*.tmp／chmod -R u+w 後 rm -r／find -delete + rm -rf tmp_cache/"
+ },
+ "1-7": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。パスコード検索語を『最新』に具体化。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage1_basics.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 1-7 がPASS。別解を実際に実行して達成を確認: head -3/tail -5 + grep -m1|cut／head -n3/tail -n5 + awk $NF／sed -n 1,3p + tail -n 5 < file + grep -n|sed"
+ },
+ "1-8": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。目標のファイル名列挙を削除し『.env.example 以外の .env 系3ファイル』に変更（探索が学習点のため）。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage1_basics.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 1-8 がPASS。別解を実際に実行して達成を確認: mv -t／for+find+mv -v／cd messy_project 後に相対mv"
+ },
+ "2-1": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-1 がPASS。別解を実際に実行して達成を確認: &>>追記+tee／{}グループ+>>2>&1／1>>/2>/dev/null"
+ },
+ "2-2": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-2 がPASS。別解を実際に実行して達成を確認: wc -l経由submit／grep -i|tee／長形式 --ignore-case --count"
+ },
+ "2-3": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-3 がPASS。別解を実際に実行して達成を確認: grep -lr／find -exec grep -l／sort付きパイプ"
+ },
+ "2-4": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-4 がPASS。別解を実際に実行して達成を確認: grep -v 2段／sed -e /d／grep -E -v [[:space:]]"
+ },
+ "2-5": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-5 がPASS。別解を実際に実行して達成を確認: -B2 -A2／--context=2／-n付き(行番号を許容)"
+ },
+ "2-6": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-6 がPASS。別解を実際に実行して達成を確認: -size +1024k と -exec rm／-print と xargs rm／sort付き+find -delete"
+ },
+ "2-7": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-7 がPASS。別解を実際に実行して達成を確認: grep ' 500 '|awk／sort -k1,1nr／cut + grep"
+ },
+ "2-8": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。課題文と判定は一致しており他は変更なし。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage2_text_pipe.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 2-8 がPASS。別解を実際に実行して達成を確認: cut+grep ',dev$'／awk NR>1／sed 2回に分割"
+ },
+ "3-1": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え（umask値は環境依存と注記）。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-1 がPASS。別解を実際に実行して達成を確認: 記号モード chmod／0755/0644表記／chmod -c/-v と --reference"
+ },
+ "3-2": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-2 がPASS。別解を実際に実行して達成を確認: for+chmod u+x／chmod -R o-w public／744と find -exec"
+ },
+ "3-3": {
+  "status": "reviewed",
+  "note": "目標に『`->`付きのシンボリックリンク』『同じ名前のまま』『中身に「大事なマスターデータ」と書かれたファイル』と識別情報を追加し、第3ヒントを手順説明へ変更。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-3 がPASS。別解を実際に実行して達成を確認: ln -sfT／絶対パスリンク／rm後 ln -s と ln -P"
+ },
+ "3-4": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-4 がPASS。別解を実際に実行して達成を確認: PATH末尾追加／PATH=..;export PATH／export 同時指定"
+ },
+ "3-5": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 1/5 (1-2〜3-5)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-5 がPASS。別解を実際に実行して達成を確認: pkill -9／kill -KILL／kill -s SIGKILL"
+ },
+ "3-6": {
+  "status": "reviewed",
+  "note": "目標の『バックアップスクリプト』を『名前に backup を含むスクリプト』に特定し、第3ヒントを誘導文に変更。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-6 がPASS。別解を実際に実行して達成を確認: bash backup_job.sh &／nohup ... &／出力を/dev/nullへ &"
+ },
+ "3-7": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-7 がPASS。別解を実際に実行して達成を確認: { ...; } > file／(df -h; free --human; uptime)／tee / tee -a"
+ },
+ "3-8": {
+  "status": "reviewed",
+  "note": "目標に『var/ の奥の数十MBの1ファイル』『作業フォルダ直下の .sh』を追記して対象を一意化し、第3ヒントを誘導文に変更。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage3_sys_perm.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 3-8 がPASS。別解を実際に実行して達成を確認: find -size +10M -delete+nohup／rm core.*+chmod 755／chmod a+x"
+ },
+ "4-1": {
+  "status": "reviewed",
+  "note": "対象 logs/ と received.tar.gz を課題文・目標に明記（総称表現だった）。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-1 がPASS。別解を実際に実行して達成を確認: tar -czf/-tf/awk -F/／長形式tar／tar|gzip と grep -o"
+ },
+ "4-2": {
+  "status": "reviewed",
+  "note": "release.tar.gz / docs/ / assets.zip を課題文・目標に明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-2 がPASS。別解を実際に実行して達成を確認: --directory= と zip -rq／サブシェルcd／zip --recurse-paths"
+ },
+ "4-3": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-3 がPASS。別解を実際に実行して達成を確認: curl -s > + -sD - -o /dev/null + awk／--silent --output + -sv／-sS -o"
+ },
+ "4-4": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え（new_user.json で送る方法も示唆）。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-4 がPASS。別解を実際に実行して達成を確認: --json @file／小文字ヘッダー+--data-raw／-d @file 先頭"
+ },
+ "4-5": {
+  "status": "reviewed",
+  "note": "目標に start_app.sh を明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-5 がPASS。別解を実際に実行して達成を確認: kill -9 lsof -ti／fuser -k／ss+grep -o pid／netstat -tlnp(net-toolsをuser-level導入)"
+ },
+ "4-6": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え（提出値が答えそのものにならないよう説明）。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-6 がPASS。別解を実際に実行して達成を確認: ping -c3|tee／-q 付き 2>&1／dig|sed"
+ },
+ "4-7": {
+  "status": "reviewed",
+  "note": "サイトデータ（index.html に <h1>v2</h1> を持ち css/js/img があるディレクトリ）と秘密鍵（.pub でない方）を特徴で一意化。無内容だった第3ヒントを新しい手がかりに変更。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage4_net_arch.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 4-7 がPASS。別解を実際に実行して達成を確認: 小文字キーワード+タブ／=区切り+rsync -rtv／rsync -n 後に本番"
+ },
+ "4-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・判定が一致しており変更なし（ヒントは2段で答え全文なし）。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [],
+  "validation": "python3 tests/test_all_missions.py 4-8 がPASS。別解を実際に実行して達成を確認: lsof で探索／for 全ポート走査／netstat(user-level導入)"
+ },
+ "5-1": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-1 がPASS。別解を実際に実行して達成を確認: --detach/--publish／nginx:alpine タグ／docker container run -dp"
+ },
+ "5-2": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-2 がPASS。別解を実際に実行して達成を確認: docker container ls -a/rm／logs --tail+grep -oE／awk"
+ },
+ "5-3": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 追加対応: 模擬docker(engine/dockermock.py)にコンテナ内 grep（-i -v -c -n -h -H -E -F -w -o -q -l -r、`sh -c`、簡易パイプ）を実装し、grep使用の別解も通るようにした。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py",
+   "engine/dockermock.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-3 PASS。別解5件を実行して達成: sh -c grep|cut、grep -h|sed、sh -c 'cat|grep'|cut、grep -rh /etc、grep -E|awk、およびcat|cut・cat|awk"
+ },
+ "5-4": {
+  "status": "reviewed",
+  "note": "目標の『HTMLのディレクトリ』を html/ と明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-4 がPASS。別解を実際に実行して達成を確認: --volume/--env／-v $PWD/html 順序入替／TZ を引用付き"
+ },
+ "5-5": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-5 がPASS。別解を実際に実行して達成を確認: sed+python で並べ替え／alpine+pip install 簡略／printf Dockerfile + -f"
+ },
+ "5-6": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-6 がPASS。別解を実際に実行して達成を確認: sed '/a' 追記／list形式 environment 全書換／python置換+--detach"
+ },
+ "5-7": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage5_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 5-7 がPASS。別解を実際に実行して達成を確認: rm -f + --env/--publish／container rm + 順序入替／stop;rm + --name="
+ },
+ "6-1": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-1 がPASS。別解を実際に実行して達成を確認: printf+for n;／while shift + ${#@}"
+ },
+ "6-2": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 2/5 (3-6〜6-2)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-2 がPASS。別解を実際に実行して達成を確認: [ ]+test+quoting／case文+[[ ]]"
+ },
+ "6-3": {
+  "status": "reviewed",
+  "note": "写真ディレクトリ photos/ と一覧 members.txt を課題文・目標で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-3 がPASS。別解を実際に実行して達成を確認: grep -v+while read／find -exec sh -c／shopt+case+basename"
+ },
+ "6-4": {
+  "status": "reviewed",
+  "note": "INCIDENT.txt と cleanup.sh を課題文で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-4 がPASS。別解を実際に実行して達成を確認: set -e -u -o pipefail+${1:?}／set -eu; set -o pipefail+function log"
+ },
+ "6-5": {
+  "status": "reviewed",
+  "note": "sales.csv / servers.json / down_prod.txt を目標で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-5 がPASS。別解を実際に実行して達成を確認: tail+awk 2段+jq @tsv／awk一括+sort+jq map select／python3 json"
+ },
+ "6-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・vim必須の判定は一致、変更なし（sed 等 vim 以外は仕様どおり不合格）。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [],
+  "validation": "python3 tests/test_all_missions.py 6-6 がPASS。別解を実際に実行して達成を確認: vi -es -c／ex -s here-doc"
+ },
+ "6-7": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え（絶対パスの例示も削除し構成のみ説明）。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-7 がPASS。別解を実際に実行して達成を確認: crontab file 方式／Mon-Fri+時刻リスト展開／*/1 日指定+1,2,3,4,5"
+ },
+ "6-8": {
+  "status": "reviewed",
+  "note": "目標に data/ と backups/ を明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage6_script_auto.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 6-8 がPASS。別解を実際に実行して達成を確認: case でKEEP検証+awk NR>k／mapfile+for添字"
+ },
+ "7-1": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-1 がPASS。別解を実際に実行して達成を確認: stop+disable+start+enable+status awk／disable --now .service／&& 連結+sed"
+ },
+ "7-2": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-2 がPASS。別解を実際に実行して達成を確認: stop+disable 分割／--priority=err --boot 長形式／-xeu + grep"
+ },
+ "7-3": {
+  "status": "reviewed",
+  "note": "目標のユニットファイル位置を sysroot/etc/systemd/system/report.service に明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-3 がPASS。別解を実際に実行して達成を確認: sudo tee／sed で既存を編集／restart+enable 分割"
+ },
+ "7-4": {
+  "status": "reviewed",
+  "note": "アカウント申請.txt を明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 追加対応: engine/sim_ops.py と bin/sim/chpasswd に `sudo chpasswd`（stdinの user:pass、-e、行エラー、非root拒否）を実装。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py",
+   "engine/sim_ops.py",
+   "bin/sim/chpasswd"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-4 PASS。別解6件を実行して達成: useradd長形式、gpasswd -a+passwd、-ms結合、echo|sudo chpasswd、printf|sudo chpasswd、here-doc chpasswd"
+ },
+ "7-5": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-5 がPASS。別解を実際に実行して達成を確認: ラベル無し作成／for connect／wget -O- 付き"
+ },
+ "7-6": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。判定の `FROM scratch` が `AS final` 付きを拒否していたため、AS 名付きも許可するよう check を修正（誤答は引き続き不合格）。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-6 がPASS。別解を実際に実行して達成を確認: AS final+COPY . .／ENTRYPOINT+--tag/image build／--from=0 + -f"
+ },
+ "7-7": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 追加対応: engine/dockermock.py でalpine系タグにwget/ncを付与（nginx:alpineはcurlなし）、check の応答確認を curl 失敗時 wget にフォールバック。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage7_ops_docker.py",
+   "engine/dockermock.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 7-7 PASS。別解を実行して達成: --restart=/--health-cmd=形式、curl -fs 127.0.0.1、nginx:alpine+wget、nginx:1.27-alpine+wget -qO-"
+ },
+ "8-1": {
+  "status": "reviewed",
+  "note": "許可範囲資料を scope.json と明記し、decision の記録方法を具体化。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage8_web_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 8-1 がPASS。別解を実際に実行して達成を確認: jq 追加／cp+python indent／sed+python"
+ },
+ "8-2": {
+  "status": "reviewed",
+  "note": "課題文に対象URL(ポート番号)を追記（従来は未記載）。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage8_web_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 8-2 がPASS。別解を実際に実行して達成を確認: curl -i + --dump-header／tee／urllib"
+ },
+ "8-3": {
+  "status": "reviewed",
+  "note": "設定ファイル lab_config.json / header_policy.json を目標で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage8_web_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 8-3 がPASS。別解を実際に実行して達成を確認: jq --slurpfile／curl -i -o／-D と >/dev/null"
+ },
+ "8-4": {
+  "status": "reviewed",
+  "note": "文書URLと5つの証跡ファイルの意味を目標に明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage8_web_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 8-4 がPASS。別解を実際に実行して達成を確認: jq 設定+--dump-header／python更新+-D／（証跡を設定変更前に取る順序入替は403にならず正しく不合格）"
+ },
+ "8-5": {
+  "status": "reviewed",
+  "note": "session の取得方法（Alice のトークン）を目標に明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage8_web_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 8-5 がPASS。別解を実際に実行して達成を確認: jq 設定／python 更新+-sS／cat session.headers 追加"
+ },
+ "8-6": {
+  "status": "reviewed",
+  "note": "変更対象ファイルと run/target の出典を目標に明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage8_web_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 8-6 がPASS。別解を実際に実行して達成を確認: 設定順 H→A→C／設定順 C→A→H+証跡順入替"
+ },
+ "9-1": {
+  "status": "reviewed",
+  "note": "許可書 engagement.json / submission-schema.txt を目標で明記し、キー名の対応を第3ヒントに説明。 【日本語再精査完了・checkpoint 3/5 (6-3〜9-1)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-1 がPASS。別解を実際に実行して達成を確認: jq でキー変換／python で変換"
+ },
+ "9-2": {
+  "status": "reviewed",
+  "note": "deploy/ 配下の対象ファイル名と findings.json の作成を明記。第3ヒントを要点説明に変更。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-2 がPASS。別解を実際に実行して達成を確認: chmod u=rwx,go=／0700/0600/0750 + printf JSON"
+ },
+ "9-3": {
+  "status": "reviewed",
+  "note": "sshd_config の場所と findings.json を明記。第3ヒントを要点説明に変更。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-3 がPASS。別解を実際に実行して達成を確認: sed 行置換+awk Port／here-doc 全書換+jq"
+ },
+ "9-4": {
+  "status": "reviewed",
+  "note": "sudoers 控えの場所を明記。第3ヒントを要点説明に変更。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-4 がPASS。別解を実際に実行して達成を確認: printf 全書換／sed 置換+0440"
+ },
+ "9-5": {
+  "status": "reviewed",
+  "note": "unit の場所・findings.json を明記。第3ヒントを要点説明に変更。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-5 がPASS。別解を実際に実行して達成を確認: sed 全項目／here-doc 全書換"
+ },
+ "9-6": {
+  "status": "reviewed",
+  "note": "release/・bundle.tar.gz・findings.json を明記し、findings.excluded の配列順序に依存していた判定を順不同に緩和。第3ヒントを要点説明に変更。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-6 がPASS。別解を実際に実行して達成を確認: cd release+長形式tar／--transform + 逆順excluded"
+ },
+ "9-7": {
+  "status": "reviewed",
+  "note": "approved.sha256 / live / backup / evidence の役割を明記。第3ヒントを要点説明に変更。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage9_host_security.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 9-7 がPASS。別解を実際に実行して達成を確認: sha256sum --check + mv + cp -p／&& 連結+install -m 644+awk で restore.sha256"
+ },
+ "10-1": {
+  "status": "reviewed",
+  "note": "証拠にするファイル名と collection-format.json を目標で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage10_security_response.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 10-1 がPASS。別解を実際に実行して達成を確認: install -m 600+jq now／cp -p+printf date -u"
+ },
+ "10-2": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage10_security_response.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 10-2 がPASS。別解を実際に実行して達成を確認: python csv.writer／bash date -u +sort"
+ },
+ "10-3": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage10_security_response.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 10-3 がPASS。別解を実際に実行して達成を確認: jq rawfile／awk で集計"
+ },
+ "10-4": {
+  "status": "reviewed",
+  "note": "第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage10_security_response.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 10-4 がPASS。別解を実際に実行して達成を確認: awk+python 引数渡し／python 別実装／python 別実装(startswith 2)"
+ },
+ "10-5": {
+  "status": "reviewed",
+  "note": "settings.json / verify.py / retest.json を目標で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage10_security_response.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 10-5 がPASS。別解を実際に実行して達成を確認: jq del／python辞書内包+有効期間15分"
+ },
+ "10-6": {
+  "status": "reviewed",
+  "note": "report-guide.txt を目標で明記。第3ヒントに答えのコマンド全文が含まれていたため、手順を誘導する新しい文に書き換え。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage10_security_response.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 10-6 がPASS。別解を実際に実行して達成を確認: python 別実装／jq --slurpfile／awk+jq"
+ },
+ "11-1": {
+  "status": "reviewed",
+  "note": "採取データ名を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-1 がPASS。別解を実際に実行して達成を確認: jq select/index／printf 固定値"
+ },
+ "11-2": {
+  "status": "reviewed",
+  "note": "blkid.txt と fstab の役割を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-2 がPASS。別解を実際に実行して達成を確認: sed で置換／タブ区切り+オプション順入替"
+ },
+ "11-3": {
+  "status": "reviewed",
+  "note": "capture/ の3ファイルの役割を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-3 がPASS。別解を実際に実行して達成を確認: 日本語選択肢+末尾スラッシュ／キー順入替JSON"
+ },
+ "11-4": {
+  "status": "reviewed",
+  "note": "capture/lvm.json を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-4 がPASS。別解を実際に実行して達成を確認: jq 計算／固定値"
+ },
+ "11-5": {
+  "status": "reviewed",
+  "note": "journal.txt / unit / backup の関係を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-5 がPASS。別解を実際に実行して達成を確認: install -m 600+日本語／cp -p+chmod"
+ },
+ "11-6": {
+  "status": "reviewed",
+  "note": "backup/live の役割を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-6 がPASS。別解を実際に実行して達成を確認: sha256sum --check+mv／cat > + chmod 0640"
+ },
+ "11-7": {
+  "status": "reviewed",
+  "note": "採取3ファイルと verify 配列の意味を目標・requirements.txt に明記。verify が command_equivalent の完全一致で `lsof -nP +L1` や `df -h /srv/data` を拒否していたため、lsof(+L1)と df の両方を含めば合格とする判定に緩和。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-7 がPASS。別解を実際に実行して達成を確認: 日本語選択肢+jq／別形式verify(df -h /srv/data, lsof -nP +L1)"
+ },
+ "11-8": {
+  "status": "reviewed",
+  "note": "case.json と result.json の関係を明記。 【日本語再精査完了・checkpoint 4/5 (9-2〜11-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage11_storage_recovery.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 11-8 がPASS。別解を実際に実行して達成を確認: jq 追加／here-doc"
+ },
+ "12-1": {
+  "status": "reviewed",
+  "note": "資料名 cpu-vmstat.txt / io-vmstat.txt を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-1 がPASS。別解を実際に実行して達成を確認: here-doc／jq 追加"
+ },
+ "12-2": {
+  "status": "reviewed",
+  "note": "資料名 free.txt / incident-vmstat.txt / kernel.log を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-2 がPASS。別解を実際に実行して達成を確認: here-doc／grep -o でプロセス名抽出"
+ },
+ "12-3": {
+  "status": "reviewed",
+  "note": "iostat.txt / mounts.txt を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-3 がPASS。別解を実際に実行して達成を確認: here-doc／awk で device と mount を導出"
+ },
+ "12-4": {
+  "status": "reviewed",
+  "note": "worker.strace / inventory.txt / work/worker.conf を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-4 がPASS。別解を実際に実行して達成を確認: sed s#／printf 全書換"
+ },
+ "12-5": {
+  "status": "reviewed",
+  "note": "ubuntu-os-release / fedora-os-release / app.conf.rpmnew を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-5 がPASS。別解を実際に実行して達成を確認: cp -p+sed／mv+awk"
+ },
+ "12-6": {
+  "status": "reviewed",
+  "note": "policy.txt を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-6 がPASS。別解を実際に実行して達成を確認: here-doc 順入替／jq+タブ"
+ },
+ "12-7": {
+  "status": "reviewed",
+  "note": "recorded-getfacl.txt を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-7 がPASS。別解を実際に実行して達成を確認: printf／略記 d:u:: 形式と順序入替"
+ },
+ "12-8": {
+  "status": "reviewed",
+  "note": "recorded-ls.txt / recorded-audit.log を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage12_observability_ops.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 12-8 がPASS。別解を実際に実行して達成を確認: echo／jq+空白付き規則"
+ },
+ "13-1": {
+  "status": "reviewed",
+  "note": "observations.txt / approved.json / netplan.json を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-1 がPASS。別解を実際に実行して達成を確認: jq 更新／sed#"
+ },
+ "13-2": {
+  "status": "reviewed",
+  "note": "dns-observation.txt / zone.json を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-2 がPASS。別解を実際に実行して達成を確認: cp+jq／jq . 整形"
+ },
+ "13-3": {
+  "status": "reviewed",
+  "note": "server.crt/before.crt/san.txt を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-3 がPASS。別解を実際に実行して達成を確認: RSA再生成+tee／ECDSA鍵+req -new -x509 -key+SAN2件"
+ },
+ "13-4": {
+  "status": "reviewed",
+  "note": "error.log / backend-listen.txt / proxy.json を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-4 がPASS。別解を実際に実行して達成を確認: jq／awk+sed"
+ },
+ "13-5": {
+  "status": "reviewed",
+  "note": "app.db/backup.db/integrity.txt を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-5 がPASS。別解を実際に実行して達成を確認: Connection.backup 別実装／VACUUM INTO／sqlite3 CLI .backup (user-level導入)／sqlite3 CLI VACUUM INTO"
+ },
+ "13-6": {
+  "status": "reviewed",
+  "note": "packets.txt の読み方を第3ヒントで具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-6 がPASS。別解を実際に実行して達成を確認: here-doc 順入替／jq"
+ },
+ "13-7": {
+  "status": "reviewed",
+  "note": "inventory.json / approved.json / plan.json を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-7 がPASS。別解を実際に実行して達成を確認: jq map／python 辞書展開"
+ },
+ "13-8": {
+  "status": "reviewed",
+  "note": "approved.json / recovery.json を明記し、第3ヒントを具体化。 【日本語再精査完了・checkpoint 5/5 (12-1〜13-8)】本文・目標・ヒントを再読し、作業対象の特定、指示と成果条件の一致、判定可能な完了条件、曖昧語とヒントの答え漏れを照合。追加修正は不要。",
+  "changed_files": [
+   "curriculum/stage13_network_services.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 13-8 がPASS。別解を実際に実行して達成を確認: jq +／python split"
+ }
+}

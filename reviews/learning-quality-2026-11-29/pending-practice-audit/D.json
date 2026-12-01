@@ -1,0 +1,754 @@
+{
+ "25-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-1 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-2 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。3つのマニフェストに dist 内の3ファイル全てが載っているかの確認を追加。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-3 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-4 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-5 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-6 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-7 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-8 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。stdbufの -o L（空白区切り）も受理するよう判定を緩和。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-9 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-10 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-11 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-12 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-13 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-14 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-15 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-16 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-17 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-18 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。題名からprintf・declare（判定に無関係）を削除。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-19 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-20 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-21 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-22 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-23": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-23 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "25-24": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage25_text_hash_shell.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 25-24 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。badblocksの -s と -v を別々に書いても受理するよう緩和。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-1 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。sfdiskの <new.sfdisk（空白なし）・cat|sfdisk の入力方法・start= の空白を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-2 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-3 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-4 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。debugfsの dump_inode 別名を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-5 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-6 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。tune2fsのオプション順序を問わず受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-7 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-8 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。findmntの -T/位置引数/-o順序違いを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-9 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。fsfreeze/fstrimの長いオプション、systemctlの引数順を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-10 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。losetupの長いオプション(--associated/--detach)・-fPr結合を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-11 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-12 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。mountの-oオプション順序を問わず受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-13 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。fsckの -nf・-n -f・--force 等を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-14 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-15 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。swaplabelの --label を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-16 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。wipefsのオプション順・長いオプション・16進/10進オフセットを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-17 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。zramctlの短い/長いオプション・=形式を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-18 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。tune2fs/blkid/lsblkのオプション順序・長いオプションを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-19 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-20 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。mount の -B/-o bind、-t/-o の順序違いを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-21 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "26-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。要件文の「shrinkable」説明の曖昧な言い回しを具体化。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage26_fs_block_tools.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 26-22 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。課題文の「defunct」「孤児」の言い回しも具体的に書き直した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-1 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。pwait を受理、-fu 結合や -bn1 のような短縮オプションの値を読めるよう共通の after() を改善。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-2 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。peekfd の説明（fdとは何か）を初見でも分かる文に書き換え。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-3 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-4 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-5 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。矛盾していた課題文（CPU使用率の記録は無い）を、取り上げられた割合で判定する具体的な説明に書き換え。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-6 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。tloadの長いオプション(--delay/--scale)を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-7 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-8 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-9 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-10 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。uclampsetの長いオプションを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-11 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。choomの長いオプションを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-12 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-13 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-14 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-15 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-16 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。ipcrm の shm/sem 位置引数形式を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-17 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-18 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-19 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-20 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。faillogの --user を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-21 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。utmpdumpの空白なしリダイレクト・--reverse を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-22 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-23": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。wallのヒアストリング・パイプ・長いオプションを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-23 PASS（想定解・誤答・初期状態）。想定解以外の別解を3通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "27-24": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage27_proc_resource_info.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 27-24 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-1 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。chgpasswdの入力をヒアストリング(<<<)でも受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-2 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。pwck/grpckの読み取り専用オプションを -r 以外の書き方(--read-only)も受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-3 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-4 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。cppwの --shadow を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-5 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-6 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-7 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。systemd-cat のコマンド直接指定形式を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-8 PASS（想定解・誤答・初期状態）。想定解以外の別解を2通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-9 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-10 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-11 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。systemd-hwdbのオプションが update の前にある書き方を受理、query キーの書式を課題文で明示。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-12 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。systemd-creds のオプション位置を問わず受理、デバイスパスの指定形式を課題文に明記。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-13 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-14 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-15 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-16 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-17 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-18 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。課題文のissue/environment指示を具体化、PATH追加の書き方（前後・分割）を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-19 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。OnCalendarの :00:00 形式を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-20 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。Accept=false / Persistent=yes 等のsystemdのboolean別表記を受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-21 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。Environment=\"K=V\" の引用符付きを受理。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-22 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-23": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。課題文の「原本ではなく」の分かりにくい言い回しを修正。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-23 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ },
+ "28-24": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を読み、要件を requirements.txt で確認できるよう課題文の共通注記に「ls と cat で requirements.txt を読む」案内を追加した。check は結果の状態・出力を判定しており、他の解法でも通ることを確認し、それ以外の変更は不要と判断した。目標(objectives)を、読む入力ファイル名・書く出力ファイル名・クリア条件が分かる具体的な文に全面的に書き直し、判定条件と一致することを確認した。",
+  "changed_files": [
+   "curriculum/stage28_users_systemd_kmod.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 28-24 PASS（想定解・誤答・初期状態）。想定解以外の別解を1通り実際に実行して全て達成を確認（別解スクリプトは長い/短いオプション、リダイレクトとパイプ、別ツール、順序入れ替え等）。 目標の書き直し後に全94課題の python3 tests/test_all_missions.py 94/94 PASS、別解の再実行も全て達成（failures 0）。"
+ }
+}

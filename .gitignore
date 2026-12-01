@@ -171,3 +171,6 @@ cert.pem
 !/reviews/learning-quality-2026-11-29/
 /reviews/learning-quality-2026-11-29/*
 !/reviews/learning-quality-2026-11-29/*.json
+!/reviews/learning-quality-2026-11-29/pending-practice-audit/
+/reviews/learning-quality-2026-11-29/pending-practice-audit/*
+!/reviews/learning-quality-2026-11-29/pending-practice-audit/*.json

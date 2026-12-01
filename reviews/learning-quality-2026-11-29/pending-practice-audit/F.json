@@ -1,0 +1,518 @@
+{
+ "32-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: printf/別順select2段map の2種（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: --raw-output --from-file+tee、括弧付き別式（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: ヒント2が答えの式そのものだったため手順説明に書換。別解の実行: --arg \"$\"二重引用+配列構築式、cat|jq+==true（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python3編集+yq式(select name)、行番号sed+yq eval -i（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: yq"
+ },
+ "32-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: curl -sSL / --location / --output を拒否していたため判定を正規表現化。別解の実行: 長形式オプション直書き、-sSL連結+bash実行（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: curl --json と --request=連結形などの別解を受理。別解の実行: 長形式、-s付き順序入替+--data-raw、--json（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: パスワードのフィールド名 password= が課題文に無かったため明記、--get / --cookie / -d user 不一致を緩和。別解の実行: 長形式+--get、--data-urlencode user+順序入替（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: -m -k -np、--continue、--output-document 別解を受理。別解の実行: -m -k -np/--continue/--output-document、--no-parent並替/http --json/Authorization:\"Bearer\"（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: --type=py 等の連結形を受理、ヒント2の完全形を説明へ。別解の実行: --type=py --context=2 --glob=、-tpy -C2 -g !vendor+python集計（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: 課題文のapp.confと実在ファイル名(a.conf)の不一致を修正、長形式(--hidden --one-file-system等)受理、ヒント2の完全形を説明文へ。別解の実行: 長形式(--hidden --exclude --number --line-range)、-L2連結なし/--preview=連結/ -r -n順序入替（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: ncdu対話・fzf対話"
+ },
+ "32-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python正規表現集計、grep/sort -k+echo JSON（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: htop/iotop実機"
+ },
+ "32-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python集計、grep/sort/jq -n（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: iftop/nethogs/nload/vnstat実機"
+ },
+ "32-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python遡及、traceroute * * *+awk/sed（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: mtr/traceroute実機"
+ },
+ "32-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: ncat --listen/--keep-open 長形式受理。別解の実行: TCP4-LISTEN/-lk/cat|nc、--listen --keep-open/-u,fork,trunc,creat並替（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python正規表現、grep/cut/tr/sed（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: tshark -Y \"...\"&&順序入替+python、and表記+grep -P（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: tshark -Y の構文は空pcapで確認済み、実キャプチャ未"
+ },
+ "32-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: ヒント2が完全な答えに近かったため各ツールの使い方の説明に書換。別解の実行: printf|bc/dc stdin/awk substr、bc here/python **/tail+cut（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: --max-procs / --jobs を受理、ヒントの完全コマンドを説明へ。別解の実行: --max-procs=N -n1/--jobs、-0 -P<N>/-j<N>（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: envsubst に変数リストを渡すこと自体ではなく出力で判定（\"$VARS\"経由を受理）、ヒントの完全形を説明へ。別解の実行: export+$VAR形式リスト、変数経由の\"$VARS\"+cat|envsubst（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: watch --interval/--differences 長形式を受理。別解の実行: --differences --interval=N+grep -v、python一括書換+watch -d -n（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: story・objectives・hintsを読み、作業対象/目的/成果条件が揃い、採取データを使う課題と実コマンドを記録する課題の区別も明確なことを確認。ヒント2も確認し、既存の変更（32-3/9/10/17-20等）は有効。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: entr/direnv実機"
+ },
+ "32-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: 「元と同じ名前に .opus を付けて」が a.wav.opus とも読める曖昧な課題文を a.wav→a.opus / a.png→thumbs/a.jpg と明示。for ループ判定を構造解析にし $(basename)・-acodec -ab・convert 受理。別解の実行: --standalone/-acodec -ab/convert、$(basename)形式（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: zip -rq/zstd --ultra/python json、find|zip -@/zstd -c>/printf JSON（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-23": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: rclone/s3cmd の -n、オプション前置、photos 相対名を受理。別解の実行: python/sed -E、rclone -n/s3cmd -n/--dry-run前置（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-24": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: GROUP BY必須を外しサブクエリ集計を受理（結果CSVで判定）。別解の実行: .output先頭+ORDER BY SUM、サブクエリ+.read(実sqlite3)（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-25": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: \\033色+function mkcd、source+printf二重引用（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "32-26": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: stow --target=、--git-dir=\"$HOME\" 引用形を受理。別解の実行: ln -sr+stow -t -d並替/--target=（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage32_dev_toolbox.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: pip3 / python3 -m pip を受理。別解の実行: for+grep/pip3/python3 -m pip、paste -sd|+python -m venv（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: tomllib別書き、sed+jq -n（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python置換、sed -E（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: pytest(python直接実行で判定)"
+ },
+ "33-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: 別名ラベル+lint.sh shebang、printf多行dict（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: --bind=/-b、--directory=/-d、./site を受理。別解の実行: --bind --directory順序入替+--indent、-b -d ./site+cat|json.tool（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: jq -n、python+npx prettier src --check（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: npm/npx/yarn"
+ },
+ "33-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: v付き.nvmrc+jq、python一括（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: nvm/eslint/prettier"
+ },
+ "33-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: jq、python+空白入りfix（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: npm audit"
+ },
+ "33-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: go get パッケージ@版 を受理。別解の実行: sed/awk、python split+go get@latest（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: go"
+ },
+ "33-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: 表形式serde+rustfmt、sed追記（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: cargo/rustup/clippy"
+ },
+ "33-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: xml.etree、sed/grep+jq -n（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: mvn/gradle/java"
+ },
+ "33-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: 暗黙規則 %.o: %.c util.h、複数ターゲット/$(OBJS): util.h、:= ?= を受理。別解の実行: 暗黙規則%.o+:= ?=、$(OBJS): util.h別行（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: build.sh を偽gccで実際に実行して呼び出しを判定（for・glob・-l m 受理）。別解の実行: for loop(偽gccで実行)、-c *.c + -l m（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: 1行連結の mkdir&&cd build&&cmake .. と make -C を受理。別解の実行: -B build+make -C、cd build&&cmake ..+cmake --build（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、入力/出力ファイル、行数や値の要件、模擬/実行する範囲を照合。初見で状況と作業が特定でき、判定条件と矛盾しないことを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: cmake/pkg-config"
+ },
+ "33-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: gdb の b/bt別名/p 別名を受理。別解の実行: python/shell(sed)+b/bt/p別名（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: coredumpctl/gdb対話"
+ },
+ "33-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python+free挿入、awk挿入+--show-leak-kinds（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: valgrind memcheck（apt展開版は起動不可）"
+ },
+ "33-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: -e openat / --trace= / --output= / --follow-forks を受理。別解の実行: python+-e openat、jq/sed+--follow-forks --trace= --output=（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: ltrace/perf"
+ },
+ "33-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: 種別と範囲の決め方（feat/fix/docs、src直下フォルダ名）が課題文に無かったため明記。別解の実行: YAML順序入替+${VAR}引用、2空白YAML+sed（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: pre-commit/shellcheck/shfmt"
+ },
+ "33-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: tr/iconv長形式/perl/python、editorconfig順序入替（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: RUN に環境変数前置の go build を受理。別解の実行: ENTRYPOINT+順序入替+indent JSON、as小文字+CGO_ENABLED（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: docker/devcontainer/asdf/mise"
+ },
+ "33-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: git tag -am / --annotate を受理。別解の実行: python、awk/grep(bash条件分岐)（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "33-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: .gitignore の /.env や .env* を fnmatch で受理。別解の実行: getenv+/.env、os.environ+.env*/!.env.example（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage33_lang_build_quality.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: printf、web01にUser併記（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: Host/Match順序入替、Match Host \"...\"（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: Host分割+echo、permitopen順序入替（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: sshd実機(permitopen等)"
+ },
+ "34-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: Host *内順序入替、ci-*にUser併記（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: ssh -O check実機"
+ },
+ "34-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: オプション順序入替、-t rsa先+chmod（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: -p -f順序入替+-lf、tee/|（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: オプション順序入替、echo二重引用ブロック（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: -p2200 連結・./keys/ を受理（宛先を先頭に置く形は実際のssh-copy-idで失敗することを実機で確認し拒否のまま）。別解の実行: -p2200連結/./keys、grep -qxF||cat/tee -a/0700（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: プリンシパルの順序違いを受理。別解の実行: -V -n -I順序入替、principal逆順+空白（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: sshd TrustedUserCAKeys実機"
+ },
+ "34-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: chmod 755+u=rwx,go=、find -exec（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python、jq -n（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: -P連結、--archive、--rsh、-o Port=、./ 付きパスを受理。別解の実行: -P連結/--archive --rsh/./report.csv、-o Port=/-avz（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、診断対象、作成物、SSH/ビルド等のコマンド記述条件を照合。指定名とクリア条件が本文から分かり、判定と整合することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: fusermount3 -u -z 順序入替、-o 複数指定/連結を受理。別解の実行: python/-uz+-o順序入替、fusermount3 -u -z+-o複数（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: sshfs実接続（構文・引数解析のみ）"
+ },
+ "34-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: --ssh 別トークン、-M0 を受理。別解の実行: --ssh 別トークン+autossh -M0、-t先頭（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: mosh/autossh実接続（引数解析のみ確認）"
+ },
+ "34-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: ssh sort のクォート無し、<<\"EOF\" / <<\\EOF、-q 等のオプション前置を受理。別解の実行: <<\"EOF\"/二重引用tar/ssh -q（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: -p -t順序入替、awk/sed（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-17": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: ssh/config や **/config の gitattributes パターンを受理。別解の実行: tr -d/perl -pi、python+ssh/config glob（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-18": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python+sudo手順、sed+cp -a/reload ssh.service（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: sshd -t実機"
+ },
+ "34-19": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: -ds、new-session、引用符付き対象を受理。別解の実行: new-session/C-m/二重引用、-ds/a/split -t（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: tmux実セッション"
+ },
+ "34-20": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: python/jq+grep（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: tmux実機"
+ },
+ "34-21": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: set-option長形式、sed+追記（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: tmux実機"
+ },
+ "34-22": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。判定は結果ベースで過不足なし、課題文の変更は不要。別解の実行: -dr/-D -r/tmux new-session等長形式（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い；not verified: screen/byobu実機"
+ },
+ "34-23": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: nohup の >file 連結 / &> と --unit 空白区切り / --property を受理。別解の実行: --unit空白/--property/&>、順序入替（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-24": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: cp -a/--preserve、./ 付き、view -R などを受理。別解の実行: view/cp -a/vim -R ./（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い"
+ },
+ "34-25": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・setup・check を通読し、状況/指示/成果/判定の一致と指定名の明示を確認。修正: script --quiet --append 長形式を受理。別解の実行: 長形式--quiet --append、-aq+HISTSIZE先（各2〜3件、実ランナーで合格を確認）。 2026-12-02再精査: 課題本文・目標・第2ヒントを再読し、リモート操作は手順設計/記録だけであること、指定ファイル・状態・判定が揃うことを確認。既存ヒントの骨格が作業方針を案内することを確認。追加修正なし。 実ツール確認（2026-12-02）: aptx配下で htop/iotop/iftop/nethogs/nload/vnstat/mtr/traceroute/direnv/go/cargo/cmake/pre-commit/shellcheck/shfmt/valgrind/docker CLI/ltrace/perf/npm を起動。traceroute -m 1 -q 1 -w 1 127.0.0.1 成功、tmux detached sessionの実行とsshd -tの設定検証成功。yqはDebian版3.1のjq wrapperとして動作したが、教材指定のmikefarah yq v4とは異なる。docker infoはdaemon不在で失敗。Mavenは aptx内の絶対パスconfig欠落、GradleはModuleRegistry不足で未起動。nvm/asdf/miseは未導入。",
+  "changed_files": [
+   "curriculum/stage34_ssh_tmux_remote.py"
+  ],
+  "validation": "tests/test_all_missions.py 32-1〜32-26,33-1〜33-22,34-1〜34-25 全73問PASS（想定解・誤答・初期状態）；別解2〜3件を prepare→run_script→run_check で実行し全て達成扱い 実ツール確認: tmux実セッション・sshd -t成功。未検証/不成立: Docker daemon不在、Maven/Gradleの展開版は起動不可、mikefarah yq v4/nvm/asdf/mise未確認。"
+ }
+}

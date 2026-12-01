@@ -1,0 +1,626 @@
+{
+ "14-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: 課題文を ticket.txt と元ファイル名を示す具体的な文に書き換え。共通導入文: 14段の全課題の導入文(NOTE)に requirements.txt/ticket.txt の場所を追記済み。 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: ATTRS{...}・空白・SYMLINK=の別書式を受理するよう判定を緩和。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "14-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage14_boot_kernel.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: 課題文に capture/fdisk-l.txt と result.json への記録を明記。共通導入文: 15段の全課題の導入文(NOTE)に requirements.txt/ticket.txt の場所を追記済み。 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: mkfs.ext4でデバイスの後に-Lを置く書き方を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: lvcreateの--name/--sizeの長いオプションを受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: mdadm --manage や -r/-a の短縮を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。 重複していた追加ヒント3件を削除。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "15-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage15_storage_build.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: case キーの記載を要件に追加し、fix/avoidの選択基準を明記。共通導入文: 16段の全課題の導入文(NOTE)に requirements.txt/ticket.txt の場所を追記済み。 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: semanage のオプション順序違いを受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: 行内の空白差を許容。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: setfacl m:rwx 等の別書式を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: avoidの選択基準を明記。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: limits.confの \"-\" 型(soft/hard両方)を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: renice/ioniceの別書式(--class idle等)を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: /bin/systemctlと=前後空白を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "16-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage16_access_control.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。共通導入文: 17段の全課題の導入文(NOTE)に requirements.txt/ticket.txt の場所を追記済み。 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: nftablesの条件順序・\", \"空白を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: ethtool --change を受理し、自動ネゴシエーションにする旨を要件に明記。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: configured_mbitの意味を要件に明記。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: read only/guest okの大文字小文字を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: chrony.confの行順を問わず受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。strings は sudo なしで binutils の .deb を apt-get download し dpkg -x で展開、PATH/LD_LIBRARY_PATH を通して実行し、strings blob.bin 経由の別解2件で達成を確認。xxd/hexdump/od/grep -a/python は実行済み。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "tests/test_all_missions.py 78問PASS + harness.py(v1〜v7)で別解実行。17-9は strings (ローカル展開のbinutils 2.42, sudo不要)でも達成確認"
+ },
+ "17-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "17-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: local5.debugと長いlogger/オプションを受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage17_net_pkg_admin.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: pkill -fu/--euid などの結合・長いオプションと -s 9 の拒否を判定。共通導入文: 18段の全課題の導入文(NOTE)に requirements.txt/ticket.txt の場所を追記済み。 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: 課題文でrequirements.txtとexample.txtの役割を明記。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: --no-pager 等のグローバルオプションを受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: snap disconnect の末尾スロット指定を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: --detach/--name=/--publish=/-dp 形式を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: --net=/proc/PID/ns/net形式とsudo付きを受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文/目標/ヒントを具体化(入出力ファイル名・何を読み何を書くか・クリア条件を明記、曖昧な一般語を解消)し、ヒントは engine/guidance.py の分解ヒントと重複しないよう調整。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: hosts値の引用符付きを受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "18-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: lineinfileのdest等を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage18_process_container_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-1": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。共通導入文: 19段の全課題の導入文(NOTE)に requirements.txt/ticket.txt の場所を追記済み。 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-2": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: csplit -zなしで空のsec-00が出てもよいよう判定。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-3": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-4": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: cpioの既定バイナリ形式を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-5": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-6": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-7": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-8": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-9": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: ip a/addr/address, dev付き等の別名を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-10": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: shebang・コメント行を許容。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-11": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-12": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-13": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更: ausearch --message を受理。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-14": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-15": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ },
+ "19-16": {
+  "status": "reviewed",
+  "note": "課題文・目標・ヒント・check()を読み、別解2〜3件(別言語/別ツール/長いオプション/順序違い等)を実際のrunnerで実行して達成を確認、誤答は未達成を確認。変更なし（判定は十分に広く、課題文は具体的）。（導入文に requirements.txt/ticket.txt の場所を追記済み） 日本語精査: 課題文・目標・ヒントを読み、直感的に理解できるため変更なし。",
+  "changed_files": [
+   "curriculum/stage19_gap_fill.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 78問PASS + scratchpad/audit/harness.py で別解を各課題2〜3件実行(v1〜v6.py)"
+ }
+}

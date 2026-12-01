@@ -1,0 +1,618 @@
+{
+ "EX-1": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: objectivesに作業対象名(nginx.conf)を明示。別解3件を実行して達成を確認(内容: cp -p とbrace順違い、cd して連番作成、&&連結)。",
+  "changed_files": [
+   "curriculum/extra_tips.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py EX-1 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "EX-2": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: objectivesにcache/と残すファイル例を明示。別解4件を実行して達成を確認(内容: -type f付き、cd cache後の相対find、xargs -d改行、-n1)。",
+  "changed_files": [
+   "curriculum/extra_tips.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py EX-2 PASS(全77問PASS)、別解4件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "EX-3": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: objectivesにhealthcheck.shと対象行(NG)を明示。別解4件を実行して達成を確認(内容: tee後にgrep -c、wc -l、awk集計、tee -a+後からgrep)。",
+  "changed_files": [
+   "curriculum/extra_tips.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py EX-3 PASS(全77問PASS)、別解4件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "EX-4": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: objectivesにtest.sh/lint.shを明示。別解3件を実行して達成を確認(内容: 変数経由submit、|| submit $?、{ }グループ+>>)。",
+  "changed_files": [
+   "curriculum/extra_tips.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py EX-4 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "EX-5": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: objectivesに全ファイル名(prod/app.conf等・server_a/b.txt)を明示。別解3件を実行して達成を確認(内容: patch -i、cd staging、comm -13、grep -vxFf、sort|uniq -u)。",
+  "changed_files": [
+   "curriculum/extra_tips.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py EX-5 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-1": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: opt()に長形式(--append,--jump,--source-ip等)と-I(--insert)の別名を追加。別解3件を実行して達成を確認(内容: 長いオプション(--append/--source-ip/--jump)、heredoc、-I・=形式)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-1 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-2": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: sed二重引用符、perl -pi、printf/python JSON、-t・--test別形式)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-2 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-3": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: オプション順入替、--timeout、-t、引用符なしnft、python JSON)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-3 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-4": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: grep/sed/cut系、python、lnstat -c 1付き、arpd -b -l順)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-4 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-5": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: awk/grep/sed、python、rtmon -6)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-5 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-6": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記(旧ヒント「キー 値の並び」は不正確だったため修正)。別解2件を実行して達成を確認(内容: sed/grep/tr系、python正規表現)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-6 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-7": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記。判定緩和: ping -c3表記と全表記アドレスを受理。別解3件を実行して達成を確認(内容: python ipaddress短縮、ping6、-c3、全表記アドレス、ip -6 route オプション順違い、大文字表記)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-7 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-8": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記。判定緩和: ssh-add引数順違い・-Lを受理。別解2件を実行して達成を確認(内容: heredoc、-N \"\"、eval引用符なし、ssh-add引数順違い、ssh-add -L)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-8 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-9": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: copy/sloginのuser@hostが末尾でなくても受理。別解3件を実行して達成を確認(内容: awk、grep -F、sed、オプション/接続先の順違い)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-9 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-10": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: rsync-ssl --archiveを受理。別解3件を実行して達成を確認(内容: awk、sed(restrict,command順)、python、--archive、-av)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-10 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-11": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: grep+awk、python、設定行順/空白違い、apt-config dump|grep)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-11 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-12": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: gpgのリダイレクト出力形式を受理。別解3件を実行して達成を確認(内容: --output、リダイレクト形式、sed書換、apt-cdrom -m add)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-12 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-13": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解3件を実行して達成を確認(内容: [ ]||、grep+if、case)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-13 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-14": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記。判定緩和: dpkg-deb --build引数順違いを受理。別解2件を実行して達成を確認(内容: -b/--field/-s -S=/-j --output=、control解析で名前生成、引数順違い)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-14 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-15": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: dpkg-statoverrideの--add/--update順違いを受理。別解2件を実行して達成を確認(内容: --divert=、--add --update順、sed/python)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-15 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-16": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: dpkg-trigger引数順違いを受理。別解2件を実行して達成を確認(内容: --no-await位置違い、heredoc/空白違い)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-16 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-17": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記、manセクション番号の対応(1/5/8)をstoryに追記。判定緩和: apropos -s8を受理。別解3件を実行して達成を確認(内容: --quiet/--sections=/-s8、python JSON、行順入替)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-17 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-18": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: grep+sed、python、--to-code=、-t小文字)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-18 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-19": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: printf、\"sshd : ...\"、>>、ldconfig -v)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-19 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-20": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。別解2件を実行して達成を確認(内容: heredoc/タブ区切り/項目順違い)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-20 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-21": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え。判定緩和: --typescript=値形式を受理。別解2件を実行して達成を確認(内容: bc集計、python、短縮オプション、--opt=値形式)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-21 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-22": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記。判定緩和: tarの--opt=値形式・-c -f分離・>merged.tar密着を受理。別解3件を実行して達成を確認(内容: 短縮・長形式混在、-cvf、--opt 値、>merged.tar密着)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-22 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-23": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記。別解2件を実行して達成を確認(内容: brace+cd+: > file、install -d+cp /dev/null)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-23 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "29-24": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)をファイル名入りの具体文に書き直し、考え方・道具のヒントを新規情報入りに書き換え、story末尾にrequirements.txt等の参照先を追記。判定緩和: hwclock -f /dev/rtc0を受理。別解2件を実行して達成を確認(内容: grep/cut、python、短縮形(-r -f /dev/rtc0 -w -u)、行順入替)。",
+  "changed_files": [
+   "curriculum/stage29_net_pkg_man_misc.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 29-24 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-1": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。判定緩和: file:// URLのoriginを受理。別解3件を実行して達成を確認(内容: bare -bなし+checkout -B、&&連結+--set-upstream、file://URL+git -C)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-1 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-2": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: here-string、--patch、ファイル指定)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-2 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-3": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: add -A+--amend --no-edit、reset --soft再commit、git -C)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-3 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-4": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: checkout --、reset、--move/--delete/checkout -b、restore --source、rm --cached、switch --create)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-4 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-5": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: HEAD^・HEAD~、forループ、rev-parse指定)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-5 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-6": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: HEAD~1指定、-n+手動commit、:/検索)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-6 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-7": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: printfで全体書換、python正規表現、--ours+sed)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-7 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-8": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: rebase main feature、--onto、pull --rebase .)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-8 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-9": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: f/s/r略記、正規表現sedで行指定、reset --soft+2回commit)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-9 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-10": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: checkout、dev~1指定、rev-parse/log検索)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-10 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-11": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: stash -u、apply stash@{1}+drop)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-11 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-12": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: HEAD@{1}、main@{1}、reflog format、update-ref)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-12 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-13": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 考え方ヒント(テスト失敗=壊れている・正常側はタグgood)と達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解3件を実行して達成を確認(内容: 手動bad/good+sh test.sh、出力のfirst bad解析、手動ループ)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-13 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-14": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: blame非porcelain、log -L、--pickaxe-regex、python JSON)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-14 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-15": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: --format付graph、status解析、shortstat、python)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-15 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-16": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: :/検索指定、-m暗黙-a、--delete、python JSON)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-16 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-17": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: fetch+rebase origin/main、pull -r、--force-with-lease=topic、絶対パスremote)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-17 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-18": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: init --cone、worktree --checkout、commit --allow-empty)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-18 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-19": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: 相対/絶対URL、switch --detach+commit -am)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-19 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-20": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: --output-directory、cat|git am、個別指定)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-20 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-21": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: 別順ignore/attributes、binary vs -text -diff、python JSON)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-21 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-22": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: bash case、python hook)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-22 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-23": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: 絶対path指定、heredoc追記)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-23 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-24": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: tree-filter+update-ref -d+gc --aggressive、git filter-repo(ユーザー領域に導入))。 git-filter-repoは~/.local/binへ導入して実行確認。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-24 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-25": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: 先squash後rebase、rebase+reset --mixed)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-25 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-26": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: fsck --unreachable/--lost-found、update-ref、repack -a -d)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-26 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-27": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。別解2件を実行して達成を確認(内容: --depth=3、--no-single-branch、--no-checkout、--sparse)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-27 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "30-28": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、storyに具体条件はrequirements.txtにある旨を追記(全問共通)。判定緩和: previewに-e .env付き出力も受理。別解2件を実行して達成を確認(内容: -n -d -x分離、--dry-run、--exclude、preview時-e付き)。",
+  "changed_files": [
+   "curriculum/stage30_git_practice.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 30-28 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま"
+ },
+ "31-1": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story は元から requirements.txt を参照(変更なし)。別解3件を実行して達成を確認(内容: python、ex -s、vim -S script)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-1 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-2": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story は元から requirements.txt を参照(変更なし)。別解3件を実行して達成を確認(内容: sed、vim ex命令、ex -s normal)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-2 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-3": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story は元から requirements.txt を参照(変更なし)。別解3件を実行して達成を確認(内容: sed、vim :s、ex normal)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-3 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-4": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story は元から requirements.txt を参照(変更なし)。別解3件を実行して達成を確認(内容: printf、ex yank/put、vim ex命令)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-4 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-5": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解3件を実行して達成を確認(内容: sed、vim :s、awk)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-5 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-6": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story は元から requirements.txt を参照(変更なし)。別解2件を実行して達成を確認(内容: sed、vim ex)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-6 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-7": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: sed -E、vim :s)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-7 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-8": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解3件を実行して達成を確認(内容: grep、sed、vim saveas)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-8 PASS(全77問PASS)、別解3件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-9": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: sort -u|sort -n、%!sort)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-9 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-10": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: sort -u >>+sha256sum、vim r!+stdin sha)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-10 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-11": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: sed -i 1a、vim read !)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-11 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-12": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。判定厳格化: buffers.txtに:lsの引用符付き行を要求(lsコマンド出力の誤受理を防止)。別解2件を実行して達成を確認(内容: vim ex /BEGIN/,/END/d、sed+vim redir)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-12 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-13": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: 短縮名set、1行set)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-13 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-14": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: grep -n、vim -t expand(%:.))。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-14 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-15": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: sed合成、vim normal do)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-15 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-16": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: saveas!、write!)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-16 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-17": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: redir 1行化、grep+sed+view、vim -R)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-17 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-18": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。判定緩和: tw=短縮形を受理。別解2件を実行して達成を確認(内容: printf、1行export、heredoc追記、tw=)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-18 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-19": {
+  "status": "reviewed",
+  "note": "課題文・達成条件・ヒント・check()を通読し、対象名の特定可否と別解を確認した。変更: 達成条件(objectives)を、対象名・値・ファイル名入りの具体文に書き直し、story末尾に「具体的な手順・ファイル名・値は requirements.txt」の参照を追記。別解2件を実行して達成を確認(内容: python生成、キー表記ゆれ、オプション順)。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-19 PASS(全77問PASS)、別解2件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS"
+ },
+ "31-20": {
+  "status": "reviewed",
+  "note": "達成条件を具体文に書き直し、story末尾に requirements.txt の参照を追記。check()は emacs -batch/-eval の単ダッシュ形式と保存式 write-file/write-region を受理するよう緩和。emacs 29.3(emacs-nox)を apt-get download と dpkg -x でローカル展開して実際に実行し、模範解答と別解2件(-batch+replace-string+save-buffer、--batch+re-search-forward+write-file)の cmd.txt が config.txt を置換することを確認した。",
+  "changed_files": [
+   "curriculum/stage31_editors.py"
+  ],
+  "validation": "python3 tests/test_all_missions.py 31-20 PASS(全77問PASS)、別解1件を実ランナーで達成確認、wrong解は全問不達成のまま、tests/test_stage31_editors.py PASS、emacs実機でcmd.txt3種を実行し置換結果を確認"
+ }
+}
