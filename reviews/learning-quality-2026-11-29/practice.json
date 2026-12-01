@@ -1,7 +1,7 @@
 {
   "group": "practice",
   "total": 501,
-  "updated_at": "2026-11-30T16:47:28.213282+00:00",
+  "updated_at": "2026-12-01T00:25:57.924768+00:00",
   "checkpoint_interval": 20,
   "completed_count": 501,
   "records": {
@@ -78,6 +78,14 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。隠しファイルの探索と合言葉の確認という目的が具体的で、学習者に伝わる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "「現在地」「隠しファイル」「合言葉提出」の目的と判定を照合。初期配置では隠しメモの合言葉を提出する構造で課題成立。第3ヒントがファイル名・全手順・固定値を例示して答えを漏らすため、手順の具体例を避けて段階的な助言へ修正。",
+        "changed_files": [
+          "curriculum/stage1_basics.py"
+        ],
+        "validation": "既存1-1 checkerを確認。desktop_hw pack tests 4/4 passed。"
       }
     },
     "1-2": {
@@ -37099,5 +37107,7 @@
   "next_action": "全501問の初期未達成・誤答拒否・代表解・全記録済み別解を再実行し成功。共通エンジン統合・ブラウザ検証へ。",
   "verified_count": 501,
   "japanese_clarity_completed": 501,
-  "japanese_clarity_next": "全501問を完了。guided382・festival259と合わせて全1142問。"
+  "japanese_clarity_next": "全501問を完了。guided382・festival259と合わせて全1142問。",
+  "semantic_coherence_completed": 1,
+  "semantic_coherence_next": "practice 1-2〜2-4"
 }

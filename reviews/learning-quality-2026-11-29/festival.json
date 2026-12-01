@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-12-01T00:18:08.330445+00:00",
+  "updated_at": "2026-12-01T00:25:57.864409+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -72980,6 +72980,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "PINが必要なキーボードの認証エージェント設定から接続まで、模擬実機差の注記も含め整合。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-14": {
@@ -73236,6 +73241,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "接続・A2DP設定に加え、ヘッドセットを既定出力にする明示手順が不足。既定先切替を標準解に追加。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-15": {
@@ -73498,6 +73508,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "既存ペアリング削除後の再検索・再登録・信頼・接続の順序が明瞭。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-16": {
@@ -73764,6 +73779,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "HDMIからアナログ出力への既定切替の目的と解が一致。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-17": {
@@ -74032,6 +74052,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "ミュート解除と確認対象が一致。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-18": {
@@ -74267,6 +74292,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "指定音量への変更とミュート状態の条件が明確。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-19": {
@@ -74478,6 +74508,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "無効なカードのアナログプロファイル有効化と出力一覧確認が一致。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-20": {
@@ -74682,6 +74717,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。模擬環境であること、対象機器・確認/変更操作・完了状態が示されており、目的を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "ユーザー音声サービスの再起動対象と権限範囲が明確。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-21": {
@@ -74895,6 +74935,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "再起動後に必要な機器一覧とpactl infoの両方を検証する指示。解に一覧が欠落していたため追加。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-22": {
@@ -75150,6 +75195,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "ALSAのMaster/Speaker両方のミュート解除が明確。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-23": {
@@ -75387,6 +75437,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "ドック後のプロファイル・既定先・ミュート・音量4条件を確認、手順で達成可能。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-24": {
@@ -75600,6 +75655,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "全員用既定プリンター変更後の表示確認が指示にあるが、標準解は変更後表示なし。lpstat -dを追加。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-25": {
@@ -75768,6 +75828,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "個人設定優先の状況とユーザー既定の変更・確認が一致。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-26": {
@@ -76016,6 +76081,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "停止中キューを削除せず再開する成果条件が明確。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-27": {
@@ -76264,6 +76334,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "受付停止と処理停止を区別し、受付再開後に指定先印刷する条件が明確。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-28": {
@@ -76496,6 +76571,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "URI修正後の再表示と滞留ジョブ完了が求められる。変更後確認が解に欠落していたため追加。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-29": {
@@ -76807,6 +76887,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "プリンター追加・有効化・既定化・印刷の順序と条件が対応。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-30": {
@@ -77028,6 +77113,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "部数・両面の長辺を指定。別解に不要なA4条件が混入していたため削除。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     },
     "fes-desktop_hw-31": {
@@ -77298,6 +77388,11 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が自然な日本語で理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "reviewed",
+        "note": "誤送信の対象ジョブだけを確認して取消し、正しい先へ再印刷する。全ジョブ取消しの別解を対象限定へ修正。",
+        "validation": "FESTIVAL_PACK=desktop_hw tests 4/4 passed"
       }
     }
   },
@@ -77306,6 +77401,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 240,
-  "semantic_coherence_next": "festival desktop_hw-13〜31 + practice 1-1"
+  "semantic_coherence_completed": 259,
+  "semantic_coherence_next": "practice 1-2〜2-4"
 }

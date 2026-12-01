@@ -32,7 +32,7 @@ register(
                 "隠しファイルの中身を読み、書かれている合言葉を `submit 合言葉` で提出する"],
     hints=["Linux では名前が `.`（ドット）で始まるファイルは「隠しファイル」扱いになり、普通の `ls` には出てきません。",
            "`ls` に「all（すべて）」を意味するオプションを付けると隠しファイルも表示されます。中身の表示は `cat` です。",
-           "`ls -la` → `.secret_note` を見つけたら `cat .secret_note` → 書かれた合言葉を `submit penguin-1234` のように提出。"],
+           "一覧から隠しファイルの名前を見つけたら、そのファイルを `cat` で読みます。表示された合言葉を `submit` の後ろに指定して提出します。"],
     answer="pwd\nls -la\ncat .secret_note\nsubmit <<word>>",
     explanation="""
 `pwd` (print working directory) は今いるディレクトリの **絶対パス** を表示します。

@@ -39,10 +39,10 @@
 
 利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
 
-- 進捗: guided382/382 + festival ready08/drills40/files24/logs24/config24/system24/sample_ops03/incident24/scenarios40/backup_ops03/network_ops06/operations06/scripting02/desktop_hw12、計622/1,142。scenarios-01/07/11/13/15/24/25/33を修正。
-- 次: festival desktop_hw-13〜31 + practice 1-1。
+- 進捗: guided382/382 + festival ready08/drills40/files24/logs24/config24/system24/sample_ops03/incident24/scenarios40/backup_ops03/network_ops06/operations06/scripting02/desktop_hw31 + practice1-1、計642/1,142。desktop_hw-14/21/24/28/30/31の出力・別解を修正。practice1-1の第3ヒントから答え漏れを削除。
+- 次: practice 1-2〜2-4。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
-- 停止時引き継ぎ（2026-12-01）: 利用者がPCを閉じるため安全停止。現在の作業ツリーは clean、監査・テスト等のバックグラウンド処理なし。未完了の20問バッチは未着手のまま。実際の意味監査は622/1,142完了、残り520問（desktop_hw-13〜31の19問 + practice全501問）。practice.jsonに501件の従来監査記録があるが、今回の意味・成立性監査を完了したことを示す記録ではないので、個別に本文・成果条件・ヒント・別解・判定を確認してから今回の監査記録を追加する。再開時はまずmanifest.jsonと本節を読み、desktop_hw-13〜31 + practice 1-1を20件として処理。利用者は所要時間短縮を希望しているため、定型的な記録は簡潔にしつつ、疑義がある課題は根拠を確認し、20問ごとの台帳・本書更新とcheckpointを続ける。全件監査完了後に関連テスト、サイト版の複数サイズでのコーヒー表示確認、push・デプロイを行う（push/デプロイは以前の依頼で承認済み）。
+- 停止時引き継ぎ（2026-12-01）: 初回停止時は622/1,142。再開後、desktop_hw-13〜31およびpractice1-1を監査・記録し、642/1,142に更新。残り500問。定型的な記録は簡潔にしつつ、疑義がある課題は根拠を確認し、20問ごとの台帳・本書更新とcheckpointを続ける。全件監査完了後に関連テスト、サイト版の複数サイズでのコーヒー表示確認、push・デプロイを行う（push/デプロイは以前の依頼で承認済み）。
 - 停止後の依頼による中間版公開（2026-12-01）: 監査済みの現状（622問）をブラウザ版へ反映。`web/danganlog/scripts/deploy.sh` がnpm test・production build・Cloudflare Pages deployまで成功し、preview `https://e8fa5869.danganlog.pages.dev` を発行。E2EのCoffee表示テストを320×740、768×1024、1280×500、1920×1080の4サイズで実行しPASS。全件監査は未完のため、このURLは中間版。再開後も監査を続け、完成後に最終版を再デプロイする。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）
