@@ -1,6 +1,6 @@
 # 引き継ぎ書（LinuxQuest 教材拡張）
 
-最終更新: 2026-12-02（practice再監査・最終検証完了、公開処理中） / ブランチ: `main` / 状態を変えたら必ずこの表も更新する。
+最終更新: 2026-12-02（practice再監査・検証・公開完了） / ブランチ: `main` / 状態を変えたら必ずこの表も更新する。
 
 ## 2026-12-02 再開後の最新状況
 
@@ -9,7 +9,9 @@
 - `engine/guidance.py` は模範解答からコマンド名・オプション・引数を分解して生成するヒントを削除。課題固有ヒントと一般的な確認段階だけを表示し、答えのトークンを漏らさない回帰テストを追加。`tests.test_guidance_stages` と `tests.test_practice_assistance` は15件PASS。
 - 実ツール確認の環境制約: Docker CLIは実行したがdaemonなし。Maven/Gradleはローカル展開物の構成不備で起動不可。教材指定のmikefarah版yq、nvm/asdf/miseは未確認。Maven/Gradle等を検証済みとは扱わず、F.jsonに制限を記録。
 - **最終検証**: Python全732件PASS（skip 47）。既知の16-4失敗を修正し、`test_terminal_answer_freedom` 18件と16-4/16-7のミッションテストもPASS。`tools/audit_lessons.py`は入門24・基礎66・応用46・達人246・課題まつり259の全641問で問題0。npm test 16/16、E2E 21/21、build、`git diff --check`がPASS。
-- **残り**: 小分けコミット、push、本番再デプロイ、公開URLのHTTP 200とbundle checksum確認。push・デプロイは以前の利用者依頼により承認済み。
+- **公開・Git**: コード `f104079` と監査記録 `075fca5` を `origin/main` へpush済み。Cloudflare Pages preview `https://91ad267d.danganlog.pages.dev/` と本番 `https://danganlog.com/` はHTTP 200。ローカル・preview・本番の `python-source.json` SHA-256はすべて `62c602bf877d423d7b475bf155c637e29758a9593b69d1b3aa6e0c71b494097f` で一致。
+- **環境制約の記録**: Docker daemonなし、Maven/Gradleローカル展開版と教材指定のmikefarah版yq・nvm/asdf/miseは未検証。詳細はpractice.jsonの各監査記録とpending-practice-audit/F.json。Web公開の完了を妨げない範囲として、動作確認済みとは記載していない。
+- **残り**: なし。
 
 ## 2026-12-01 回答幅・課題品質の全件見直し（最新）
 
