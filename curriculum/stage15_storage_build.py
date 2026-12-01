@@ -16,7 +16,8 @@ from engine.command_spec import normalized_words, plan_commands
 
 S = 15
 NOTE = ("この課題は作業フォルダ内の採取データと設定控え・ダミーファイルだけを扱います。"
-        "本物のディスク・マウント・LVM・RAIDは変更しません。")
+        "本物のディスク・マウント・LVM・RAIDは変更しません。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにある requirements.txt に書かれています（ls で見つけて cat で読みます）。")
 
 
 def base(ctx):
@@ -153,7 +154,7 @@ last=ps[-1]; fs=int(last[2])+1
 json.dump(dict(last_partition=last[0].split('/')[-1],free_start=fs,free_sectors=total-fs,free_mib=(total-fs)//2048,
  next_partition='sdb%d'%(len(ps)+1)),open('result.json','w'))
 PYCODE"""
-add(1, 'fdiskの出力から空き領域を読み解く', 'fdisk -l の採取結果から、新しいパーティションを作れる空きを計算します。',
+add(1, 'fdiskの出力から空き領域を読み解く', 'fdisk -l の採取結果（capture/fdisk-l.txt）から、新しいパーティションを作れる空き領域の開始位置と大きさを計算し、結果を result.json に記録します。',
     ['fdiskの採取記録を変更しない', '最終パーティションと空き領域を result.json に記録'], s1, c1, SOL1,
     ["echo '{}' > result.json",
      """python3 - <<'PYCODE'
@@ -184,7 +185,7 @@ def s2(ctx):
 def c2(ctx):
     unchanged(ctx, 'capture/blkid.txt')
     d = ctx.data; L = cmds(ctx, 'plan.txt')
-    a = idx(L, lambda t: t[0] == 'mkfs.ext4' and t[-1] == '/dev/' + d['dev'] and '-L' in t and t[t.index('-L') + 1] == d['label'])
+    a = idx(L, lambda t: t[0] == 'mkfs.ext4' and ('/dev/' + d['dev']) in t[1:] and '-L' in t and t[t.index('-L') + 1] == d['label'])
     b = idx(L, lambda t: t[:2] == ['mkdir', '-p'] and t[-1] == '/mnt/' + d['label'])
     m = idx(L, lambda t: t[0] == 'mount' and t[-1] == '/mnt/' + d['label'] and ('/dev/' + d['dev']) in t)
     ctx.require(a >= 0, 'mkfs.ext4 -L <label> /dev/<dev> の行がありません。')
@@ -200,7 +201,7 @@ def c2(ctx):
 SOL2 = """printf '%s\\n' 'mkfs.ext4 -L <<label>> /dev/<<dev>>' 'mkdir -p /mnt/<<label>>' 'mount /dev/<<dev>> /mnt/<<label>>' > plan.txt
 u=$(sed -n 's/.*UUID="\\([^"]*\\)".*/\\1/p' capture/blkid.txt)
 echo "UUID=$u /mnt/<<label>> ext4 defaults,noatime 0 2" >> fstab"""
-add(2, 'mkfs→mount→fstabの一連手順を設計する', '新しいディスクを使えるようにし、再起動後も残す一連の手順を書面で組み立てます。',
+add(2, 'mkfs→mount→fstabの一連手順を設計する', '新しいディスクを使えるようにし、再起動後も残す一連の手順を、実行せずに書面で組み立てます。手順（コマンド）を実行順に plan.txt へ書き、再起動後も有効にするための行を fstab（控え）に1行追加します。デバイス名とラベルは capture/blkid.txt と requirements.txt にあります。',
     ['plan.txt に正しい順序でコマンドを書く', 'fstab控えへUUID指定の行を追加'], s2, c2, SOL2,
     ["printf '%s\\n' 'mount /dev/<<dev>> /mnt/<<label>>' 'mkfs.ext4 -L <<label>> /dev/<<dev>>' 'mkdir -p /mnt/<<label>>' > plan.txt",
      "printf '%s\\n' 'mkfs.ext4 -L <<label>> /dev/<<dev>>' 'mkdir -p /mnt/<<label>>' 'mount /dev/<<dev>> /mnt/<<label>>' > plan.txt; echo '/dev/<<dev>> /mnt/<<label>> ext4 defaults 0 0' >> fstab"],
@@ -217,8 +218,22 @@ def s3(ctx):
               '(操作順（改行・;・&&で区切れます）): pvcreate(2台) → vgcreate → lvcreate -L <size>M -n → mkfs.ext4 /dev/<vg>/<lv> → mkdir -p → mount。実行はしない。\n')
 
 
+def lv_norm(L):
+    out = []
+    for t in L:
+        n = []
+        for x in t:
+            if x.startswith('--name=') or x.startswith('--size='):
+                k, v = x.split('=', 1)
+                n += ['-n' if k == '--name' else '-L', v]
+            else:
+                n.append({'--name': '-n', '--size': '-L'}.get(x, x))
+        out.append(n)
+    return out
+
+
 def c3(ctx):
-    d = ctx.data; L = cmds(ctx, 'plan.txt'); dv = [f'/dev/{d["d1"]}', f'/dev/{d["d2"]}']
+    d = ctx.data; L = lv_norm(cmds(ctx, 'plan.txt')); dv = [f'/dev/{d["d1"]}', f'/dev/{d["d2"]}']
     pv = [i for i, t in enumerate(L) if t[0] == 'pvcreate' and set(t[1:]) <= set(dv)]
     ctx.require(len(pv) >= 1 and {x for i in pv for x in L[i][1:]} == set(dv), 'pvcreate で2台とも物理ボリューム化します。')
     vgi = idx(L, lambda t: t[0] == 'vgcreate' and t[1] == d['vg'] and set(t[2:]) == set(dv))
@@ -269,7 +284,7 @@ def c4(ctx):
 
 
 SOL4 = """printf '%s\\n' 'pvcreate /dev/<<nd>>' 'vgextend <<vg>> /dev/<<nd>>' 'lvextend -L +<<grow>>M /dev/<<vg>>/<<lv>>' 'resize2fs /dev/<<vg>>/<<lv>>' > plan.txt"""
-add(4, '論理ボリューム（LV）の拡張手順を計画する', 'ボリュームグループ（VG）の空きが足りないとき、ディスクの追加からファイルシステムの拡張までの順序を計画します。',
+add(4, '論理ボリューム（LV）の拡張手順を計画する', '論理ボリューム（LV）を広げたいのに、ボリュームグループ（VG）の空きが足りません。未使用ディスクをVGへ追加し、LVとファイルシステムを広げるまでの手順を、実行せずに plan.txt へ実行順で書きます。',
     ['VGの空きを確認', 'pvcreate→vgextend→lvextend→resize2fs の plan.txt を作る'], s4, c4, SOL4,
     ["printf '%s\\n' 'lvextend -L +<<grow>>M /dev/<<vg>>/<<lv>>' 'resize2fs /dev/<<vg>>/<<lv>>' > plan.txt",
      "printf '%s\\n' 'pvcreate /dev/<<nd>>' 'vgextend <<vg>> /dev/<<nd>>' 'resize2fs /dev/<<vg>>/<<lv>>' 'lvextend -L +<<grow>>M /dev/<<vg>>/<<lv>>' > plan.txt"],
@@ -291,7 +306,7 @@ def c5(ctx):
     unchanged(ctx, 'capture/mdstat.txt'); d = ctx.data
     ctx.require(jload(ctx, 'result.json') == dict(array=d['md'], state='degraded', failed=d['bad']),
                 'result.json: [2/1] [U_] は劣化(degraded)、(F)が付いたメンバが故障です。')
-    L = cmds(ctx, 'recovery.txt'); arr = '/dev/' + d['md']
+    L = [[{'-r': '--remove', '-a': '--add'}.get(x, x) for x in t if x != '--manage'] for t in cmds(ctx, 'recovery.txt')]; arr = '/dev/' + d['md']
     r = idx(L, lambda t: t[0] == 'mdadm' and t[1] == arr and '--remove' in t and t[-1] == '/dev/' + d['bad'])
     a = idx(L, lambda t: t[0] == 'mdadm' and t[1] == arr and '--add' in t and t[-1] == '/dev/' + d['spare'])
     ctx.require(r >= 0, '故障メンバの --remove が必要です。')
@@ -307,7 +322,7 @@ bad=re.search(r'(sd\\w+)\\[\\d+\\]\\(F\\)',t).group(1)
 json.dump(dict(array=md,state='degraded' if '_' in re.search(r'\\[[U_]+\\]',t).group(0) else 'clean',failed=bad),open('result.json','w'))
 PYCODE
 printf '%s\\n' 'mdadm /dev/<<md>> --remove /dev/<<bad>>' 'mdadm /dev/<<md>> --add /dev/<<spare>>' > recovery.txt"""
-add(5, '/proc/mdstatを読んで劣化RAIDを復旧する', 'RAID1の状態を示す /proc/mdstat の採取結果を読み、復旧手順を書きます。',
+add(5, '/proc/mdstatを読んで劣化RAIDを復旧する', 'RAID1（2台のディスクで同じデータを持つ構成）の状態を示す /proc/mdstat の採取結果 capture/mdstat.txt を読みます。配列の状態と故障したディスクを result.json に記録し、故障ディスクを外して新しいディスクを加える手順（実行はしない）を recovery.txt に書きます。',
     ['RAID状態の採取記録を変更しない', '劣化状態と故障メンバを result.json へ', 'recovery.txt に --remove → --add'], s5, c5, SOL5,
     ["echo '{\"array\":\"<<md>>\",\"state\":\"clean\",\"failed\":\"<<bad>>\"}' > result.json; printf '%s\\n' 'mdadm /dev/<<md>> --add /dev/<<spare>>' 'mdadm /dev/<<md>> --remove /dev/<<bad>>' > recovery.txt",
      "echo '{\"array\":\"<<md>>\",\"state\":\"degraded\",\"failed\":\"<<bad>>\"}' > result.json; printf '%s\\n' 'mdadm --create /dev/<<md>> --level=1 --raid-devices=2 /dev/<<spare>> missing' > recovery.txt"],
@@ -386,7 +401,7 @@ for l in open('capture/state.txt'):
     else: r[dv]='e2fsck -f /dev/'+dv
 json.dump(r,open('result.json','w'))
 PYCODE"""
-add(7, 'fsckと修復の判断（e2fsck/xfs_repair）', '3つのデバイスについて、種類とマウント状態から次の一手を判断します。',
+add(7, 'fsckと修復の判断（e2fsck/xfs_repair）', '3つのデバイスについて、ファイルシステムの種類とマウント状態（capture/state.txt）から、次に行う修復コマンドを判断して result.json に記録します（コマンドの形は requirements.txt にあります）。',
     ['デバイス状態の記録を変更しない', 'result.json に各デバイスの次の一手を記録'], s7, c7, SOL7,
     ["""python3 - <<'PYCODE'
 import re, json
@@ -424,7 +439,7 @@ def c8(ctx):
 
 SOL8 = """sed -i -E '/ \\/tmp /s/defaults/defaults,noexec,nosuid,nodev/; / \\/srv\\/archive /s/defaults/ro,nosuid,nodev/' fstab
 echo '<<srv>>:<<ex>> /mnt/nfs nfs4 defaults,_netdev,nosuid 0 0' >> fstab"""
-add(8, 'マウントの制限設定とNFSのfstab', 'noexec（実行を禁止）・nosuid（setuid/setgidによる権限変更を無効化）・ro（読み取り専用）を使い分け、NFS共有をマウントする行も追加します。',
+add(8, 'マウントの制限設定とNFSのfstab', 'fstab（控え）を編集します。noexec（プログラム実行を禁止）・nosuid（setuid/setgidを無効化）・ro（読み取り専用）を使い分けて /tmp と /srv/archive の行を直し、NFS共有をマウントする行も1行追加します。具体的な内容は requirements.txt にあります。',
     ['/tmp と /srv/archive のオプション修正', 'NFS行の追加'], s8, c8, SOL8,
     ["sed -i -E '/ \\/tmp /s/defaults/defaults,noexec/; / \\/srv\\/archive /s/defaults/defaults,ro/' fstab; echo '<<srv>>:<<ex>> /mnt/nfs nfs4 defaults 0 0' >> fstab",
      "echo '<<srv>>:<<ex>> /mnt/nfs nfs <<ex>> 0 0' >> fstab"],
@@ -464,9 +479,7 @@ add(9, 'quotaの設定例を作る', 'quotaはユーザごとのディスク使�
     ["sed -i -E '/ \\/home /s/defaults/defaults,usrquota/' fstab; printf '%s\\n' 'setquota -u <<user>> <<soft>> <<hard>> 0 0 /home' 'quotaon /home' > plan.txt",
      "sed -i -E '/ \\/home /s/defaults/usrquota,grpquota/' fstab; printf '%s\\n' 'quotacheck -cug /home' 'quotaon /home' 'setquota -u <<user>> <<hard>> <<soft>> 0 0 /home' > plan.txt"],
     'quotaはマウントオプションで有効化し、quotacheckで集計ファイルを作り、quotaonで有効化、setquotaで上限を設定します。soft(警告)はhard(絶対上限)以下にします。',
-    hints=['requirements.txt に対象ユーザと上限値があります。まず fstab の /home 行と必要な出力を確認します。',
-           'quotaの準備、集計、上限設定を担当するコマンドを思い出し、plan.txt に1行ずつ正しい順序で書きます。',
-           'man setquota で引数の順を確認できます。inodeを制限しない値と、soft/hard の位置に注意します。'])
+    tip=None)
 
 
 # ---------------------------------------------------------------- 10 inode
@@ -565,7 +578,7 @@ for blk in t.split('=== ')[1:]:
     elif v['UDMA_CRC_Error_Count']: cab=dv
 json.dump(dict(replace=bad,cable_check=cab,reason=['Current_Pending_Sector','Reallocated_Sector_Ct']),open('result.json','w'))
 PYCODE"""
-add(12, 'smartctlの出力から交換判断をする', '3台分のSMART採取結果から、交換すべきディスクとケーブル確認で済むディスクを見分けます。',
+add(12, 'smartctlの出力から交換判断をする', '3台分のSMART採取結果 capture/smart.txt から、交換すべきディスクと、ケーブル確認で済むディスクを見分けて result.json に記録します。'+'総合判定が PASSED でも、個別の属性で判断します。',
     ['SMARTの採取記録を変更しない', '交換対象・ケーブル確認対象・理由を result.json へ'], s12, c12, SOL12,
     ["echo '{\"replace\":\"<<cable>>\",\"cable_check\":\"<<bad>>\",\"reason\":[\"UDMA_CRC_Error_Count\"]}' > result.json",
      "echo '{\"replace\":\"<<bad>>\",\"cable_check\":\"<<cable>>\",\"reason\":[\"UDMA_CRC_Error_Count\"]}' > result.json"],

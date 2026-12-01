@@ -17,7 +17,8 @@ from engine.runner import register
 
 S = 17
 NOTE = ("作業対象はこの課題のフォルダだけです。OSのネットワーク・時刻・パッケージ・syslogは変更しません。"
-        "*.txt の出力は採取済みの記録（実測ではありません）で、実機での確認はVM実習で行います。")
+        "*.txt の出力は採取済みの記録（実測ではありません）で、実機での確認はVM実習で行います。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにある requirements.txt に書かれています（ls で見つけて cat で読みます）。")
 
 
 def sha(b):
@@ -75,7 +76,7 @@ def c1(ctx):
                 'resolvectlの現在のDNSと承認済みの値を diagnosis.json に記録します。')
 
 
-mission(1, 'nmcliプロファイルとresolvectlの食い違い', 'resolvectlが示すDNSサーバーが、接続プロファイルの意図と違います。',
+mission(1, 'nmcliプロファイルとresolvectlの食い違い', 'resolvectl.txt（resolvectl の出力記録）が示す実際のDNSサーバーが、ens3.nmconnection（接続プロファイル）の意図と違います。profile の dns= を requirements.txt の承認済みリゾルバに直し、原因を diagnosis.json に記録します。',
         ['DNS状態の採取記録とプロファイルの dns= を読む', '対象接続のプロファイル控えを最小限だけ修正', 'diagnosis.json に原因を記録'], s1, c1,
         """sed -i 's/^dns=.*/dns=<<good>>;/' ens3.nmconnection
 echo '{"cause":"wrong-dns-server","current":"<<bad>>","expected":"<<good>>"}' > diagnosis.json""",
@@ -97,15 +98,19 @@ def s2(ctx):
 
 def c2(ctx):
     intact(ctx)
-    lines = set(norm(ctx.need_file('ruleset.fixed.nft')))
+    lines = {l.replace(', ', ',') for l in norm(ctx.need_file('ruleset.fixed.nft'))}
     adm = ctx.data['admin']
+    alt = f'tcp dport 22 ip saddr {adm} accept'
+    if alt in lines:
+        lines.discard(alt)
+        lines.add(f'ip saddr {adm} tcp dport 22 accept')
     exp = {'table inet filter {', 'chain input {', 'type filter hook input priority 0; policy drop;', 'ct state established,related accept',
            f'ip saddr {adm} tcp dport 22 accept', 'tcp dport 443 accept', '}'}
     ctx.require(lines == exp, '既定policyはdrop。許可は既存接続・管理網からの22・全体への443だけにします。')
     ctx.require(jload(ctx, 'diagnosis.json') == dict(exposed=[22, 80, 3306, 6379]), '全体に公開されていた443以外のポートを昇順で記録します。')
 
 
-mission(2, 'nftablesルールを最小公開へ直す', 'DB(3306)やRedis(6379)まで全世界へ開いているルールセット案が見つかりました。',
+mission(2, 'nftablesルールを最小公開へ直す', 'ファイアウォール設定案 ruleset.nft では、DB(3306)やRedis(6379)まで全世界へ開いています。必要最小限だけ公開する版を ruleset.fixed.nft に作り、元々全体へ公開されていたポートを diagnosis.json に記録します。',
         ['元のルールセットの公開範囲を読み取る', 'ruleset.fixed.nftを最小公開で作る', 'exposedポートを記録'], s2, c2,
         """cat > ruleset.fixed.nft <<'EOF'
 table inet filter {
@@ -134,7 +139,7 @@ def s3(ctx):
     ctx.data['expected_net'] = f"bond0: mode=802.3ad miimon=100 slaves={nic},enp9s0\nvlan0: parent=bond0 id={vlan}\nbr0: ports=vlan0 stp=off\n"
     ctx.write('switch.txt', f"port-channel 1: mode lacp active\ntrunk allowed vlan {vlan}\nport speed 1000 full auto-negotiation on\n")
     ctx.write(f'ethtool-{nic}.txt', f"$ ethtool {nic}\nSettings for {nic}:\n\tSpeed: 100Mb/s\n\tDuplex: Half\n\tAuto-negotiation: off\n\tLink detected: yes\n")
-    ctx.write('requirements.txt', "network.conf（設定例）をswitch.txtに合わせ、bondのmodeとVLAN idだけ直す。ethtool記録のリンク不一致を診断し、直すコマンドを fix.sh に1行で書く（実行はしない）。\ndiagnosis.json に cause=duplex-mismatch, nic, vlan_id, bond_mode を記録。\n")
+    ctx.write('requirements.txt', "network.conf（設定例）をswitch.txtに合わせ、bondのmodeとVLAN idだけ直す。ethtool記録のリンク不一致を診断し、直すコマンドを fix.sh に1行で書く（実行はしない）。速度やduplexを固定するのではなく、双方の自動ネゴシエーションに任せる設定にする。\ndiagnosis.json に cause=duplex-mismatch, nic, vlan_id, bond_mode を記録。\n")
     seal(ctx, 'switch.txt', f'ethtool-{nic}.txt', 'requirements.txt')
 
 
@@ -142,7 +147,7 @@ def c3(ctx):
     intact(ctx)
     ctx.require(ctx.need_file('network.conf') == ctx.data['expected_net'], 'bondはLACP(802.3ad)、VLAN idはトランクの許可VLANに合わせ、他は維持します。')
     nic = ctx.data['nic']
-    fx = norm(ctx.need_file('fix.sh'))
+    fx = [l.replace('--change', '-s') for l in norm(ctx.need_file('fix.sh'))]
     ctx.require(fx in ([f'ethtool -s {nic} autoneg on'], ['#!/bin/sh', f'ethtool -s {nic} autoneg on'], ['#!/bin/bash', f'ethtool -s {nic} autoneg on']),
                 '速度やduplexを固定せず、自動ネゴシエーションを有効にする1コマンドだけを書きます。')
     ctx.require(jload(ctx, 'diagnosis.json') == dict(cause='duplex-mismatch', nic=nic, vlan_id=ctx.data['vlan'], bond_mode='802.3ad'), '原因・NIC・VLAN・bondモードを記録します。')
@@ -167,7 +172,7 @@ def s4(ctx):
     ctx.write('shape.sh', f"#!/bin/sh\ntc qdisc add dev {dev} root tbf rate {r}mbps burst 32kbit latency 400ms\n")
     ctx.data['expected_shape'] = f"#!/bin/sh\ntc qdisc add dev {dev} root tbf rate {r}mbit burst 32kbit latency 400ms\n"
     ctx.write('tc-show.txt', f"$ tc qdisc show dev {dev}\nqdisc tbf 8001: root refcnt 2 rate {r * 8}Mbit burst 4Kb lat 400ms\n")
-    ctx.write('requirements.txt', f"目標は {r} Mbit/s。shape.sh（設定例）の rate を直し、diagnosis.json に cause=mbps-is-bytes, configured_mbit, wanted_mbit を記録。実OSでtcは実行しません。\n")
+    ctx.write('requirements.txt', f"目標は {r} Mbit/s。shape.sh（設定例）の rate を直し、diagnosis.json に cause=mbps-is-bytes, configured_mbit, wanted_mbit を記録（configured_mbit は tc-show.txt に表示されている実際のレートをMbit/sで読んだ整数）。実OSでtcは実行しません。\n")
     seal(ctx, 'tc-show.txt', 'requirements.txt')
 
 
@@ -215,7 +220,8 @@ def c5(ctx):
             sec[cur] = {}
         elif '=' in l and cur:
             k, v = l.split('=', 1)
-            sec[cur][re.sub(r'\s+', ' ', k.strip())] = v.strip()
+            k = re.sub(r'\s+', ' ', k.strip())
+            sec[cur][k] = v.strip().lower() if k in ('read only', 'guest ok') else v.strip()
     ctx.require(sec.get('global') == {'workgroup': 'DOJO'}, '[global] は変更しません。')
     ctx.require(sec.get('share') == {'path': '/srv/share', 'read only': 'yes', 'guest ok': 'no', 'hosts allow': net}, '[share] は path・read only=yes・guest ok=no・hosts allow=対象網にします。')
 
@@ -256,11 +262,11 @@ def s6(ctx):
 
 def c6(ctx):
     intact(ctx)
-    ctx.require(ctx.need_file('chrony.conf') == ctx.data['expected_chrony'], 'poolを承認済みserverへ置換し、makestepを追加します。')
+    ctx.require(sorted(norm(ctx.need_file('chrony.conf'))) == sorted(norm(ctx.data['expected_chrony'])), 'poolを承認済みserverへ置換し、makestepを追加します。')
     ctx.require(jload(ctx, 'diagnosis.json') == dict(cause='not-synchronized', offset_seconds=ctx.data['off']), 'trackingの記録から遅れ秒数を読み取って記録します。')
 
 
-mission(6, 'chrony：時刻同期が取れない原因', 'ログの時刻がずれ、TLS検証や認証が失敗します。timedatectlとchronyc trackingの記録を読み解きましょう。',
+mission(6, 'chrony：時刻同期が取れない原因', 'ログの時刻がずれ、TLS検証や認証が失敗します。timedatectl.txt と tracking.txt（コマンド出力の記録）から同期できていない原因を読み取り、chrony.conf を直して、ずれの秒数を diagnosis.json に記録します。',
         ['時刻同期状態とchronyの採取記録を読む', 'chrony.confを修正', 'ずれを記録'], s6, c6,
         """printf 'server <<ntp>> iburst\\ndriftfile /var/lib/chrony/drift\\nmakestep 1.0 3\\n' > chrony.conf
 echo '{"cause":"not-synchronized","offset_seconds":<<off>>}' > diagnosis.json""",
@@ -299,7 +305,7 @@ def c7(ctx):
     ctx.require(out == d['jp'], '内容を壊さずCP932からUTF-8へ変換します（iconv -f CP932 -t UTF-8）。')
 
 
-mission(7, 'hostnamectl・locale・文字コード変換', '新サーバーのホスト名とロケールが未設定で、旧システムのメモはShift_JIS(CP932)です。',
+mission(7, 'hostnamectl・locale・文字コード変換', '新サーバーのホスト名とロケール（言語設定）が未設定です。hostname・hosts・locale.conf を requirements.txt の指定どおりに直し、旧システムのメモ memo.sjis.txt（文字コードは Shift_JIS 系の CP932）を UTF-8 に変換して memo.utf8.txt に保存します。',
         ['hostname・hosts・locale.confを設定例で修正', 'iconvでCP932をUTF-8へ変換'], s7, c7,
         """echo '<<fqdn>>' > hostname
 echo '127.0.1.1 <<fqdn>> <<short>>' >> hosts
@@ -333,7 +339,7 @@ def c8(ctx):
     ctx.require(norm(ctx.need_file('pin.txt')) == [f"dnf versionlock add {d['pkg']}-{d['ver']}", f"apt-mark hold {d['pkg']}"], 'バージョン固定の2コマンドを順に書きます（実行はしません）。')
 
 
-mission(8, 'rpm/dpkgの記録からパッケージを調べる', 'あるコマンドがどのパッケージ由来か、何に依存するか、更新で壊れないよう固定する方法を整理します。',
+mission(8, 'rpm/dpkgの記録からパッケージを調べる', 'requirements.txt に書かれた実行ファイルについて、rpm / dpkg の出力記録（rpm-qf.txt など）から、所属パッケージ名・バージョン・依存ライブラリを調べて package.json にまとめます。さらに、更新でバージョンが変わらないよう固定するコマンドを pin.txt に書きます。',
         ['rpm -qf / -ql / -qR / dpkg -S の記録を読む', 'package.jsonに整理', 'pin.txtに固定コマンドを書く'], s8, c8,
         """python3 - <<'PYCODE'
 import json,re
@@ -347,7 +353,7 @@ PYCODE""",
         ["echo '{}' > package.json; echo 'dnf update' > pin.txt",
          "python3 -c \"import json;json.dump(dict(owner='<<pkg>>',version='<<ver>>.el9',requires=[]),open('package.json','w'))\"; echo 'apt-mark hold <<pkg>>' > pin.txt"],
         'rpm -qf はファイル→パッケージ、-ql はパッケージ→ファイル一覧、-qR は依存です。dpkg -S がrpm -qf、固定はdnf versionlock/apt-mark holdが相当します。snapは --channel と refresh.hold で制御します。',
-        'rpm -qfの出力は名前-バージョン-リリース.dist.arch の形です。', 'rpm-qRからlibだけを選び、()(64bit)の部分を除きます。')
+        'rpm-qf.txt は「ファイル → 所属パッケージ」の記録で、名前-バージョン-リリース.dist.arch の形です。バージョンは「リリース」まで含め、.el9 以降は含めません。', 'rpm-qR.txt の依存一覧から、末尾が ()(64bit) のライブラリだけを選び、その ()(64bit) を除いた名前を昇順で書きます。')
 
 
 # ---------------------------------------------------------------- 17-9 binaries
@@ -459,7 +465,7 @@ trap 'rm -rf "$tmp"' EXIT
 [ "$verbose" = 1 ] && echo verbose=on
 for i in $(seq 1 "$n"); do echo "$tag-$i"; done
 EOF"""
-mission(11, 'getoptsでオプション解析とtrapの後始末', '運用スクリプトにオプションを付け、途中で失敗しても一時ファイルを残さないようにします。',
+mission(11, 'getoptsでオプション解析とtrapの後始末', '運用スクリプト report.sh を作ります。オプションを受け取り、途中で失敗しても作業用の一時ディレクトリを残さないようにします。動作の詳細は requirements.txt にあります。',
         ['getoptsで -n -t -v を解析', '不正オプションは使い方と終了コード2', 'trap EXITで一時ディレクトリを削除'], s11, c11, SOL11,
         ["""cat > report.sh <<'EOF'
 #!/bin/bash
@@ -490,9 +496,10 @@ def c12(ctx):
     d = ctx.data
     ctx.require(ctx.exists('chan') and stat.S_ISFIFO(os.lstat(ctx.p('chan')).st_mode), 'chan は mkfifo で作る名前付きパイプです。')
     ctx.require(ctx.read('out.log') == f"start {d['tok']}\nstop {d['tok']}\n", 'パイプ経由で受けた2行を out.log に保存します。')
-    ctx.require(re.fullmatch(r'local5\.\*\s+-?/var/log/' + d['tag'] + r'\.log', ctx.need_file('30-app.conf').strip()) is not None, 'rsyslogのセレクタ local5.* と出力先を1行で書きます。')
+    ctx.require(re.fullmatch(r'local5\.(?:\*|debug)\s+-?/var/log/' + d['tag'] + r'\.log', ctx.need_file('30-app.conf').strip()) is not None, 'rsyslogのセレクタ local5.* と出力先を1行で書きます。')
     cmd = ctx.need_file('logger-cmd.txt').strip()
-    ctx.require(cmd.startswith('logger ') and '-p local5.info' in cmd and f"-t {d['tag']}" in cmd and d['tok'] in cmd, 'logger に -p local5.info と -t タグ、TOKを含めます。')
+    cmd = re.sub(r'--priority[= ]', '-p ', re.sub(r'--tag[= ]', '-t ', cmd))
+    ctx.require(cmd.startswith('logger ') and re.search(r'-p\s*local5\.info', cmd) and re.search(rf"-t\s*{d['tag']}\b", cmd) and d['tok'] in cmd, 'logger に -p local5.info と -t タグ、TOKを含めます。')
 
 
 mission(12, 'mkfifoでプロセス間通信、logger/rsyslogへ記録', '名前付きパイプでプロセス間にメッセージを渡し、rsyslogの設定とloggerの使い方まで整理します。',

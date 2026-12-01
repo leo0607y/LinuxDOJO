@@ -13,7 +13,35 @@ from engine.runner import register
 
 S = 27
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSのプロセス・IPC・ロック・ログ・電源・端末は操作せず、rootも使いません。"
-        "データは訓練用の偽物で、環境にないツールは採取済みの出力と設定例から診断します。")
+        "データは訓練用の偽物で、環境にないツールは採取済みの出力と設定例から診断します。"
+        "書き込むファイル名・形式・順序などの詳しい要件は、作業フォルダの requirements.txt に書かれています。ls で見つけて cat で読んでから始めます。")
+
+OBJECTIVES = {
+    1: ['ps.txt と pwdx.txt を読み、ゾンビのPIDとその親、孤児のPIDとそのカレントディレクトリを answer.json へ書く'],
+    2: ['requirements.txt の所有者・識別子・PIDについて、pgrep・pidwait・top・ps の4行のコマンドを watch.txt へ書く（実行しない）'],
+    3: ['prtstat.txt と pslog.txt を読み、state・threads・ppid・log_path・log_fd を answer.json へ書く', 'そのログのfdを覗く peekfd のコマンド1行を peek.txt へ書く（実行しない）'],
+    4: ['pmap.txt と maps.txt を読み、total_kb・rss_kb・largest_mapping・anon_kb・heap_range を answer.json へ書く'],
+    5: ['proc/<PID>/ の status・cmdline・environ・fd を調べ、name・ppid・args・app_token・fd_count・log_fd を answer.json へ書く'],
+    6: ['ctxsw.txt を読み、非自発の切替の割合が最大のPID(cpu_bound)・最小のPID(io_bound)・cpu_bound の切替合計を answer.json へ書く'],
+    7: ['loadavg.txt と lscpu.txt を読み、cpus・load1_per_cpu・load15_per_cpu・trend・state・running を answer.json へ書く', '指定の間隔・目盛りで動かす tload の1行を tload.txt へ書く（実行しない）'],
+    8: ['優先度を下げる renice、snice、一時停止の skill、再開の kill -CONT、確認の ps の5行を plan.txt へ書く（実行しない）'],
+    9: ['scenarios.txt の各場面(A-F)に合うシグナル名と番号を answer.json の names・numbers へ書く', '設定の再読込を依頼する kill コマンド1行を reload.txt へ書く（実行しない）'],
+    10: ['job.sh を nohup で（出力は job.log へ）バックグラウンド起動し、disown でジョブ表から外す launcher.sh を作る（jobs での確認はコメントに残す）'],
+    11: ['chrt（SCHED_FIFO）・taskset（CPU固定）・uclampset（使用率クランプ）の3行を requirements.txt の数値で plan.txt へ書く（実行しない）'],
+    12: ['oom.txt を読み、最初に殺されそうなプロセスのPIDと名前を answer.json の victim・victim_name へ書く', '2つの choom コマンド（DBを守る・バッチを先に犠牲にする）を protect.txt へ書く（実行しない）'],
+    13: ['limits.txt・error.log・fdcount.txt を読み、soft・hard・open・headroom を answer.json へ書く', '稼働中プロセスのソフト上限を引き上げる prlimit の1行を fix.txt へ書く（実行しない）'],
+    14: ['lscpu.txt と cpuinfo.txt を読み、cpus・sockets・cores_per_socket・threads_per_core・model・cpuinfo_processors を answer.json へ書く', '指定CPUをオフラインにする chcpu の1行を offline.txt へ書く（実行しない）'],
+    15: ['lsmem.txt・meminfo.txt・slabtop.txt を読み、online_mb・offline_mb・mem_available_mb・top_slab を answer.json へ書く', 'オフライン分をオンラインに戻す chmem -e の1行を online.txt へ書く（実行しない）'],
+    16: ['lsns_host.txt・lsns_ctr.txt・sys/class/net/・proc_net_dev.txt を読み、container_pid_ns・isolated・shared・up_ifaces・busiest_rx_iface を answer.json へ書く'],
+    17: ['ipcs.txt を読み、孤児の共有メモリID・traineeのセマフォID・共有メモリのバイト合計を answer.json へ書く', '対象を消す ipcrm を1行ずつ cleanup.sh へ、検証用の ipcmk -M と lsipc -m を mk.txt へ書く（実行しない）'],
+    18: ['lslocks.txt を読み、ロック待ちが発生しているファイル path・保持者 holder・待機者 waiters を answer.json へ書く'],
+    19: ['setarch（アドレスランダム化を無効）と setpriv（UID/GIDを落として権限を絞る）で ./job.sh を起動する2行を plan.txt へ書く（実行しない）'],
+    20: ['指定ユーザーとして ./backup.sh を実行する runuser の1行を cmd.txt へ書く', 'rescue.service の ExecStart だけを sulogin に書き換える（他の行は変えない）'],
+    21: ['btmp.sample と faillog.txt を読み、top_ip・top_count・most_targeted_user・locked_users を answer.json へ書く', 'lastb と faillog -r の2行を cmd.txt へ書く（実行しない）'],
+    22: ['lastlog.txt・last.txt・secure.txt・messages.txt を読み、never_logged_in・still_logged_in・breached_ip・oom_killed・oom_pid を answer.json へ書く', 'wtmp.txt を逆変換して wtmp.new を作る utmpdump -r の1行を dump.txt へ書く'],
+    23: ['pinky.txt を読み、受信拒否の端末 mesg_off_ttys と受信できるユーザー writable_users を answer.json へ書く', 'mesg n と wall -t（notice.txt を送る）の2行を cmd.txt へ書く（実行しない）'],
+    24: ['host_A.txt・host_B.txt・host_C.txt を読み、A/B/C を vm・container・physical に分類して answer.json の hosts へ書く', 'rtcwake・setterm・systemd-detect-virt の3行を plan.txt へ書く（実行しない）'],
+}
 TIP = '実機では必ず対象を確認(読み取り系コマンド)してから変更し、結果をもう一度観測して確かめましょう。'
 
 
@@ -130,6 +158,16 @@ def after(t, *flags):
                 return x.split('=', 1)[1]
             if len(f) == 2 and not f.startswith('--') and x.startswith(f) and len(x) > 2 and x[2] != '-':
                 return x[2:]
+    for i, x in enumerate(t):
+        for f in flags:
+            if len(f) == 2 and not f.startswith('--') and x.startswith('-') and not x.startswith('--') and len(x) > 2 and x.endswith(f[1]) and i + 1 < len(t):
+                return t[i + 1]
+    for x in t:
+        for f in flags:
+            if len(f) == 2 and not f.startswith('--') and x.startswith('-') and not x.startswith('--') and f[1] in x[1:-1]:
+                k = x.index(f[1], 1)
+                if x[k + 1:]:
+                    return x[k + 1:]
     return None
 
 
@@ -138,9 +176,9 @@ def need(ctx, t, prog):
     ctx.require('sudo' not in t, 'rootは使いません。')
 
 
-def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
+def mission(n, title, story, setup, check, solution, wrong, explanation, thinking, tools):
     register(id=f'27-{n}', stage=S, title=title, story=story + '\n' + NOTE,
-             objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
+             objectives=OBJECTIVES[n], setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation, tip=TIP)
 
 
@@ -181,8 +219,8 @@ def c1(ctx):
 
 
 mission(1, 'ps・pstree・pwdxで親子関係とゾンビ・孤児を見分ける',
-        '何日も動く作業の周りにdefunct（終了済み）な行があります。psのSTAT列がZなら、親が終了状態を回収していないゾンビです。親より先に親が終わった孤児との違いを、PPID（親プロセス番号）から読み取ります。PID 1（init/systemd）が孤児を引き取る流れも整理し、pstreeで描くはずの木を組み立てます。孤児の作業ディレクトリはpwdxの記録で調べます。',
-        ['ゾンビとその親を特定', 'PID 1に引き取られた孤児と、そのcwdを特定'], s1, c1, JSON_SOL, JSON_WRONG,
+        'ps.txt のプロセス一覧に <defunct>（終了済み）と表示された行があります。STAT列が Z のものがゾンビで、親プロセスが終了状態を受け取らないために残っています。一方、親が先に終了した子は孤児と呼ばれ、PID 1（init/systemd）が新しい親になります（PPID が 1 になる）。PPID（親プロセス番号）を読んでゾンビとその親、孤児を見分け、孤児の作業ディレクトリは pwdx.txt（pwdx の記録）から調べます。',
+        s1, c1, JSON_SOL, JSON_WRONG,
         'ゾンビ(STAT=Z)は終了済みだが親がwaitしないため終了コードの置き場だけ残った子で、killしても消えません。親にSIGCHLDを送って回収させるか親を終了させます。孤児は親が先に終了した子で、PID 1に付け替えられて(PPID=1)回収されます。pstree -p で木構造、ps -o pid,ppid,stat、pwdx PID でcwdを確認します。',
         'STATがZの行がゾンビで、その行のPPIDが親です。親が1の一般ユーザーのプロセスが孤児です。', 'awkでSTATとPPIDを絞り、孤児のPIDをpwdx.txtから引きます。')
 
@@ -203,7 +241,8 @@ def c2(ctx):
     need(ctx, a, 'pgrep')
     ctx.require(has_flag(a, 'f') and after(a, '-u') == d['user'] and any(d['tag'] in x for x in a), 'pgrep は -u 所有者 -f 識別子 を指定します。')
     ctx.require(has_flag(a, 'a') or has_flag(a, 'l'), 'コマンドラインを見るには -a (または -l) を付けます。')
-    need(ctx, b, 'pidwait')
+    ctx.require(b and b[0] in ('pidwait', 'pwait'), 'pidwait（pwait）で始めます。')
+    ctx.require('sudo' not in b, 'rootは使いません。')
     ctx.require(has_flag(b, 'f') and after(b, '-u') == d['user'] and any(d['tag'] in x for x in b), 'pidwaitも -u と -f と識別子を指定します。')
     need(ctx, tp, 'top')
     ctx.require(has_flag(tp, 'b') and after(tp, '-n') == '1' and after(tp, '-p') == str(d['pid']), 'top -b -n 1 -p PID を使います。')
@@ -216,7 +255,7 @@ def c2(ctx):
 SOL2 = """printf '%s\\n' "pgrep -af -u <<user>> -- <<tag>>" "pidwait -u <<user>> -f -- <<tag>>" "top -b -n 1 -p <<pid>>" "ps -o pid,ni,pcpu,cmd -p <<pid>>" > watch.txt"""
 mission(2, 'pgrep・pidwait・top・psで対象を確かめて終了を待つ',
         '終わったら次の工程へ進みたいバッチ処理があります。psとtopの出力を見る定番に加え、名前や引数でPIDを探すpgrepと、その終了を待つpidwait(pwait)を組み合わせて、ポーリングなしで待つ手順を作ります。',
-        ['watch.txtに4行のコマンドを書く'], s2, c2, SOL2,
+        s2, c2, SOL2,
         ['printf \'%s\\n\' "pgrep python" "sleep 600" "top" "ps" > watch.txt',
          'printf \'%s\\n\' "pgrep -u <<user>> <<tag>>" "pidwait <<tag>>" "top -p <<pid>>" "ps -p <<pid>>" > watch.txt'],
         'pgrepはPIDの検索(-fで引数まで、-aで表示、-uで所有者)、pidwaitはその終了を待ちます。topの-bは非対話、-nは回数、-pはPID指定、psの-oは列の指定でNI(nice値)やpcpuを選べます。名前だけの指定は無関係な処理に当たるので、-uと-fで絞ります。',
@@ -253,8 +292,8 @@ def c3(ctx):
 SOL3 = """echo '<<exp>>' > answer.json
 echo "peekfd <<pid>> <<fd>>" > peek.txt"""
 mission(3, 'プロセス情報とログの出力先を調べる',
-        'psmiscのprtstatはプロセスの状態・親・スレッド数を、pslogは書き込み先のログファイルを表示します。記録から対象プロセスの基本情報をまとめ、さらにpeekfd（ファイルディスクリプタを流れるデータを見る道具の概念）でログ内容を確認するコマンドを書きます。',
-        ['answer.jsonに基本情報を書く', 'peekfdコマンドをpeek.txtへ'], s3, c3, SOL3,
+        'prtstat はプロセスの状態・親・スレッド数を、pslog はそのプロセスが開いているログファイルなどを表示する道具です。prtstat.txt と pslog.txt の記録から基本情報を answer.json にまとめます。さらに、peekfd（実行中プロセスの指定した番号のファイルディスクリプタ＝開いているファイルや通信を通るデータを覗く道具）でログへの書き込みを確認するコマンドを peek.txt に1行書きます。',
+        s3, c3, SOL3,
         ["echo '{}' > answer.json\necho 'peekfd worker' > peek.txt", "echo '<<wrong1>>' > answer.json\necho 'peekfd <<pid>> <<fd>>' > peek.txt"],
         'prtstat PID は/proc/PID/statの要約、pslog PID は開いているログ/ファイルの一覧、peekfd PID FD... はptraceでread/writeの内容を覗きます(strace -e read,write の軽量版)。権限が必要で、本番では慎重に使います。fdの番号は/proc/PID/fd と一致します。',
         'ログのパスがつながっているfd番号を取り違えないようにします。', 'prtstat.txtとpslog.txtから値を拾います。')
@@ -292,7 +331,7 @@ def s4(ctx):
 
 mission(4, 'pmapと/proc/PID/mapsでメモリの使われ方を読む',
         'アプリのメモリ使用量が増え続けています。pmap -x のKbytes（仮想メモリ量）とRSS（実際にメモリへ載っている量）、/proc/<pid>/maps のアドレス範囲を読み比べて、どの領域（ヒープ・匿名領域・共有ライブラリ）が大きいかを数字で報告してください。',
-        ['answer.jsonに合計・最大・匿名・ヒープ範囲を書く'], s4, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
+        s4, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
         'pmap PID は仮想メモリのマッピング一覧で、Kbytesは仮想、RSSは実際に載っている量です。/proc/PID/maps は同じ情報の生データ(開始-終了権限オフセットデバイス inode 名前)です。[heap]はmalloc、[ anon ]は匿名mmap、[stack]はスタックです。',
         'KbytesとRSSの違い、[heap]と[ anon ]の違いを区別します。', 'awkで列を足し合わせ、mapsの[heap]行を探します。')
 
@@ -322,7 +361,7 @@ def s5(ctx):
 
 mission(5, '/proc/PID の status・cmdline・environ・fd を読む',
         'プロセスの正体はpsだけではわかりません。/proc/<pid>/status で状態と親、cmdline で起動引数、environ で環境変数、fd/ で開いているファイルを調べます。cmdlineとenvironはNUL区切りなので tr で読みやすくします。',
-        ['answer.jsonに素性を書く'], s5, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
+        s5, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
         '/proc/PID/status は人が読める状態、cmdline/environ はNUL(\\0)区切り(tr "\\0" "\\n" < environ)、fd/ は開いているファイルへのシンボリックリンク(ls -l、本数がfd数)です。/proc/PID/fd の本数はファイルディスクリプタ上限(RLIMIT_NOFILE)との比較に使います。',
         'cmdlineの最初の要素は実行ファイルです。environは行ごとにKEY=値です。', 'tr "\\0" "\\n"、ls proc/PID/fd | wc -l、ls -l でリンク先を見ます。')
 
@@ -352,8 +391,8 @@ def s6(ctx):
 
 
 mission(6, 'コンテキストスイッチの回数からCPU待ちとI/O待ちを見分ける',
-        '/proc/<pid>/status の voluntary_ctxt_switches は自分からCPUを手放した(I/O待ちなど)回数、nonvoluntary_ctxt_switches はタイムスライス切れなどで取り上げられた回数です。この課題の採取記録では、CPU使用率などの値と併せて、CPU実行が多いプロセスと待ちが多いプロセスを区別してください。コンテキストスイッチの割合だけで原因を断定しないでください。',
-        ['answer.jsonにCPU型とI/O型のPIDを書く'], s6, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
+        '/proc/<pid>/status の voluntary_ctxt_switches は自分からCPUを手放した(I/O待ちなど)回数、nonvoluntary_ctxt_switches はタイムスライス切れなどで取り上げられた回数です。ctxsw.txt には4つのプロセスの両方の回数が記録されています。取り上げられた割合（非自発÷合計）が最も高いPIDをCPUを奪い合っているプロセス(cpu_bound)、最も低いPIDを待ち中心のプロセス(io_bound)として答えてください。この割合は目安であり、これだけで原因は断定できません。',
+        s6, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
         'コンテキストスイッチはCPUが実行中のプロセスを別のものに切り替えることです。自発的(voluntary)が多い=I/Oや待ち中心、非自発的(nonvoluntary)が多い=CPUを奪い合っている状態で、nice/chrt/tasksetで調整する材料になります。',
         '合計ではなく、非自発の割合で比べます。', 'awkで nv/(v+nv) を計算して並べます。')
 
@@ -383,14 +422,14 @@ def c7(ctx):
     jcheck(ctx)
     (t,) = cmd(ctx, 'tload.txt', 1)
     need(ctx, t, 'tload')
-    ctx.require(after(t, '-d') == str(ctx.data['d']) and after(t, '-s') == str(ctx.data['sc']), 'tload -d 間隔 -s 目盛り の形にします。')
+    ctx.require((after(t, '-d') or after(t, '--delay')) == str(ctx.data['d']) and (after(t, '-s') or after(t, '--scale')) == str(ctx.data['sc']), 'tload -d 間隔 -s 目盛り の形にします。')
 
 
 SOL7 = """echo '<<exp>>' > answer.json
 echo "tload -d <<d>> -s <<sc>>" > tload.txt"""
 mission(7, 'ロードアベレージをCPU数で割って読む(/proc/loadavg・tload)',
         'ロードアベレージは1/5/15分の実行待ち(+割り込み不可の待ち)プロセスの平均数で、CPU数で割って初めて混み具合になります。値の並び(1分>15分なら上昇中)も読みます。tloadは端末にグラフで描きます。',
-        ['answer.jsonに指標を書く', 'tload.txtにtloadコマンドを書く'], s7, c7, SOL7,
+        s7, c7, SOL7,
         ["echo '{}' > answer.json\necho 'tload' > tload.txt", "echo '<<wrong1>>' > answer.json\necho 'tload -d <<d>> -s <<sc>>' > tload.txt"],
         '/proc/loadavg は「1分 5分 15分 実行中/全タスク 直近PID」。CPU数(lscpu、nproc)で割って1付近が満員の目安です。1分>15分なら悪化中、逆なら回復中。tload [-d 秒] [-s 目盛り] [tty] は負荷のグラフです。topやuptimeでも同じ値が見られます。',
         'CPU数で割る点と、並びから傾向を読む点です。', 'awkやpythonで割り算して小数2桁に丸めます。')
@@ -426,7 +465,7 @@ def c8(ctx):
 SOL8 = """printf '%s\\n' "renice -n <<n>> -p <<pid>>" "snice +<<n>> -u <<user>>" "skill -STOP -u <<user>>" "kill -CONT <<pid>>" "ps -o pid,ni,cmd -p <<pid>>" > plan.txt"""
 mission(8, 'nice・renice・snice・skillで優先度を下げて一時停止する',
         '集計処理を止めたくはないが、他の作業を優先したい場面です。起動時にnice、起動後にrenice、ユーザー単位でsnice、一時停止にskill(SIGSTOP)、再開にkill -CONT、結果の確認にps/topを使います。',
-        ['plan.txtに5行のコマンドを書く'], s8, c8, SOL8,
+        s8, c8, SOL8,
         ['printf \'%s\\n\' "nice 10 ./job" "snice -9 -u <<user>>" "skill -KILL <<user>>" "kill <<pid>>" "ps" > plan.txt',
          'printf \'%s\\n\' "renice <<pid>> -n <<n>>" "snice <<user>>" "skill <<user>>" "kill -CONT <<pid>>" "ps <<pid>>" > plan.txt'],
         'nice -n N cmd は起動時、renice -n N -p PID は実行中のnice値変更(一般ユーザーは上げる方向のみ)です。snice/skill(procps)はユーザーや端末単位で優先度変更・シグナル送信を行います(現在は使われなくなりつつあり、pkillを推奨)。kill -STOP/-CONT は一時停止/再開で、top(キー r で renice)やps -o ni で確認します。',
@@ -465,7 +504,7 @@ SOL9 = """echo '<<exp>>' > answer.json
 echo "kill -HUP <<pid>>" > reload.txt"""
 mission(9, 'シグナルの使い分け(TERM/KILL/HUP/STOP/CONT/USR1)',
         'killコマンドはプロセスを殺すものではなく、シグナルを送るものです。場面ごとにどのシグナルを選ぶべきか、名前と番号(kill -l で一覧)を答え、設定再読込のkillコマンドを書きます。',
-        ['場面とシグナルの対応をanswer.jsonへ', 'reload.txtにkillコマンドを書く'], s9, c9, SOL9,
+        s9, c9, SOL9,
         ["echo '{}' > answer.json\necho 'kill -9 <<pid>>' > reload.txt", "echo '<<wrong1>>' > answer.json\necho 'kill -HUP <<pid>>' > reload.txt"],
         'SIGTERM(15)は終了依頼で捕捉可、SIGKILL(9)とSIGSTOP(19)は捕捉・無視できません。SIGHUP(1)は端末切断やデーモンの設定再読込、SIGCONT(18)で再開、SIGUSR1(10)はアプリ定義です。まずTERM、駄目ならKILLの順にします。kill -l で一覧、kill -s NAME PID でも指定できます。',
         '最後の手段はKILLですが、後始末ができないので最初には使いません。', 'kill -l で番号と名前を確かめます。')
@@ -509,7 +548,7 @@ disown
 EOF"""
 mission(10, 'nohup・&・disown・jobsでログアウト後も動かす',
         '長い処理をSSHで実行中にログアウトしても、端末の切断に巻き込まれて終了しないようにします。以前学んだバックグラウンド処理と、切断後も処理を残す方法を組み合わせて、起動スクリプトを書いてください。',
-        ['launcher.shを書く(実行して出力が残ること)'], s10, c10, SOL10,
+        s10, c10, SOL10,
         ["cat > launcher.sh <<'EOF'\n#!/bin/bash\n./job.sh > job.log 2>&1 &\n# jobs\nEOF", "cat > launcher.sh <<'EOF'\n#!/bin/bash\nnohup ./job.sh > job.log 2>&1 &\n# jobs\nEOF"],
         'nohupはSIGHUPを無視して起動し(出力先未指定ならnohup.out)、&はバックグラウンド、jobsは現在のシェルのジョブ一覧、disownはジョブ表から外してシェル終了時のSIGHUP送信を防ぎます(bg/fgで戻せなくなる)。ログの出力先は明示します。長期運用にはsystemdやtmuxが望ましいです。',
         'nohup、&、disownの3点セットです。', 'コメント行にjobsを書いておきます。')
@@ -533,13 +572,13 @@ def c11(ctx):
     need(ctx, b, 'taskset')
     ctx.require(has_flag(b, 'c', 'cpu-list') and has_flag(b, 'p', 'pid') and d['cpus'] in b and str(d['pid']) == b[-1], 'taskset -cp CPU一覧 PID の形にします。')
     need(ctx, c, 'uclampset')
-    ctx.require(after(c, '-m') == str(d['umin']) and after(c, '-M') == str(d['umax']) and after(c, '-p') == str(d['pid']), 'uclampset -m 下限 -M 上限 -p PID の形にします。')
+    ctx.require((after(c, '-m') or after(c, '--min')) == str(d['umin']) and (after(c, '-M') or after(c, '--max')) == str(d['umax']) and (after(c, '-p') or after(c, '--pid')) == str(d['pid']), 'uclampset -m 下限 -M 上限 -p PID の形にします。')
 
 
 SOL11 = """printf '%s\\n' "chrt -f -p <<prio>> <<pid>>" "taskset -cp <<cpus>> <<pid>>" "uclampset -m <<umin>> -M <<umax>> -p <<pid>>" > plan.txt"""
 mission(11, 'chrt・taskset・uclampsetでスケジューリングを調整する',
         'niceでは足りないとき、スケジューリングポリシー(chrt)、使用するCPUの固定(taskset)、使用率クランプ(uclampset)を調整します。リアルタイム優先度は強力なので手順書の段階で慎重に確認します。',
-        ['plan.txtに3行のコマンドを書く'], s11, c11, SOL11,
+        s11, c11, SOL11,
         ['printf \'%s\\n\' "nice -n -20 <<pid>>" "taskset <<cpus>> <<pid>>" "uclampset <<pid>>" > plan.txt',
          'printf \'%s\\n\' "chrt -p <<prio>> <<pid>>" "taskset -p <<cpus>> <<pid>>" "uclampset -m <<umin>> -M <<umax>> <<pid>>" > plan.txt'],
         'chrt -f(FIFO)/-r(RR)/-o(OTHER) -p 優先度 PID でポリシー変更、taskset -cp CPU一覧 PID でアフィニティ、uclampset -m/-M -p PID でユーティライゼーションのクランプを指定します。実機のRT設定はCAP_SYS_NICEが要り、暴走するとシステムが固まるので注意です。chrt -p PID(優先度なし)は表示だけです。',
@@ -566,16 +605,16 @@ def c12(ctx):
     a, b = cmd(ctx, 'protect.txt', 2)
     d = ctx.data
     need(ctx, a, 'choom')
-    ctx.require(after(a, '-p') == str(d['db']) and after(a, '-n') == '-1000', 'choom -p PID -n -1000 の形にします。')
+    ctx.require((after(a, '-p') or after(a, '--pid')) == str(d['db']) and (after(a, '-n') or after(a, '--adjust')) == '-1000', 'choom -p PID -n -1000 の形にします。')
     need(ctx, b, 'choom')
-    ctx.require(after(b, '-p') == str(d['batch']) and after(b, '-n') == str(d['val']), 'choom -p PID -n 値 の形にします。')
+    ctx.require((after(b, '-p') or after(b, '--pid')) == str(d['batch']) and (after(b, '-n') or after(b, '--adjust')) == str(d['val']), 'choom -p PID -n 値 の形にします。')
 
 
 SOL12 = """echo '<<exp>>' > answer.json
 printf '%s\\n' "choom -p <<db>> -n -1000" "choom -p <<batch>> -n <<val>>" > protect.txt"""
 mission(12, 'OOM scoreを読みchoomで殺される順序を変える',
         'メモリが枯渇するとカーネルのOOMキラーがoom_scoreの高いプロセスを選んで殺します。/proc/PID/oom_score(算出値)とoom_score_adj(-1000〜1000の調整)の記録から犠牲者を予想し、DBを守り、バッチを先に犠牲にする設定をchoomで組みます。',
-        ['犠牲者をanswer.jsonへ', 'protect.txtにchoomを2行'], s12, c12, SOL12,
+        s12, c12, SOL12,
         ["echo '{}' > answer.json\nprintf '%s\\n' 'choom -p <<db>> -n 1000' 'choom -p <<batch>> -n -1000' > protect.txt",
          "echo '<<wrong1>>' > answer.json\nprintf '%s\\n' 'choom -p <<db>> -n -1000' 'choom -p <<batch>> -n <<val>>' > protect.txt"],
         'oom_scoreが高いほど殺されやすく、oom_score_adjを-1000にすると対象外(CAP_SYS_RESOURCEが必要)、+1000で最優先の犠牲者になります。choom -p PID -n 値が /proc/PID/oom_score_adj の書換えの簡便版です。OOMの発生はdmesgや/var/log/messagesに残ります。',
@@ -614,7 +653,7 @@ SOL13 = """echo '<<exp>>' > answer.json
 echo "prlimit --pid <<pid>> --nofile=<<new>>:<<hard>>" > fix.txt"""
 mission(13, 'ファイルディスクリプタ上限(Too many open files)をprlimitで直す',
         '「Too many open files」で新しい接続を受けられません。/proc/PID/limits のMax open files(ソフトとハード)、実際に開いているfd数、残りを調べ、ulimit -n の元になるRLIMIT_NOFILEを稼働中のプロセスに対してprlimitで引き上げます。',
-        ['数値をanswer.jsonへ', 'fix.txtにprlimit'], s13, c13, SOL13,
+        s13, c13, SOL13,
         ["echo '{}' > answer.json\necho 'ulimit -n <<new>>' > fix.txt", "echo '<<wrong1>>' > answer.json\necho 'prlimit --pid <<pid>> --nofile=<<new>>:<<new>>' > fix.txt"],
         'ソフト上限は超えられず、ソフトはハードまで上げられます(ハード上げはroot)。prlimit --pid PID --nofile=ソフト:ハードで稼働中のプロセスを変更でき、ulimit -n は自シェルと子にだけ効きます。恒久対応はsystemdのLimitNOFILE=や/etc/security/limits.confです。リーク(fdの増え続け)も疑って ls /proc/PID/fd | wc -l を観測します。',
         '残りはソフト上限から現在の数を引きます。ハードは変えません。', 'prlimitの--nofileはソフト:ハードの順です。')
@@ -650,7 +689,7 @@ SOL14 = """echo '<<exp>>' > answer.json
 echo "chcpu -d <<off>>" > offline.txt"""
 mission(14, 'lscpuと/proc/cpuinfoでCPU構成を読みchcpuで無効化する',
         'サーバーのCPU構成(ソケット・コア・ハイパースレッド)を確認し、検証のため特定のCPUをオフラインにする手順を書きます。lscpuは/proc/cpuinfoと/sys/devices/system/cpuを整形して要約します。',
-        ['answer.jsonに構成を書く', 'offline.txtにchcpu -d'], s14, c14, SOL14,
+        s14, c14, SOL14,
         ["echo '{}' > answer.json\necho 'chcpu -e <<off>>' > offline.txt", "echo '<<wrong1>>' > answer.json\necho 'chcpu -d <<off>>' > offline.txt"],
         'CPU総数=ソケット×コア/ソケット×スレッド/コアです。lscpuの-eで一覧、/proc/cpuinfoのprocessor、core id、physical idでも同じことがわかります。chcpu -e/-d は有効化/無効化(root、/sys/devices/system/cpu/cpuN/onlineへの書込み)、chcpu -c/-g はconfigure/deconfigure(s390向け)です。',
         'CPU総数と「物理コア数」は別です。', 'lscpuの出力から数字を拾い、cpuinfoのprocessor行を数えます。')
@@ -693,7 +732,7 @@ SOL15 = """echo '<<exp>>' > answer.json
 echo "chmem -e <<offmb>>M" > online.txt"""
 mission(15, 'lsmem・chmem・/proc/meminfo・slabtopでメモリ状況を診断する',
         'メモリ増設/縮退後の状態を調べます。lsmemでメモリブロックのオンライン/オフライン、/proc/meminfoでMemAvailable(実質的な空き)、slabtopでカーネルのslabキャッシュの大物を確認し、オフラインのブロックをchmemで戻します。',
-        ['answer.jsonに数値を書く', 'online.txtにchmem -e'], s15, c15, SOL15,
+        s15, c15, SOL15,
         ["echo '{}' > answer.json\necho 'chmem -d <<offmb>>M' > online.txt", "echo '<<wrong1>>' > answer.json\necho 'chmem -e <<offmb>>M' > online.txt"],
         'MemFreeは未使用だけ、MemAvailableはキャッシュを回収できる分を含む実質の空きです。lsmemはメモリブロック単位の状態、chmem -e/-d SIZE でオンライン/オフライン(root)、slabtopはカーネルオブジェクトキャッシュ(dentryやinodeなど)の使用量を上位から表示します。',
         'MemFreeではなくMemAvailableを使います。', 'awkでkB→MBに換算します。')
@@ -728,7 +767,7 @@ def s16(ctx):
 
 mission(16, 'lsnsで名前空間を読み/proc/net・/sys/classでNICを調べる',
         'コンテナは名前空間(namespaces)で隔離されたプロセスにすぎません。lsnsの記録からホストとコンテナで共有している種別と分離している種別を見分け、ネットワーク名前空間内のNICの状態は/sys/class/net/*/operstate と /proc/net/dev から読み取ります。',
-        ['answer.jsonに名前空間とNICを書く'], s16, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
+        s16, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
         '名前空間にはmnt/pid/net/ipc/uts/user/cgroupがあり、lsns でID(inode)・所属プロセス数が見られます。同じIDなら共有、違えば隔離です。/proc/<pid>/ns/* のリンク先と同じ情報です。/sys/class/net/IF/operstate はリンク状態、/proc/net/dev は受信/送信のバイト数・パケット数で、そのプロセスのnet名前空間の分が見えます。',
         '同じIDは共有、違うIDは隔離です。', 'lsnsの2つの記録でNS列を比べます(diff、join、awk)。')
 
@@ -771,6 +810,9 @@ def c17(ctx):
             v = after(t, fl) or after(t, lf)
             if v is not None:
                 got.add((fl, v))
+        for i, x in enumerate(t[:-1]):
+            if x in ('shm', 'sem'):
+                got.add(('-m' if x == 'shm' else '-s', t[i + 1]))
     ctx.require(got == want, '対象のIDだけ、種別に合う -m / -s で消します。')
     a, b = cmd(ctx, 'mk.txt', 2)
     need(ctx, a, 'ipcmk')
@@ -794,7 +836,7 @@ def s17w(ctx):
 
 mission(17, 'ipcs・lsipc・ipcrm・ipcmkでIPC(共有メモリ・セマフォ・メッセージキュー)を掃除する',
         '異常終了したプロセスが共有メモリやセマフォを残したままです。IPC(共有メモリ/セマフォ/メッセージキュー)の一覧をipcsとlsipcで確認し、アタッチ数が0の孤児を特定してipcrmで消し、テスト用の領域をipcmkで作る手順を書きます。',
-        ['answer.jsonに調査結果を書く', 'cleanup.shとmk.txtを書く'], s17w, c17, SOL17,
+        s17w, c17, SOL17,
         ["echo '{}' > answer.json\necho 'ipcrm -a' > cleanup.sh\necho 'ipcmk' > mk.txt", "echo '<<wrong1>>' > answer.json\nfor i in <<orph_list>>; do echo \"ipcrm -s $i\"; done > cleanup.sh\nprintf '%s\\n' 'ipcmk -M <<size>>' 'lsipc -m' > mk.txt"],
         'ipcs -a が全種別の一覧、lsipc はより読みやすい新しい一覧(-m共有メモリ、-s セマフォ、-q メッセージキュー)。ipcrm -m/-s/-q ID(または --shmem-id など)で削除し、nattchが0の共有メモリは使用者がいないので安全に消せます(使用中は削除予約になるだけ)。ipcmk -M サイズ/-S 個数/-Q は検証用の作成です。',
         'nattch(アタッチ数)が0かどうか、所有者がtraineeかどうかを見ます。', '共有メモリは-m、セマフォは-sと、種別でオプションが違います。')
@@ -817,7 +859,7 @@ def s18(ctx):
 
 mission(18, 'lslocksでロックを握っているプロセスを特定する',
         '更新処理が止まっています。lslocksはカーネルが管理するファイルロックを一覧し(/proc/locks が元データ)、誰が握り誰が待っているかがわかります。待ちが発生しているファイルと保持者を特定します。',
-        ['answer.jsonにpath, holder, waitersを書く'], s18, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
+        s18, lambda ctx: (need_ro(ctx), jcheck(ctx)), JSON_SOL, JSON_WRONG,
         'lslocks はFLOCK/POSIXロックのCOMMAND・PID・種別・モード・対象パスを表示し、M列が1なら取得待ちです。/proc/locks も同じ情報の生データで、inodeで対象を特定します。保持者を無理にkillせず、まずその処理が何をしているか確認します。',
         '同じパスに対して取得済み(0)と待ち(1)が混在している行を探します。', 'awkでM列が1の行のパスを拾い、同パスのM=0を探します。')
 
@@ -844,7 +886,7 @@ def c19(ctx):
 SOL19 = """printf '%s\\n' "setarch x86_64 -R ./job.sh" "setpriv --reuid=<<uid>> --regid=<<gid>> --clear-groups --no-new-privs ./job.sh" > plan.txt"""
 mission(19, 'setarchとsetprivで実行環境と権限を絞って起動する',
         'setarchはカーネルから見たアーキテクチャ(personality)やASLR無効化などの実行環境を変えて、setprivはUID/GID・補助グループ・ケイパビリティ・no_new_privsを指定して、子プロセスを起動します。サンドボックス用の起動行を作ります。',
-        ['plan.txtに2行のコマンドを書く'], s19, c19, SOL19,
+        s19, c19, SOL19,
         ['printf \'%s\\n\' "setarch -R ./job.sh" "su <<uid>> -c ./job.sh" > plan.txt',
          'printf \'%s\\n\' "setarch x86_64 -R ./job.sh" "setpriv --reuid=<<uid>> --regid=<<gid>> ./job.sh" > plan.txt'],
         'setarch ARCH -R CMD はASLR(アドレス空間配置のランダム化)を無効化し、デバッグやメモリ配置の再現に使います。setpriv は suid を使わず権限を落として起動でき、--clear-groups、--no-new-privs、--bounding-set、--inh-caps などが使えます。UID変更自体にはroot権限が必要なので、本番ではsystemdのUser=などと使い分けます。',
@@ -882,7 +924,7 @@ SOL20 = """echo "runuser -u <<user>> -- ./backup.sh" > cmd.txt
 sed -i 's|^ExecStart=.*|ExecStart=-/usr/sbin/sulogin|' rescue.service"""
 mission(20, 'runuserとsuloginで権限を渡す・レスキュー環境を守る',
         'runuserはrootがパスワードなしで他ユーザーとしてコマンドを実行する(PAM設定が違うsuの代替)ためのコマンドで、cronやスクリプト向けです。suloginはシングルユーザー/レスキュー起動時にrootパスワードを要求してシェルを出す仕組みで、パスワード無しの素のbashを出す設定は危険です。',
-        ['runuserの行をcmd.txtへ', 'rescue.serviceのExecStartをsuloginに'], s20, c20, SOL20,
+        s20, c20, SOL20,
         ['echo "su - <<user>> -c ./backup.sh" > cmd.txt', "echo \"runuser -u <<user>> -- ./backup.sh\" > cmd.txt\nsed -i 's|^ExecStart=.*|ExecStart=-/bin/sh|' rescue.service"],
         'runuser -u USER -- CMD はrootだけが実行でき、パスワードを聞きません(-lでログインシェル)。sulogin はコンソールでrootパスワードを要求してメンテナンスシェルを開き(--forceでパスワードロックでも入る)、systemdのrescue.service/emergency.serviceのExecStartが使います。素のbashにすると物理アクセスで誰でもrootになれます。',
         'runuserは--で区切ってコマンドを渡します。', 'sedでExecStart行だけを置換します。')
@@ -927,14 +969,14 @@ def c21(ctx):
     need(ctx, a, 'lastb')
     ctx.require(after(a, '-f') == 'btmp.sample' or after(a, '--file') == 'btmp.sample', 'lastb -f btmp.sample の形にします。')
     need(ctx, b, 'faillog')
-    ctx.require(after(b, '-u') == ctx.data['victim'] and has_flag(b, 'r', 'reset'), 'faillog -u ユーザー -r の形にします。')
+    ctx.require((after(b, '-u') or after(b, '--user')) == ctx.data['victim'] and has_flag(b, 'r', 'reset'), 'faillog -u ユーザー -r の形にします。')
 
 
 SOL21 = """echo '<<exp>>' > answer.json
 printf '%s\\n' "lastb -f btmp.sample" "faillog -u <<victim>> -r" > cmd.txt"""
 mission(21, 'lastb・faillog・utmpdumpで/var/log/btmpの失敗ログインを分析する',
         '/var/log/btmpは失敗したログインのバイナリ記録で、utmpdumpで読め、lastbで一覧できます。接続元ごとの回数、狙われたユーザー、faillogのロック状況をまとめ、カウンタ解除の手順まで書きます。',
-        ['answer.jsonに分析結果を書く', 'cmd.txtにlastbとfaillog'], s21, c21, SOL21,
+        s21, c21, SOL21,
         ["echo '{}' > answer.json\nprintf '%s\\n' 'lastb' 'faillog -a' > cmd.txt", "echo '<<wrong1>>' > answer.json\nprintf '%s\\n' 'lastb -f btmp.sample' 'faillog -u <<victim>>' > cmd.txt"],
         'btmpはバイナリなのでcat不可で、utmpdump /var/log/btmp(テキスト化、-r で逆変換)かlastb(-f ファイル、-i でIP)で読みます。faillogは失敗回数とロック上限を扱い、-u ユーザー -r でリセット、-m で上限、-a で全員表示です。権限は通常rootのみで、ログは上書きせず写しで分析します。',
         'IPごと、ユーザーごとに別々に集計します。', 'awkで[ ]の欄を分け、sort | uniq -c で数えます。')
@@ -972,14 +1014,15 @@ def c22(ctx):
     jcheck(ctx)
     (t,) = cmd(ctx, 'dump.txt', 1)
     need(ctx, t, 'utmpdump')
-    ctx.require('-r' in t and 'wtmp.txt' in t and 'wtmp.new' in t, 'utmpdump -r < wtmp.txt > wtmp.new の形にします。')
+    raw = ctx.need_file('dump.txt')
+    ctx.require(('-r' in t or '--reverse' in t) and 'wtmp.txt' in raw and 'wtmp.new' in raw, 'utmpdump -r < wtmp.txt > wtmp.new の形にします。')
 
 
 SOL22 = """echo '<<exp>>' > answer.json
 echo "utmpdump -r < wtmp.txt > wtmp.new" > dump.txt"""
 mission(22, 'lastlog・wtmp・/var/log/secure・messagesから出来事をたどる',
         '侵入や不審な動きの調査では、ログイン履歴(/var/log/wtmpとlast、lastlog)、認証ログ(/var/log/secure、Debian系ではauth.log)、システムログ(/var/log/messages)を突き合わせます。wtmpはバイナリなのでutmpdumpで読み書きします。',
-        ['answer.jsonに調査結果を書く', 'dump.txtにutmpdump -r'], s22, c22, SOL22,
+        s22, c22, SOL22,
         ["echo '{}' > answer.json\necho 'cat /var/log/wtmp' > dump.txt", "echo '<<wrong1>>' > answer.json\necho 'utmpdump wtmp.txt' > dump.txt"],
         'lastlogは各アカウントの最終ログイン(**Never logged in**は未使用)、lastはwtmpの履歴、/var/log/secureはsshdの成功/失敗(失敗の連続後の成功は総当たりの疑い)、messagesはカーネルのOOM Killerなどです。utmpdumpはバイナリ→テキスト、-rで逆変換です。',
         '失敗が続いたあとにAcceptedが出るIPが怪しい点です。', 'grepで Failed / Accepted を集計し、lastlog.txtから Never を拾います。')
@@ -1007,16 +1050,18 @@ def c23(ctx):
     a, b = cmd(ctx, 'cmd.txt', 2)
     need(ctx, a, 'mesg')
     ctx.require(a[1:] == ['n'], '拒否は mesg n です(y は許可)。')
+    raw = [x.strip() for x in ctx.need_file('cmd.txt').splitlines() if x.strip()][1]
+    b = toks(ctx, raw.split('|', 1)[1].strip() if '|' in raw else raw.replace('<', ' < '))
     need(ctx, b, 'wall')
     ctx.require(after(b, '-t') == str(ctx.data['secs']) or after(b, '--timeout') == str(ctx.data['secs']), 'wall -t 秒 の形にします。')
-    ctx.require(b[-1] == 'notice.txt', '最後にメッセージのファイルを渡します。')
+    ctx.require('notice.txt' in raw, 'notice.txt の内容を渡します。')
 
 
 SOL23 = """echo '<<exp>>' > answer.json
 printf '%s\\n' "mesg n" "wall -t <<secs>> notice.txt" > cmd.txt"""
 mission(23, 'pinky・mesg・wallで利用者に通知する',
         '再起動の前に全ログインユーザーへ告知します。pinkyはfingerの簡易版で、利用者名や端末、端末への書き込み可否を表示します（*印は mesg n、つまり受信拒否中）。mesgは自分の端末の受信可否を切り替え、wallは全端末へメッセージを送ります。',
-        ['answer.jsonに状態を書く', 'cmd.txtにmesgとwall'], s23, c23, SOL23,
+        s23, c23, SOL23,
         ["echo '{}' > answer.json\nprintf '%s\\n' 'mesg y' 'wall notice.txt' > cmd.txt", "echo '<<wrong1>>' > answer.json\nprintf '%s\\n' 'mesg n' 'wall -t <<secs>> notice.txt' > cmd.txt"],
         'wall [-t 秒] [ファイル] はmesg yの端末に送り(rootは拒否端末にも届く)、pinkyは利用者・TTY・アイドル・ログイン時刻を一覧します。mesg n で自分は受信しなくなります。write/wall/shutdownの告知はこの経路です。',
         '* が付いた端末はmesg nです。', 'pinky.txtのTTY欄を見て、*の有無で分けます。')
@@ -1057,7 +1102,7 @@ SOL24 = """echo '<<exp>>' > answer.json
 printf '%s\\n' "rtcwake -m no -s <<secs>>" "setterm --blank <<mins>>" "systemd-detect-virt --container" > plan.txt"""
 mission(24, 'systemd-detect-virt・rtcwake・settermでホストの種類と電源・端末を扱う',
         '手元のスクリプトが物理機・VM・コンテナのどこで動いているかを systemd-detect-virt で判定し、電源まわりのrtcwake(RTCアラームで起床)と仮想コンソールのsettermの設定行も用意します。',
-        ['answer.jsonに分類を書く', 'plan.txtに3行のコマンド'], s24, c24, SOL24,
+        s24, c24, SOL24,
         ["echo '{}' > answer.json\nprintf '%s\\n' 'rtcwake -m mem -s <<secs>>' 'setterm -blank' 'systemd-detect-virt' > plan.txt", "echo '<<wrong1>>' > answer.json\nprintf '%s\\n' 'rtcwake -m no -s <<secs>>' 'setterm --blank <<mins>>' 'systemd-detect-virt --vm' > plan.txt"],
         'systemd-detect-virt は仮想化の種類を出し(なければnone)、--vm は仮想マシン、--container はコンテナに限定します。rtcwake -m no -s N はRTCにアラームだけを設定(-m mem/disk/standbyは実際にサスペンド)、setterm --blank N はコンソールの画面消去までの分数、--powersave 等で電源管理を設定します。',
         'どちらもnoneなら物理機(またはWSLなどの別判定)と読みます。', 'フラグ名は --container / --vm / --mode / --seconds / --blank です。')

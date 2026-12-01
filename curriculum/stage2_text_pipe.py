@@ -85,7 +85,7 @@ register(
                 "`noisy.sh` のエラー出力を `/dev/null` に捨て、標準出力だけを `result.txt` に保存する"],
     hints=["出力には「標準出力(1番)」と「標準エラー出力(2番)」の2系統があります。`>` は上書き、`>>` は追記です。",
            "`2>&1` は「2番（エラー）を1番（標準出力）と同じ行き先へ」。`2>/dev/null` は「エラーをブラックホールへ捨てる」。",
-           "`./deploy.sh >> deploy.log 2>&1` と `./noisy.sh 2>/dev/null > result.txt`。順番に注意！"],
+           "追記先のファイルを書いた後ろに `2>&1` を置くと、エラーも同じ先へ向かいます。`noisy.sh` のほうは、エラーの捨て先と標準出力の保存先を別々に指定します。リダイレクトは左から順に評価されます。"],
     answer="./deploy.sh >> deploy.log 2>&1\ncat deploy.log\n./noisy.sh 2>/dev/null > result.txt",
     explanation="""
 ・`cmd > file` … 標準出力を **上書き** 保存（ファイルは一度空になる！）
@@ -141,7 +141,7 @@ register(
                 "大文字小文字を問わず `warn` を含む行の **行数** を数えて `submit` する"],
     hints=['`grep 文字列 ファイル` で一致する行を抽出できます。ただし標準では大文字小文字を区別します。',
            "ls でログの名前を調べます。`-i` (ignore-case) で大文字小文字を無視。行数を数えるなら `-c`（count）か `| wc -l`。",
-           "`grep -i error app.log > errors.txt` と `grep -ic warn app.log` → 出た数字を `submit`。"],
+           "1つ目は `grep` の結果を `>` でファイルに保存します。2つ目は `-c` を使うか `wc -l` に渡して行数を数え、出た数字を `submit` に渡します。"],
     answer="grep -i error app.log > errors.txt\ngrep -ic warn app.log      # または grep -i warn app.log | wc -l\nsubmit <<warn>>",
     explanation="""
 grep の基本オプション:
@@ -234,7 +234,7 @@ register(
                 "読めないディレクトリの Permission denied エラーは `2>/dev/null` で捨てる"],
     hints=["`grep` はディレクトリの中身をまるごと再帰的に検索することもできます。ファイル名だけを出すオプションもあります。",
            "`-r`（recursive）で再帰検索、`-l`（files-with-matches）で一致したファイル名だけを表示。",
-           "`grep -rl 'PASSWORD=' src 2>/dev/null > leaked.txt`"],
+           "`-r` と `-l` を組み合わせ、検索場所に `src` を指定します。標準エラー出力の捨て先と標準出力の保存先は別々に書きます。"],
     answer="grep -rl 'PASSWORD=' src 2>/dev/null > leaked.txt\ncat leaked.txt",
     explanation="\n・`grep -r パターン ディレクトリ` … ディレクトリ配下の全ファイルを再帰的に検索\n・`-l` … 一致したファイル名だけ（中身は出さない）／ `-L` は逆に「一致しなかったファイル」\n・`-n` … 一致行の行番号付き（どこを直せばいいか一目で分かる）\n・`--include='*.py'` … 対象ファイルを絞り込み、`--exclude-dir=node_modules` … 除外\n・`2>/dev/null` … 読めないディレクトリの `Permission denied` エラーを捨てる\n大文字小文字を区別するので `password_hint` にはマッチしません（`-i` を付ければマッチします）。\n",
     tip="""
@@ -295,7 +295,7 @@ register(
     objectives=['「app.conf」から、コメント行（行頭や **インデント後** が `#` の行）と空行を取り除いた結果を `clean.conf` に保存する'],
     hints=["「マッチした行を **除外** する」オプションが grep にはあります。行頭は正規表現で `^` と書きます。",
            "`grep -v`（invert）で除外。`-E` で拡張正規表現。`^\\s*#` は「行頭から空白の後に #」、`^$` は空行。",
-           "`grep -Ev '^\\s*(#|$)' app.conf > clean.conf` または `grep -v '^\\s*#' app.conf | grep -v '^$' > clean.conf`"],
+           "「行頭、空白が0個以上、`#`」の行と「何も書かれていない行」の2種類を除外します。1つの正規表現にまとめる（`-E` と `|`）か、`grep -v` を2回つなげます。"],
     answer="grep -Ev '^\\s*(#|$)' app.conf > clean.conf\ncat clean.conf",
     explanation="""
 正規表現の基本パーツ:
@@ -355,7 +355,7 @@ register(
     objectives=["`batch.log` から `OutOfMemoryError` を含む行と、その **前後2行ずつ**（計5行）を `context.txt` に保存する"],
     hints=["grep には一致した行の「前」「後」「前後」の行も一緒に表示するオプションがあります。",
            "`-A n`（After）、`-B n`（Before）、`-C n`（Context: 前後）。",
-           "`grep -C 2 OutOfMemoryError batch.log > context.txt`"],
+           "`-C` の後ろに前後それぞれの行数を書き、検索語とファイル名を続けて、結果を `>` で `context.txt` に保存します。"],
     answer="grep -C 2 OutOfMemoryError batch.log > context.txt\ncat context.txt",
     explanation="""
 ・`grep -A 3 pattern` … 一致行と **その後** 3行（スタックトレースを見るときに便利）
@@ -429,7 +429,7 @@ register(
                 "`backups/`の `*.tar.gz` のうち、最終更新が **7日より前** のものを削除する（新しいものと案内ファイルは残す）"],
     hints=['`find 探す場所 条件...` で条件に合うファイルを探せます。種類・名前・サイズ・更新日時を条件にできます。',
            "`-type f`（ファイルのみ）、`-name '*.log'`、`-size +1M`（1MB超）、`-mtime +7`（7日より前）、`-delete`（削除）。",
-           "`find project -type f -name '*.log' -size +1M > big_logs.txt` / まず `find backups -name '*.tar.gz' -mtime +7` で確認 → 末尾に `-delete`。"],
+           "1つ目は種類・名前・サイズの3条件を並べ、結果を `>` で保存します。2つ目は名前と `-mtime +7` を指定し、まず `-delete` なしで対象を確認してから、末尾に `-delete` を付けます。"],
     answer="find project -type f -name '*.log' -size +1M > big_logs.txt\nfind backups -name '*.tar.gz' -mtime +7          # まず確認！\nfind backups -name '*.tar.gz' -mtime +7 -delete",
     explanation="""
 find の主な条件:
@@ -499,7 +499,7 @@ register(
                 "IPアドレスごとの件数を数え、**件数の多い順** に「件数 IP」の形式で `report.txt` に保存する"],
     hints=["「500の行を絞る → IPだけ取り出す → 並べる → 重複を数える → 件数で並べ直す」とパイプで段階的に加工します。まず `head -3 access.log` で形式を確認！",
            "`awk '$9 == 500 {print $1}'` で9列目が500の行の1列目を表示。`sort` → `uniq -c` → `sort -rn`。",
-           "`awk '$9==500 {print $1}' access.log | sort | uniq -c | sort -rn > report.txt`"],
+           "`awk` で絞った結果を `sort`、`uniq -c`、`sort -rn` の順につなぎ、最後に `>` で `report.txt` に保存します。`uniq` の前に `sort` が必要な理由を考えましょう。"],
     answer="awk '$9 == 500 {print $1}' access.log | sort | uniq -c | sort -rn > report.txt\ncat report.txt",
     explanation="""
 パイプ `|` は「左のコマンドの出力」を「右のコマンドの入力」に流し込みます。1段ずつ確認しながら組み立てるのがコツ:
@@ -592,7 +592,7 @@ register(
                 "`config.yaml`の `debug: true` を `debug: false` にする（ファイルを直接書き換える）"],
     hints=["CSV はカンマ区切りの「列」データ。列を指定して取り出すコマンドと、文字列を置換してファイルを書き換えるコマンドがあります。",
            "`awk -F, '$4 == \"dev\" {print $3}'`（-F で区切り文字指定）や `cut -d, -f3`。置換は `sed -i 's/旧/新/g' ファイル`。",
-           "`awk -F, '$4==\"dev\"{print $3}' users.csv > dev_emails.txt` / `sed -i 's/db_host: localhost/db_host: db.prod.internal/; s/debug: true/debug: false/' config.yaml`"],
+           "1つ目は4列目が `dev` と完全一致する行の3列目を `>` で保存します。2つ目は `sed -i` に、`;` で区切った2つの置換式を渡します。`cache_host` が変わらないよう、置換元は `db_host: ` から書きます。"],
     answer="awk -F, '$4 == \"dev\" {print $3}' users.csv > dev_emails.txt\nsed -i 's/db_host: localhost/db_host: db.prod.internal/g; s/debug: true/debug: false/' config.yaml\ncat config.yaml",
     explanation="""
 ・`cut -d, -f3 users.csv` … `,` 区切りで3列目を切り出す（シンプルな列抽出に最適）

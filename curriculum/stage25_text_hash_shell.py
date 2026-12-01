@@ -16,7 +16,35 @@ from engine.runner import register
 
 S = 25
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・デバイス・ネットワークは変更せず、rootも使いません。"
-        "データは訓練用の偽物で、環境依存の値は採取済みの出力から診断します。")
+        "データは訓練用の偽物で、環境依存の値は採取済みの出力から診断します。"
+        "書き込むファイル名・形式・順序などの詳しい要件は、作業フォルダの requirements.txt に書かれています。ls で見つけて cat で読んでから始めます。")
+
+OBJECTIVES = {
+    1: ['payload.bin の md5sum・sha1sum・b2sum・cksum の値（出力の先頭の1項目だけ）を調べ、「ツール名 値」の形で、この順に4行 digests.txt へ書く'],
+    2: ['SHA256SUMS（ハッシュ一覧）と pkg-*.tgz を sha256sum -c で照合し、一致しなかった（改ざんされた）ファイル名だけを昇順で1行ずつ tampered.txt へ書く。SHA256SUMS と配布物は変更しない'],
+    3: ['dist/ 内の全ファイルについて、sha224sum・sha384sum・sha512sum で検証用一覧 m224.sum・m384.sum・m512.sum を作り、各ツールの --check が成功する状態にする'],
+    4: ['secret.txt を base32 で token.b32 へ、basenc --base64url で token.b64u へ符号化する', 'incoming.b32 を base32 -d で復号し message.txt へ保存する'],
+    5: ['report.txt を「=== 」で始まる行ごとに csplit で分割し、part-00.txt, part-01.txt… を作る（空ファイルは作らない）', 'notes.txt から ignore.txt の語を除いた ptx の索引を index.txt へ保存する'],
+    6: ['old.conf を共通の祖先として mine.conf と theirs.conf を diff3 -m で統合し、結果を merged.conf へ保存する', 'old.conf と mine.conf の違う行だけを sdiff -s で changes.txt へ保存する'],
+    7: ['tabbed.txt のタブを4桁で空白に変換して spaced.txt へ、flat.txt の行頭の空白を4桁でタブに変換して retabbed.txt へ', 'number.txt の数を factor で素因数分解して primes.txt へ、bytes.txt の値を numfmt --to=iec で人間向けにして human.txt へ'],
+    8: ['fallocate で、requirements.txt に書かれたサイズ(MiB)の disk.img を実際に領域を確保して作り、権限を所有者のみ読み書き(600)にする', 'frag.txt（filefrag の採取結果）から extent 数が最大のファイル名を worst.txt へ書く'],
+    9: ['secret.key を shred で2回上書きし最後にゼロ埋めして削除する（keep.key は触らない）', 'access.log の ERROR 行だけを、パイプ越しでも遅れず1行ずつ出す stdbuf 付きの1行（tail -f を使う。実行はしない）を cmd.txt へ書く'],
+    10: ['names.txt の各名前を pathchk -p で検査し、通った名前だけを元の順に portable.txt へ', 'deps.txt（「前 後」の組）を tsort で並べた実行順を order.txt へ', '表示が壊れた端末を直す stty の1行を fix.txt へ（tty_dump.txt に壊れた状態の記録がある）'],
+    11: ['perm.txt（namei -l の記録）から、他者に実行権(x)がなく辿れないディレクトリ名を blocker.txt へ', 'audit.txt から sudo 前の元のログイン名（logname の値）を who.txt へ', 'dups/ 内でハードリンクにより同じ実体を共有しているファイル名を昇順で linked.txt へ', 'dups を対象に -n -v で試すだけの hardlink コマンド1行を dedupe.txt へ'],
+    12: ['展開せずに a.log.xz と b.log.xz から ERROR 行だけを（ファイル名なしで）xzgrep し errors.txt へ、両者の差を xzdiff で diff.txt へ', 'a.log.xz の行数を xzcat で数えて lines.txt へ。site.cfg.xz は元の .xz を残したまま unxz で展開する'],
+    13: ['展開せずに a.gz と b.gz から WARN 行だけを（ファイル名なしで）zgrep し warns.txt へ、zdiff の差を diff.txt へ、zcat した a.gz の先頭1行を first.txt へ', 'a.gz と requirements.txt に書かれたもう一方の .gz を zcmp で比べ、同じなら same、違えば differ を verdict.txt へ'],
+    14: ['blobs/ 内の拡張子なしの gzip ファイルを zforce で .gz 付きの名前にする', 'app.sh を gzexe で自己展開型に圧縮する（バックアップ app.sh~ は残る。圧縮後も ./app.sh が動くこと）', '旧形式 legacy.Z を .gz に変換しつつ原本を残す znew のコマンド1行（実行はしない）を znew.txt へ'],
+    15: ['img_*.jpeg を rename.ul で img_*.jpg に一括変更する', 'bind.src に、requirements.txt のキーで1画面進む(forw-screen)#command の設定を書き、lesskey -o で bind.out を生成する', 'less_env.sh に export LESSOPEN="|lesspipe %s" を書く'],
+    16: ['dircolors -p の既定設定に requirements.txt の「.log 色」の行を足して my.dircolors を作る', 'mcookie の出力（32桁の16進）を cookie.txt へ', 'host_report.txt の hostid と license.txt の bound_hostid を比べ、一致なら match、違えば mismatch を verdict.txt へ'],
+    17: ['dev_listing.txt（ls -l /dev の採取）で欠けているデバイスを調べ、diag.json に missing・type・major・minor を書く（対応表は ref.txt）', 'mknod で所有者のみ読み書き(600)の FIFO jobs.fifo を作る'],
+    18: ['サブフォルダを含め、名前が「test_」で始まらない .py ファイル（隠しファイルは除く）を、printf とシェルの展開(glob)で列挙し、昇順に files.txt へ。shopt で globstar と extglob を有効にして使う'],
+    19: ['変数 name に requirements.txt の値を設定し、単一引用符・二重引用符・バックスラッシュを使い分けて指定の3行を quotes.txt へ書く'],
+    20: ['fd3 を開いて「start タグ」「end タグ」を audit.log へ書き閉じる', '存在しない名前を ls した標準エラーだけを err.log へ、標準出力と標準エラーの両方を combined.log へ', 'ddで1KiB×4のゼロの pad.bin、/dev/urandom の16バイトを16進32桁にした key.hex を作り、/dev/null へ捨てる実行も1回行う'],
+    21: ['引数1つ（ログファイル）を受け取る report.sh を作る：ファイルが無ければ missing を出して終了ステータス2、FATAL を含めば NG を出して1、それ以外は OK を出して0'],
+    22: ['実行すると requirements.txt に書かれた5行（let の計算結果、type -t cd、hash 後の type -t、unalias 後の gone、command -v cd）を出す b1.sh を作る'],
+    23: ['実行すると4行（names.txt の行数、最後の要素、compgen の候補数、coproc で大文字にした文字列）を出す m.sh を作る', 'history.txt の誤字を直して再実行する fc のコマンド1行（実行しない）を fc.txt へ'],
+    24: ['実行すると requirements.txt に書かれた8行（pushd/popd/dirs、関数 sum、caller、read、printf、readonly、declare）を出す s.sh を作る'],
+}
 
 
 def sha(text):
@@ -65,9 +93,9 @@ def script_out(ctx, name, *args):
     return r
 
 
-def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
+def mission(n, title, story, setup, check, solution, wrong, explanation, thinking, tools):
     register(id=f'25-{n}', stage=S, title=title, story=story + '\n' + NOTE,
-             objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
+             objectives=OBJECTIVES[n], setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='実行する前に対象を確認し、結果を別の手段で検証します。元データは必ず原本のまま残しましょう。')
 
@@ -92,7 +120,7 @@ def c1(ctx):
 SOL1 = 'for t in md5sum sha1sum b2sum cksum; do echo "$t $($t payload.bin | cut -d\' \' -f1)"; done > digests.txt'
 mission(1, 'md5sum・sha1sum・b2sum・cksumの出力を並べる',
         '用意されたバイナリの配布物について、古い互換用のmd5sumとsha1sum、現代的で高速なb2sum、誤り検出専用のcksumの値を一覧にします。ツールごとに出力の桁数と用途が違うことを確かめましょう。',
-        ['4つのツールで同じファイルの値を得る', 'digests.txtに順番通り書く'], s1, c1, SOL1,
+        s1, c1, SOL1,
         ["for t in sha256sum sha256sum sha256sum sha256sum; do echo \"$t $($t payload.bin | cut -d' ' -f1)\"; done > digests.txt",
          "md5sum payload.bin > digests.txt"],
         'md5sumとsha1sumは衝突攻撃が実用化済みで、改ざん検知には不向きです。重複検出や壊れ検知なら十分です。b2sum(BLAKE2)は高速で安全性が高く、cksumはCRCによる転送エラー検出用で悪意ある改変には無力です。用途で選びます。',
@@ -126,7 +154,7 @@ def c2(ctx):
 SOL2 = 'LC_ALL=C sha256sum -c SHA256SUMS 2>/dev/null | grep FAILED | cut -d: -f1 | sort > tampered.txt'
 mission(2, 'sha256sum -cでダウンロードを検証して改ざんを見つける',
         'ミラーから取得した4つのパッケージと検証用のハッシュ一覧があります。以前学んだ整合性の確認方法を使い、改ざんされたものを特定してください。',
-        ['sha256sum -cで照合する', '失敗したファイル名をtampered.txtへ'], s2, c2, SOL2,
+        s2, c2, SOL2,
         ["sha256sum pkg-* > tampered.txt", "ls pkg-* > tampered.txt"],
         'sha*sum --checkは一覧のハッシュと実ファイルを再計算して比較し、OKかFAILEDを出します。ハッシュの一覧自体が改ざんされないよう、別経路や署名で入手することが前提です。--quietは失敗だけ、--statusは終了コードだけにします。',
         '一覧は「ハッシュ  ファイル名」の形式です。', '-cの出力のFAILED行を絞り込みます。日本語環境では表示が翻訳されるのでLC_ALL=Cを付けます。')
@@ -149,6 +177,8 @@ def c3(ctx):
         m = f'm{bits}.sum'
         ls = [x for x in ctx.need_file(m).splitlines() if x.strip()]
         ctx.require(len(ls) == 3, f'{m} には3ファイル分の行が必要です。')
+        body = ctx.need_file(m)
+        ctx.require(all(n in body for n in ctx.data['names']), f'{m} には dist 内の3ファイルすべてを載せます。')
         r = run(ctx, f'sha{bits}sum', '--check', '--quiet', m)
         ctx.require(r.returncode == 0, f'sha{bits}sum --check が成功しません。種類を合わせます。')
 
@@ -156,7 +186,7 @@ def c3(ctx):
 SOL3 = 'for n in 224 384 512; do sha${n}sum dist/* > m$n.sum; done\nsha384sum --check m384.sum'
 mission(3, 'sha224sum・sha384sum・sha512sumで検証用マニフェストを作る',
         '配布先ごとに要求されるハッシュ長が違います。配布物が置かれたディレクトリを探し、sha224sum、sha384sum、sha512sumで同じ内容のマニフェストを m224.sum・m384.sum・m512.sum として作り、--checkで自己検証します。',
-        ['3種のマニフェスト m224.sum・m384.sum・m512.sum を作る', '--checkが成功する'], s3, c3, SOL3,
+        s3, c3, SOL3,
         ["for n in 224 384 512; do sha256sum dist/* > m$n.sum; done", "sha512sum dist/* > m224.sum; sha512sum dist/* > m384.sum; sha512sum dist/* > m512.sum"],
         'SHA-2は出力長が違うだけの兄弟で、sha224sumからsha512sumまで同じ作法です。マニフェストの行はハッシュ種別と一致している必要があり、検証には同じ種類のsha*sum --checkを使います。長いほど衝突に強い一方で、署名や規格が種類を指定する場合はそれに従います。',
         '種類によってコマンド名だけが変わります。', 'ループとシェル展開でコマンド名を組み立てます。')
@@ -187,7 +217,7 @@ def c4(ctx):
 SOL4 = 'base32 secret.txt > token.b32\nbasenc --base64url secret.txt > token.b64u\nbase32 -d incoming.b32 > message.txt'
 mission(4, 'base32・basencで符号化と復号をする',
         '設定の値を人が手入力するためにbase32、URLに載せるためにbasenc --base64urlで符号化します。受信したbase32形式のデータはbase32 -dで戻します。',
-        ['2形式で符号化', '受信データを復号'], s4, c4, SOL4,
+        s4, c4, SOL4,
         ['base64 secret.txt > token.b32\nbase64 secret.txt > token.b64u\nbase64 -d incoming.b32 > message.txt',
          'base32 secret.txt > token.b32\nbase32 secret.txt > token.b64u\nbase32 -d incoming.b32 > message.txt'],
         'base32は大文字と数字だけで読み間違いに強く、basencはbase64url・base16・z85など多くの形式を切り替えられます。符号化は暗号化ではなく、誰でも元に戻せます。秘密の保護には使えません。',
@@ -220,7 +250,7 @@ def c5(ctx):
 SOL5 = "csplit -z -f part- -b '%02d.txt' report.txt '/^=== /' '{*}' > /dev/null\nptx -i ignore.txt notes.txt > index.txt"
 mission(5, 'csplitでレポートを分割しptxで用語索引を作る',
         '複数ホストの結果を連結したレポートを、以前学んだ方法で見出しごとに切り出してください。今回はさらに ptx を使います。ptx はメモから用語の前後関係を並べた文脈付き索引(KWIC)を作る道具です。',
-        ['csplitで見出しごとに分割', 'ptxの索引を作る'], s5, c5, SOL5,
+        s5, c5, SOL5,
         ["split -l 3 report.txt part-\nptx notes.txt > index.txt", "csplit report.txt '/^=== /' '{*}' > /dev/null\nptx -i ignore.txt notes.txt > index.txt"],
         'csplitは正規表現や行番号で区切ります。{*}で繰り返し、-zは空の断片を捨て、-fと-bで名前を整えます。splitは行数やバイト数で機械的に切る違いがあります。ptxは各語を中央に並べた索引を作り、-iで無視語（the, a など）を除きます。',
         '最初の区切りの前は空の断片になります。', '正規表現のパターンと{*}を使います。')
@@ -252,7 +282,7 @@ def c6(ctx):
 SOL6 = 'diff3 -m mine.conf old.conf theirs.conf > merged.conf\nsdiff -s old.conf mine.conf > changes.txt'
 mission(6, 'diff3で三者統合しsdiffで並べて比較する',
         '同じ設定を二人が別々に編集しました。三者の差分を扱うdiff3で自動統合し、sdiffで左右に並べて変更行を確認します。',
-        ['diff3 -mで統合', 'sdiff -sで差分行だけ保存'], s6, c6, SOL6,
+        s6, c6, SOL6,
         ['cp mine.conf merged.conf\ndiff -u old.conf mine.conf > changes.txt', 'diff3 -m old.conf mine.conf theirs.conf > merged.conf\nsdiff old.conf mine.conf > changes.txt'],
         'diff3は「自分・共通祖先・相手」の順に3ファイルを取り、-mで統合結果を出します。同じ場所を別々に変えると衝突マーカーが入ります。sdiffは2ファイルを左右に並べ、-sで同一行を省略します。順序を間違えると祖先の扱いが変わるので注意します。',
         '共通祖先は真ん中に置きます。', 'diff3 -m 自分祖先相手の順です。')
@@ -281,7 +311,7 @@ def c7(ctx):
 SOL7 = 'expand -t 4 tabbed.txt > spaced.txt\nunexpand -t 4 flat.txt > retabbed.txt\nfactor $(cat number.txt) > primes.txt\nnumfmt --to=iec $(cat bytes.txt) > human.txt'
 mission(7, 'expand・unexpand・factor・numfmtで整形と数値変換',
         '表示が崩れるタブ、数値の素因数、バイト数の単位表記など、小さな変換ツールをまとめて使います。',
-        ['タブと空白を相互変換', '素因数分解と単位変換'], s7, c7, SOL7,
+        s7, c7, SOL7,
         ['cp tabbed.txt spaced.txt\ncp flat.txt retabbed.txt\ncp number.txt primes.txt\ncp bytes.txt human.txt',
          'expand tabbed.txt > spaced.txt\nunexpand flat.txt > retabbed.txt\nfactor $(cat number.txt) > primes.txt\nnumfmt --to=si $(cat bytes.txt) > human.txt'],
         'expandはタブを空白に、unexpandは空白をタブに戻します（既定は行頭のみ、-aで全体）。-tで桁幅を指定します。factorは素因数分解、numfmtは--to=iecで1024基準、--to=siで1000基準の単位に変換します。',
@@ -312,7 +342,7 @@ SOL8 = ("fallocate -l <<mb>>M disk.img\nchmod 600 disk.img\nfilefrag disk.img > 
         "awk -F': ' '{split($2,a,\" \"); print a[1], $1}' frag.txt | sort -n | tail -1 | cut -d' ' -f2 > worst.txt")
 mission(8, 'fallocateで領域確保しfilefragの結果を診断',
         'ディスクイメージは実際にブロックを確保して作りたいので、truncateではなくfallocateを使います。さらに断片化の調査としてfilefragの採取結果から最悪のファイルを選びます。',
-        ['fallocateで確保', 'filefrag結果から最大断片化を特定'], s8, c8, SOL8,
+        s8, c8, SOL8,
         ['truncate -s <<mb>>M disk.img\nchmod 600 disk.img\necho app.db > worst.txt', 'fallocate -l <<mb>>M disk.img\necho cache.bin > worst.txt'],
         'fallocateはファイル領域を先に確保し、書き込み時の容量不足や断片化を避けます（スワップファイル作成でも使います）。truncateは「穴あき」の疎ファイルです。filefragはextent（連続領域）の数を示し、数が多いほど断片化しています。FIEMAPが使えない環境があるので結果は参考値です。',
         'ブロックを実際に使うかが違いです。', 'awkでextent数を取り出して数値ソートします。')
@@ -333,14 +363,15 @@ def c9(ctx):
     t = toks(ctx, one_line(ctx, 'cmd.txt').replace('|', ' | '))
     ctx.require(t[:3] == ['tail', '-f', 'access.log'], 'tail -f access.log から始めます。')
     i = t.index('stdbuf') if 'stdbuf' in t else -1
-    ctx.require(i > 0 and ('-oL' in t[i + 1:] or '--output=L' in t[i + 1:]), 'stdbuf -oL で出力を行バッファにします。')
+    rest = t[i + 1:] if i > 0 else []
+    ctx.require(i > 0 and ('-oL' in rest or '--output=L' in rest or any(x == '-o' and y == 'L' for x, y in zip(rest, rest[1:]))), 'stdbuf -oL で出力を行バッファにします。')
     ctx.require('grep' in t[i + 1:] and 'ERROR' in t, 'stdbufはgrepの前に付けます。')
 
 
 SOL9 = "shred -n 2 -z -u secret.key\necho 'tail -f access.log | stdbuf -oL grep ERROR' > cmd.txt"
 mission(9, 'shredで安全に消去しstdbufでパイプの遅延を除く',
         '練習用の秘密鍵ファイルをshredで上書きして削除します。SSD、スナップショット、コピーオンライト方式などでは元データが残る場合があるため、この操作だけで確実な消去が保証されるわけではありません。監視ログの絞り込みでは、パイプ先のバッファのせいで行が遅れて出るのをstdbufで避けます。',
-        ['shredで消去', 'stdbuf付きの監視コマンド'], s9, c9, SOL9,
+        s9, c9, SOL9,
         ['rm secret.key\necho "tail -f access.log | grep ERROR" > cmd.txt', 'shred secret.key\necho "tail -f access.log | grep --line-buffered ERROR" > cmd.txt'],
         'shredはファイルの中身を上書きしますが、ジャーナルFSやSSD、スナップショットでは完全消去を保証しません。-nで回数、-zで最後のゼロ埋め、-uで削除です。stdbufはlibcの標準入出力バッファ設定を変え、-oLで行単位にします。grep --line-buffered と同様の目的です。',
         'パイプの途中は通常ブロックバッファになります。', 'shred -u、stdbuf -oLを使います。')
@@ -376,7 +407,7 @@ SOL10 = ('while IFS= read -r n; do pathchk -p -- "$n" 2>/dev/null && printf \'%s
          'tsort deps.txt > order.txt\necho "stty sane" > fix.txt')
 mission(10, 'ファイル名の互換性・依存順・端末を調べる',
         '他のOSでも使えるファイル名かをpathchkで検査し、依存関係はtsortで実行順に並べ、表示が崩れた端末はsttyで復旧します。',
-        ['可搬な名前だけ抽出', 'tsortで順序化', 'stty修復行'], s10, c10, SOL10,
+        s10, c10, SOL10,
         ["cp names.txt portable.txt\nls > order.txt\necho 'stty -echo' > fix.txt", "tsort deps.txt > order.txt\ncp names.txt portable.txt\necho 'stty sane' > fix.txt"],
         'pathchk -pはPOSIXの可搬文字集合と長さを検査します（日本語・空白・先頭ハイフンは不可）。tsortは「前 後」の組から位相順序を作り、循環は検出して警告します。sttyは端末設定の表示と変更を行い、sttyのsaneで安全な既定に戻せます。',
         '各ツールの入力形式を確認します。', 'pathchkは名前ごとに終了ステータスで判定します。')
@@ -423,7 +454,7 @@ SOL11 = ("awk '$1 ~ /^d/ && substr($1,10,1)!=\"x\" {print $NF}' perm.txt > block
          "echo 'hardlink -n -v dups' > dedupe.txt")
 mission(11, 'パスの権限・元の利用者・リンク数を調べる',
         'namei -lの記録で、途中のディレクトリを通れない原因を調べます。lognameでsudoの前の利用者を確認し、vdirでファイルへのリンク数を読みます。hardlinkで内容が同じファイルを同じ実体へのリンクにまとめる方法も練習します。',
-        ['4つの調査結果を書く'], s11, c11, SOL11,
+        s11, c11, SOL11,
         ["echo srv > blocker.txt\necho root > who.txt\nls dups > linked.txt\necho 'hardlink dups' > dedupe.txt",
          "echo data > blocker.txt\ngrep whoami audit.txt | awk '{print $2}' > who.txt\nls dups > linked.txt\necho 'hardlink -n -v dups' > dedupe.txt"],
         'namei -lは経路の各要素の権限を並べるので、途中のディレクトリの実行権欠落が分かります。lognameはログインに使った名前、whoamiは現在の実効ユーザーです。vdirは ls -l に近い詳細表示で、2列目がリンク数です。hardlinkは同一内容を同じiノードに統合するので、必ず-nで確認してから実行します。',
@@ -452,7 +483,7 @@ SOL12 = ("xzgrep -h ERROR a.log.xz b.log.xz > errors.txt\nxzdiff a.log.xz b.log.
          "xzcat a.log.xz | wc -l > lines.txt\nunxz -k site.cfg.xz")
 mission(12, 'xzcat・xzgrep・xzdiff・unxzで圧縮ログを展開せず扱う',
         '圧縮したままのログ解析です。xzcat・xzgrep・xzdiffは展開せず読み、ページャーはxzless、古い.Zの展開はuncompressです。設定ファイルはunxzで展開します。',
-        ['展開せず検索・比較', 'unxz -kで展開'], s12, c12, SOL12,
+        s12, c12, SOL12,
         ['grep ERROR a.log.xz b.log.xz > errors.txt\nxzdiff a.log.xz b.log.xz > diff.txt\nwc -l a.log.xz > lines.txt\nunxz site.cfg.xz',
          "xzgrep ERROR a.log.xz b.log.xz > errors.txt\nxzdiff a.log.xz b.log.xz > diff.txt\nxzcat a.log.xz | wc -l > lines.txt\nunxz -k site.cfg.xz"],
         'xz系ツールは内部で展開して標準のgrep・diff・lessなどに渡します。複数ファイルでは行頭にファイル名が付くため-hで抑えます。unxzは既定で元を消すので-kで残します。uncompressは古いcompress形式(.Z)用、xzlessはxz圧縮ファイルのless表示です。',
@@ -486,7 +517,7 @@ SOL13 = ("zgrep -h WARN a.gz b.gz > warns.txt\nzdiff a.gz b.gz > diff.txt\nzcat 
          "if zcmp -s a.gz <<other>>; then echo same; else echo differ; fi > verdict.txt")
 mission(13, 'zcat・zgrep・zdiff・zcmpでgzipログを読む',
         'gzipの世代ログを展開せずに調べます。zcat、zgrep、zdiff、zcmpを使い、長い出力を見るときはzlessも便利です。',
-        ['展開せず検索・比較・判定'], s13, c13, SOL13,
+        s13, c13, SOL13,
         ['grep WARN a.gz b.gz > warns.txt\nzdiff a.gz b.gz > diff.txt\nhead -n 1 a.gz > first.txt\necho same > verdict.txt',
          'zgrep WARN a.gz b.gz > warns.txt\nzdiff a.gz b.gz > diff.txt\nzcat a.gz | head -n 1 > first.txt\necho same > verdict.txt'],
         'zcat・zgrep・zdiff・zcmp・zlessは、gzip圧縮のまま内容を扱うラッパーです。zcmpは-sで静かに終了ステータスだけを返すので、if文の条件に使えます。ファイル名の付与を避けるにはzgrep -hです。',
@@ -519,7 +550,7 @@ def c14(ctx):
 SOL14 = "zforce blobs/*\ngzexe app.sh\necho 'znew -K legacy.Z' > znew.txt"
 mission(14, 'zforce・gzexe・znewで圧縮の整理と変換',
         '拡張子が欠けたgzipの整理にzforce、スクリプトの自己展開型圧縮にgzexe、旧形式.Zから.gzへの変換にznewを使います。',
-        ['zforceで名前を直す', 'gzexeで圧縮', 'znewのコマンド'], s14, c14, SOL14,
+        s14, c14, SOL14,
         ['gzip blobs/*\ngzexe app.sh\necho "znew legacy.Z" > znew.txt', 'zforce blobs/*\nrm app.sh\necho "znew -K legacy.Z" > znew.txt'],
         'zforceはgzip形式のファイルに.gzを付けて二重圧縮を防ぎます。gzexeは実行ファイルを自己展開型にし、元は~付きで残ります。znewはcompress形式を.gzに変える補助で、-Kで小さくならなくても元を残します。gzexe後は-dで元に戻せます。',
         '既に圧縮されたものをまた圧縮しない工夫です。', 'zforce、gzexe、znew -Kです。')
@@ -546,7 +577,7 @@ SOL15 = ("rename.ul jpeg jpg img_*.jpeg\nprintf '#command\\n<<key>> forw-screen\
          "echo 'export LESSOPEN=\"|lesspipe %s\"' > less_env.sh\nlessecho 'a b' > /dev/null")
 mission(15, 'rename.ul・lesskey・lesspipe・lessechoでlessを整える',
         '写真の拡張子を一括変更するrename.ulと、閲覧ツールlessのカスタマイズ(lesskey・lesspipe・lessecho)を設定します。',
-        ['一括変更', 'lesskeyとLESSOPEN'], s15, c15, SOL15,
+        s15, c15, SOL15,
         ['for f in img_*.jpeg; do mv $f $f.jpg; done\necho x > bind.src', 'rename.ul jpeg jpg img_*.jpeg\nprintf "#command\\n<<key>> forw-screen\\n" > bind.src\necho "export LESSOPEN=lesspipe" > less_env.sh'],
         'rename.ulはutil-linux版で「置換前 置換後 ファイル群」の形式です（Perl版とは引数が違う）。lesskeyはキー割り当てを、lesspipeはLESSOPEN経由でPDFや圧縮の中身表示を、lessechoはlessがメタ文字を展開した名前を扱う補助です。',
         '2つの別のツールの設定です。', 'rename.ul 置換前置換後ファイル。lesskey -o 出力入力。')
@@ -577,7 +608,7 @@ SOL16 = ("dircolors -p > my.dircolors\necho '.log <<color>>' >> my.dircolors\nmc
          "if [ \"$(awk '/^hostid/{print $2}' host_report.txt)\" = \"$(cut -d= -f2 license.txt)\" ]; then echo match; else echo mismatch; fi > verdict.txt")
 mission(16, 'dircolors・mcookie・hostidで色設定と識別子を扱う',
         'lsの色はdircolorsで設計し、認証用の乱数はmcookie、ライセンスの照合は機体識別のhostidで行います。hostidの値は環境依存なので採取済みの結果を使います。',
-        ['dircolors設定を作る', 'mcookieを作る', 'hostid照合'], s16, c16, SOL16,
+        s16, c16, SOL16,
         ['echo ".log <<color>>" > my.dircolors\nopenssl rand -hex 8 > cookie.txt\necho match > verdict.txt', 'dircolors -p > my.dircolors\nmcookie > cookie.txt\necho match > verdict.txt'],
         'dircolors -pは既定の色定義を出力し、編集して-bで環境変数LS_COLORSの形に変換します。mcookieはX認証用の128ビット乱数で、32桁の16進です。hostidは機体に紐づく数値ですが偽装は容易で、強い認証には向きません。',
         '3つはそれぞれ独立した小課題です。', 'dircolors -p、mcookie、awkとcutで比較します。')
@@ -612,7 +643,7 @@ def c17(ctx):
 SOL17 = ("mknod -m 600 jobs.fifo p\nprintf '{\"missing\":\"<<miss>>\",\"type\":\"c\",\"major\":1,\"minor\":<<minor>>}\\n' > diag.json")
 mission(17, 'mknodでFIFOを作りデバイス欠落を診断する',
         'デバイスファイルはmknodで作ります。実際のcharデバイス作成にはrootが必要なので、ここでは欠けたノードを記録から診断し、rootなしで作れるFIFOでmknodを練習します。',
-        ['欠落の診断をJSONへ', 'mknod pでFIFO作成'], s17, c17, SOL17,
+        s17, c17, SOL17,
         ['mkfifo -m 600 jobs.fifo\necho "{}" > diag.json', 'mknod jobs.fifo p\nprintf \'{"missing":"null","type":"c","major":1,"minor":3}\\n\' > diag.json'],
         'mknod 名前種類 [メジャーマイナー] で、cはキャラクタ、bはブロック、pはFIFOです。メジャー番号がドライバ、マイナー番号がインスタンスを表します。現在はudevが自動作成するため、手作業は復旧や最小環境(initramfs・コンテナ)で使います。-mで権限を同時指定します。',
         'FIFOはメジャー番号が不要です。', 'mknod -m 600 名前 p。診断はref.txtの対応表を使います。')
@@ -636,7 +667,7 @@ def c18(ctx):
 SOL18 = "shopt -s globstar extglob nullglob\nprintf '%s\\n' **/!(test_*).py | sort > files.txt"
 mission(18, 'ワイルドカードとshoptのextglob・globstar',
         'findを使わず、シェルのパス名展開(globbing)だけで再帰的に絞り込みます。**はglobstar、!(...)はextglobで、どちらもshoptで有効にします。',
-        ['globstarとextglobを有効化', 'files.txtを作る'], s18, c18, SOL18,
+        s18, c18, SOL18,
         ["find . -name '*.py' | sort > files.txt", "ls src/*.py > files.txt"],
         'ワイルドカードはシェルが展開してからコマンドへ渡します。*は任意文字列、?は1文字、[]は文字集合です。shopt -s globstarで**が階層を再帰し、extglobで!(...)・+(...)などの拡張パターンが使えます。nullglobは不一致を空に、dotglobは隠しファイルも対象にします。',
         '隠しファイルは通常は展開されません。', 'shoptで二つのオプションをオンにして、printfで1行ずつ出します。')
@@ -654,9 +685,9 @@ def c19(ctx):
 
 
 SOL19 = "name=<<tag>>\n{ echo 'literal: $name'; echo \"expanded: $name\"; echo \"escaped: it's \\\"$name\\\"\"; } > quotes.txt"
-mission(19, 'クォート3種で展開を制御しprintfとdeclareで出力',
+mission(19, 'クォート3種で変数の展開を制御する',
         'シェルのクォートは単一引用符、二重引用符、バックスラッシュの3種です。変数展開を止める・通す・文字として扱う、を使い分けて3行を作ります。',
-        ['3種のクォートを使い分ける'], s19, c19, SOL19,
+        s19, c19, SOL19,
         ["name=<<tag>>\necho \"literal: $name\" > quotes.txt\necho \"expanded: $name\" >> quotes.txt", "name=<<tag>>\necho 'literal: $name' > quotes.txt\necho 'expanded: $name' >> quotes.txt"],
         '単一引用符は一切展開せず、二重引用符は$と`と\\だけ解釈し、バックスラッシュは直後の1文字を保護します。printfは書式で安全に出力でき、declare -p 変数で値と属性を確認できます。変数は基本的に二重引用符で囲みます。',
         '$nameを展開させるかどうかが違いです。', '単一/二重/エスケープを行ごとに使います。')
@@ -693,7 +724,7 @@ SOL20 = ("exec 3>audit.log\necho 'start <<tag>>' >&3\necho 'end <<tag>>' >&3\nex
          "head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \\n' > key.hex\nls /nonexistent >/dev/null 2>&1")
 mission(20, '出力の振り分けと特殊ファイルを使う',
         '標準出力(1)と標準エラー(2)の振り分け、exec 3>…で追加するファイルディスクリプタ（プログラムが使う入出力番号）、2>&1での合流を練習します。/dev/null・/dev/zero・/dev/urandomの使い分けも確認します。',
-        ['FD3とリダイレクトを使い分ける', '特殊デバイスを使う'], s20, c20, SOL20,
+        s20, c20, SOL20,
         ["echo 'start <<tag>>' > audit.log\nls no-such-<<tag>> > err.log", "exec 3>audit.log\necho 'start <<tag>>' >&3\nls no-such-<<tag>> 2> err.log\nsh -c 'echo out; echo err >&2' > combined.log"],
         '2>&1は「標準エラーを今の標準出力の行き先へ」の意味で、順序が重要です(> file 2>&1)。exec 3>fileでスクリプト内のFDをファイルに結び、>&3で書き、3>&-で閉じます。/dev/nullは捨て場所、/dev/zeroはゼロの供給、/dev/urandomは乱数の供給です。',
         '番号1は標準出力、2は標準エラーです。', 'exec 3>…、2>、2>&1、dd、head -cの組み合わせです。')
@@ -718,7 +749,7 @@ SOL21 = ("cat > report.sh <<'EOF'\ncommand -v grep >/dev/null || exit 127\n"
          "if grep -q FATAL \"$1\"; then echo NG; exit 1; fi\necho OK\nexit 0\nEOF")
 mission(21, '終了ステータスで分岐し、type・commandで道具を確かめる',
         '0が成功、それ以外が失敗というシェルの約束を使い、ログ判定スクリプトを作ります。道具の存在確認にはtypeやcommand -vを使います。',
-        ['3通りの終了ステータスを返す'], s21, c21, SOL21,
+        s21, c21, SOL21,
         ["echo 'echo OK' > report.sh", "cat > report.sh <<'EOF'\ngrep FATAL \"$1\" && echo NG\necho OK\nEOF"],
         '直前のコマンドの終了ステータスは$?で見え、&&と||と if の条件はこの値で動きます。command -vやtypeは名前の解決を確認でき、127は「コマンドが無い」を示す慣習です。意味のある数値を決めて呼び出し側へ伝えます。',
         'エラー処理が最初に来ます。', 'if grep -q、[ -f ]、exitを使います。')
@@ -746,7 +777,7 @@ SOL22 = ("cat > b1.sh <<'EOF'\nlet \"c = <<a>> * <<b>> + 3\"\necho $c\ntype -t c
          "shopt -s expand_aliases\nalias hi='echo hijacked'\nunalias hi\ntype -t hi || echo gone\ncommand -v cd\nEOF")
 mission(22, 'let・hash・type・command・unalias・shoptの基本',
         'シェル組み込みのlet(整数計算)、hash(コマンド位置キャッシュ)、type・command(名前解決の確認)、unalias(別名解除)、shopt(拡張オプション)を一つのスクリプトで確かめます。',
-        ['b1.shを作る'], s22, c22, SOL22,
+        s22, c22, SOL22,
         ["echo 'echo 0' > b1.sh", "cat > b1.sh <<'EOF'\nc=<<a>>*<<b>>+3\necho $c\ntype -t cd\nEOF"],
         'letは算術式を評価して変数に代入します。hashはPATH検索結果を覚え、-pで手動登録、-rで消去します。type -tは種別(alias/builtin/file/function)を、command -vは実行される名前を返します。unaliasは別名を外し、shoptはbash独自のオプションを切り替えます。',
         '5行の出力順に作ります。', 'let "c = a * b + 3"、type -t、hash -p です。')
@@ -782,7 +813,7 @@ SOL23 = ("cat > m.sh <<'EOF'\nmapfile -t lines < names.txt\necho ${#lines[@]}\nr
          "echo 'fc -s ERORR=ERROR' > fc.txt")
 mission(23, 'mapfile・readarray・coproc・compgen・fcを使う',
         '行を配列に読むmapfile(別名readarray)、双方向パイプのcoproc、補完候補を作るcompgen、履歴を修正して再実行するfcを使い分けます。',
-        ['m.shを作る', 'fc.txtを書く'], s23, c23, SOL23,
+        s23, c23, SOL23,
         ["echo 4 > m.sh\necho 'fc' > fc.txt", "cat > m.sh <<'EOF'\nwc -l < names.txt\ntail -n 1 names.txt\necho 3\necho wrong\nEOF\necho 'fc -s ERORR=ERROR' > fc.txt"],
         'mapfile -tは改行を除いて各行を配列要素にします。coprocは名前付きの子プロセスを作り、NAME[0]から読み、NAME[1]へ書きます。compgen -Wは単語リストから前方一致を出し、補完スクリプトの部品です。fc -s 旧=新は直前コマンドを置換して再実行します。',
         'coprocは書き込み側を閉じないと終わりません。', 'exec {UP[1]}>&- で入力を閉じます。')
@@ -819,7 +850,7 @@ SOL24 = ("cat > s.sh <<'EOF'\nmkdir -p d1 d2\npushd d1 >/dev/null\npushd ../d2 >
          "readonly LIMIT=<<lim>>\n(LIMIT=1) 2>/dev/null || echo locked\ndeclare -p LIMIT\nEOF")
 mission(24, 'pushd・popd・dirs・caller・read・printf・declare・local・readonly・shift',
         '作業フォルダの出し入れ(pushd・popd・dirs)、関数の局所変数(local)と引数の消費(shift)、呼び出し元の追跡(caller)、入力(read -p)、整形(printf)、定数化(readonly)と属性表示(declare)を1本のスクリプトで練習します。',
-        ['s.shを作る'], lambda ctx: (s24(ctx), ctx.data.__setitem__('nums_sp', ' '.join(map(str, ctx.data['nums']))))[0], c24, SOL24,
+        lambda ctx: (s24(ctx), ctx.data.__setitem__('nums_sp', ' '.join(map(str, ctx.data['nums']))))[0], c24, SOL24,
         ["echo 3 > s.sh", "cat > s.sh <<'EOF'\nmkdir -p d1 d2\npushd d1 >/dev/null\necho 2\nEOF"],
         'pushd/popdはディレクトリスタックで、dirs -pで1行ずつ見えます。localは関数内だけの変数、shiftは位置パラメータを1つ消費します。callerは呼び出し行・関数名・ファイルを返します。read -pは端末入力時にだけ表示されます。readonlyは再代入を拒否し、declare -pは属性付きで値を表示します。',
         '出力は8行です。順に1つずつ作ります。', 'dirs -p、local、shift、caller 0、declare -p を使います。')

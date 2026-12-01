@@ -18,7 +18,8 @@ from engine.command_spec import command_equivalent
 
 S = 20
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・ネットワーク・ディスク・VPNは変更せず、rootも使いません。"
-        "鍵・証明書・ホスト名は訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断します。")
+        "鍵・証明書・ホスト名は訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断します。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにあるrequirements.txtに書かれています（lsで見つけてcatで読みます）。")
 SR = secrets.SystemRandom()
 
 
@@ -57,9 +58,20 @@ def one_line(ctx, name):
 
 def toks(ctx, line):
     try:
-        return shlex.split(line)
+        words = shlex.split(line)
     except ValueError:
         ctx.fail('コマンドの引用符が閉じていません。')
+    if words[:1] == ['sudo']:
+        words = words[1:]
+    out = []
+    for w in words:
+        if w.startswith('--') and '=' in w:
+            out.extend(w.split('=', 1))
+        elif re.fullmatch(r'-N[LRD]', w):
+            out.extend(['-N', '-' + w[2]])
+        else:
+            out.append(w)
+    return out
 
 
 def b64key():
@@ -104,8 +116,41 @@ def openssl(ctx, *args):
     return r.stdout
 
 
+IO_NOTE = {1: ('luksdump.txt, slots.txt, inventory.txt',
+     'diag.json, cmd.txt, layers.json',
+     'diag.jsonにUUID・デバイス・有効スロット番号・無効化するスロット番号が正しく入り、cmd.txtの1行がex-adminのスロットだけを消すコマンドで、layers.jsonで各データが正しい暗号化方式に対応している'),
+ 2: ('luksdump.txt, crypttab', 'backup.txt, crypttab(追記)', 'backup.txtにヘッダ退避コマンド1行があり、crypttabに既存行を残したまま指定の4欄の行が1つ増えている'),
+ 3: ('wg0.conf, server.key', 'wg0.conf(直接編集)', 'wg0.confのPrivateKey・ListenPort・laptopのAllowedIPs(/32だけ)が正しく、他のピアは元のままで、ファイルのモードが600'),
+ 4: ('wgshow.txt, peers.txt', 'diag.json, keygen.txt', 'diag.jsonに握手できないピア名と原因が入り、keygen.txtに権限を絞ったwg genkeyの1行がある'),
+ 5: ('server.conf, client.ovpn', 'client.ovpn(直接編集), findings.json', 'client.ovpnがserver.confと一致し他の行は不変で、findings.jsonに危険な設定行が辞書順で入っている'),
+ 6: ('ssh_config',
+     'l.txt, r.txt, d.txt, jump.txt, ssh_config(追記)',
+     '4つのファイルに指定どおりのsshコマンドが1行ずつあり、ssh_configに既存ブロックを残したままProxyJump付きHostが追加されている'),
+ 7: ('ssh_config',
+     'ssh_config(直接編集), agent.txt',
+     'ssh_configからForwardAgent yesとStrictHostKeyChecking noが消えて指定の項目が入り、agent.txtに3行(ssh-agent起動・期限付きssh-add・ssh-add -l)がある'),
+ 8: ('sshd_config', 'sshd_config(直接編集)', 'sshd_configの危険な設定が指定どおり安全な値になり、Matchブロックが無く、AllowUsersが指定ユーザーだけ'),
+ 9: ('known_hosts, ticket.txt, warning.txt',
+     'decision.json, cmd.txt',
+     'decision.jsonに受け入れ可否(accept/reject)と問題の行番号が入り、cmd.txtに判断に対応する1行がある'),
+ 10: ('sclient.txt, cert-dump.txt', 'cmd.txt, diag.json', 'cmd.txtにs_clientとx509の2行があり、diag.jsonに原因・Verify return code・終了日・CNが記録どおり入っている'),
+ 11: ('なし(すべて新規作成)', 'ca.key, ca.crt, server.key, server.csr, server.crt', 'CAで署名したサーバー証明書がopenssl verifyで検証でき、SANと秘密鍵のモード600が要件どおり'),
+ 12: ('renew.log', 'diag.json, cmd.txt', 'diag.jsonに失敗したドメインと原因が入り、cmd.txtにその証明書だけ再検証するcertbotの1行がある'),
+ 13: ('ipsec.conf, peer-log.txt', 'ipsec.conf(直接編集)', 'ipsec.confのike・esp・サブネットが対向ログに一致し、他の項目は元のまま'),
+ 14: ('nginx.conf, scan.txt', 'nginx.conf(直接編集)', '全serverブロックでTLSv1.2/1.3だけ・強い暗号スイートだけ・HSTSヘッダ付きになり、listenなど他の行は不変'),
+ 15: ('authorized_keys, id_old, id_old.pub',
+      'id_new, id_new.pub, authorized_keys(更新), retired/',
+      '新鍵が作られ、authorized_keysは他人の鍵＋新公開鍵だけになり、旧鍵2ファイルがretired/にある'),
+ 16: ('crl.txt, ocsp.txt', 'revocation.json, cmd.txt', 'revocation.jsonに失効シリアルの和集合(昇順)とCRLが古いかが入り、cmd.txtにopenssl ocspの1行がある')}
+
+
+def io_block(n):
+    a, b, c = IO_NOTE[n]
+    return f'\n\n【使うファイル】{a}\n【作る・直すファイル】{b}\n【クリア条件】{c}'
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
-    register(id=f'20-{n}', stage=S, title=title, story=story + '\n' + NOTE,
+    register(id=f'20-{n}', stage=S, title=title, story=story + io_block(n) + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='鍵と証明書は「作る・配る・確認する・失効させる」までを一続きの手順として扱い、元の状態を保全してから変更しましょう。')
@@ -146,7 +191,7 @@ def c1(ctx):
     ctx.require(j.get('revoke_slot') == d['kill'], '無効化するのはex-adminのスロットだけです（slots.txtと照合）。')
     t = toks(ctx, one_line(ctx, 'cmd.txt'))
     ctx.require(t[:2] == ['cryptsetup', 'luksKillSlot'], '鍵スロット1つを消すのはcryptsetup luksKillSlotです（luksErase等は全滅します）。')
-    ctx.require(t[2:] == [d['dev'], str(d['kill'])], 'luksKillSlot デバイス スロット番号 の順です。')
+    ctx.require([x for x in t[2:] if x not in ('-q', '--batch-mode', '-v', '--verbose')] == [d['dev'], str(d['kill'])], 'luksKillSlot デバイス スロット番号 の順です。')
     ctx.require(rj(ctx, 'layers.json') == {d['d_luks']: 'luks', d['d_fscrypt']: 'fscrypt', d['d_ecryptfs']: 'ecryptfs'},
                 'ディスク全体=LUKS、ディレクトリ単位=fscrypt、旧スタック型=eCryptfsに対応づけます。')
 
@@ -155,7 +200,7 @@ SOL1 = """echo '{"uuid":"<<uuid>>","device":"<<dev>>","enabled_slots":<<slots_js
 echo "cryptsetup luksKillSlot <<dev>> <<kill>>" > cmd.txt
 echo '{"<<d_luks>>":"luks","<<d_fscrypt>>":"fscrypt","<<d_ecryptfs>>":"ecryptfs"}' > layers.json"""
 mission(1, 'luksDumpで鍵スロットを棚卸しし暗号化層を選ぶ',
-        '退職者のパスフレーズがLUKSの鍵スロットに残っています。cryptsetup luksFormatで作成し、luksOpenで開くdm-crypt/LUKSの設定はluksDumpで読めます。またディレクトリ単位のfscryptや旧式のeCryptfsとの使い分けも整理します。',
+        '退職した管理者のパスフレーズが、ディスク暗号化LUKS（dm-crypt）の鍵スロット（パスフレーズを登録する枠）に残っています。cryptsetup luksDumpの出力から有効なスロットを調べ、退職者の枠だけを無効にするコマンドを書きます。あわせて、ディレクトリ単位のfscryptや旧式のeCryptfsなど、守る範囲の違う暗号化方式を使い分けます。',
         ['luksdump.txtから情報をdiag.jsonへ', 'ex-adminのスロットだけを消すcmd.txt', 'layers.jsonで暗号化層を対応づける'], s1, c1, SOL1,
         ['echo "cryptsetup luksKillSlot <<dev>> 0" > cmd.txt\necho \'{"uuid":"<<uuid>>","device":"<<dev>>","enabled_slots":[0],"revoke_slot":0}\' > diag.json',
          'echo "cryptsetup luksErase <<dev>>" > cmd.txt\necho \'{"<<d_luks>>":"fscrypt","<<d_fscrypt>>":"luks","<<d_ecryptfs>>":"ecryptfs"}\' > layers.json'],
@@ -241,7 +286,7 @@ SOL3 = """sed -i -e 's|^PrivateKey = .*|PrivateKey = '"$(cat server.key)"'|' -e 
 sed -i '/^# laptop-<<lap>>$/,/^$/ s|^AllowedIPs = .*|AllowedIPs = <<ip1>>/32|' wg0.conf
 chmod 600 wg0.conf"""
 mission(3, 'WireGuardのAllowedIPsを絞る',
-        'サーバーのWireGuard設定と秘密鍵を探してください。ListenPortを指定値に合わせ、全経路を指定しているlaptop用ピアは割り当てられたトンネルIPだけに絞ります。他のピアは変更せず、秘密鍵を含む設定ファイルを所有者だけが読める権限にしてください。',
+        'サーバーのWireGuard設定と秘密鍵を探してください。ListenPortを要件（requirements.txt）の番号に合わせ、全経路を指定しているlaptop用ピアは割り当てられたトンネルIPだけに絞ります。他のピアは変更せず、秘密鍵を含む設定ファイルを所有者だけが読める権限にしてください。',
         ['PrivateKeyとListenPortを設定', 'laptopのAllowedIPsを/32へ', 'wg0.confをモード600に'], s3, c3, SOL3,
         ["sed -i 's|^AllowedIPs = .*|AllowedIPs = <<ip1>>/32|' wg0.conf\nsed -i 's|^PrivateKey = .*|PrivateKey = x|' wg0.conf",
          "sed -i 's|^PrivateKey = .*|PrivateKey = '\"$(cat server.key)\"'|; s|^ListenPort = .*|ListenPort = <<port>>|' wg0.conf\nchmod 600 wg0.conf"],
@@ -291,7 +336,7 @@ def c4(ctx):
 SOL4 = """echo '{"peer":"<<peer>>","cause":"<<cause>>"}' > diag.json
 echo 'umask 077; wg genkey | tee privatekey | wg pubkey > publickey' > keygen.txt"""
 mission(4, 'wg showを読んで握手できないピアを特定する',
-        'VPNのピアの1つが繋がりません。wg showの出力ではlatest handshakeの有無とtransferが最初の手がかりです。鍵を作り直す場合に備え、wg genkeyの手順も整えます。',
+        'VPN(WireGuard)の接続相手(ピア)の1つに接続できません。wg showの出力では、鍵交換が成功した印のlatest handshakeの有無と、通信量transferが最初の手がかりです。鍵を作り直す場合に備え、wg genkeyの手順も整えます。',
         ['握手できないピアと原因をdiag.jsonへ', 'wg genkeyの1行をkeygen.txtへ'], s4, c4, SOL4,
         ['echo \'{"peer":"<<peer>>","cause":"firewall"}\' > diag.json\necho "wg genkey > privatekey" > keygen.txt',
          'echo \'{"peer":"tokyo-00","cause":"<<cause>>"}\' > diag.json\necho "wg genkey | wg pubkey" > keygen.txt'],
@@ -332,7 +377,7 @@ def c5(ctx):
 SOL5 = r"""sed -i -e 's/^proto .*/proto <<proto>>/' -e 's/^remote \(\S*\) .*/remote \1 <<port>>/' -e 's/^tls-auth ta.key 0/tls-auth ta.key 1/' -e 's/^cipher .*/cipher <<cipher>>/' client.ovpn
 echo '{"risky":["duplicate-cn","verify-client-cert none"]}' > findings.json"""
 mission(5, 'OpenVPNのserver.confとclient.ovpnを突き合わせる',
-        'OpenVPNのserver.confとclient.ovpnは、proto・port・cipher・tls-authの鍵方向が一致して初めて繋がります。さらにserver.confには脆弱な設定が混ざっています。',
+        'OpenVPNのserver.confとclient.ovpnは、proto・port・cipher・tls-authの鍵方向が一致すると接続が成立します。さらにserver.confには脆弱な設定が混ざっています。',
         ['client.ovpnをserver.confに合わせる', '危険な設定行をfindings.jsonへ'], s5, c5, SOL5,
         ["sed -i 's/^proto .*/proto <<proto>>/' client.ovpn\necho '{\"risky\":[\"duplicate-cn\"]}' > findings.json",
          "sed -i 's/^tls-auth ta.key 0/tls-auth ta.key 0/' client.ovpn\necho '{\"risky\":[\"duplicate-cn\",\"keepalive 10 120\"]}' > findings.json"],
@@ -370,7 +415,7 @@ def c6(ctx):
     d = ctx.data
     dest = lambda t: t[-1] in ('bastion', d['bast']) or t[-1] == f'{d["user"]}@{d["bast"]}' or t[-1] == f'{d["user"]}@bastion'
     for fn, flag, ok in (('l.txt', '-L', {f'{d["lp"]}:{d["dbh"]}:5432', f'localhost:{d["lp"]}:{d["dbh"]}:5432', f'127.0.0.1:{d["lp"]}:{d["dbh"]}:5432'}),
-                         ('r.txt', '-R', {f'{d["rp"]}:localhost:8080', f'127.0.0.1:{d["rp"]}:localhost:8080', f'localhost:{d["rp"]}:localhost:8080', f'{d["rp"]}:127.0.0.1:8080'}),
+                         ('r.txt', '-R', {f'{d["rp"]}:localhost:8080', f'127.0.0.1:{d["rp"]}:localhost:8080', f'localhost:{d["rp"]}:localhost:8080', f'{d["rp"]}:127.0.0.1:8080', f'localhost:{d["rp"]}:127.0.0.1:8080', f'127.0.0.1:{d["rp"]}:127.0.0.1:8080'}),
                          ('d.txt', '-D', {str(d['sp']), f'127.0.0.1:{d["sp"]}', f'localhost:{d["sp"]}'})):
         t = toks(ctx, one_line(ctx, fn))
         ctx.require(t[0] == 'ssh' and '-N' in t, f'{fn}: ssh -N で始めます。')
@@ -479,7 +524,7 @@ def c8(ctx):
     for k, v in (('permitrootlogin', 'no'), ('passwordauthentication', 'no'), ('pubkeyauthentication', 'yes'), ('permitemptypasswords', 'no'),
                  ('maxauthtries', '3'), ('x11forwarding', 'no'), ('clientaliveinterval', '300')):
         ctx.require(g.get(k) == [v], f'{k} は {v} 1行にします。')
-    ctx.require(len(g.get('allowusers', [])) == 1 and sorted(g['allowusers'][0].split()) == sorted(d['users'].split()), f'AllowUsers は {d["users"]} だけです。')
+    ctx.require(sorted(' '.join(g.get('allowusers', [])).split()) == sorted(d['users'].split()), f'AllowUsers は {d["users"]} だけです。')
     ctx.require(g.get('port') == ['22'] and g.get('subsystem') == ['sftp /usr/lib/openssh/sftp-server'], 'PortとSubsystemは維持します。')
     ctx.require(len(secs) == 1, 'パスワードを許すMatchブロックは撤去します。')
 
@@ -521,14 +566,15 @@ def c9(ctx):
     j = rj(ctx, 'decision.json')
     ctx.require(j.get('verdict') == d['verdict'], '提示された指紋が帯域外の指紋と一致し再構築の連絡もあるときだけacceptです。違えば中間者攻撃を疑いrejectします。')
     ctx.require(j.get('line') == d['line'], '問題の行番号はwarning.txtのknown_hosts:N の N です。')
-    t = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(command_equivalent(one_line(ctx, 'cmd.txt'), d['cmd']), f'cmd.txtは {d["cmd"]} です。')
+    line = one_line(ctx, 'cmd.txt')
+    line = re.sub(r'\s-f\s+(\./)?known_hosts\b', '', line)
+    ctx.require(command_equivalent(line, d['cmd']), f'cmd.txtは {d["cmd"]} です。')
 
 
 SOL9 = """echo '{"verdict":"<<verdict>>","line":<<line>>}' > decision.json
 echo "<<cmd>>" > cmd.txt"""
 mission(9, 'known_hostsの警告を指紋で判断する',
-        'ssh接続時に「REMOTE HOST IDENTIFICATION HAS CHANGED」と出ました。known_hostsを消せば繋がりますが、本当に再構築なのか中間者攻撃なのかを、サーバーのHostKeyの指紋（帯域外で入手）と照合して決めます。',
+        'ssh接続時に「REMOTE HOST IDENTIFICATION HAS CHANGED」と出ました。known_hostsから行を消すと接続できる場合がありますが、本当に再構築なのか中間者攻撃なのかを、サーバーのHostKeyの指紋（帯域外で入手）と照合して決めます。',
         ['指紋を照合しdecision.jsonへ', '対応する1行をcmd.txtへ'], s9, c9, SOL9,
         ['echo \'{"verdict":"accept","line":1}\' > decision.json\necho "rm known_hosts" > cmd.txt',
          'echo \'{"verdict":"<<verdict>>","line":<<line>>}\' > decision.json\necho "ssh -o StrictHostKeyChecking=no <<host>>" > cmd.txt'],
@@ -716,7 +762,7 @@ def s14(ctx):
     ctx.data['keep'] = keep
     ctx.write('nginx.conf', blocks)
     put(ctx, 'scan.txt', 'TLS 1.0   offered (deprecated)\nTLS 1.1   offered (deprecated)\nTLS 1.2   offered\nTLS 1.3   not offered\nRC4       offered (VULNERABLE)\n3DES      offered (VULNERABLE, Sweet32)\nHSTS      not offered\n')
-    ctx.write('requirements.txt', 'nginx.confの全serverブロックのTLS設定を、scan.txtの指摘に従って直す。ssl_protocolsはTLSv1.2 TLSv1.3だけ、ssl_cipherにはRC4・3DES・DES・MD5・NULLを含めずECDHEのAEAD(GCM/CHACHA20)スイートのみ。各ブロックにStrict-Transport-Securityヘッダ(max-age=31536000)も追加。listen・server_name・ssl_certificate行は変更しない。\n')
+    ctx.write('requirements.txt', 'nginx.confの全serverブロックのTLS設定を、scan.txtの指摘に従って直す。ssl_protocolsはTLSv1.2 TLSv1.3だけ、ssl_ciphersにはRC4・3DES・DES・MD5・NULLを含めずECDHEのAEAD(GCM/CHACHA20)スイートのみ。各ブロックにStrict-Transport-Securityヘッダ(max-age=31536000)も追加。listen・server_name・ssl_certificate行は変更しない。\n')
 
 
 def c14(ctx):
@@ -726,7 +772,7 @@ def c14(ctx):
     keep = [x.strip() for x in ctx.data['keep']]
     ctx.require(all(ls.count(k) == keep.count(k) for k in keep) and len([x for x in ls if x.startswith('server {')]) == 2, 'listen / server_name / ssl_certificate と2つのserverブロックを維持します。')
     prots = [x for x in ls if x.startswith('ssl_protocols')]
-    ctx.require(len(prots) == 2 and all(x.rstrip(';').split()[1:] == ['TLSv1.2', 'TLSv1.3'] for x in prots), '全ブロックでssl_protocols TLSv1.2 TLSv1.3;にします。')
+    ctx.require(len(prots) == 2 and all(sorted(x.rstrip(';').split()[1:]) == ['TLSv1.2', 'TLSv1.3'] for x in prots), '全ブロックでssl_protocols TLSv1.2 TLSv1.3;にします。')
     ciph = [x for x in ls if x.startswith('ssl_ciphers')]
     ctx.require(len(ciph) == 2, '各ブロックにssl_ciphersを置きます。')
     for x in ciph:

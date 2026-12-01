@@ -52,7 +52,7 @@ register(
                 "`umask` を実行し、表示された値を `submit` する（新規ファイルの既定権限を決める値）"],
     hints=["`ls -l` の `rwxr-xr-x` は「所有者 / グループ / その他」の3組。r=4, w=2, x=1 の足し算で数字にできます。",
            "`chmod 755 ファイル` のように3桁の数字で指定します。rwx=7, rw-=6, r-x=5, r--=4。",
-           "`chmod 755 deploy.sh` / `chmod 600 secret.key` / `chmod 644 index.html` / `umask` → 出た値を `submit 0002` のように提出。"],
+           "ファイルごとに `chmod` の後ろへ3桁の数字を書いて権限を直します。最後に `umask` を実行し、表示された数字をそのまま `submit` に渡します（値は環境によって異なります）。"],
     answer="ls -l\nchmod 755 deploy.sh\nchmod 600 secret.key\nchmod 644 index.html\numask           # 例: 0002\nsubmit 0002",
     explanation='\n`ls -l` の先頭 `-rwxr-xr-x` の読み方: 1文字目は種類（`-`ファイル `d`ディレクトリ `l`リンク）、残り9文字が\n「所有者(u)」「グループ(g)」「その他(o)」に3文字ずつ。r(読み)=4, w(書き)=2, x(実行)=1 を足すと数字になります。\n  ・`755` = rwx / r-x / r-x … スクリプトやディレクトリの定番\n  ・`644` = rw- / r-- / r-- … 一般的なファイル\n  ・`600` = rw- / --- / --- … 秘密鍵・パスワードファイル\n  ・`700` = rwx / --- / --- … `~/.ssh` ディレクトリなど\n**umask** は新規作成時に「外す権限」です。umask `0022` ならファイル 666−022 = **644**、ディレクトリ 777−022 = **755** で作られます。\n（Ubuntu の一般ユーザーは `0002` が多く、その場合は 664 / 775 になります）\n',
     tip="""
@@ -105,7 +105,7 @@ register(
                 "`public/` 内の2ファイルから **その他のユーザーの書き込み権限** だけを外す（666 → 664）"],
     hints=["記号モードは「誰に(u/g/o/a)」「足す(+)/外す(-)」「何を(r/w/x)」の組み合わせです。",
            "`chmod u+x ファイル` で所有者に実行権限を追加。`chmod o-w ファイル` でその他から書き込みを除去。ワイルドカードも使えます。",
-           "`chmod u+x scripts/*.sh` と `chmod o-w public/*.txt`"],
+           "スクリプトには「所有者(u)に実行(x)を足す」、公開ファイルには「その他(o)から書き込み(w)を外す」指定を、それぞれワイルドカード付きで書きます。"],
     answer="chmod u+x scripts/*.sh\nchmod o-w public/*.txt\nls -l scripts public",
     explanation="""
 記号モードの書式: `chmod [u|g|o|a][+|-|=][r|w|x] ファイル`
@@ -166,12 +166,12 @@ register(
 新バージョン `app-2.1.0` をリリースするので、リンクを張り替えてほしい。
 ついでに、リンク先が消えて **リンク切れ** になっているログ用リンクの修復と、データファイルの **ハードリンク** 作成も頼む。
 """,
-    objectives=["現行版を指すリンクの向き先を新バージョンのディレクトリに張り替える（現在の向き先も確認する）",
-                "リンク切れのログ用リンクを、実際のログ保存用ディレクトリを指すリンクに作り直す",
-                "データファイルのハードリンク `data_hard.txt` を作成する"],
+    objectives=["現行版を指すシンボリックリンク（`ls -l` で `->` が付いている項目）の向き先を、新バージョン `app-2.1.0` のディレクトリに張り替える",
+                "リンク切れになっているログ用のリンクを、同じ名前のまま、実際のログ保存用ディレクトリを指すリンクに作り直す",
+                "中身に「大事なマスターデータ」と書かれたファイル（`grep` や `cat` で探す）のハードリンクを、新しい名前 `data_hard.txt` で作成する"],
     hints=["`ls -l` で `current -> versions/app-2.0.0` のように向き先が見えます。リンク切れは赤く表示されることも。",
            '`ln -s 実体 リンク名` でシンボリックリンク。既存リンクの上書きは `-f`、ディレクトリへのリンクは `-n` も必要。ハードリンクは `-s` なし。',
-           "`ln -sfn versions/app-2.1.0 current` / `ln -sfn logs_store logs` / `ln data.txt data_hard.txt`"],
+           "2つのシンボリックリンクは `ln -sfn 新しい向き先 リンク名` の形で張り替えます。ハードリンクは `ln 元ファイル 新しい名前` です。作成後は `ls -li` で inode 番号を比べます。"],
     answer="ls -l\nln -sfn versions/app-2.1.0 current\nln -sfn logs_store logs\nln data.txt data_hard.txt\nls -li data.txt data_hard.txt   # inode 番号が同じ！",
     explanation="""
 ・**シンボリックリンク** (`ln -s`) … 「パスへのショートカット」。実体が消えると **リンク切れ** になる。ディレクトリにも張れる。
@@ -233,7 +233,7 @@ register(
                 "（確認）`hello-lq` とだけ打って `APP_ENV=production` と表示されれば OK"],
     hints=["コマンド名だけで実行できるのは、PATH に並んだディレクトリをシェルが順番に探しているから。`echo $PATH` で中身を見てみよう。",
            "`export 変数名=値` で環境変数を設定。PATH は `:` 区切り。今いる場所の絶対パスは `$PWD` で取れます。",
-           "`export PATH=\"$PWD/mytools/bin:$PATH\"` と `export APP_ENV=production` → `hello-lq` で確認。"],
+           "PATH は `export PATH=\"追加するパス:$PATH\"` の形で、元の値を後ろに残して設定します。追加するパスは `$PWD` に相対パスをつないで作ります。設定後は `hello-lq` とだけ打って確認します。"],
     answer="echo $PATH\nexport PATH=\"$PWD/mytools/bin:$PATH\"\nexport APP_ENV=production\nhello-lq\nwhich hello-lq\nenv | grep APP_ENV",
     explanation="""
 ・`VAR=value` … **シェル変数**。そのシェルの中だけで有効
@@ -293,7 +293,7 @@ register(
                 "`kill` で停止を試み、止まらなければ **強制終了** する"],
     hints=["実行中のプロセス一覧は `ps aux`。大量に出るので grep で絞り込みましょう。`pgrep` なら PID だけを直接出せます。",
            "`kill PID` は SIGTERM（終了してね、というお願い）。無視されたら `kill -9 PID`（SIGKILL: 問答無用で強制終了）。",
-           "`ps aux | grep lq_runaway` または `pgrep -f lq_runaway_worker` → `kill <PID>` → `cat worker.log` → `kill -9 <PID>`"],
+           "PID を調べたら、まず `kill` に PID だけを渡して止まるか確かめます。止まらなければ `worker.log` を読み、強制終了のシグナル番号（または名前）を付けて再度 `kill` します。"],
     answer="ps aux | grep [l]q_runaway_worker\npgrep -f lq_runaway_worker        # PID だけ表示\nkill <<pid>>                       # SIGTERM → 無視される\ncat worker.log\nkill -9 <<pid>>                    # SIGKILL で強制終了\npgrep -f lq_runaway_worker || echo 停止完了",
     explanation="""
 ・`ps aux` … 全プロセスを表示（a=全ユーザー, u=詳細, x=端末なしも）。PID は2列目、%CPU/%MEM も見られる
@@ -344,11 +344,11 @@ register(
 10分かかるバックアップスクリプトを実行したら、終わるまで端末が使えなくなってしまった！
 処理は止めずに、**バックグラウンドに回して** 作業を続けたい。
 """,
-    objectives=["バックアップスクリプトを実行し、`Ctrl+Z` で一時停止 → `bg` でバックグラウンド再開する（または最初から `&` 付きで起動）",
+    objectives=["名前に `backup` を含むスクリプト（`ls` で探す）を実行し、`Ctrl+Z` で一時停止 → `bg` でバックグラウンド再開する（または最初から `&` 付きで起動）",
                 "`jobs` でそのジョブが Running（実行中）になっていることを確認する"],
     hints=["フォアグラウンドで動いているコマンドは `Ctrl+Z` で一時停止できます。停止したジョブは別のコマンドで再開できます。",
            "`bg` = バックグラウンドで再開、`fg` = フォアグラウンドに戻す、`jobs` = ジョブ一覧。最初から `コマンド &` でもOK。",
-           "`./backup_job.sh` → `Ctrl+Z` → `bg` → `jobs`（`[1]+ 実行中 ./backup_job.sh &` と出ればOK）"],
+           "スクリプトを実行して `Ctrl+Z` で止め、`bg` で再開し、`jobs` の表示が「実行中（Running）」になっていれば完了です。最初から末尾に `&` を付けて起動してもかまいません。"],
     answer="./backup_job.sh     # 実行して…\n# Ctrl+Z を押す → [1]+ 停止 ./backup_job.sh\nbg                  # バックグラウンドで再開\njobs                # [1]+ 実行中 ./backup_job.sh &\n# （別解）./backup_job.sh &",
     explanation="""
 ・`コマンド &` … 最初からバックグラウンドで実行（`[1] 12345` のようにジョブ番号とPIDが表示される）
@@ -398,7 +398,7 @@ register(
                 "3つの結果をすべて `health_report.txt` にまとめて保存する（`>` と `>>` を使い分けよう）"],
     hints=["1つ目は `>` で新規作成、2つ目以降は `>>` で追記すれば、1つのファイルにまとめられます。",
            "`df -h` / `free -h` / `uptime`。`{ cmd1; cmd2; cmd3; } > file` とまとめてリダイレクトする方法もあります。",
-           "`df -h > health_report.txt` → `free -h >> health_report.txt` → `uptime >> health_report.txt`"],
+           "最初のコマンドの出力は `>` で保存し、残り2つの出力は `>>` で同じファイルへ追記します。最後に `cat` でファイルの中身を確かめましょう。"],
     answer="df -h > health_report.txt\nfree -h >> health_report.txt\nuptime >> health_report.txt\ncat health_report.txt\n# 別解: { df -h; free -h; uptime; } > health_report.txt",
     explanation="""
 ・`df -h` … ファイルシステム（ディスク）ごとの使用量。**Use% が 80〜90% を超えていたら要注意**
@@ -461,12 +461,12 @@ register(
 調べると、①作業フォルダのどこかに **巨大なゴミファイル** があってディスクが逼迫し、② 再起動スクリプトには **実行権限が無い** らしい。
 犯人を突き止めて片付け、アプリを **バックグラウンドで** 起動させよ。
 """,
-    objectives=["`du` で作業フォルダ内の容量食いの犯人（巨大な不要ファイル）を突き止めて **それだけ** 削除する",
-                "再起動スクリプトに実行権限を付ける",
-                "再起動スクリプトをバックグラウンドで起動し、プロセスが動き続けている状態にする"],
+    objectives=["`du` で作業フォルダ内の容量食いの犯人（`var/` の奥にある、数十MBある1つのクラッシュダンプ）を突き止めて **それだけ** 削除する",
+                "作業フォルダ直下にある `.sh` ファイル（アプリ起動用の再起動スクリプト）に実行権限を付ける",
+                "そのスクリプトをバックグラウンドで起動し、プロセスが動き続けている状態にする"],
     hints=["大きいディレクトリを上から順に掘っていくのが定石。`du` で各ディレクトリの合計サイズを見て、大きい方へ潜っていきます。",
            "ls で何があるかを見て、`du -sh ディレクトリ/*` で大きいところへ掘り進めます。権限は `chmod +x`、起動は `&`。",
-           "`du -ah var | sort -h | tail -5` → `rm var/cache/app/tmp/core.*.dump` → `chmod +x deploy.sh` → `./deploy.sh &` → `jobs`"],
+           "`du -ah` の出力を `sort -h` で並べて末尾を見ると最大のファイルが分かります。それだけを `rm` し、`chmod +x` で実行権限を付け、最後にコマンド末尾へ `&` を付けて起動して `jobs` で確認します。"],
     answer="du -sh var/*\ndu -ah var | sort -h | tail -5     # 犯人: var/cache/app/tmp/core.20251118.dump\nrm var/cache/app/tmp/core.20251118.dump\nchmod +x deploy.sh\n./deploy.sh &\njobs\ncat app_boot.log",
     explanation="""
 ・`du -sh ディレクトリ` … 合計サイズ（s=summary, h=human-readable）

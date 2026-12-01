@@ -11,7 +11,8 @@ from engine.runner import register
 
 S = 21
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSのサービス・DNS・メール・ネットワークは変更せず、rootも使いません。"
-        "データは訓練用の偽物で、実行環境にないサーバー系ツールは設定ファイルや採取済みの出力から読み解きます。")
+        "データは訓練用の偽物で、実行環境にないサーバー系ツールは設定ファイルや採取済みの出力から読み解きます。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにあるrequirements.txtに書かれています（lsで見つけてcatで読みます）。")
 
 
 def sha(text):
@@ -46,9 +47,18 @@ def one_line(ctx, name):
 
 def toks(ctx, line):
     try:
-        return shlex.split(line)
+        words = shlex.split(line)
     except ValueError:
         ctx.fail('コマンドの引用符が閉じていません。')
+    if words[:1] == ['sudo']:
+        words = words[1:]
+    out = []
+    for w in words:
+        if w.startswith('--') and '=' in w:
+            out.extend(w.split('=', 1))
+        else:
+            out.append(w)
+    return out
 
 
 def opt(t, flag):
@@ -93,8 +103,41 @@ def keep_orig(ctx, name, orig_name, skip=()):
             ctx.require(ln.strip() in have, f'{name} の元の行「{ln.strip()}」を消さずに残します。')
 
 
+IO_NOTE = {1: ('named.conf', 'named.conf(追記), cmd.txt', 'named.confに既存設定を残したまま指定のzoneブロックが追加され、cmd.txtにnamed-checkconfの1行がある'),
+ 2: ('db.zone', 'db.zone(直接編集), cmd.txt', 'db.zoneのSOAシリアルが増え、appのAレコード3件がTTL60で追加され、cmd.txtにnamed-checkzoneの1行がある'),
+ 3: ('dig_trace.txt, dig_dnssec.txt', 'answer.json, cmd.txt', 'answer.jsonに権威サーバー・IP・TTL・DNSSEC検証結果が入り、cmd.txtにdig +short ANYの1行がある'),
+ 4: ('dnsmasq.conf', 'dnsmasq.conf(追記), cmd.txt', 'dnsmasq.confに4種類の設定行が追加されて元の行が残り、cmd.txtにdnsmasq --testの1行がある'),
+ 5: ('dhcpd.conf, dhcpd.leases', 'dhcpd.conf(追記), leases.json', 'dhcpd.confにプリンタのhostブロックが追加され、leases.jsonにactive件数と指定MACのIPが入っている'),
+ 6: ('existing.ldif',
+     'add_user.ldif, add.txt, search.txt',
+     'add_user.ldifの新ユーザー(uidNumberは既存最大+1)が正しく、add.txtにldapadd、search.txtにldapsearchの1行ずつがある'),
+ 7: ('sssd.conf, nsswitch.conf, rootdse.txt',
+     'sssd.conf, nsswitch.conf(直接編集)',
+     'sssd.confの4項目が正しく所有者以外が読めず、nsswitch.confのpasswdとgroupにsssが入っている'),
+ 8: ('main.cf', 'main.cf(直接編集), cmd.txt', 'main.cfの6項目が要件どおりで他の行が残り、cmd.txtにpostconf -nの1行がある'),
+ 9: ('queue.txt, mail.log', 'report.json', 'report.jsonの件数・ドメイン・キューID・postcatとpostqueueのコマンドがすべて記録に一致している'),
+ 10: ('headers.txt, dns_txt.txt',
+      'result.json, dns_txt.txt(直接編集)',
+      'result.jsonにspf・dkim・dmarcの結果が入り、dns_txt.txtのSPFにIPが追加されDMARCがquarantine+ruaになっている'),
+ 11: ('dovecot.conf', 'dovecot.conf(直接編集), cmd.txt', 'dovecot.confの5点が要件どおりに直り、cmd.txtにdoveconf -nの1行がある'),
+ 12: ('haproxy.cfg', 'haproxy.cfg(直接編集), cmd.txt', 'haproxy.cfgにヘルスチェック・2台のserver・ACLと管理用backendが要件どおり入り、cmd.txtにhaproxy -cの1行がある'),
+ 13: ('keepalived.conf, vrrp.log',
+      'keepalived_b.conf, failover.json',
+      'keepalived_b.confが待機系(BACKUP・低いpriority・他は主系と同じ)で、failover.jsonに昇格したホスト・時刻・VIPが入っている'),
+ 14: ('nginx.conf', 'nginx.conf(直接編集), cmd.txt', 'nginx.confにupstreamとproxy_passとヘッダ設定が要件どおり入り、cmd.txtにnginx -tの1行がある'),
+ 15: ('httpd.conf',
+      'httpd.conf(直接編集), site/.htaccess, cmd.txt',
+      'httpd.confでmod_rewriteが有効でVirtualHostが追加され、site/.htaccessに301リダイレクトがあり、cmd.txtにapachectl configtestの1行がある'),
+ 16: ('squid.conf, chrony.conf, rsyslog.conf', '3ファイルとも直接編集', 'squidのACL順序、chronyのallow、rsyslogの受信設定がそれぞれ要件どおりで元の行は残っている')}
+
+
+def io_block(n):
+    a, b, c = IO_NOTE[n]
+    return f'\n\n【使うファイル】{a}\n【作る・直すファイル】{b}\n【クリア条件】{c}'
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
-    register(id=f'21-{n}', stage=S, title=title, story=story + '\n' + NOTE,
+    register(id=f'21-{n}', stage=S, title=title, story=story + io_block(n) + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='設定を変えたら必ず構文チェックのコマンド（named-checkconf・haproxy -c・nginx -t など）を通し、原本は残して差分で確認する習慣をつけましょう。')
@@ -128,7 +171,7 @@ def c1(ctx):
     at = block(z, r'allow-transfer\s*\{')
     ctx.require(at is not None and sec in at and 'any' not in at, f'allow-transfer {{ {sec}; }}; だけに制限します。')
     t = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(t[0] == 'named-checkconf' and 'named.conf' in t[1:], 'named-checkconf named.conf を書きます。')
+    ctx.require(t[0] == 'named-checkconf' and any(x.rstrip('/').split('/')[-1] == 'named.conf' for x in t[1:]), 'named-checkconf named.conf を書きます。')
 
 
 SOL1 = """cat >> named.conf <<'EOF'
@@ -173,12 +216,12 @@ def c2(ctx):
     for ln in t.splitlines():
         f = ln.split(';')[0].split()
         if f and f[0] == 'app' and 'A' in f:
-            ttl = f[1] if f[1].isdigit() else None
+            ttl = next((x for x in f[1:3] if x.isdigit()), None)
             ctx.require(ttl == '60', 'appのAレコードにはTTL 60を明示します（例: app 60 IN A ...）。')
             got[f[f.index('A') + 1]] = 1
     ctx.require(set(got) == {D['ip1'], D['ip2'], D['ip3']}, 'appに指定の3つのIPを1行ずつAレコードで登録します。')
     c = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(c[0] == 'named-checkzone' and D['dom'] in c and 'db.zone' in c, 'named-checkzone ゾーン名 db.zone を書きます。')
+    ctx.require(c[0] == 'named-checkzone' and D['dom'] in c and any(x.split('/')[-1] == 'db.zone' for x in c[1:]), 'named-checkzone ゾーン名 db.zone を書きます。')
 
 
 SOL2 = """sed -i 's/<<old>> ; serial/<<new>> ; serial/' db.zone
@@ -266,11 +309,11 @@ def c4(ctx):
     ctx.require(f'address=/nas.{D["dom"]}/{D["nasip"]}' in L, 'address=/ホスト名/IP の形で固定解決を書きます。')
     ctx.require(f'server=/corp.{D["dom"]}/{D["up"]}' in L, 'server=/ドメイン/上位DNS で特定ドメインだけ転送します。')
     r = [x for x in L if x.startswith('dhcp-range=')]
-    ctx.require(r and r[-1].split('=')[1].split(',')[:3] == [D['pre'] + '.100', D['pre'] + '.150', '12h'], 'dhcp-range=開始,終了,12h を書きます。')
+    ctx.require(r and (r[-1].split('=')[1].split(',')[:2] + r[-1].split('=')[1].split(',')[-1:]) == [D['pre'] + '.100', D['pre'] + '.150', '12h'], 'dhcp-range=開始,終了,12h を書きます。')
     h = [x for x in L if x.startswith('dhcp-host=')]
     ctx.require(h and set(h[-1].split('=')[1].lower().split(',')) >= {D['mac'], D['pc']}, 'dhcp-host=MAC,ホスト名,IP の形で固定割当します。')
     c = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(c[0] == 'dnsmasq' and '--test' in c and opt(c, '-C') == 'dnsmasq.conf', 'dnsmasq --test -C dnsmasq.conf を書きます。')
+    ctx.require(c[0] == 'dnsmasq' and '--test' in c and (opt(c, '-C') or opt(c, '--conf-file')) in ('dnsmasq.conf', './dnsmasq.conf'), 'dnsmasq --test -C dnsmasq.conf を書きます。')
 
 
 SOL4 = """cat >> dnsmasq.conf <<'EOF'
@@ -657,10 +700,10 @@ def parse_haproxy(t):
         if not ln.strip() or ln.strip().startswith('#'):
             continue
         if not ln[0].isspace():
-            cur = ln.strip()
+            cur = ' '.join(ln.split())
             secs[cur] = []
         elif cur:
-            secs[cur].append(ln.strip())
+            secs[cur].append(' '.join(ln.split()))
     return secs
 
 
@@ -690,12 +733,12 @@ def c12(ctx):
         ctx.require(re.search(r'\bcheck\b.*\binter 2s\b.*\bfall 3\b.*\brise 2\b', srv[n]), f'{n}に check inter 2s fall 3 rise 2 を付けます。')
     fe = s['frontend web']
     ctx.require(f'acl is_admin path_beg {D["adm"]}' in fe and 'acl internal src 10.0.0.0/8' in fe, 'aclを2つ定義します。')
-    ctx.require('http-request deny if is_admin !internal' in fe, '管理パスで社内以外を拒否します。')
+    ctx.require(any(x.split()[:3] == ['http-request', 'deny', 'if'] and sorted(x.split()[3:]) == ['!internal', 'is_admin'] for x in fe), '管理パスで社内以外を拒否します。')
     ctx.require('use_backend admin_be if is_admin' in fe, '管理パスはadmin_beへ振り分けます。')
     ab = s.get('backend admin_be')
     ctx.require(ab and any(x.startswith('server a1 10.0.0.30:9000') and ' check' in x for x in ab), 'backend admin_beにa1をcheck付きで定義します。')
     c = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(c[0] == 'haproxy' and '-c' in c and opt(c, '-f') == 'haproxy.cfg', 'haproxy -c -f haproxy.cfg を書きます。')
+    ctx.require(c[0] == 'haproxy' and '-c' in c and (opt(c, '-f') or '').split('/')[-1] == 'haproxy.cfg', 'haproxy -c -f haproxy.cfg を書きます。')
 
 
 SOL12 = """cat > haproxy.cfg <<'EOF'
@@ -806,11 +849,14 @@ def c14(ctx):
     sv = {x[1]: x[2:] for x in L if x[0] == 'server'}
     ctx.require(sv.get(D['a1']) == ['weight=3'] and sv.get(D['a2']) == [] and sv.get(D['a3']) == ['backup'], 'server行: a1はweight=3、a2は指定なし、a3はbackupにします。')
     loc = block(t, r'location\s+/\s*\{')
+    loc = ' '.join(loc.split()) if loc is not None else None
     ctx.require(loc is not None and f'proxy_pass http://{D["pool"]};' in loc and 'return' not in loc, 'location / に proxy_pass http://upstream名; を書きます。')
-    for h in ('proxy_set_header Host $host;', 'proxy_set_header X-Real-IP $remote_addr;', 'proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;', 'proxy_next_upstream error timeout http_502;'):
+    for h in ('proxy_set_header Host $host;', 'proxy_set_header X-Real-IP $remote_addr;', 'proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;'):
         ctx.require(h in loc, h + ' が必要です。')
+    nu = re.search(r'proxy_next_upstream ([^;]*);', loc)
+    ctx.require(nu and {'error', 'timeout', 'http_502'} <= set(nu.group(1).split()), 'proxy_next_upstream error timeout http_502; が必要です。')
     c = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(c[0] == 'nginx' and '-t' in c and opt(c, '-c') == 'nginx.conf', 'nginx -t -c nginx.conf を書きます。')
+    ctx.require(c[0] == 'nginx' and '-t' in c and (opt(c, '-c') or '').split('/')[-1] == 'nginx.conf', 'nginx -t -c nginx.conf を書きます。')
 
 
 SOL14 = """cat > nginx.conf <<'EOF'
@@ -866,11 +912,12 @@ def c15(ctx):
     v = re.search(r'<VirtualHost\s+\*:80>(.*?)</VirtualHost>', t, re.S)
     ctx.require(v, '<VirtualHost *:80> ... </VirtualHost> を追加します。')
     v = v.group(1)
-    ctx.require(f'ServerName {D["dom"]}' in v and f'ServerAlias www.{D["dom"]}' in v and f'DocumentRoot /var/www/{D["dom"]}/public' in v, 'ServerName・ServerAlias・DocumentRootを書きます。')
+    v_plain = v.replace('"', '')
+    ctx.require(f'ServerName {D["dom"]}' in v and f'ServerAlias www.{D["dom"]}' in v and f'DocumentRoot /var/www/{D["dom"]}/public' in v_plain, 'ServerName・ServerAlias・DocumentRootを書きます。')
     dr = re.search(r'<Directory\s+"?/var/www/' + re.escape(D['dom']) + r'/public"?>(.*?)</Directory>', v, re.S)
     ctx.require(dr and re.search(r'AllowOverride\s+FileInfo\b', dr.group(1)) and 'Require all granted' in dr.group(1), 'Directoryに AllowOverride FileInfo と Require all granted を書きます。')
     h = lines_of(ctx.need_file('site/.htaccess'))
-    ctx.require('RewriteEngine On' in h, 'RewriteEngine On を書きます。')
+    ctx.require('rewriteengine on' in [x.lower() for x in h], 'RewriteEngine On を書きます。')
     ok = False
     for x in h:
         f = x.split()
@@ -952,7 +999,7 @@ if $fromhost-ip startswith '<<log>>' then ?RemoteLogs
 & stop
 EOF"""
 mission(16, 'squidプロキシ・chronyのNTPサーバー・rsyslog受信側',
-        '社内の基盤サーバー3役を設定します。squidでWebアクセスをACLで制御し、chronyでLANにNTPを提供し（allow）、rsyslogで他のサーバーのログを集約受信します。',
+        '社内の基盤サーバー3役を設定します。squidでWebアクセスをACLで制御し、chronyでLANに時刻同期(NTP)を提供し（allow）、rsyslogで他のサーバーのログを集約受信します。',
         ['squid.confのACLと順序', 'chrony.confのallow', 'rsyslog.confの受信設定'], s16, c16, SOL16,
         ["sed -i '/^http_access deny all/i http_access allow localnet\\nacl blocked dstdomain .<<bad>>\\nhttp_access deny blocked' squid.conf\nprintf 'allow %s\\nlocal stratum 10\\n' <<net>> >> chrony.conf\ncat >> rsyslog.conf <<'EOF'\nmodule(load=\"imudp\")\ninput(type=\"imudp\" port=\"514\")\ntemplate(name=\"RemoteLogs\" type=\"string\" string=\"/var/log/remote/%HOSTNAME%/%PROGRAMNAME%.log\")\nif $fromhost-ip startswith '<<log>>' then ?RemoteLogs\n& stop\nEOF",
          "sed -i '/^http_access deny all/i acl blocked dstdomain .<<bad>>\\nhttp_access deny blocked\\nhttp_access allow localnet' squid.conf\nprintf 'local stratum 10\\n' >> chrony.conf\ncat >> rsyslog.conf <<'EOF'\nmodule(load=\"imudp\")\ninput(type=\"imudp\" port=\"514\")\nif $fromhost-ip startswith '<<log>>' then /var/log/remote.log\nEOF"],

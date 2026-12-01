@@ -14,7 +14,7 @@ from engine.runner import ROOT, free_port, register, wait_port
 from engine.security_lab import SECURE_HEADERS, secure_config
 
 S = 8
-NOTE = ("\n対象はこの課題が起動した 127.0.0.1 の URL だけです。許可範囲と架空のテスト用資格情報の資料を作業フォルダに用意しています。"
+NOTE = ("\n対象はこの課題が起動した `http://127.0.0.1:<<port>>` だけです。許可範囲（`scope.json`）と架空のテスト用資格情報（`accounts.json`）を作業フォルダに用意しています。"
         "外部への診断は行いません。教材のHTTP設定ファイルは要求ごとに読み直され、再起動は不要です。"
         "これは設定とHTTP応答の検証であり、脆弱性診断や実務能力全体の認定ではありません。\n")
 BASE = "http://127.0.0.1:<<port>>"
@@ -197,15 +197,25 @@ COOKIE_SOLUTION = COOKIE_CAPTURE.replace("session.headers", "session-before.head
 REPORT = "python3 -c \"import json; s=json.load(open('scope.json')); d={'run':s['run'],'target':s['target'],'limitations':['loopback-http','synthetic-accounts','no-browser-or-tls-validation'],'findings':[{'area':a,'result':'verified','impact':i,'remediation':r} for a,i,r in [('headers','Missing browser defense policies reduce defense in depth.','Apply and verify the agreed response header policies.'),('authorization','A user must not read another test account document.','Enforce authentication and document ownership on the server.'),('cookie','Missing flags expose sessions to additional browser risks.','Set Secure HttpOnly SameSite attributes; separately validate HTTPS.')]]}; open('verification.json','w').write(json.dumps(d))\""
 
 
+HINT3 = {
+    1: "`scope.json` を読み込んで辞書にし、その辞書に `decision` を1つ足してから、新しい名前 `authorization.json` に書き出します。元の `scope.json` は書き換えません。",
+    2: "`curl` を2回使います。1回目は `-D` と `-o` の両方を指定して、ヘッダーと本文を別々のファイルに保存します。2回目は `/catalog` の本文を `>` か `-o` で `catalog.json` に保存します。",
+    3: "手順は「変更前に `-D` で保存、`lab_config.json` の `headers` を `header_policy.json` の中身で置き換え、変更後に `-D` で保存」です。JSON の編集は短い `python3 -c` でも `jq` でも構いません。",
+    4: "まず `lab_config.json` の2つの項目を `true` にします。次に、`accounts.json` から取り出したトークンを `Authorization: Bearer ...` で付け、5通りの要求を `-D` でファイルに保存します。",
+    5: "変更前の `/session` の応答を `session-before.headers` に保存し、`lab_config.json` の `cookie` を書き換えてから、同じ要求を `session.headers` に保存し直します。どちらも Alice のトークンを付けます。",
+    6: "3つの設定変更（ヘッダー、認可、Cookie）、証跡の保存、報告の作成の順に進めます。報告は `scope.json` から `run` と `target` を読み込み、`findings` に3領域を各1件ずつ書きます。",
+}
+
+
 def add(number, title, story, objectives, thinking, tools, solution, check, wrong, explanation):
     register(id=f"8-{number}", stage=S, title=title, story=story + NOTE, objectives=objectives,
-             hints=[thinking, tools, solution], answer=solution, explanation=explanation,
+             hints=[thinking, tools, HINT3[number]], answer=solution, explanation=explanation,
              tip="許可範囲、観察した応答、対策、再検証、制約をまとめて初めて第三者が確認できる記録になります。",
              setup=setup(number), check=check, solution=solution, wrong=wrong)
 
 
 add(1, "診断の許可範囲を記録する", "作業を始める前に許可範囲の資料を読んで、対象と許可された操作・除外事項を確認します。",
-    ["許可範囲の資料の全項目を authorization.json に保存する", "decision に authorized-local-only を追加する"],
+    ["`scope.json`（変更しない）の全項目をそのまま `authorization.json` に保存する", "`authorization.json` に `decision` を追加し、値を `authorized-local-only` にする"],
     "調べられることと、依頼で調べてよいことは同じではありません。対象と除外事項を先に確定します。",
     "cat で範囲を読み、JSON の各値を保ったまま判断を追加します。", SCOPE_SOLUTION, c1,
     ["cp scope.json authorization.json", "echo '{}' > authorization.json",
@@ -217,22 +227,22 @@ add(2, "HTTP の応答と公開一覧を記録する", "依頼範囲内で正常
     INVENTORY, c2, [f"curl --noproxy '*' -sS {BASE}/health > health.json", "echo '{}' > catalog.json"],
     "状態コード、ヘッダー、本文、公開されたパスを区別して記録しました。この公開一覧だけで全資産を発見したとは判断できません。")
 add(3, "合意したレスポンスヘッダーを適用する", "応答にセキュリティヘッダーがありません。変更前の応答を保存し、ヘッダーの承認ポリシーを適用して再検証します。",
-    ["変更前を before.headers、変更後を after.headers に保存する", "教材のHTTP設定ファイルの headers をヘッダーの承認ポリシーと同じ値にする", "現在の HTTP 応答にも設定が反映されていること"],
+    ["変更前の `/health` のヘッダーを `before.headers`、変更後を `after.headers` に保存する", "`lab_config.json` の `headers` を、承認ポリシー `header_policy.json` と同じ値にする", "現在の HTTP 応答にも設定が反映されていること"],
     "設定ファイルを書いただけでは完了ではありません。実際の応答を比較します。", "curl -D と JSON の編集を使います。ポリシーには nosniff・CSP・Referrer-Policy があります。",
     HEADER_SOLUTION, c3, [EDIT_HEADERS, f"curl --noproxy '*' -sS -D before.headers -o /dev/null {BASE}/health"],
     "ヘッダーは防御の一部です。CSP はアプリの資源利用と整合させます。このAPI用ポリシーを一般のWebサイトへそのままコピーする課題ではありません。")
 add(4, "テストアカウントの認可を回帰検証する", "Alice と Bob が互いの文書を読める設定になっています。所有者の制限を有効にし、許可する要求と拒否する要求を両方記録してください。",
-    ["require_auth と enforce_ownership を true にする", "本人の文書は200、別ユーザーの文書は403、未認証は401にする", "alice-own・bob-own・alice-other・bob-other・anonymous の .headers を保存する"],
+    ["`lab_config.json` の `require_auth` と `enforce_ownership` を true にする", "Alice の文書 `/documents/alice-note` と Bob の文書 `/documents/bob-note` について、本人は200、別ユーザーは403、未認証は401にする", "応答ヘッダーを `alice-own.headers`（Alice が自分の文書）、`bob-own.headers`、`alice-other.headers`（Alice が Bob の文書）、`bob-other.headers`、`anonymous.headers`（認証なしで Alice の文書）として保存する"],
     "ログインできることと、その文書を読む権限があることは別の検査です。全拒否では正常な利用も壊れます。", "accounts.json の架空トークンを Authorization: Bearer で渡し、通常の文書要求を検証します。",
     EDIT_AUTH + "\n" + ACCESS_EVIDENCE, c4, [ACCESS_EVIDENCE, EDIT_AUTH],
     "サーバー側で本人と所有者を照合し、本人の正当な利用を保ったまま他人の利用を拒否しました。UIで隠すだけでは認可になりません。")
 add(5, "Cookie 属性を変更前後で確認する", "セッション応答に返す Cookie の属性を検証します。これは属性の演習であり、本番の認証・TLS・ブラウザー動作は実装していません。",
-    ["変更前を session-before.headers、変更後を session.headers に保存する", "Secure・HttpOnly・SameSite=Strict・Path=/ を実際の応答で確認する"],
+    ["Alice のトークンで `/session` を要求し、変更前の応答ヘッダーを `session-before.headers` に保存する", "`lab_config.json` の `cookie` を直し、変更後の応答ヘッダーを `session.headers` に保存する", "Secure・HttpOnly・SameSite=Strict・Path=/ が実際の応答の `Set-Cookie` に付いていることを確認する"],
     "属性の意図を理解し、設定と応答が一致するか確認します。", "cookie の secure と httponly は true、samesite は Strict にします。認証済みで /session を要求します。",
     COOKIE_SOLUTION, c5, [EDIT_COOKIE, COOKIE_CAPTURE],
     "Secure はHTTPSでの送信、HttpOnlyはスクリプトからのアクセス制限、SameSiteはクロスサイト送信の制御に関係します。ここではローカルHTTP応答の属性だけを検証します。")
 add(6, "修正・回帰確認・制約を報告する", "ヘッダー・文書の認可・Cookie 属性をまとめて修正し、正常利用と拒否の結果、および確認していない範囲を報告してください。",
-    ["ヘッダー・認可・Cookie を修正し、5種類の文書応答と session.headers を保存する", "verification.json に run・target・limitations・findings を記録する", "findings は headers・authorization・cookie の3件。各件に result=verified、具体的な impact と remediation を記す", "limitations は loopback-http、synthetic-accounts、no-browser-or-tls-validation の3項目"],
+    ["`lab_config.json` でヘッダー・認可・Cookie を修正し、5種類の文書応答（課題4と同じ名前）と `session.headers` を保存する", "新しいファイル `verification.json` に run・target・limitations・findings を記録する（run と target は `scope.json` と同じ値）", "findings は headers・authorization・cookie の3件。各件に result=verified、具体的な impact と remediation を記す", "limitations は loopback-http、synthetic-accounts、no-browser-or-tls-validation の3項目"],
     "対策を設定したこと、実際に動作したこと、調べていないことを分けて報告します。", "既出の設定変更と HTTP 検証を組み合わせます。報告の run と target は scope.json から読みます。",
     EDIT_HEADERS + "\n" + EDIT_AUTH + "\n" + EDIT_COOKIE + "\n" + ACCESS_EVIDENCE + "\n" + COOKIE_CAPTURE + "\n" + REPORT,
     c6, [REPORT, EDIT_HEADERS + "\n" + EDIT_AUTH + "\n" + EDIT_COOKIE],

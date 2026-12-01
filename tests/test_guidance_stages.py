@@ -56,5 +56,14 @@ class GuidanceStagesTest(unittest.TestCase):
         self.assertTrue(guidance.contains_full_solution('まず mkdir handover を実行し、次に cp memo.txt handover/memo.txt を実行します。', [full]))
         self.assertEqual(guidance.staged_hints(['入力例: '+full], [full], objective='保存する'), [])
 
+    def test_generated_hints_do_not_disclose_answer_tokens(self):
+        full = 'grep -E "ERROR|WARN" app.log > findings.txt'
+        hints = guidance.staged_hints(
+            ['入力資料から必要な行を探します。'], [full], objective='障害の記録をまとめる')
+        text = '\n'.join(hints)
+        for answer_token in ('grep', '-E', 'ERROR|WARN', 'app.log', 'findings.txt'):
+            self.assertNotIn(answer_token, text)
+        self.assertIn('対象・必要な値・保存先', text)
+
 
 if __name__ == '__main__': unittest.main()

@@ -261,17 +261,27 @@ json.dump(report,open('report.json','w'),indent=2)
 PYCODE'''
 
 
+HINT3 = {
+    1: "コピー先は `evidence/` の下に、元と同じ相対パス（`evidence/logs/auth.csv` など）で作ります。`sha256sum` は3ファイルをまとめて渡し、出力を `evidence/SHA256SUMS` にリダイレクトします。取得記録は `collection-format.json` の各項目の説明に沿って書きます。",
+    2: "2つのログを読み込み、各行の時刻を `datetime.fromisoformat` で解釈してから UTC に直します。出力は4列（見出し行つき）で、`utc` と `event_id` の順に並べ替えます。`source` には `logs/auth.csv` のような相対パスを入れます。",
+    3: "`logs/auth.csv` で `result` が `success` の行を探し、同じ `account` と `source_ip` で `failed` の行のイベント ID を集めます。`guest-` で始まる別アカウントの失敗は含めません。",
+    4: "まず `A03` の成功行から `session` を取り出します。次に `logs/access.csv` から、同じ `account` と `session` の行だけを選び、`status` が 200 のものと 403 のものに分けます。選ばれなかった行のイベント ID が `excluded_events` です。",
+    5: "`settings.json` を読み込み、`logs/auth.csv` の `A03` のセッション ID だけを `sessions` から消します。`log_auth_events` と `session_max_age_minutes` を直し、`verify.py` は編集せず実行して、その出力を `retest.json` に保存します。",
+    6: "`report-guide.txt` の項目を順に埋めます。`case_id` などは `case.json` から、所見は `logs/auth.csv` の `A03` と `logs/access.csv` の `W01` から取ります。`evidence` のハッシュは原本ファイルから計算します。文章の項目は24文字以上で書きます。",
+}
+
+
 def add(number, title, story, objectives, setup, check, solution, wrong, thinking, tools, explanation, tip):
     register(id=f"10-{number}", stage=S, title=title,
              story=story + "\n対象はこの作業フォルダの架空ケースだけです。ケース資料の許可範囲を確認してから作業します。",
-             objectives=objectives, hints=[thinking, tools, "入力例（実行前に各行の対象を確認してください）:\n" + solution],
+             objectives=objectives, hints=[thinking, tools, HINT3[number]],
              answer=solution, explanation=explanation, tip=tip, setup=setup, check=check,
              solution=solution, wrong=wrong)
 
 
 add(1, "証拠を保全し、取得記録を残す",
     "調査開始の依頼が届きました。原本を変更せず証拠用コピーと照合用ハッシュを作ります。",
-    ["ケースの許可資料と原本の認証・アクセスログを evidence/ 配下の同じ相対パスへコピーする", "証拠コピーの権限を600にし、evidence/SHA256SUMS に3ファイルのハッシュを保存する", "取得記録の書式資料を参考に collection.json へ許可番号・取得担当・UTC時刻を記録する"],
+    ["`case.json`、`logs/auth.csv`、`logs/access.csv` を `evidence/` 配下の同じ相対パスへコピーする（原本は変更しない）", "証拠コピーの権限を600にし、新しいファイル `evidence/SHA256SUMS` に3ファイルのハッシュを保存する", "`collection-format.json` の書式に従って、新しいファイル `collection.json` にケースID・許可番号・取得担当・UTC時刻を記録する"],
     s1, c1, SOL1, ["mkdir -p evidence; touch evidence/SHA256SUMS", SOL1 + "\nprintf 'changed\\n' >> logs/auth.csv", SOL1 + "\nchmod 644 evidence/logs/auth.csv"],
     "原本・取得したコピー・取得者の記録を分けます。ハッシュはコピーの一致と後の変化を確かめるための情報です。",
     "cp、chmod、sha256sum と UTC の日時記録を使います。case.json の許可番号も取得記録に含めます。",
@@ -303,7 +313,7 @@ add(4, "セッションで資産へのアクセスを結び付ける",
     "影響範囲には「確認済み」「試行のみ」「未確認」を分けて記載します。")
 add(5, "許可された対処を実施し、業務の維持も検証する",
     "所有者から対象セッションの失効・認証ログ有効化・有効期間短縮の承認を得ました。設定は教材の設定ファイルだけです。",
-    ["認証ログA03のセッションだけを教材の設定ファイルの sessions から削除する", "業務用セッションとservice_enabled=trueを保ち、log_auth_events=true、有効期間を1〜30分にする", "変更せずに教材の検証スクリプトを実行し、retest.json に結果を保存する"],
+    ["`logs/auth.csv` のイベントA03のセッションだけを、`settings.json` の `sessions` から削除する", "業務用セッションと `service_enabled=true` を保ち、`log_auth_events=true`、`session_max_age_minutes` を1〜30にする", "検証スクリプト `verify.py` を変更せずに実行し、その出力を新しいファイル `retest.json` に保存する"],
     s5, c5, SOL5, ["python3 verify.py > retest.json", SOL5 + "\npython3 -c \"import json; p='settings.json'; d=json.load(open(p)); d['sessions']={}; json.dump(d,open(p,'w'))\""],
     "全部停止する方法では業務を壊します。許可された対象を限定して変更し、正常な処理が残っていることも確かめます。",
     "設定をJSONとして読み書きし、対象セッションを削除します。検証は python3 verify.py の出力を保存します。",
@@ -311,7 +321,7 @@ add(5, "許可された対処を実施し、業務の維持も検証する",
     "再テストは「危険な状態が消えた」と「必要な機能が動く」の両側を確認します。")
 add(6, "証拠と限界を添えた調査報告書を作る",
     "依頼者へ初期調査を報告します。断定を増やすのではなく、確かな観測・判断の限界・次の行動を伝えます。",
-    ["報告書の書式資料に従って report.json を作る", "許可範囲、認証成功と読み取り成功の所見、原本のSHA-256を記録する", "未確定の原因・行為者・流出を明示し、影響・対処・次の確認を具体的に書く"],
+    ["`report-guide.txt` の書式に従って、新しいファイル `report.json` を作る", "許可範囲、認証成功と読み取り成功の所見、原本のSHA-256を記録する", "未確定の原因・行為者・流出を明示し、影響・対処・次の確認を具体的に書く"],
     s6, c6, SOL6, ["printf '{}\\n' > report.json", SOL6 + "\npython3 -c \"import json; p='report.json'; d=json.load(open(p)); d['limitations']=[]; json.dump(d,open(p,'w'))\""],
     "依頼者が次の判断をできるよう、何を見て何が分かり、何は分からないのかを整理します。",
     "JSONで範囲と所見を構造化し、ログのハッシュとイベントIDを引用します。書式は report-guide.txt を読みます。",

@@ -126,8 +126,9 @@ def c1(ctx):
     seq(ctx, 'steps.sh', [
         (lambda l: tk(l)[:3] in (['python3', '-m', 'venv'], ['python', '-m', 'venv']) and '.venv' in tk(l), 'python3 -m venv .venv'),
         (lambda l: tk(l) in (['source', '.venv/bin/activate'], ['.', '.venv/bin/activate']), 'source .venv/bin/activate'),
-        (lambda l: tk(l)[:4] == ['pip', 'install', '-r', 'requirements.txt'], 'pip install -r requirements.txt'),
-        (lambda l: re.fullmatch(r'pip freeze\s*>\s*frozen\.txt', l) is not None, 'pip freeze > frozen.txt')])
+        (lambda l: tk(l)[:4] in (['pip', 'install', '-r', 'requirements.txt'], ['pip3', 'install', '-r', 'requirements.txt'])
+         or tk(l)[:6] in (['python3', '-m', 'pip', 'install', '-r', 'requirements.txt'], ['python', '-m', 'pip', 'install', '-r', 'requirements.txt']), 'pip install -r requirements.txt'),
+        (lambda l: re.fullmatch(r'(pip3?|python3? -m pip) freeze\s*>\s*frozen\.txt', l) is not None, 'pip freeze > frozen.txt')])
 
 
 SOL1 = """grep -E '^(<<pat>>)==' pip_freeze.txt > requirements.txt
@@ -360,9 +361,12 @@ def c5(ctx):
     need_ro(ctx)
     t = toks(ctx, one_line(ctx, 'serve.sh'))
     ctx.require(t[0] in ('python3', 'python') and t[1:3] == ['-m', 'http.server'], 'python3 -m http.server を使います。')
+    t = [y for x in t for y in (x.split('=', 1) if x.startswith('--') and '=' in x else [x])]
     ctx.require(str(ctx.data['port']) in t, 'ポート番号を指定します。')
-    ctx.require('--bind' in t and t[t.index('--bind') + 1] == '127.0.0.1', '--bind 127.0.0.1 で自分のPCだけに公開します。')
-    ctx.require('--directory' in t and t[t.index('--directory') + 1].rstrip('/') == 'site', '--directory site を指定します。')
+    bi = [i for i, x in enumerate(t) if x in ('--bind', '-b')]
+    ctx.require(bool(bi) and bi[0] + 1 < len(t) and t[bi[0] + 1] == '127.0.0.1', '--bind 127.0.0.1 で自分のPCだけに公開します。')
+    di = [i for i, x in enumerate(t) if x in ('--directory', '-d')]
+    ctx.require(bool(di) and di[0] + 1 < len(t) and t[di[0] + 1].rstrip('/').removeprefix('./') == 'site', '--directory site を指定します。')
     txt = ctx.need_file('pretty.json')
     try:
         ok = json.loads(txt) == ctx.data['raw']
@@ -542,7 +546,7 @@ def c9(ctx):
     for k, v in exp.items():
         ctx.require(a.get(k) == v, f'answer.json の {k} が違います。')
     t = toks(ctx, one_line(ctx, 'fix.txt'))
-    ctx.require(t == ['go', 'mod', 'tidy'] or t == ['go', 'get', d['pkg']], 'go mod tidy か go get パッケージ名 にします。')
+    ctx.require(t == ['go', 'mod', 'tidy'] or (t[:2] == ['go', 'get'] and len(t) == 3 and t[2].split('@')[0] == d['pkg']), 'go mod tidy か go get パッケージ名 にします。')
 
 
 SOL9 = """python3 - <<'PY'
@@ -715,16 +719,24 @@ def c12(ctx):
     ctx.require(ph and {'all', 'clean'} <= set(ph.group(1).split()), '.PHONY: all clean を宣言します。')
     rules = {}
     order = []
+    objs = ob.group(1).split()
     for l in mk.splitlines():
-        m = re.match(r'^([A-Za-z0-9_.$()/-]+)\s*:(?!=)\s*(.*)$', l)
+        m = re.match(r'^([^\s:#=\t.][^:=#]*?|\.[^:=#\s]+[^:=#]*?)\s*:(?![:=])\s*(.*)$', l)
         if m and not l.startswith('\t') and not l.startswith('.PHONY'):
-            rules[m.group(1)] = m.group(2).split()
-            order.append(m.group(1))
+            deps = m.group(2).split()
+            for tg in m.group(1).split():
+                for t2 in (objs if tg == '$(OBJS)' else [tg]):
+                    rules.setdefault(t2, []).extend(deps)
+                order.append(tg)
     ctx.require(order and order[0] == 'all', '先頭のターゲットを all にします。')
     ctx.require(prog in rules.get('all', []), f'all は {prog} に依存させます。')
     ctx.require('$(OBJS)' in rules.get(prog, []), f'{prog} は $(OBJS) に依存します。')
+    pat = rules.get('%.o', [])
     for o, c in (('main.o', 'main.c'), ('util.o', 'util.c')):
-        ctx.require(c in rules.get(o, []) and 'util.h' in rules.get(o, []), f'{o} は {c} と util.h の両方に依存させます。')
+        deps = rules.get(o, []) + pat
+        if '%.c' in pat:
+            deps = deps + [c]
+        ctx.require(c in deps and 'util.h' in deps, f'{o} は {c} と util.h の両方に依存させます。')
     rec = [l for l in mk.splitlines() if l.startswith('\t')]
     ctx.require(not any(re.match(r' {2,}\S', l) for l in mk.splitlines()), 'レシピのインデントはタブです。')
     ctx.require(rec and not any(re.search(r'\bgcc\b', l) for l in rec) and any('$(CC)' in l and '$(CFLAGS)' in l for l in rec), 'レシピは gcc 直書きではなく $(CC) $(CFLAGS) を使います。')
@@ -777,12 +789,21 @@ def c13(ctx):
     d = ctx.data
     a = rj(ctx, 'answer.json')
     ctx.require(a.get('symbol') == d['fn'] and a.get('defined_in') == 'vec.c' and a.get('cause') == 'missing_object', 'symbol・defined_in・cause を読み直してください（vec.o をリンクしていません）。')
-    ls = [x.strip() for x in ctx.need_file('build.sh').splitlines() if x.strip() and not x.strip().startswith('#')]
-    comp, srcs, link = [], set(), None
-    for l in ls:
+    ctx.need_file('build.sh')
+    import tempfile
+    with tempfile.TemporaryDirectory() as fb:
+        log = os.path.join(fb, 'calls.log')
+        for cc in ('gcc', 'cc'):
+            fp = os.path.join(fb, cc)
+            with open(fp, 'w') as f:
+                f.write(f'#!/bin/sh\nprintf \'%s\\n\' "{cc} $*" >> {log}\n')
+            os.chmod(fp, 0o755)
+        r = run(ctx, ['sh', 'build.sh'], env={'PATH': fb + ':/usr/bin:/bin'})
+        ctx.require(r.returncode == 0, 'build.sh がエラーになりました。')
+        calls = open(log).read().splitlines() if os.path.exists(log) else []
+    srcs, link = set(), None
+    for l in calls:
         t = tk(l)
-        if not t or t[0] not in ('gcc', 'cc'):
-            continue
         if '-c' in t:
             ctx.require(all(f in t for f in ('-Wall', '-O2', '-g')), 'コンパイル行に -Wall -O2 -g を付けます。')
             srcs |= {x for x in t if x.endswith('.c')}
@@ -791,7 +812,8 @@ def c13(ctx):
     ctx.require({'main.c', 'vec.c'} <= srcs, 'main.c と vec.c の両方を -c でコンパイルします。')
     ctx.require(link and '-o' in link and link[link.index('-o') + 1] == d['prog'], f'リンク行は -o {d["prog"]} にします。')
     ctx.require('main.o' in link and 'vec.o' in link, 'リンクには main.o と vec.o を渡します。')
-    ctx.require('-lm' in link and link.index('-lm') > link.index('vec.o'), '-lm は全オブジェクトより後ろに置きます。')
+    lm = link.index('-lm') if '-lm' in link else (link.index('-l') + 1 if '-l' in link and link[link.index('-l') + 1:link.index('-l') + 2] == ['m'] else -1)
+    ctx.require(lm >= 0 and lm > link.index('vec.o') and lm > link.index('main.o'), '-lm は全オブジェクトより後ろに置きます。')
 
 
 SOL13 = """echo '{"symbol": "<<fn>>", "defined_in": "vec.c", "cause": "missing_object"}' > answer.json
@@ -829,10 +851,10 @@ def c14(ctx):
     ctx.require(re.search(r'pkg_check_modules\([^)]*\b' + d['lib'] + r'\b', cm) is not None, f'pkg_check_modules に {d["lib"]} を指定します。')
     ls = [x.strip() for x in ctx.need_file('build.sh').splitlines() if x.strip() and not x.strip().startswith('#')]
     ok1 = any(tk(l)[:1] == ['cmake'] and '-B' in tk(l) and tk(l)[tk(l).index('-B') + 1] == 'build' for l in ls)
-    ok2 = 'cmake ..' in ls and any(l.startswith('cd build') for l in ls)
+    ok2 = any(re.search(r'(^|&&|;)\s*cmake \.\.(\s|$)', l) for l in ls) and any(re.search(r'(^|&&|;)\s*cd build\b', l) for l in ls)
     ctx.require(ok1 or ok2, 'ビルドディレクトリを分けて（-B build か cd build; cmake ..）構成します。')
-    ctx.require('cmake .' not in ls, 'ソースの中で cmake . は実行しません（out-of-source）。')
-    ctx.require(any(l.startswith('cmake --build') or l == 'make' for l in ls), 'ビルドを実行する行も書きます（cmake --build build）。')
+    ctx.require(not any(re.search(r'(^|&&|;)\s*cmake \.(\s|$)', l) for l in ls), 'ソースの中で cmake . は実行しません（out-of-source）。')
+    ctx.require(any(re.search(r'(^|&&|;)\s*(cmake --build|make)\b', l) for l in ls), 'ビルドを実行する行も書きます（cmake --build build）。')
 
 
 SOL14 = """echo "<<flags>>" > flags.txt
@@ -894,8 +916,8 @@ def c15(ctx):
         ctx.require(a.get(k) == v, f'answer.json の {k} が違います。')
     seq(ctx, 'debug.sh', [(lambda l: tk(l) == ['ulimit', '-c', 'unlimited'], 'ulimit -c unlimited'),
                           (lambda l: tk(l) == ['coredumpctl', 'gdb', str(d['pid'])], 'coredumpctl gdb PID')])
-    seq(ctx, 'gdbcmds.txt', [(lambda l: tk(l)[:1] == ['break'] and tk(l)[1:2] and tk(l)[1] in (d['f'], f'{d["src"]}:{d["l1"]}'), 'break 関数名 か ファイル:行'),
-                             (lambda l: tk(l) == ['bt'], 'bt'), (lambda l: tk(l) == ['print', d['p']], 'print 引数名')])
+    seq(ctx, 'gdbcmds.txt', [(lambda l: tk(l)[:1] in (['break'], ['b'], ['br'], ['tbreak']) and tk(l)[1:2] and tk(l)[1] in (d['f'], f'{d["src"]}:{d["l1"]}'), 'break 関数名 か ファイル:行'),
+                             (lambda l: tk(l) in (['bt'], ['backtrace'], ['where']), 'bt'), (lambda l: tk(l) in (['print', d['p']], ['p', d['p']]), 'print 引数名')])
 
 
 SOL15 = """python3 - <<'PY'
@@ -985,9 +1007,10 @@ def c17(ctx):
     a = rj(ctx, 'answer.json')
     ctx.require(a.get('missing_path') == ctx.data['pa'] and a.get('errno') == 'ENOENT', 'answer.json: -1 ENOENT で失敗した openat のパスを書きます。')
     t = toks(ctx, one_line(ctx, 'cmd.txt'))
-    ctx.require(t[0] == 'strace' and '-f' in t and t[-1] == './app', 'strace ... ./app の形で書きます。')
-    ctx.require(any(x in ('trace=openat', 'trace=open,openat') or x.endswith('trace=openat') for x in t) or ('-e' in t and t[t.index('-e') + 1] == 'trace=openat'), '-e trace=openat で絞ります。')
-    ctx.require('-o' in t and t[t.index('-o') + 1] == 'trace.log', '-o trace.log に保存します。')
+    ctx.require(t[0] == 'strace' and ('-f' in t or '--follow-forks' in t or any(re.fullmatch(r'-[a-zA-Z]*f[a-zA-Z]*', x) for x in t)) and t[-1] == './app', 'strace ... ./app の形で書きます。')
+    ctx.require(any(x in ('trace=openat', 'trace=open,openat', '--trace=openat', '-etrace=openat', '-eopenat') for x in t)
+                or any(t[i] == '-e' and t[i + 1] in ('trace=openat', 'openat') for i in range(len(t) - 1)), '-e trace=openat で絞ります。')
+    ctx.require(('-o' in t and t[t.index('-o') + 1] == 'trace.log') or '--output=trace.log' in t or '-otrace.log' in t, '-o trace.log に保存します。')
 
 
 SOL17 = """echo '<<tools_json>>' > tools.json
@@ -1013,7 +1036,7 @@ def s18(ctx):
     put(ctx, 'shellcheck.log', 'In deploy.sh line 4:\ncp $SRC $DEST_DIR/\n   ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.\n   ^------^ SC2086 (info): Double quote to prevent globbing and word splitting.\n')
     req(ctx, f'.pre-commit-config.yaml に end-of-file-fixer を既存リポジトリ（rev {revs[0]}）の hooks に追加し、shellcheck（https://github.com/koalaman/shellcheck-precommit、rev {revs[1]}）と shfmt（https://github.com/scop/pre-commit-shfmt、rev {revs[2]}）のリポジトリ・hook を足す（rev は固定）。'
         'shellcheck.log の指摘（SC2086）を deploy.sh で直す。hooks.sh に pre-commit install・pre-commit run --all-files・shellcheck deploy.sh・shfmt -d deploy.sh をこの順で書く。'
-        'diff.txt の変更に Conventional Commits 形式（種別(範囲): 要約、72文字以内、末尾にピリオドなし）のコミットメッセージを commit_msg.txt の1行目に書く。')
+        'diff.txt の変更に対する Conventional Commits 形式（種別(範囲): 要約、72文字以内、末尾にピリオドなし）のコミットメッセージを commit_msg.txt の1行目に書く。種別は diff.txt の「変更内容」から feat（機能追加）・fix（バグ修正）・docs（文書）のどれかを選び、範囲は変更されたファイルの src/ 直下のフォルダ名にする。')
 
 
 def c18(ctx):
@@ -1171,7 +1194,7 @@ def c20(ctx):
             stages[-1][2].append(l.strip())
     ctx.require(len(stages) == 2, 'FROM は2つ（ビルド用と実行用）にします。')
     ctx.require(stages[0][0] == 'golang:1.22' and stages[0][1] == 'build', '1段目は FROM golang:1.22 AS build です。')
-    ctx.require(any(re.search(r'RUN go build\b', x) and f'/out/{d["app"]}' in x for x in stages[0][2]), '1段目で go build を実行します。')
+    ctx.require(any(re.search(r'^RUN\b.*\bgo build\b', x) and f'/out/{d["app"]}' in x for x in stages[0][2]), '1段目で go build を実行します。')
     ctx.require(stages[1][0] == d['rt'], f'2段目の基になるイメージは {d["rt"]} です。')
     s2l = stages[1][2]
     ctx.require(not any('go build' in x for x in s2l), '2段目にビルドは含めません。')
@@ -1242,7 +1265,7 @@ def c21(ctx):
     ctx.require(sorted(l for l in ls[hd[1]:hd[2]] if l.startswith('- ')) == d['bul'], '未リリースの項目を全て新しい版の下に移します（消さない）。')
     ctx.require(f'## [{d["cur"]}]' in ls[hd[2]], '旧版の記録は残します。')
     t = toks(ctx, one_line(ctx, 'tag.txt'))
-    ctx.require(t[:3] == ['git', 'tag', '-a'] and t[3] == 'v' + d['nxt'] and '-m' in t, f'git tag -a v{d["nxt"]} -m "メッセージ" の形にします。')
+    ctx.require(t[:2] == ['git', 'tag'] and ('-a' in t or '-am' in t or '--annotate' in t) and 'v' + d['nxt'] in t and ('-m' in t or '-am' in t or any(x.startswith('--message') for x in t)), f'git tag -a v{d["nxt"]} -m "メッセージ" の形にします。')
 
 
 SOL21 = """python3 - <<'PY'
@@ -1291,7 +1314,8 @@ def c22(ctx):
     ctx.require(r2.returncode != 0, 'APP_DB_PASSWORD 未設定のときは失敗（非0終了）させます。')
     ctx.require(sec not in r2.stdout + r2.stderr, '失敗時にも秘密は出しません。')
     gi = [x.strip() for x in ctx.need_file('.gitignore').splitlines()]
-    ctx.require('.env' in gi, '.gitignore に .env を書きます。')
+    import fnmatch
+    ctx.require(any(fnmatch.fnmatch('.env', g.lstrip('/')) for g in gi if g and not g.startswith(('#', '!'))), '.gitignore に .env を書きます。')
     ex = {}
     for l in ctx.need_file('.env.example').splitlines():
         if '=' in l:

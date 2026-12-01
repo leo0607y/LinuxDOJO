@@ -31,7 +31,7 @@ WDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 PRIOS = ["emerg", "alert", "crit", "err", "warning", "notice", "info", "debug"]
 UNIT_DIRS = ["/etc/systemd/system", "/run/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system"]
 SIM_CMDS = {"systemctl", "journalctl", "useradd", "adduser", "usermod", "groupadd", "groupdel", "userdel",
-            "gpasswd", "passwd", "id", "groups", "getent", "sudo"}
+            "gpasswd", "passwd", "chpasswd", "id", "groups", "getent", "sudo"}
 SIMBIN = Path(__file__).resolve().parent.parent / "bin" / "sim"
 
 
@@ -1855,6 +1855,45 @@ def passwd(argv, quiet_hint=False):
     return 0
 
 
+def chpasswd(argv):
+    """標準入力の `ユーザー名:パスワード` を1行ずつ読み、模擬 shadow のパスワードを設定する（-e で暗号化済みの値）。"""
+    flags = [a for a in argv if a.startswith("-")]
+    if not is_root():
+        err("chpasswd: Permission denied.\nchpasswd: cannot lock /etc/passwd; try again later.")
+        sudo_hint()
+        return 1
+    if sys.stdin.isatty():
+        err(dim("[LinuxQuest 模擬] chpasswd は標準入力から `ユーザー名:パスワード` を読みます。例: echo 'user:pass' | sudo chpasswd"))
+        return 1
+    encrypted = "-e" in flags or "--encrypted" in flags
+    sh = read_db("shadow")
+    todo = []
+    for number, line in enumerate(sys.stdin.read().splitlines(), 1):
+        if not line.strip():
+            continue
+        user, colon, pw = line.partition(":")
+        if not colon:
+            err(f"chpasswd: line {number}: missing new password")
+            err(f"chpasswd: error detected, changes ignored")
+            return 1
+        row = next((x for x in sh if x[0] == user), None)
+        if row is None:
+            err(f"chpasswd: line {number}: user '{user}' does not exist")
+            err(f"chpasswd: error detected, changes ignored")
+            return 1
+        todo.append((row, pw))
+    for row, pw in todo:
+        if encrypted:
+            row[1] = pw
+        else:
+            salt = hashlib.sha256(os.urandom(8)).hexdigest()[:16]
+            # shadow の見た目を再現する教材用の値。実際の yescrypt ハッシュではなく、OS 認証には使えません。
+            row[1] = "$y$j9T$" + salt + "$" + hashlib.sha256((salt + pw).encode()).hexdigest()[:43]
+        row[2] = str(int(time.time() // 86400))
+    write_db("shadow", sh)
+    return 0
+
+
 def real_exec(prog, argv):
     path = os.pathsep.join(p for p in os.environ.get("PATH", "").split(os.pathsep) if Path(p).resolve() != SIMBIN.resolve())
     exe = shutil.which(prog, path=path)
@@ -2191,7 +2230,7 @@ def main(prog, argv):
     configure()
     table = {"systemctl": systemctl, "journalctl": journalctl, "useradd": useradd, "adduser": adduser,
              "usermod": usermod, "groupadd": groupadd, "groupdel": groupdel, "userdel": userdel, "gpasswd": gpasswd,
-             "passwd": passwd, "id": cmd_id, "groups": cmd_groups, "getent": cmd_getent, "sudo": sudo}
+             "passwd": passwd, "chpasswd": chpasswd, "id": cmd_id, "groups": cmd_groups, "getent": cmd_getent, "sudo": sudo}
     fn = table.get(prog)
     if not fn:
         err(f"{prog}: not simulated")

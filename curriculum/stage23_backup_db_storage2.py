@@ -11,7 +11,8 @@ from engine.runner import register
 
 S = 23
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSのサービス・ネットワーク・ストレージ・設定は変更せず、rootも使いません。"
-        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断・記述します（コマンドは実行しません）。")
+        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断・記述します（コマンドは実行しません）。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにあるrequirements.txtに書かれています（lsで見つけてcatで読みます）。")
 R = secrets.randbelow
 
 
@@ -41,9 +42,14 @@ def rj(ctx, name):
 
 def toks(ctx, line):
     try:
-        return shlex.split(line)
+        words = shlex.split(line)
     except ValueError:
         ctx.fail('コマンドの引用符が閉じていません。')
+    if words[:1] == ['sudo']:
+        words = words[1:]
+    if words[:1] == ['tar']:
+        words = ['tar'] + [y for x in words[1:] for y in (['-' + c for c in x[1:]] if re.fullmatch(r'-[a-zA-Z]{2,}', x) else [x])]
+    return words
 
 
 def parse(ctx, name):
@@ -109,8 +115,35 @@ def mb(v):
     return int(m.group(1)) * {'': 1 / 1048576, 'K': 1 / 1024, 'M': 1, 'G': 1024}[m.group(2).upper()]
 
 
+IO_NOTE = {1: ('data/, pw.txt', 'restic.sh', 'restic.shにinit・backup・forget(保持ポリシー+prune)・check・restoreの5工程があり、リポジトリとパスワードファイルが指定どおり'),
+ 2: ('data/', 'borg.sh', 'borg.shにinit・create・prune・check・extractの5工程があり、暗号化モードとrepo::アーカイブ名が正しい'),
+ 3: ('src/, backups/', 'backup.sh', 'backup.shにrsync --link-destの1行と、同じスナップショットファイルを使うtarのフル・増分の2行がある'),
+ 4: ('policy.txt, inventory.txt', 'plan.json', 'plan.jsonのRPO・RTO・各判定がpolicy.txtとinventory.txtの数値に一致している'),
+ 5: ('binlogs.txt, dump_head.sql', 'dump.sh, recover.sh', 'dump.shに一貫性のあるmysqldump、recover.shに位置と時刻を指定したmysqlbinlogの1行がある'),
+ 6: ('my.cnf, slow.log', 'my.cnf(直接編集), grants.sql, worst.txt', 'my.cnfが要件の値になり、grants.sqlが最小権限で、worst.txtに最も遅いクエリのRows_examinedが入っている'),
+ 7: ('なし(すべて新規作成)', 'cmds.sh', 'cmds.shにpg_dump・pg_restore・psqlの3行があり、DB名・テーブル名・出力ファイルが指定どおり'),
+ 8: ('pg_hba.conf, postgresql.conf, pgstat.txt',
+     'pg_hba.conf, postgresql.conf(直接編集), maintenance.sql',
+     'pg_hba.confとpostgresql.confが要件どおりで、maintenance.sqlが不要領域20%超のテーブルだけのVACUUMになっている'),
+ 9: ('redis.conf, memcached.conf', '2ファイル(直接編集), cmd.txt', 'redis.confとmemcached.confが要件どおりで、cmd.txtにredis-cli BGSAVEの1行がある'),
+ 10: ('multipath.txt, iscsid.conf',
+      'fault.json, iscsid.conf(直接編集), iscsi.sh',
+      'fault.jsonに障害パスの情報が入り、iscsid.confが要件どおりで、iscsi.shにiscsiadmの2行がある'),
+ 11: ('auto.master, fstab', 'auto.master(追記), auto.nfs, fstab(追記)', 'auto.master・auto.nfs・fstabに指定の行があり、既存行は残っている'),
+ 12: ('zfs_list.txt', 'snap.sh', 'snap.shにbtrfs・zfsのスナップショット作成と、USED最大のスナップショットのzfs destroyが各1行ある'),
+ 13: ('logrotate.conf', 'logrotate.conf(直接編集)', 'logrotate.confに2つのブロックがあり、指令がそれぞれ要件どおり'),
+ 14: ('journald.conf', 'journald.conf(直接編集), cmds.sh', 'journald.confの4項目が設定され、cmds.shにjournalctlの3行がある'),
+ 15: ('anacrontab, atq.txt', 'at.sh, anacrontab(追記)', 'at.shにat・batch・atrmの3行があり、anacrontabに既存行を残して1行増えている'),
+ 16: ('df.txt', 'diskwatch.sh', 'bash diskwatch.sh df.txt 閾値 が、閾値以上のマウントにALERTを出して終了コード1、無ければOKで終了コード0になる')}
+
+
+def io_block(n):
+    a, b, c = IO_NOTE[n]
+    return f'\n\n【使うファイル】{a}\n【作る・直すファイル】{b}\n【クリア条件】{c}'
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
-    register(id=f'23-{n}', stage=S, title=title, story=story + '\n' + NOTE,
+    register(id=f'23-{n}', stage=S, title=title, story=story + io_block(n) + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='バックアップは「取れた」ではなく「戻せた」で完成です。設定は変更前に控えを取り、観測で検証しましょう。')
@@ -139,7 +172,7 @@ def c1(ctx):
         pw = optv(t, '--password-file') or env.get('RESTIC_PASSWORD_FILE')
         ctx.require(pw == 'pw.txt', f'restic {sub}: パスワードは --password-file pw.txt で渡します（コマンドラインに平文を書かない）。')
         if sub == 'backup':
-            ctx.require('data' in t or 'data/' in t, 'backupの対象は data/ です。')
+            ctx.require(any(x.rstrip('/').lstrip('./') == 'data' for x in t[1:]), 'backupの対象は data/ です。')
         if sub == 'forget':
             for opt, k in (('--keep-daily', 'kd'), ('--keep-weekly', 'kw'), ('--keep-monthly', 'km')):
                 ctx.require(optv(t, opt) == str(d[k]), f'{opt} {d[k]} を指定します。')
@@ -160,7 +193,7 @@ restic check
 restic restore latest --target restore
 EOF"""
 mission(1, 'restic: 暗号化リポジトリのバックアップと保持ポリシー',
-        '小規模サーバーの用意された業務データをrestic（init / backup / prune / check / restore）で暗号化バックアップします。requirements.txtの保持ポリシーに合わせて restic.sh を書いてください。',
+        '小規模サーバーの業務データ(data/)をrestic（init / backup / prune / check / restore）で暗号化バックアップします。requirements.txtの保持ポリシーに合わせて restic.sh を書いてください。',
         ['restic.sh に5工程を書く', '保持ポリシーとprune、パスワードファイルを正しく指定する'], s1, c1, SOL1,
         ["echo 'restic backup data' > restic.sh",
          "printf 'restic -r <<repo>> init\\nrestic -r <<repo>> backup data\\nrestic -r <<repo>> forget --keep-last 3 --prune\\nrestic -r <<repo>> check\\nrestic -r <<repo>> restore latest --target restore\\n' > restic.sh"],
@@ -325,7 +358,7 @@ def c5(ctx):
     cmds, _ = parse(ctx, 'dump.sh')
     t = find(ctx, cmds, 'mysqldump')
     ctx.require('--single-transaction' in t, '--single-transaction でテーブルをロックせずに一貫性を得ます。')
-    ctx.require('--routines' in t and '--triggers' in t, '--routines と --triggers を付けます。')
+    ctx.require(('--routines' in t or '-R' in t) and '--triggers' in t, '--routines と --triggers を付けます。')
     ctx.require(optv(t, '--source-data', '--master-data') == '2', 'binlog位置をコメントで残す --source-data=2（旧 --master-data=2）を付けます。')
     ctx.require(d['db'] in t, 'DB名 ' + d['db'])
     ctx.require(any(x == 'gzip' for x in sum(cmds, [])) and d['out'] in sum(cmds, []), 'gzipへパイプし ' + d['out'] + ' へ保存します。')
@@ -429,7 +462,8 @@ def c7(ctx):
     cmds, _ = parse(ctx, 'cmds.sh')
     t = find(ctx, cmds, 'pg_dump')
     ctx.require('-Fc' in t or optv(t, '-F', '--format') in ('c', 'custom'), 'pg_dump はカスタム形式（-Fc）で、pg_restoreで選択復元できるようにします。')
-    ctx.require(optv(t, '-f', '--file') == d['out'] and d['db'] in t, 'pg_dump の -f 出力先と対象DBが違います。')
+    redir = [c[c.index('>') + 1] for c in cmds if 'pg_dump' in c and '>' in c and c.index('>') + 1 < len(c)]
+    ctx.require((optv(t, '-f', '--file') == d['out'] or d['out'] in redir) and d['db'] in t, 'pg_dump の -f 出力先（または > の保存先）と対象DBが違います。')
     t = find(ctx, cmds, 'pg_restore')
     ctx.require(optv(t, '-d', '--dbname') == d['new'], 'pg_restore -d は復元先の新DBです。')
     ctx.require(optv(t, '-t', '--table') == d['tbl'], 'pg_restore -t で対象テーブルだけ復元します。')
@@ -485,7 +519,7 @@ def c8(ctx):
     ctx.require('%p' in ac and '%f' in ac and d['arch'] in ac, "archive_command に %p, %f とアーカイブ先を使います。")
     sql = ctx.need_file('maintenance.sql')
     ctx.require('FULL' not in sql.upper(), 'VACUUM FULL は排他ロックを取るので使いません。')
-    got = sorted(re.findall(r'vacuum\s*(?:\(\s*analyze\s*\)|analyze)\s+(\w+)', sql, re.I))
+    got = sorted(x.split('.')[-1] for x in re.findall(r'vacuum\s*(?:\([^)]*analyze[^)]*\)|analyze)\s+([\w.]+)', sql, re.I))
     ctx.require(got == d['bloated'], '不要領域が20%を超えたテーブルだけが対象です。')
 
 
@@ -535,7 +569,7 @@ def c9(ctx):
     ctx.require(c.get('requirepass') == d['pw'], 'requirepass を設定します。')
     ctx.require(mb(c.get('maxmemory', '').replace('mb', 'M')) == d['mm'], f'maxmemory {d["mm"]}mb')
     ctx.require(c.get('maxmemory-policy') == 'allkeys-lru', 'maxmemory-policy は allkeys-lru（キャッシュ用途）。')
-    m = re.fullmatch(r'OPTIONS="(.*)"', ctx.need_file('memcached.conf').strip())
+    m = re.fullmatch(r'OPTIONS=["\'](.*)["\']', ctx.need_file('memcached.conf').strip())
     ctx.require(m, 'OPTIONS="..." の形式を保ちます。')
     o = m.group(1).split()
     ctx.require(optv(o, '-m') == str(d['mem']) and optv(o, '-l') == '127.0.0.1' and optv(o, '-U') == '0', '-m, -l 127.0.0.1, -U 0 を指定します。')
@@ -603,7 +637,7 @@ def c10(ctx):
     ctx.require(c.get('node.session.timeo.replacement_timeout') == str(d['rt']), 'replacement_timeout が違います。')
     cmds, _ = parse(ctx, 'iscsi.sh')
     t = find(ctx, cmds, 'iscsiadm')
-    ctx.require(optv(t, '-m', '--mode') == 'discovery' and optv(t, '-t', '--type') == 'sendtargets' and optv(t, '-p', '--portal') in (d['ip'], d['ip'] + ':3260'), '探索は -m discovery -t sendtargets -p IP:3260')
+    ctx.require(optv(t, '-m', '--mode') == 'discovery' and optv(t, '-t', '--type') in ('sendtargets', 'st') and optv(t, '-p', '--portal') in (d['ip'], d['ip'] + ':3260'), '探索は -m discovery -t sendtargets -p IP:3260')
     t = [c for c in cmds if c and c[0] == 'iscsiadm' and optv(c, '-m', '--mode') == 'node']
     ctx.require(t and optv(t[0], '-T', '--targetname') == d['iqn'] and ('-l' in t[0] or '--login' in t[0]), '-m node -T IQN -p IP --login でログインします。')
 
@@ -622,7 +656,7 @@ iscsiadm -m discovery -t sendtargets -p <<ip>>:3260
 iscsiadm -m node -T <<iqn>> -p <<ip>>:3260 --login
 EOF"""
 mission(10, 'multipath -ll の障害パスとiSCSI initiator設定',
-        'SANストレージの片系障害の疑いです。multipath -ll の出力から障害パスを見つけ、iSCSI initiatorの設定（iscsid.conf）と iscsiadm のログイン手順を整えてください。',
+        'SANストレージで、2本ある接続経路のうち片方が故障している疑いです。multipath -ll の出力から障害パスを見つけ、iSCSI initiatorの設定（iscsid.conf）と iscsiadm のログイン手順を整えてください。',
         ['multipathの採取記録から障害パスをfault.jsonへ', 'iscsid.confを編集', 'iscsiadmの2行を書く'], s10, c10, SOL10,
         ["echo '{\"map\": \"mpatha\"}' > fault.json", "echo 'iscsiadm -m node --login' > iscsi.sh"],
         'multipath -ll はマップ(mpathX)ごとにパスグループと各パスの状態を示し、「failed faulty」が障害パスです（もう片系の active ready で通信は継続）。iSCSIは iscsiadm -m discovery -t sendtargets で探索し、-m node -T IQN --login でログインします。iscsid.conf の node.startup=automatic で起動時に自動接続し、replacement_timeout は経路障害時にI/Oを諦める時間です。',
@@ -644,7 +678,7 @@ def c11(ctx):
     d = ctx.data
     ms = [x.split() for x in ctx.need_file('auto.master').splitlines() if x.strip()]
     ctx.require(['/misc', '/etc/auto.misc'] in ms and ['+dir:/etc/auto.master.d'] in ms, 'auto.masterの既存行は残します。')
-    ctx.require(any(x[0] == '/mnt/nfs' and x[1].endswith('auto.nfs') and any(o in ('--timeout=%d' % d['to'], '-t=%d' % d['to'], '--timeout %d' % d['to']) for o in x[2:]) or (x[0] == '/mnt/nfs' and x[1].endswith('auto.nfs') and ('--timeout=%d' % d['to']) in x[2:]) for x in ms), '/mnt/nfs auto.nfs --timeout=秒 の行が必要です。')
+    ctx.require(any(x[0] == '/mnt/nfs' and x[1].endswith('auto.nfs') and re.search(r'(--timeout[= ]|-t[= ]?|timeout=)%d\b' % d['to'], ' '.join(x[2:])) for x in ms), '/mnt/nfs auto.nfs --timeout=秒 の行が必要です。')
     an = [x.split() for x in ctx.need_file('auto.nfs').splitlines() if x.strip() and not x.startswith('#')]
     ctx.require(len(an) == 1 and an[0][0] == d['key'] and an[0][2] == f'{d["srv"]}:{d["exp"]}', 'auto.nfs は「キー -オプション サーバー:パス」の1行です。')
     o = an[0][1]
@@ -822,8 +856,8 @@ def c15(ctx):
     need_ro(ctx)
     d = ctx.data
     cmds, _ = parse(ctx, 'at.sh')
-    ctx.require(any(x[:1] == ['echo'] and './job.sh' in ' '.join(x) and '|' in x and 'at' in x[x.index('|') + 1:x.index('|') + 2] and d['t'] in x for x in cmds), "echo './job.sh' | at 時刻 の形で一度だけ実行します。")
-    ctx.require(any(('|' in x and x[x.index('|') + 1:x.index('|') + 2] == ['batch'] and './heavy.sh' in ' '.join(x)) or x == ['batch'] for x in cmds), "echo './heavy.sh' | batch の形です。")
+    ctx.require(any('./job.sh' in ' '.join(x) and 'at' in x and 'batch' not in x and d['t'] in x for x in cmds), "echo './job.sh' | at 時刻 の形（または at -f ./job.sh 時刻）で一度だけ実行します。")
+    ctx.require(any('./heavy.sh' in ' '.join(x) and 'batch' in x for x in cmds), "echo './heavy.sh' | batch の形（または batch -f ./heavy.sh）です。")
     ctx.require(any(x == ['atrm', str(d['old'])] for x in cmds), 'oldtask.sh のジョブ番号 ' + str(d['old']) + ' を atrm します。')
     ls = [x.split() for x in ctx.need_file('anacrontab').splitlines() if x.strip()]
     ctx.require(['SHELL=/bin/sh'] in ls and ['1', '5', 'cron.daily', 'nice', 'run-parts', '/etc/cron.daily'] in ls, '既存行は残します。')

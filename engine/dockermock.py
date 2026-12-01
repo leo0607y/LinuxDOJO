@@ -277,6 +277,10 @@ def health_eval(st, c):
     base = base_name(c["image_ref"])
     img = st["images"].get(c["image_ref"], {})
     tools = set(COMMON_TOOLS) | HEALTH_TOOLS.get(base, set()) | set((img.get("behavior") or {}).get("tools", []))
+    if "alpine" in norm_ref(c["image_ref"]).rsplit(":", 1)[-1]:
+        tools |= {"wget", "nc"}  # alpine 系タグは busybox の wget / nc を持つ（nginx:alpine は curl を持たない）
+        if base in ("nginx", "httpd"):
+            tools.discard("curl")
     if img.get("noshell") and test[0] == "CMD-SHELL":
         return False, 'OCI runtime exec failed: exec failed: unable to start container process: exec: "/bin/sh": stat /bin/sh: no such file or directory: unknown'
     if prog not in tools:
@@ -512,7 +516,141 @@ class MiniShell:
                     break
         return "\n".join(out), code, False
 
+    def _grep(self, args, data=None):
+        """busybox/GNU 互換の簡易 grep。-i -v -c -n -h -H -E -F -w -o -q -l -r に対応。"""
+        opts, pats, files, i = set(), [], [], 0
+        while i < len(args):
+            a = args[i]
+            if a == "--":
+                files += args[i + 1:]
+                break
+            if a in ("-e", "--regexp") and i + 1 < len(args):
+                pats.append(args[i + 1]); i += 2; continue
+            if a.startswith("--"):
+                opts.add({"--ignore-case": "i", "--invert-match": "v", "--count": "c", "--line-number": "n",
+                          "--no-filename": "h", "--with-filename": "H", "--extended-regexp": "E",
+                          "--fixed-strings": "F", "--word-regexp": "w", "--only-matching": "o",
+                          "--quiet": "q", "--files-with-matches": "l", "--recursive": "r"}.get(a, "?"))
+            elif a.startswith("-") and len(a) > 1:
+                opts |= set(a[1:])
+            elif not pats:
+                pats.append(a)
+            else:
+                files.append(a)
+            i += 1
+        if not pats:
+            return "Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...", 2
+        flags = re.I if "i" in opts else 0
+
+        def rx(pat):
+            if "F" in opts:
+                pat = re.escape(pat)
+            elif "E" not in opts:
+                pat = re.sub(r"\\([(){}|+?])|([(){}|+?])",
+                             lambda m: m.group(1) if m.group(1) else "\\" + m.group(2), pat)
+            if "w" in opts:
+                pat = r"\b(?:" + pat + r")\b"
+            return re.compile(pat, flags)
+        try:
+            regs = [rx(x) for x in pats]
+        except re.error as e:
+            return f"grep: {e}", 2
+        sources = []
+        if not files:
+            if data is None:
+                return "", 1
+            sources.append((None, data))
+        else:
+            for f in files:
+                p = self._abs(f)
+                if self._isdir(p) and "r" in opts:
+                    stack = [p]
+                    while stack:
+                        d = stack.pop()
+                        for n in self._list(d):
+                            q = d.rstrip("/") + "/" + n
+                            if self._isdir(q):
+                                stack.append(q)
+                            else:
+                                sources.append((q, self._read(q) or ""))
+                    continue
+                t = self._read(p)
+                if t is None:
+                    return f"grep: {f}: No such file or directory" if not self._isdir(p) else f"grep: {f}: Is a directory", 2
+                sources.append((f, t))
+        show = ("H" in opts or len(files) > 1 or "r" in opts) and "h" not in opts
+        out, found = [], False
+        for name, text in sources:
+            hits = []
+            for n, line in enumerate(text.splitlines(), 1):
+                ms = [r.search(line) for r in regs]
+                ok = any(ms)
+                if ok != ("v" in opts):
+                    hits.append((n, line, [m for m in ms if m]))
+            if hits:
+                found = True
+            pre = f"{name}:" if show and name else ""
+            if "q" in opts:
+                continue
+            if "l" in opts:
+                if hits:
+                    out.append(name or "(standard input)")
+            elif "c" in opts:
+                out.append(f"{pre}{len(hits)}")
+            else:
+                for n, line, ms in hits:
+                    if "o" in opts and "v" not in opts:
+                        out += [f"{pre}{m.group(0)}" for m in ms if m.group(0)]
+                    else:
+                        out.append(f"{pre}{str(n) + ':' if 'n' in opts else ''}{line}")
+        return "\n".join(out), (0 if found else 1)
+
+    def _pipeline(self, cmdline):
+        parts = re.split(r"\s*\|(?!\|)\s*", cmdline)
+        data, code = None, 0
+        for k, part in enumerate(parts):
+            try:
+                argv = shlex.split(part)
+            except ValueError as e:
+                return f"sh: syntax error: {e}", 2, False
+            name = argv[0].split("/")[-1] if argv else ""
+            if k and name == "grep":
+                data, code = self._grep(argv[1:], data)
+            elif k and name in ("head", "tail", "wc", "cut", "sort", "cat"):
+                lines = (data or "").splitlines()
+                n = 10
+                for j, x in enumerate(argv[1:]):
+                    if x.lstrip("-").isdigit():
+                        n = int(x.lstrip("-"))
+                if name == "head":
+                    lines = lines[:n]
+                elif name == "tail":
+                    lines = lines[-n:]
+                elif name == "wc":
+                    lines = [str(len(lines))]
+                elif name == "sort":
+                    lines = sorted(lines)
+                elif name == "cut":
+                    d, f = "\t", 1
+                    for j, x in enumerate(argv[1:]):
+                        if x.startswith("-d"):
+                            d = x[2:] or argv[1:][j + 1]
+                        if x.startswith("-f"):
+                            f = int(x[2:] or argv[1:][j + 1])
+                    lines = [(ln.split(d) + [""] * f)[f - 1] for ln in lines]
+                data, code = "\n".join(lines), 0
+            else:
+                data, code, ex = self.run_simple(part)
+                if ex:
+                    return data, code, True
+        return data, code, False
+
     def run(self, cmdline):
+        if re.search(r"\|(?!\|)", cmdline) and not re.search(r">\s*\S+\s*$", cmdline):
+            return self._pipeline(cmdline)
+        return self.run_simple(cmdline)
+
+    def run_simple(self, cmdline):
         redirect = None
         m = re.match(r"(.*?)\s*>\s*(\S+)\s*$", cmdline)
         if m:
@@ -581,6 +719,9 @@ class MiniShell:
                     return f"{cmd}: can't open '{a}': No such file or directory", 1, False
                 out.append(t.rstrip("\n"))
             return "\n".join(out), 0, False
+        if cmd == "grep":
+            out, code = self._grep(args)
+            return out, code, False
         if cmd == "echo":
             return " ".join(args), 0, False
         if cmd in ("env", "printenv"):

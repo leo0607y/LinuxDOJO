@@ -19,7 +19,8 @@ from engine.command_spec import declared_shell_options
 
 S = 24
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・ネットワーク・パッケージDBは変更せず、rootも使いません。"
-        "データは訓練用の偽物です。実行可能な課題はコマンドやスクリプトの動作で判定します。未導入ツールや実OSを操作する課題は、設定や手順の内容を検査します。")
+        "データは訓練用の偽物です。実行可能な課題はコマンドやスクリプトの動作で判定します。未導入ツールや実OSを操作する課題は、設定や手順の内容を検査します。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにあるrequirements.txtに書かれています（lsで見つけてcatで読みます）。")
 
 
 def sha(text):
@@ -54,9 +55,10 @@ def cmd_lines(ctx, name, n):
 
 def toks(ctx, line):
     try:
-        return shlex.split(line)
+        words = shlex.split(line)
     except ValueError:
         ctx.fail('コマンドの引用符が閉じていません。')
+    return words[1:] if words[:1] == ['sudo'] else words
 
 
 def runc(ctx, line, cwd=None, env=None, timeout=10):
@@ -91,8 +93,39 @@ def same(ctx, got, want, what):
                 f'{what} の出力が期待と違います。\n--- あなたの出力 ---\n{got[:300]}\n--- 期待 ---\n{want[:300]}')
 
 
+IO_NOTE = {1: ('codes.txt', 'cmds.txt', 'cmds.txtの1行目(BRE)と2行目(ERE)が、どちらも正式なコードの行だけを出す'),
+ 2: ('text.txt, tags.html', 'cmd1.txt, cmd2.txt', 'cmd1.txtが同じ単語が連続する行だけ、cmd2.txtが<b>…</b>を1つずつ別の行で出す'),
+ 3: ('logs.txt', 'sed.txt', 'sed.txtの1行が、日付をDD/MM/YYYYにして code=数字 を消した結果を出す'),
+ 4: ('sales.csv', 'report.awk', 'awk -F, -f report.awk sales.csv | sort で、見出し・地域別の合計と件数・ALL行が期待どおり出る'),
+ 5: ('master.txt, orders.txt', 'cmd5.txt', 'cmd5.txtの1行が、ordersの順に「名前 金額」(未登録はUNKNOWN)を出す'),
+ 6: ('app.conf, list.txt, names.txt', 'sed.txt', 'sed.txtの3行が、[db]のportだけの書き換え(.bak付き)・逆順表示・母音の大文字化を行う'),
+ 7: ('files.txt', 'report.sh', 'bash report.sh files.txt の出力が期待どおりで、TITLE設定時は見出しが変わる'),
+ 8: ('data.txt', 'safe.sh', 'safe.sh data.txtがlines=Nを出し、引数なしや存在しないファイルでは非0で終了し、一時ディレクトリが残らない'),
+ 9: ('deploy.sh, shellcheck.txt, trace.txt', 'diag.json, fixed_deploy.sh', 'diag.jsonに最初の警告のコードと行番号が入り、fixed_deploy.shが空白を含むパスでも動く'),
+ 10: ('data.txt, net.conf', 'perl.txt', 'perl.txtの3行が、scoreの+10表示・合計表示・net.confのhost=置換(.bak付き)を行う'),
+ 11: ('src/*.txt', 'Makefile', 'makeで build/*.up が大文字化されて作られ、make cleanでbuildが消える'),
+ 12: ('pkg/(usr/配下に配布する実行ファイルがある)',
+      'pkg/DEBIAN/control, app.spec, build.txt',
+      'controlとapp.specが指定のパッケージ情報で、build.txtにdpkg-debとrpmbuildの2行がある'),
+ 13: ('.config, build.log, config.orig',
+      'steps.txt, checkinstall.txt, kbuild.txt, .config(直接編集)',
+      '3つの手順ファイルが要件どおりで、.configの指定2項目が=mになっている'),
+ 14: ('old/, new/', 'fix.patch, apply.txt', 'fix.patchでold/をnew/に変更でき(新規ファイル含む)、apply.txtにpatch -p1 --dry-runの1行がある'),
+ 15: ('data.txt',
+      'vimcmd.txt, macro.txt, reg.txt, tmux.conf, screenrc',
+      'vimのコマンド・マクロ・レジスタ操作を実際に実行して期待の結果になり、tmux.confとscreenrcに指定の設定行がある'),
+ 16: ('なし(すべて新規作成)', 'profile, bashrc', 'profileを読み込んだ子プロセスでPATH・LANG・LC_COLLATE・EDITORが期待どおりで、LC_ALLは未設定'),
+ 17: ('a.txt, b.txt, nums.txt', 'cmd17.txt, coproc.sh', 'cmd17.txtの1行が共通行を出し、bash coproc.shがnums.txtの昇順を出す'),
+ 18: ('なし(すべて新規作成)', 'date.txt', 'date.txtの3行が、epochの日時表示・日時のepoch秒・日数差を期待どおり出す')}
+
+
+def io_block(n):
+    a, b, c = IO_NOTE[n]
+    return f'\n\n【使うファイル】{a}\n【作る・直すファイル】{b}\n【クリア条件】{c}'
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
-    register(id=f'24-{n}', stage=S, title=title, story=story + '\n' + NOTE,
+    register(id=f'24-{n}', stage=S, title=title, story=story + io_block(n) + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='実行前に対象を確認し、結果を観測で検証します。複雑な処理は小さな部品に分けて、1つずつ出力を確かめながら組み立てましょう。')
@@ -171,10 +204,10 @@ def c2(ctx):
     l1 = cmd_lines(ctx, 'cmd1.txt', 1)[0]
     l2 = cmd_lines(ctx, 'cmd2.txt', 1)[0]
     t1, t2 = toks(ctx, l1), toks(ctx, l2)
-    ctx.require(t1[0] == 'grep' and any(x.startswith('-') and 'E' in x for x in t1[1:]) and '\\1' in l1,
+    ctx.require(t1[0] == 'grep' and any(x.startswith('-') and 'E' in x for x in t1[1:]) and re.search(r'\\[1-9]', l1),
                 'cmd1は grep -E と後方参照 \\1 を使います。')
     ctx.require(t2[0] == 'grep' and any(x.startswith('-') and 'P' in x for x in t2[1:])
-                and any(x.startswith('-') and 'o' in x for x in t2[1:]) and '.*?' in l2,
+                and any(x.startswith('-') and 'o' in x for x in t2[1:]) and re.search(r'[*+?]\?', l2),
                 'cmd2は grep -o と -P、非貪欲の .*? を使います。')
     same(ctx, runc(ctx, l1).stdout, ctx.data['w1'], 'cmd1')
     same(ctx, runc(ctx, l2).stdout, ctx.data['w2'], 'cmd2')
@@ -210,7 +243,7 @@ def c3(ctx):
     need_ro(ctx)
     l = cmd_lines(ctx, 'sed.txt', 1)[0]
     t = toks(ctx, l)
-    ctx.require(t[0] == 'sed' and any(x in ('-E', '-r', '-nE', '-En') for x in t), 'sed -E（拡張正規表現）を使います。')
+    ctx.require(t[0] == 'sed' and any(x in ('-E', '-r', '-nE', '-En', '--regexp-extended') for x in t), 'sed -E（拡張正規表現）を使います。')
     ctx.require(not any(x.startswith('-i') for x in t), 'ここでは -i を使わず標準出力に出します。')
     ctx.require(re.search(r'\\[1-3]', l), '日付の並べ替えには \\1 \\2 \\3 の後方参照を使います。')
     same(ctx, runc(ctx, l).stdout, ctx.data['w'], 'sed.txt')
@@ -290,7 +323,7 @@ def s5(ctx):
 def c5(ctx):
     need_ro(ctx)
     l = cmd_lines(ctx, 'cmd5.txt', 1)[0]
-    ctx.require(l.startswith('awk') and 'NR==FNR' in l.replace(' ', ''), 'awkで NR==FNR を使って1つ目のファイルを判別します。')
+    ctx.require(l.startswith('awk') and ('NR==FNR' in l.replace(' ', '') or 'FNR==NR' in l.replace(' ', '')), 'awkで NR==FNR を使って1つ目のファイルを判別します。')
     ctx.require(l.index('master.txt') < l.index('orders.txt') if 'master.txt' in l and 'orders.txt' in l else False,
                 'master.txt orders.txt の順にファイルを渡します。')
     same(ctx, runc(ctx, l).stdout, ctx.data['w'], 'cmd5')
@@ -496,6 +529,9 @@ def c9(ctx):
             (w / 'my src' / n).write_text(n)
         r = runc(ctx, 'bash fixed_deploy.sh "my src" "out dir"', cwd=w)
         ctx.require(all((w / 'out dir' / n).exists() for n in names), '空白を含むパスでもコピーできるように、変数を二重引用符で囲みます。' + r.stderr[:100])
+        if shutil.which('shellcheck'):
+            sc = subprocess.run(['shellcheck', '-f', 'gcc', 'fixed_deploy.sh'], cwd=str(w), capture_output=True, text=True, timeout=30)
+            ctx.require('SC2086' not in sc.stdout, 'shellcheck で fixed_deploy.sh にまだ SC2086（引用符なし展開）が出ます: ' + sc.stdout[:150])
 
 
 SOL9 = r"""echo '{"code":"SC2086","line":<<line>>}' > diag.json
@@ -530,7 +566,8 @@ def c10(ctx):
     need_ro(ctx)
     ls = cmd_lines(ctx, 'perl.txt', 3)
     ctx.require(all(toks(ctx, x)[0] == 'perl' for x in ls), '3行とも perl で始めます。')
-    ctx.require('-pe' in ls[0].split() and '-ne' in ls[1].split() and re.search(r'-i\S*\s', ls[2]), '1行目は -pe、2行目は -ne、3行目は -i を使います。')
+    fl = lambda l: ''.join(x[1:] for x in toks(ctx, l)[1:] if x.startswith('-') and not x.startswith('--') and len(x) < 12)
+    ctx.require('p' in fl(ls[0]) and 'e' in fl(ls[0]) and 'n' in fl(ls[1]) and 'e' in fl(ls[1]) and 'i' in fl(ls[2]), '1行目は -pe、2行目は -ne、3行目は -i を使います。')
     if shutil.which('perl'):
         with sandbox(ctx) as w:
             same(ctx, runc(ctx, ls[0], cwd=w).stdout, ctx.data['w1'], '1行目')
@@ -569,7 +606,7 @@ def c11(ctx):
     t = ctx.need_file('Makefile')
     lines = t.splitlines()
     ctx.require(any(re.match(r'^\w+\s*:?=', x) for x in lines), '変数（SRC := …）を定義します。')
-    ctx.require(any(re.match(r'^\.PHONY\s*:', x) and 'all' in x and 'clean' in x for x in lines), '.PHONY: all clean を宣言します。')
+    ctx.require({w for x in lines if re.match(r'^\.PHONY\s*:', x) for w in x.split(':', 1)[1].split()} >= {'all', 'clean'}, '.PHONY: all clean を宣言します。')
     ctx.require(any(re.match(r'^build/%\.up\s*:\s*src/%\.txt', x) for x in lines), 'パターンルール build/%.up: src/%.txt が必要です。')
     rec = [x for x in lines if x.startswith('\t')]
     ctx.require(rec, 'レシピ行は先頭をTab文字にします（空白ではmakeがエラーにします）。')
@@ -643,7 +680,7 @@ def c12(ctx):
     ctx.require(re.search(r'install\s.*%\{?buildroot\}?', sp), '%install では buildroot 配下に install します。')
     ctx.require(re.search(r'^%files\s*\n(.*\n)*?/usr/local/bin/' + re.escape(pn), sp, re.M), '%files にインストール先のパスを列挙します。')
     ls = cmd_lines(ctx, 'build.txt', 2)
-    ctx.require(ls[0].startswith('dpkg-deb') and '--build' in ls[0] and f'{pn}_{ver}_all.deb' in ls[0], '1行目は dpkg-deb --build pkg 名前_版_all.deb です。')
+    ctx.require(ls[0].startswith('dpkg-deb') and ('--build' in ls[0] or '-b' in ls[0].split()) and f'{pn}_{ver}_all.deb' in ls[0], '1行目は dpkg-deb --build pkg 名前_版_all.deb です。')
     ctx.require(ls[1].startswith('rpmbuild') and '-ba' in ls[1] and 'app.spec' in ls[1], '2行目は rpmbuild -ba app.spec です。')
     if shutil.which('dpkg-deb'):
         with sandbox(ctx) as w:
@@ -714,7 +751,7 @@ def c13(ctx):
     pfx = ctx.data['pfx']
     s = cmd_lines(ctx, 'steps.txt', 3)
     t = toks(ctx, s[0])
-    ctx.require(t[0] == './configure' and f'--prefix={pfx}' in t, '1行目は ./configure --prefix=' + pfx + ' です。')
+    ctx.require(t[0] == './configure' and (f'--prefix={pfx}' in t or ('--prefix' in t and t[t.index('--prefix') + 1:][:1] == [pfx])), '1行目は ./configure --prefix=' + pfx + ' です。')
     t = toks(ctx, s[1])
     ctx.require(t[0] == 'make' and 'install' not in t and any(x.startswith('-j') for x in t), '2行目は make -jN（ビルドだけ）です。')
     t = toks(ctx, s[2])
@@ -767,7 +804,7 @@ def c14(ctx):
     need_ro(ctx)
     ctx.require(ctx.need_file('fix.patch').strip(), 'fix.patch が空です。')
     l = cmd_lines(ctx, 'apply.txt', 1)[0]
-    ctx.require(l.startswith('patch') and '-p1' in l and '--dry-run' in l and 'fix.patch' in l, 'apply.txt は patch -p1 --dry-run < fix.patch です。')
+    ctx.require(l.startswith('patch') and re.search(r'-p\s?1\b', l) and '--dry-run' in l and 'fix.patch' in l, 'apply.txt は patch -p1 --dry-run < fix.patch です。')
     if shutil.which('patch'):
         with sandbox(ctx) as w:
             (w / 'target').mkdir()
@@ -818,8 +855,23 @@ def c15(ctx):
             subprocess.run(['vim', '-Nes', '-u', 'NONE', '-i', 'NONE', '-c', v.lstrip(':'), '-c', 'wq', 'data.txt'], cwd=str(w),
                            stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
             same(ctx, (w / 'data.txt').read_text(), ctx.data['w'], 'vimcmd.txt を適用した data.txt')
-    ctx.require(cmd_lines(ctx, 'macro.txt', 1)[0] == 'qaA;<Esc>jq%d@a' % (ctx.data['n'] - 1), 'macro.txt は qaA;<Esc>jq と繰り返し回数@a です。')
-    ctx.require(cmd_lines(ctx, 'reg.txt', 1)[0] == '%dG"ayyG"ap' % ctx.data['k'], 'reg.txt は行番号G "ayy G "ap です。')
+    rows = ctx.data['rows0']
+    mk = cmd_lines(ctx, 'macro.txt', 1)[0]
+    rk = cmd_lines(ctx, 'reg.txt', 1)[0]
+    ctx.require(mk.startswith('qa') and '@a' in mk, 'macro.txt は qa で録画し、@a で繰り返す1行です。')
+    ctx.require('"ay' in rk and '"ap' in rk and 'G' in rk, 'reg.txt は行番号G "ayy G "ap の形のキー列です。')
+    if shutil.which('vim'):
+        for keys, want, what in ((mk, '\n'.join(x + ';' for x in rows), 'macro.txt'),
+                                 (rk, '\n'.join(rows + [rows[ctx.data['k'] - 1]]), 'reg.txt')):
+            with sandbox(ctx) as w:
+                raw = re.sub(r'<(?i:esc)>|\^\[', '\x1b', keys)
+                (w / 'keys.txt').write_text(raw + ':wq\r')
+                subprocess.run(['vim', '-N', '-u', 'NONE', '-i', 'NONE', '-n', '-s', 'keys.txt', 'data.txt'], cwd=str(w),
+                               env=dict(os.environ, TERM='dumb'), stdin=subprocess.DEVNULL, capture_output=True, timeout=15)
+                same(ctx, (w / 'data.txt').read_text(), want, what + ' のキー列を vim で実行した結果')
+    else:
+        ctx.require(mk == 'qaA;<Esc>jq%d@a' % (ctx.data['n'] - 1), 'macro.txt は qaA;<Esc>jq と繰り返し回数@a です。')
+        ctx.require(rk == '%dG"ayyG"ap' % ctx.data['k'], 'reg.txt は行番号G "ayy G "ap です。')
     tm = ctx.need_file('tmux.conf').splitlines()
     h = ctx.data['hist']
     for pat, msg in ((r'^set(-option)?\s+-g\s+prefix\s+C-a$', 'set -g prefix C-a'), (r'^unbind(-key)?\s+C-b$', 'unbind C-b'),
@@ -827,9 +879,38 @@ def c15(ctx):
                      (r'^bind(-key)?\s+\|\s+split-window\s+-h', 'bind | split-window -h'),
                      (r'^(setw|set-window-option|set\s+-w)\s+-g\s+mode-keys\s+vi$', 'setw -g mode-keys vi')):
         ctx.require(any(re.match(pat, x.strip()) for x in tm), 'tmux.conf に ' + msg + ' が必要です。')
+    if shutil.which('tmux'):
+        with sandbox(ctx) as w:
+            sd = Path(tempfile.mkdtemp(prefix='lqtmux-'))
+            env = dict(os.environ, TMUX_TMPDIR=str(sd), TERM='xterm')
+            sock = ['tmux', '-L', 'lq', '-f', str(w / 'tmux.conf')]
+            try:
+                r = subprocess.run(sock + ['new-session', '-d', 'sleep 20'], env=env, capture_output=True, text=True, timeout=15, stdin=subprocess.DEVNULL)
+                ctx.require(r.returncode == 0, 'tmux.conf を tmux が読み込めません: ' + (r.stderr or r.stdout)[:150])
+                o = subprocess.run(['tmux', '-L', 'lq', 'show-options', '-g'], env=env, capture_output=True, text=True, timeout=15).stdout
+                ow = subprocess.run(['tmux', '-L', 'lq', 'show-window-options', '-g'], env=env, capture_output=True, text=True, timeout=15).stdout
+                kb = subprocess.run(['tmux', '-L', 'lq', 'list-keys'], env=env, capture_output=True, text=True, timeout=15).stdout
+                ctx.require(re.search(r'^prefix C-a$', o, re.M) and re.search(r'^mouse on$', o, re.M) and re.search(r'^history-limit %d$' % h, o, re.M), 'tmux に読み込ませた結果、prefix C-a・mouse on・history-limit が設定されていません。')
+                ctx.require(re.search(r'^mode-keys vi$', ow, re.M), 'tmux に読み込ませた結果、mode-keys vi になっていません。')
+                ctx.require(re.search(r'-T prefix\s+\|\s+split-window -h', kb) and not re.search(r'-T prefix\s+C-b\s+send-prefix', kb), 'tmux に読み込ませた結果、prefix の | が split-window -h に割り当たっていない、または C-b が残っています。')
+            finally:
+                subprocess.run(['tmux', '-L', 'lq', 'kill-server'], env=env, capture_output=True, timeout=10)
+                shutil.rmtree(sd, ignore_errors=True)
     sc = ctx.need_file('screenrc').splitlines()
     for pat, msg in ((r'^escape\s+\^Aa$', 'escape ^Aa'), (r'^defscrollback\s+%d$' % h, f'defscrollback {h}'), (r'^startup_message\s+off$', 'startup_message off')):
         ctx.require(any(re.match(pat, x.strip()) for x in sc), 'screenrc に ' + msg + ' が必要です。')
+    if shutil.which('screen'):
+        with sandbox(ctx) as w:
+            sd = Path(tempfile.mkdtemp(prefix='lqscr-'))
+            os.chmod(sd, 0o700)
+            env = dict(os.environ, SCREENDIR=str(sd), TERM='xterm')
+            try:
+                r = subprocess.run(['screen', '-c', str(w / 'screenrc'), '-dmS', 'lq', 'sleep', '20'], env=env, capture_output=True, text=True, timeout=15, stdin=subprocess.DEVNULL)
+                ls = subprocess.run(['screen', '-ls'], env=env, capture_output=True, text=True, timeout=15).stdout
+                ctx.require(r.returncode == 0 and '.lq' in ls, 'screenrc を screen が読み込めません: ' + (r.stderr or r.stdout)[:150])
+            finally:
+                subprocess.run(['screen', '-S', 'lq', '-X', 'quit'], env=env, capture_output=True, timeout=10)
+                shutil.rmtree(sd, ignore_errors=True)
 
 
 SOL15 = r"""echo ':%s/\vitem-(\d+)/\1:item/g' > vimcmd.txt
@@ -969,8 +1050,8 @@ def s18(ctx):
 
 def c18(ctx):
     ls = cmd_lines(ctx, 'date.txt', 3)
-    ctx.require('-u' in ls[0] and '-d' in ls[0] and ('@' + str(ctx.data['e1'])) in ls[0], '1行目は date -u -d @EPOCH です。')
-    ctx.require('-u' in ls[1] and '-d' in ls[1] and '+%s' in ls[1], '2行目は date -u -d …  +%s です。')
+    ctx.require('-u' in ls[0] and ('-d' in ls[0] or '--date' in ls[0]) and ('@' + str(ctx.data['e1'])) in ls[0], '1行目は date -u -d @EPOCH です。')
+    ctx.require('-u' in ls[1] and ('-d' in ls[1] or '--date' in ls[1]) and '+%s' in ls[1], '2行目は date -u -d …  +%s です。')
     ctx.require(ls[2].count('date') >= 2 and '86400' in ls[2] and '$((' in ls[2], '3行目は $(( ($(date -d …) - $(date -d …)) / 86400 )) の形です。')
     same(ctx, runc(ctx, ls[0]).stdout, ctx.data['w1'], '1行目')
     same(ctx, runc(ctx, ls[1]).stdout, ctx.data['w2'], '2行目')

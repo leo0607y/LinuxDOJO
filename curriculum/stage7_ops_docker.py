@@ -144,7 +144,7 @@ Web サーバーを **Apache から nginx へ移行** することになった�
                 "`systemctl status nginx` に表示される nginx の `Main PID` を `submit` する"],
     hints=["サービスの「今の状態」(active/inactive) と「起動時に自動で立ち上がるか」(enabled/disabled) は別々に管理されています。状態を変える操作には root 権限が必要です。",
            "`sudo systemctl stop` / `start` で今の状態、`sudo systemctl disable` / `enable` で自動起動を切り替えます。`--now` を付けると両方を同時に行えます。",
-           "`sudo systemctl disable --now apache2` → `sudo systemctl enable --now nginx` → `systemctl status nginx` の Main PID を `submit`"],
+           "先に apache2 に対して「停止と自動起動の解除」を行い、そのあと nginx に対して「起動と自動起動の有効化」を行います。`status` の `Main PID:` の数字を、`submit` の後ろに書きます。"],
     answer="systemctl status nginx apache2          # nginx: inactive/disabled, apache2: active/enabled\nsudo systemctl disable --now apache2     # 停止 + 自動起動解除\nsudo systemctl enable --now nginx        # 自動起動有効化 + 起動\nsystemctl is-active nginx; systemctl is-enabled nginx\nsystemctl status nginx                   # Main PID: の数字を確認\nsubmit \"$(systemctl show -p MainPID --value nginx)\"",
     explanation="""
 systemd が管理するサービスには **2つの独立した状態** があります。
@@ -296,7 +296,7 @@ register(
                 "原因となっているサービスを止めて自動起動も解除し、order-api を起動し直す"],
     hints=["`journalctl` だけだと全サービスの全期間のログが出てきます。「どのサービスの」「いつの」「どの重要度の」ログが欲しいのかで絞り込みましょう。",
            "`-u ユニット名` でサービス、`-b` で今回の起動以降（`-b -1` は前回）、`-p err` でエラー以上、`--since \"1 hour ago\"` で時刻。`--no-pager` でページャ無し。",
-           "`journalctl -u order-api -b -p err` → `address already in use` のポート番号を submit → `journalctl -b | grep 0.0.0.0:番号` で犯人を探す → `sudo systemctl disable --now 犯人` → `sudo systemctl restart order-api`"],
+           "エラーに絞ったログの `address already in use` の行にポート番号が出ています。同じ番号を今回の起動以降のログ全体から探すと、そのポートで待ち受けている別のサービスが見つかります。そのサービスの停止と自動起動の解除をしてから、order-api を再起動します。"],
     answer="systemctl status order-api                  # failed / Start request repeated too quickly\njournalctl -u order-api -b -p err --no-pager  # 今回の起動以降のエラーだけ\n#  → listen tcp 0.0.0.0:<<port>>: bind: address already in use\nsubmit <<port>>\njournalctl -b --no-pager | grep ':<<port>>'     # 同じポートで待ち受けているのは…\nsystemctl status payment-mock                # 開発用モックが enable されていた！\nsudo systemctl disable --now payment-mock\nsudo systemctl restart order-api\nsystemctl status order-api                   # active (running)",
     explanation="""
 `journalctl` は systemd が集めた全ログ（各サービスの標準出力/標準エラー + syslog + カーネル）を検索するコマンドです。
@@ -435,12 +435,12 @@ register(
 依頼メモの要件どおりにユニットファイルを完成させ、**今すぐ起動 & 再起動後も自動起動** にせよ。
 """,
     objectives=["`systemctl status report` / `journalctl -u report` で、前任者のユニットファイルが起動できない理由を確認する",
-                "作業フォルダ内の report のユニットファイルを要件どおりに直す（`[Unit]` `[Service]` `[Install]` の3セクション）",
+                "`sysroot/etc/systemd/system/report.service`（前任者の書きかけ。要件は `依頼メモ.txt`）を、要件どおりに直す（`[Unit]` `[Service]` `[Install]` の3セクション）",
                 "変更を systemd に読み込ませる（`daemon-reload`）",
                 "サービスを起動し、自動起動も有効にする（`systemctl status report` が active (running)・enabled）"],
     hints=["ユニットファイルは INI 形式。`[Unit]` に説明と起動順序、`[Service]` に実行コマンドと動作、`[Install]` に「どのタイミングで自動起動するか」を書きます。systemd は書き換えただけでは新しい内容を読みません。",
            "`ExecStart=` は **絶対パス**、`Restart=on-failure`、`User=report`、`After=network.target`、`[Install]` に `WantedBy=multi-user.target`。編集後は `sudo systemctl daemon-reload`。",
-           "`nano sysroot/etc/systemd/system/report.service`（または `sudo nano /etc/systemd/system/report.service`）で書き直し → `sudo systemctl daemon-reload` → `sudo systemctl enable --now report` → `systemctl status report`"],
+           "エディタ（`nano` など）かリダイレクトでユニットファイルを書き直したら、まず systemd に読み込み直させます。そのあと「自動起動の有効化と起動」を行い、`systemctl status report` で `active (running)` と `enabled` を確認します。"],
     answer="systemctl status report        # bad-setting: Unable to locate executable 'report-server'\ncat > sysroot/etc/systemd/system/report.service <<'EOF'\n" + REPORT_OK + "EOF\nsudo systemctl daemon-reload\nsudo systemctl enable --now report\nsystemctl status report        # active (running) / enabled",
     explanation="""
 自作プログラムを常駐させるユニットファイルの基本形です（置き場所は `/etc/systemd/system/名前.service`）。
@@ -557,7 +557,7 @@ register(
     id="7-4", stage=S, title="新メンバーのアカウントを作成せよ", sim=True,
     story="""
 開発サーバー `<<host>>` に新メンバー **<<newu>>** さんが加わる。さらに新プロジェクトの共有グループ `<<proj>>` を作り、
-既存メンバーの **<<u2>>** さんにも Docker とプロジェクトの権限を追加してほしい、という申請が届いた（作業フォルダのアカウント申請を参照）。
+既存メンバーの **<<u2>>** さんにも Docker とプロジェクトの権限を追加してほしい、という申請が届いた（詳しくは `アカウント申請.txt` を参照）。
 ユーザー・グループ管理は root 権限の仕事。**既存メンバーの権限を壊さないよう** 慎重に作業しよう。
 """,
     objectives=["`sudo groupadd` でグループ `<<proj>>` を作成する",
@@ -567,7 +567,7 @@ register(
                 "`id ユーザー名` / `getent passwd` / `getent group` で結果を確認する"],
     hints=["ユーザーは /etc/passwd、グループのメンバーは /etc/group に記録されます（`sudo cat /etc/group` や `getent group developers` で見られる）。useradd の既定値は意外と不親切です。",
            "useradd は `-m`（ホーム作成）・`-s /bin/bash`（シェル）・`-G g1,g2`（補助グループ）を明示。既存ユーザーへのグループ追加は `usermod -aG`（**-a を忘れると置き換え**）。",
-           "`sudo groupadd <<proj>>` → `sudo useradd -m -s /bin/bash -G developers,<<proj>> <<newu>>` → `sudo passwd <<newu>>` → `sudo usermod -aG docker,<<proj>> <<u2>>` → `id <<newu>>; id <<u2>>`"],
+           "作る順番は「グループ、ユーザー、パスワード、既存ユーザーへのグループ追加」です。グループが先に無いと `useradd` が失敗します。最後に `id` で2人の所属を確認します。"],
     answer="sudo groupadd <<proj>>\nsudo useradd -m -s /bin/bash -G developers,<<proj>> <<newu>>\nsudo passwd <<newu>>                     # 2回入力\nsudo usermod -aG docker,<<proj>> <<u2>>   # -a を忘れずに！\nid <<newu>>\nid <<u2>>\ngetent group <<proj>>\nls -la sysroot/home/<<newu>>",
     explanation='\n  ・`useradd [オプション] 名前` … 低レベルなユーザー作成コマンド。**既定ではホームを作らず、シェルは /bin/sh**（Debian/Ubuntu）\n      `-m` ホーム作成（/etc/skel の .bashrc などをコピー）、`-s /bin/bash` シェル、`-G a,b` 補助グループ、`-g` 主グループ、`-c "氏名"` コメント\n      ※ Debian/Ubuntu の `adduser 名前` は対話式の高水準版で、ホーム作成・bash・パスワード設定までまとめて行う\n  ・`passwd 名前` … パスワード設定。useradd 直後はパスワードがロック（/etc/shadow が `!`）でログインできない\n  ・`groupadd 名前` … グループ作成。存在しないグループを `-G` に書くと useradd は **何も作らずにエラー終了** する\n  ・`usermod -aG グループ 名前` … 補助グループに **追加**。**`-a` を忘れて `-G` だけにすると、列挙したグループ以外から外される**\n      （「docker を足したら sudo が使えなくなった」という事故の定番）。`gpasswd -a 名前 グループ` でも1つずつ追加できる\n  ・確認: `id 名前`、`groups 名前`、`getent passwd 名前`、`getent group グループ`\nグループの変更は **次回ログインから** 有効になります。本人には「一度ログアウトして入り直してください」と伝えましょう（`newgrp docker` で即時反映も可）。\n',
     tip="""
@@ -615,7 +615,7 @@ register(
     id="7-5", stage=S, title="専用ネットワークでコンテナをつなげ", docker=True,
     story="フロントとバックエンドが別々のコンテナで動いているが、名前で通信できない。既存の2台を専用ネットワークにつなぎ、内部 HTTP 通信を復旧しよう。",
     objectives=["lq-app-net というユーザー定義ネットワークを作る", "lq-front と lq-back を両方接続する", "ホストにポートを公開せず、lq-front から http://lq-back/ を取得する"],
-    hints=["デフォルトの bridge ではコンテナ名による名前解決ができません。専用のネットワークを作ります。", 'docker network create で作成し、docker network connect ネットワークコンテナで既存コンテナを接続します。', "docker network create --label lq=1 lq-app-net → 両方に network connect → docker exec lq-front wget -qO- http://lq-back/"],
+    hints=["デフォルトの bridge ではコンテナ名による名前解決ができません。専用のネットワークを作ります。", 'docker network create で作成し、docker network connect ネットワークコンテナで既存コンテナを接続します。', "ネットワークを1つ作り、既存の2つのコンテナを `network connect` で接続します。最後に `docker exec` で lq-front の中から `wget` を使い、`http://lq-back/` にアクセスして確かめます。"],
     answer=NET_SOLUTION,
     explanation="ユーザー定義 bridge には組み込み DNS があり、同じネットワークにいるコンテナを名前で参照できます。network connect は実行中のコンテナにも使えます。内部通信に -p は不要です。network inspect で接続先、exec で実際の HTTP 応答を確認しましょう。",
     tip="Compose ではプロジェクト用ネットワークが自動作成され、サービス名で通信できます。不要になった専用ネットワークは、コンテナを切り離してから docker network rm で削除します。",
@@ -658,7 +658,7 @@ def c76(ctx):
     df = ctx.read("Dockerfile")
     if len(re.findall(r"^\s*FROM\s", df, re.M | re.I)) < 2 or not re.search(r"^\s*COPY\s+--from=", df, re.M | re.I):
         ctx.fail("Dockerfile をマルチステージにし、COPY --from= でビルド成果物を実行ステージへコピーしましょう。")
-    if not re.search(r"^\s*FROM\s+scratch\s*$", df, re.M | re.I):
+    if not re.search(r"^\s*FROM\s+scratch(\s+AS\s+\S+)?\s*$", df, re.M | re.I):
         ctx.fail("最後の実行用ステージには scratch を使いましょう。")
     img = ctx.docker.image_details("lq-api:small")
     if not img:
@@ -676,7 +676,7 @@ register(
     id="7-6", stage=S, title="マルチステージビルドで実行イメージを軽量化せよ", docker=True,
     story="Go 製 API の Dockerfile が開発ツールを丸ごと含み、大きすぎる。ビルドと実行を別ステージに分け、scratch で動く軽量イメージに改善しよう。Go のソース編集は不要です。",
     objectives=["ビルドステージと scratch の実行ステージを分け、COPY --from= でバイナリだけ渡す", "lq-api:small を30MB未満でビルドする", "lq-small を完成イメージからバックグラウンド起動する"],
-    hints=["Go コンパイラは実行時には不要です。FROM を2つ書き、成果物だけを次のステージへコピーします。", "FROM golang:1.23 AS builder でビルドし、FROM scratch へ COPY --from=builder します。scratch には共有ライブラリもシェルもありません。", "CGO_ENABLED=0 go build -ldflags=\"-s -w\" -o /out/api . → FROM scratch → COPY --from=builder /out/api /api → CMD [\"/api\"]"],
+    hints=["Go コンパイラは実行時には不要です。FROM を2つ書き、成果物だけを次のステージへコピーします。", "FROM golang:1.23 AS builder でビルドし、FROM scratch へ COPY --from=builder します。scratch には共有ライブラリもシェルもありません。", "1つ目のステージは `go build` の前に `CGO_ENABLED=0` を付けて静的バイナリにし、出力先を `-o` で決めます。2つ目のステージは `FROM scratch` にして、`COPY --from=` で1つ目の出力先のバイナリだけコピーし、`CMD` で JSON 形式で起動します。"],
     answer=MULTI_SOLUTION,
     explanation="マルチステージビルドはステージ間で必要な成果物だけを渡す仕組みです。CGO_ENABLED=0 で C ライブラリに依存しない Go バイナリを作り、scratch にコピーします。scratch には /bin/sh がないので CMD は JSON 形式を使います。docker images でサイズ、docker logs と docker ps で起動状態を確認します。",
     tip="scratch には CA 証明書やタイムゾーン情報もありません。HTTPS 通信するアプリには証明書をコピーするか、必要な実行ファイルを備えた distroless を検討します。",
@@ -709,6 +709,8 @@ def c77(ctx):
     if c.get("health") != "healthy":
         ctx.fail("ヘルスチェックが healthy ではありません。docker inspect の State.Health.Log でコマンドの失敗理由を調べましょう。設定直後なら少し待って再判定してください。")
     _, code = ctx.docker.exec("lq-health", "curl", "-f", "http://localhost/")
+    if code:  # nginx:alpine のように curl が無いイメージは busybox の wget で同じ確認をする
+        _, code = ctx.docker.exec("lq-health", "wget", "-qO-", "http://localhost/")
     if code:
         ctx.fail("nginx の HTTP 応答を取得できません。サービスの稼働を確認しましょう。")
 
@@ -717,7 +719,7 @@ register(
     id="7-7", stage=S, title="ヘルスチェックと再起動ポリシーで運用を固めよ", docker=True,
     story="コンテナが Up でもアプリが応答しているとは限らない。nginx に HTTP ヘルスチェックと再起動ポリシーを設定し、運用監視に備えよう。",
     objectives=["lq-health を nginx で起動する", "HTTP ヘルスチェックを設定して healthy にする", "再起動ポリシーを unless-stopped にする"],
-    hints=["docker ps の Up はプロセスが生きているという意味です。HTTP 応答を監視するヘルスチェックを追加します。", "--health-cmd と --health-interval で監視、--restart unless-stopped で異常終了後の再起動方針を設定します。", "--health-cmd 'curl -f http://localhost/ || exit 1' --health-interval 1s --restart unless-stopped を付けて作り直し、docker inspect で healthy を確認しましょう。"],
+    hints=["docker ps の Up はプロセスが生きているという意味です。HTTP 応答を監視するヘルスチェックを追加します。", "--health-cmd と --health-interval で監視、--restart unless-stopped で異常終了後の再起動方針を設定します。", "設定は起動後に変えられないので、既存の `lq-health` を削除してから作り直します。`docker run` に `--health-cmd`（`curl -f` で `http://localhost/` を叩く）、`--health-interval`、`--restart` を付け、`docker inspect` で State.Health を確認しましょう。"],
     answer=HEALTH_SOLUTION,
     explanation="HEALTHCHECK は終了コード0を成功、それ以外を失敗として状態を healthy/unhealthy にします。curl -f は HTTP エラーでも失敗します。再起動ポリシーはメインプロセスが終了した時に適用されます。unhealthy になっただけで Docker が自動再起動するわけではありません。unless-stopped は明示的に停止したコンテナを停止状態のままにします。",
     tip="障害対応では docker logs、inspect の State.Health.Log、RestartCount を組み合わせます。起動が遅いアプリは --health-start-period で準備期間を設け、無用な unhealthy 判定を避けましょう。",

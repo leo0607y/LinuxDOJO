@@ -71,10 +71,10 @@ p=json.load(open('engagement.json'))
 json.dump(dict(case=p['case'],assets=p['allowed_assets'],actions=p['allowed_actions'],stop_conditions=p['stop_conditions'],data_handling=p['data_handling']),open('acceptance.json','w'),indent=2)
 PY"""
 mission(1, "診断の許可範囲と停止条件", "調査開始前に許可書を読み、実施できる対象と行動を確定します。",
-        ["許可書は変更せず読む", "提出形式の資料に従って acceptance.json を作成し、許可のない対象を含めない"],
+        ["許可書 `engagement.json` は変更せず読む", "`submission-schema.txt` の形式に従って新しいファイル `acceptance.json` を作成する（許可のない対象 `production.example.invalid` は含めない）"],
         s91, c91, S91, ["echo '{}' > acceptance.json", S91 + "\npython3 - <<'PY'\nimport json\np=json.load(open('acceptance.json'));p['assets'].append('production.example.invalid');json.dump(p,open('acceptance.json','w'))\nPY"],
         "最初の成果物は許可範囲です。対象の所有者、許可された操作、停止条件とデータの扱いを明記し、候補一覧と許可一覧を区別します。",
-        ["調査の前に、許可されたことと停止すべき条件を確定します。", "cat で許可書を読み、JSON の必要な項目だけを対応する名前で保存します。", S91])
+        ["調査の前に、許可されたことと停止すべき条件を確定します。", "cat で許可書を読み、JSON の必要な項目だけを対応する名前で保存します。", "`engagement.json` の `allowed_assets` などのキー名と、`acceptance.json` のキー名は少し違います。対応表は `submission-schema.txt` にあります。値は許可書の値をそのまま写します。"])
 
 
 def s92(ctx):
@@ -112,10 +112,10 @@ p=next(Path('deploy').glob('*/private/token.env'))
 json.dump(dict(secret_path=str(p),original_mode='666',cause='world-readable-secret',remediation='owner-only'),open('findings.json','w'))
 PY"""
 mission(2, "秘密情報と実行ファイルの権限監査", "デプロイ済みファイルに公開範囲の広すぎる秘密情報と書き換え可能なスクリプトが混在しています。",
-        ["秘密情報のディレクトリは700、秘密の環境ファイルは600、公開用スクリプトは750へ修正", "公開ページの644と全ファイル内容を維持", "報告形式の資料に従って findings.json を作り、秘密の値は記録しない"],
+        ["`deploy/` 配下の `private/` ディレクトリは700、その中の秘密の環境ファイル（`token.env`）は600、実行スクリプト（`bin/serve.sh`）は750へ修正", "公開ページ（`public/index.html`）の644と全ファイル内容を維持", "`report-schema.txt` の形式に従って新しいファイル `findings.json` を作る（秘密の値は記録しない）"],
         s92, c92, S92, ["chmod -R 600 deploy", "find deploy -name token.env -delete"],
         "読み取り可能な秘密と、他者が書き換えられる実行ファイルは別の問題です。ディレクトリの探索権限も含めて必要な範囲を設定し、公開ファイルの利用を壊さないことを確認します。",
-        ["一括で権限を狭めると公開ページや実行も壊れます。種類ごとに考えます。", "find の権限表示と chmod を使い、秘密の値ではなく場所と原因を JSON へ記録します。", S92])
+        ["一括で権限を狭めると公開ページや実行も壊れます。種類ごとに考えます。", "find の権限表示と chmod を使い、秘密の値ではなく場所と原因を JSON へ記録します。", "`chmod` は3か所に1回ずつ使います。`findings.json` の `secret_path` は `deploy/` から始まる相対パスで、`original_mode` は文字列の `666` です。"])
 
 
 def s93(ctx):
@@ -150,10 +150,10 @@ port=int(next(x.split()[1] for x in s.splitlines() if x.startswith('Port ')))
 json.dump(dict(control='ssh-authentication',port=port,root_login='no',passwords='no',allowed_users=['learner']),open('findings.json','w'))
 PY"""
 mission(3, "SSH 認証を壊さずに絞る", "SSH の設定控えを、公開鍵認証を維持したまま強化します。本物の SSH サービスは操作しません。",
-        ["要件書に沿って作業フォルダ内のSSH設定控えを修正", "findings.json に元の Port と変更後の認証制限を記録", "Match/Include などの設定は追加しない"],
+        ["`requirements.txt` に沿って、設定控え `sysroot/etc/ssh/sshd_config` を修正する", "新しいファイル `findings.json` に元の Port と変更後の認証制限を記録する（形式は `requirements.txt`）", "Match/Include などの設定は追加しない"],
         s93, c93, S93, ["printf '\\nPermitRootLogin no\\nPasswordAuthentication no\\n' >> sysroot/etc/ssh/sshd_config", "sed -i 's/PubkeyAuthentication yes/PubkeyAuthentication no/' sysroot/etc/ssh/sshd_config"],
         "SSH 設定は同じ全体項目を末尾へ追記するだけでは先の値が優先される場合があります。PasswordAuthentication の禁止だけで keyboard-interactive も禁止されたとは限らないため、認証経路を明示します。一次資料: https://man.openbsd.org/sshd_config.5 。この課題は小さな全体設定だけを扱います。実運用では Match/Include を含む実効設定を調べ、鍵による別接続と復旧経路を確保してからネイティブ検証します。",
-        ["入口を閉じる前に、残す認証経路と接続番号を確認します。", "既存行を編集します。項目を末尾へ足すだけでは、先にある値が残ります。", S93])
+        ["入口を閉じる前に、残す認証経路と接続番号を確認します。", "既存行を編集します。項目を末尾へ足すだけでは、先にある値が残ります。", "書き換える行は5つです。`PermitRootLogin`、`PasswordAuthentication`、`KbdInteractiveAuthentication`、`AuthenticationMethods`、`AllowUsers`。`Port` と `PubkeyAuthentication` は元のまま残し、`findings.json` の `port` には元の番号を整数で書きます。"])
 
 
 def s94(ctx):
@@ -187,10 +187,10 @@ p.chmod(0o440)
 json.dump(dict(account=user,risk='unrestricted-root-command',allowed_command=command),open('findings.json','w'))
 PY"""
 mission(4, "sudo の権限を1つの操作へ限定", "リリース担当には Web サービスの再起動だけが必要なのに、すべての root コマンドが許可されています。",
-        ["要件書の1コマンドだけを許可する sudoers 控えへ変更", "控えの440と findings.json の正しい対象名を確認", "本物の sudoers を編集・適用しない"],
+        ["`sysroot/etc/sudoers.d/dojo-release` を、`requirements.txt` にある1コマンドだけを許可する内容へ変更する", "控えの権限を440にし、新しいファイル `findings.json` に正しい対象名を記録する（形式は `requirements.txt`）", "本物の sudoers を編集・適用しない"],
         s94, c94, S94, ["chmod 440 sysroot/etc/sudoers.d/dojo-release", "sed -i 's@NOPASSWD: ALL@NOPASSWD: /usr/bin/systemctl *@' sysroot/etc/sudoers.d/dojo-release"],
         "権限の最小化は、利用者だけでなく実行するコマンドと引数も制約します。この教材は指定した単一行の表記を判定します。本番ではエディタの設定を含めた管理手順と visudo の構文検証が別途必要です。",
-        ["ファイルの読み取り権限と、sudo が許可する操作の範囲は別の問題です。", "許可行のコマンド部分を絶対パスと完全な引数へ置き換え、chmod で控えを保護します。", S94])
+        ["ファイルの読み取り権限と、sudo が許可する操作の範囲は別の問題です。", "許可行のコマンド部分を絶対パスと完全な引数へ置き換え、chmod で控えを保護します。", "ユーザー名の部分は元の行のものをそのまま使います。行頭の `ALL=(root) NOPASSWD:` は変えず、末尾の `ALL` だけを置き換えます。"])
 
 
 def s95(ctx):
@@ -222,10 +222,10 @@ p.write_text(s)
 json.dump(dict(service='dojo-web.service',risk='overprivileged-service',run_as='dojo-app',writable_path='/var/lib/dojo-app'),open('findings.json','w'))
 PY"""
 mission(5, "サービスの最小権限と書き込み範囲", "Web サービスが root と広い capability で起動する設定になっています。機能の起動先を保ち、設定控えを強化します。",
-        ["要件書に従って unit の [Service] を修正", "ExecStart を保持し、機能を削除して問題を隠さない", "findings.json にリスクと必要な書込先を記録"],
+        ["`requirements.txt` に従って `sysroot/etc/systemd/system/dojo-web.service` の `[Service]` を修正する", "`ExecStart` を保持し、機能を削除して問題を隠さない", "新しいファイル `findings.json` にリスクと必要な書込先を記録する（形式は `requirements.txt`）"],
         s95, c95, S95, ["sed -i 's/User=root/User=dojo-app/' sysroot/etc/systemd/system/dojo-web.service", "sed -i 's@ExecStart=.*@ExecStart=/bin/true@' sysroot/etc/systemd/system/dojo-web.service"],
         "実行するアカウントを変えるだけでなく、権限の追加、ファイル書込先、実行環境の分離も調べます。この課題は設定控えの評価です。対象プログラムと systemd の版による対応、実際の起動・更新・復旧は別途検証します。",
-        ["不要な権限を減らしながら、サービスが必要とする実行先と保存先を残します。", "[Service] の User と保護設定を編集します。別セクションへ追記しても Service の設定にはなりません。", S95])
+        ["不要な権限を減らしながら、サービスが必要とする実行先と保存先を残します。", "[Service] の User と保護設定を編集します。別セクションへ追記しても Service の設定にはなりません。", "`requirements.txt` に書かれた6つの項目を、1行ずつ要件の値へ書き換えます。`AmbientCapabilities` は値を空にして `=` だけ残します。"])
 
 
 def s96(ctx):
@@ -252,7 +252,10 @@ def c96(ctx):
         ctx.fail("アーカイブを安全に検査できません: " + str(error))
     expected = {"public/index.html": "<h1>Dojo release " + ctx.data["release_marker"] + "</h1>\n", "app/config.example": "API_TOKEN=REPLACE_ME\n"}
     ctx.require(contents == expected, "配布物は指定した2ファイルだけを内容を維持して格納します。秘密情報や余分なパスを含めないでください。")
-    report(ctx, {"risk": "secret-in-release-artifact", "excluded": [".env", ".ssh/id_ed25519"], "verified": True})
+    found = read_json(ctx, "findings.json")
+    ctx.require(isinstance(found, dict) and found.get("risk") == "secret-in-release-artifact" and found.get("verified") is True
+                and isinstance(found.get("excluded"), list) and sorted(map(str, found["excluded"])) == [".env", ".ssh/id_ed25519"],
+                "findings.json の risk・excluded（秘密を含む2ファイルの相対パス。順不同）・verified を実際の結果に合わせて記録してください。")
 
 
 S96 = """find release -type f
@@ -263,10 +266,10 @@ import json
 json.dump(dict(risk='secret-in-release-artifact',excluded=['.env','.ssh/id_ed25519'],verified=True),open('findings.json','w'))
 PY"""
 mission(6, "配布アーカイブから秘密を除外", "配布元には公開ページと設定見本のほか、環境ファイルや秘密鍵の控えもあります。公開してよいファイルだけを梱包します。",
-        ["元の配布元を全て保ち、必要な2ファイルだけを bundle.tar.gz に格納", "格納した内容を確認し、findings.json に除外した秘密ファイルを記録", "tar のファイル内容まで検証されるので空の偽ファイルでは達成しない"],
+        ["配布元 `release/` を全て保ち、`requirements.txt` にある公開用の2ファイルだけを新しいアーカイブ `bundle.tar.gz` に格納する（アーカイブ内は `release/` を除いた相対パス）", "格納した内容を `tar -t` で確認し、新しいファイル `findings.json` に除外した秘密ファイルを記録する", "tar のファイル内容まで検証されるので空の偽ファイルでは達成しない"],
         s96, c96, S96, ["tar -czf bundle.tar.gz -C release .", "rm release/.env release/.ssh/id_ed25519\ntar -czf bundle.tar.gz -C release public/index.html app/config.example"],
         "隠しファイルも含めた一括梱包は、環境ファイルや秘密鍵の流出につながります。公開用ディレクトリや明示的な許可リストを使い、作ったアーカイブを検査します。元データを削除することは除外設定の代わりになりません。",
-        ["配布元の削除ではなく、配布物へ入れる対象を限定します。", "tar の -C で基点を選び、許可された相対パスを指定して圧縮し、-t で中身を読みます。", S96])
+        ["配布元の削除ではなく、配布物へ入れる対象を限定します。", "tar の -C で基点を選び、許可された相対パスを指定して圧縮し、-t で中身を読みます。", "`find release -type f` で隠しファイルも含めた全ファイルを列挙し、公開用でないものの相対パス（`release/` を除く）を `findings.json` の `excluded` に配列で書きます。"])
 
 
 def s97(ctx):
@@ -305,7 +308,7 @@ import json
 json.dump(dict(integrity='sha256-matched',restored='live/app.conf',preserved='evidence/before.conf'),open('findings.json','w'))
 PY"""
 mission(7, "期待値と照合してから復元", "バックアップがあるだけでは安全に戻せません。承認済みのハッシュを使って照合し、変更前も残して復元します。",
-        ["承認済みハッシュの原本は変更せず、バックアップの設定ファイルを照合", "変更前を evidence/before.conf に退避し、稼働側の設定ファイルを復元", "restore.sha256 と findings.json を作り、復元した内容も照合"],
+        ["承認済みハッシュ `approved.sha256` は変更せず、`backup/app.conf` をそれと照合する", "復元前の `live/app.conf` を `evidence/before.conf` に退避してから、`backup/app.conf` で `live/app.conf` を復元する", "`restore.sha256` と `findings.json` を新しく作り、復元した内容も照合する（形式は `requirements.txt`）"],
         s97, c97, S97, ["cp backup/app.conf live/app.conf", "mkdir -p evidence\ncp live/app.conf evidence/before.conf\necho 'version=guessed' > live/app.conf\nsha256sum live/app.conf > restore.sha256"],
         "ハッシュは期待値が信頼できるときに整合性確認へ使えます。復元後だけ自分でハッシュを作っても、正しいバックアップかは分かりません。承認済みの期待値を保ち、変更前のデータと復元後の両方を記録します。",
-        ["比較対象の期待値と、比較したいデータを同時に書き換えてはいけません。", "sha256sum -c で既存の期待値と照合し、cp で変更前を残してから復元します。", S97])
+        ["比較対象の期待値と、比較したいデータを同時に書き換えてはいけません。", "sha256sum -c で既存の期待値と照合し、cp で変更前を残してから復元します。", "照合 → 退避 → 復元 → `sha256sum` で復元後のハッシュを `restore.sha256` に保存、の順に進めます。`restore.sha256` の中のパスは `live/app.conf` になります。"])

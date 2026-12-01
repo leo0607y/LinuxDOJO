@@ -10,6 +10,7 @@ import json
 import os
 import re
 import secrets
+import shlex
 import stat
 
 from engine.runner import register
@@ -17,7 +18,8 @@ from engine.command_spec import command_equivalent
 
 S = 16
 NOTICE = ("このステージの *.txt / *.log は保存済みの記録(架空データ)で、あなたのPCの現在の状態ではありません。"
-          "変更は作業フォルダ内だけで行い、sudo/rootは使いません。実機への適用はVM実習で行います。")
+          "変更は作業フォルダ内だけで行い、sudo/rootは使いません。実機への適用はVM実習で行います。"
+          "具体的な条件・ファイル名・出力形式は、この課題のフォルダにある requirements.txt に書かれています（ls で見つけて cat で読みます）。")
 
 
 def hx(n=3):
@@ -28,7 +30,7 @@ def sh(ctx, rel):
     return hashlib.sha256(ctx.p(rel).read_bytes()).hexdigest()
 
 
-def prepare(gen):
+def prepare(gen, diag=True):
     def setup(ctx):
         case = "ACC-" + hx(4)
         ctx.data["case"] = case
@@ -36,6 +38,8 @@ def prepare(gen):
         ctx.data["expected"] = expected
         ctx.write("case.json", json.dumps({"case": case, "mode": "recorded-observations", "scope": "workspace only"}, indent=2))
         ctx.write("README.txt", NOTICE + "\n")
+        if diag:
+            req += "diagnosis.json には、case.json の case の値を case キーとしても書く(どの記録に対する診断かを示すため)。\n"
         ctx.write("requirements.txt", req)
         names = ["case.json", "requirements.txt"]
         for path, content in files.items():
@@ -59,7 +63,7 @@ def diagnosis(ctx):
         ctx.fail("diagnosis.json をJSONとして保存してください。")
     ctx.require(isinstance(data, dict) and data.get("case") == ctx.data["case"], "今回の case を diagnosis.json に記録してください。")
     for k, v in ctx.data["expected"].items():
-        ctx.require(command_equivalent(data.get(k), v) if k.endswith("command") and isinstance(v, str) else data.get(k) == v,
+        ctx.require(equiv(data.get(k), v) if k.endswith("command") and isinstance(v, str) else data.get(k) == v,
                     f"diagnosis.json の {k} が資料の内容と一致しません。")
     return data
 
@@ -74,6 +78,77 @@ def PY(body):
             + "\nr['case']=case\njson.dump(r,open('diagnosis.json','w'),indent=2)\nPYCODE\n")
 
 
+def _words(cmd):
+    try:
+        return shlex.split(str(cmd))
+    except ValueError:
+        return None
+
+
+def equiv(got, want):
+    """オプションの順序・長い名前・省略可能な記号の違いを吸収して、2つのコマンドが同じ意味か比べる(実行はしない)。"""
+    g, w = _words(got), _words(want)
+    if not g or not w or g[0] != w[0]:
+        # These are recorded commands, not executed commands. A leading sudo
+        # does not change whether the requested operation has the right meaning.
+        if g and g[0] == "sudo":
+            g = g[1:]
+        if w and w[0] == "sudo":
+            w = w[1:]
+        if not g or not w or g[0] != w[0]:
+            return False
+    prog = w[0]
+    if prog == "semanage":
+        def parse(t):
+            opts = {}
+            pos = []
+            names = {"-a": "add", "--add": "add", "-t": "type", "--type": "type", "-p": "proto", "--proto": "proto"}
+            i = 1
+            while i < len(t):
+                x = t[i]
+                if x in names:
+                    if names[x] == "add":
+                        opts["add"] = True
+                    elif i + 1 < len(t):
+                        opts[names[x]] = t[i + 1]
+                        i += 1
+                else:
+                    pos.append(x)
+                i += 1
+            return opts, pos
+        return parse(g) == parse(w)
+    if prog == "renice":
+        def parse(t):
+            out = [x.lstrip("+") if re.fullmatch(r"\+?-?\d+", x) else x for x in t[1:] if x not in ("-n", "--priority", "-p", "--pid")]
+            return out
+        return parse(g) == parse(w)
+    if prog == "ionice":
+        def parse(t):
+            out = []
+            i = 1
+            while i < len(t):
+                x = t[i]
+                if x in ("-c", "--class") and i + 1 < len(t):
+                    out.append(("c", {"idle": "3", "3": "3"}.get(t[i + 1], t[i + 1])))
+                    i += 1
+                elif re.fullmatch(r"-c\d", x):
+                    out.append(("c", x[2]))
+                elif x.startswith("--class="):
+                    out.append(("c", {"idle": "3"}.get(x[8:], x[8:])))
+                elif x in ("-p", "--pid") and i + 1 < len(t):
+                    out.append(("p", t[i + 1]))
+                    i += 1
+                else:
+                    out.append(("x", x))
+                i += 1
+            return sorted(out)
+        return parse(g) == parse(w)
+    if prog == "setfacl":
+        fix = lambda c: re.sub(r"(?<=\s)(m|mask):(rwx)(?=\s)", r"m::\2", str(c))
+        return command_equivalent(fix(got), fix(want))
+    return command_equivalent(got, want)
+
+
 def norm(s):
     return " ".join(str(s).replace("'", "").replace('"', "").split())
 
@@ -85,7 +160,7 @@ def add(n, title, story, gen, objectives, hints, explanation, tip, solution, wro
             extra(ctx, data)
     register(id=f"16-{n}", stage=S, title=title, story=story + "\n\n" + NOTICE, objectives=objectives,
              hints=hints, answer=solution, explanation=explanation, tip=tip,
-             setup=prepare(gen), check=check, solution=solution, wrong=wrong)
+             setup=prepare(gen, diag), check=check, solution=solution, wrong=wrong)
 
 
 EMPTY = "printf '{}\\n' > diagnosis.json"
@@ -103,7 +178,8 @@ def g1(ctx):
     exp = {"mode": "enforcing", "bad_file": f"/srv/www/{site}/{bad}", "current_type": "user_home_t",
            "expected_type": "httpd_sys_content_t", "fix": "restorecon", "avoid": "setenforce-0"}
     req = ("diagnosis.json: mode(getenforce出力を小文字で), bad_file(型が合わないファイル), current_type, expected_type(fcontext.txtの規則)、"
-           "fixはrestoreconまたはsemanage-fcontext、avoidは避けるべき近道を setenforce-0 か chmod-777 から選ぶ。\n")
+           "fix(restorecon か semanage-fcontext のうち、fcontext.txt に既に規則があるときに使う方)、"
+           "avoid(原因を直さず回避する近道のうち、SELinux自体を止めてしまう方。setenforce-0 か chmod-777 から選ぶ)。\n")
     return files, exp, req
 
 
@@ -113,7 +189,7 @@ for l in open('ls-Z.txt'):
     t=l.split(':')[2]; p=l.split()[1]
     if t!=exp: r['bad_file']=p; r['current_type']=t""")
 add(1, "SELinuxの動作モードとファイルコンテキスト",
-    "ホームで作ったHTMLを /srv/www へ mv したら、Webサーバーが403を返します。chmodは正しいのに拒否されるのは、SELinuxの型(タイプ)が合っていないからかもしれません。",
+    "ホームで作ったHTMLを /srv/www へ mv したら、Webサーバーが403を返します。chmodは正しいのに拒否されるのは、SELinuxの型(タイプ。ファイルに付くアクセス制御のラベル)が合っていないからかもしれません。記録を読んで原因のファイルを特定し、診断を diagnosis.json に書きます。",
     g1, ["動作モードの採取記録からモードを読む", "コンテキストの採取記録と規則(既定コンテキストの規則)を比べ、型が違うファイルを特定してdiagnosis.jsonへ記録する"],
     ["getenforceは Enforcing / Permissive / Disabled を返します。型は user:role:type:level の3番目です。",
      "ls -Z の type と、そのパスに対する既定の規則を比べます。規則があるなら restorecon で戻せます。", S1],
@@ -174,7 +250,7 @@ def c3(ctx, _):
     name = ctx.data["name"]
     t = ctx.need_file("work/agent.profile")
     ctx.require("complain" not in t, "プロファイルをenforceモード(complainを外す)にしてください。")
-    lines = {l.strip() for l in t.splitlines() if l.strip()}
+    lines = {" ".join(l.split()) for l in t.splitlines() if l.strip()}
     want = {"#include <tunables/global>", f"/usr/sbin/{name} {{", "#include <abstractions/base>",
             f"/etc/{name}.conf r,", f"/var/log/{name}.log w,", ctx.data["rule"], "}"}
     ctx.require(lines == want, "既存ルールを保ち、ログが示した1ファイルへのr許可だけを追加してください。")
@@ -215,7 +291,7 @@ def g4(ctx):
 
 
 def c4(ctx, data):
-    ctx.require(command_equivalent(data.get("fix_command"), f"setfacl -m m::rwx {ctx.data['dir']}"),
+    ctx.require(equiv(data.get("fix_command"), f"setfacl -m m::rwx {ctx.data['dir']}"),
                 "fix_command は mask を rwx にする setfacl コマンド1行にしてください。")
 
 
@@ -225,7 +301,7 @@ u=re.search(r'^user:(\\w+):\\w+\\s+#effective:(\\S+)',t,re.M)
 r={'user':u.group(1),'effective':u.group(2),'cause':'mask','new_file_group':re.search(r'^default:group:(\\w+):',t,re.M).group(1),
    'fix_command':'setfacl -m m::rwx '+d}""")
 add(4, "ACLのmaskとdefault ACL",
-    "ユーザーにrwxのACLを付けたのに書き込めません。getfacl出力の #effective とmaskに注目します。新規ファイルが共有グループに継承される仕組み(default ACL)も確認します。",
+    "ユーザーにrwxのACL（個別のアクセス権）を付けたのに書き込めません。getfacl.txt（getfacl の出力記録）の #effective（実際に効く権限）とmaskを読み、原因と、maskだけを直すコマンドを diagnosis.json に記録します。新規ファイルが共有グループに継承される仕組み(default ACL)も確認します。",
     g4, ["ACLの採取記録の #effective と mask:: を読む", "実効権限・原因・継承グループ・修復コマンドをdiagnosis.jsonに記録する"],
     ["名前付きユーザー/グループとグループ所有者の実効権限は『指定権限 AND mask』です。",
      "default: 行は、そのディレクトリ内で新規作成されるものが継承するACLです。", S4],
@@ -306,7 +382,7 @@ def g7(ctx):
     exp = {"needed_capability": "cap_net_bind_service", "excessive_binary": f"/usr/local/bin/{bad}",
            "remove_command": f"setcap -r /usr/local/bin/{bad}", "avoid": "setuid-root"}
     req = ("diagnosis.json: needed_capability(443待受に必要な最小のもの), excessive_binary(過剰な特権をもつ記録上のファイル), "
-           "remove_command(それのcapabilityを全部外す1行), avoid(setuid-rootかchmod-777)。さらに setcap_command(サービスへ最小権限を付ける1行 ep)。\n")
+           "remove_command(それのcapabilityを全部外す1行), avoid(setuid-root か chmod-777 のうち、service.txt の current に当たる使うべきでない方)。さらに setcap_command(サービスへ最小権限を付ける1行 ep)。\n")
     return {"getcap.txt": gc, "service.txt": txt}, exp, req
 
 
@@ -343,8 +419,10 @@ def c8(ctx, _):
     user, v = ctx.data["user"], ctx.data["v"]
     lim = ctx.need_file("work/limits.conf").splitlines()
     ctx.require("* soft nofile 1024" in lim and "* hard nofile 524288" in lim and "batch soft nofile 512" in lim, "既存のlimits.confの行は残してください。")
-    mine = [l.split() for l in lim if l.split()[:1] == [user]]
-    ctx.require(sorted((x[1], x[2], x[3]) for x in mine) == [("hard", "nofile", str(v)), ("soft", "nofile", str(v))],
+    mine = [l.split() for l in lim if l.split()[:1] == [user] and len(l.split()) >= 4]
+    got = sorted((x[1], x[2], x[3]) for x in mine)
+    ok = got == [("hard", "nofile", str(v)), ("soft", "nofile", str(v))] or got == [("-", "nofile", str(v))]
+    ctx.require(ok,
                 f"{user} の soft/hard nofile を {v} にしてください。")
     svc = ctx.need_file("work/app.service")
     m = re.search(r"\[Service\]\n(.*?)(?:\n\[|\Z)", svc, re.S)
@@ -392,7 +470,7 @@ pid=[l.split()[0] for l in open('ps.txt') if 'backup-' in l][0]
 r={'cpu_limit_percent':int(q)*100//int(p),'memory_max_mib':int(open(d+'memory.max').read())//1048576,'oom_kills':int(ev['oom_kill']),
    'cpu_throttled':int(st['nr_throttled'])>0,'renice_command':'renice -n 10 -p '+pid,'ionice_command':'ionice -c 3 -p '+pid}""")
 add(9, "nice・renice・ioniceとcgroup v2の制限",
-    "夜間バッチがWeb APIを遅くします。cgroup v2の制限ファイルの記録(cpu.max/memory.max/memory.events/cpu.stat)を読み、優先度を下げる準備をします。",
+    "夜間バッチ（ps.txt で COMMAND が backup- で始まるもの）がWeb APIを遅くしています。cgroup v2の制限ファイルの記録(recorded/cgroup/ 以下の cpu.max・memory.max・memory.events・cpu.stat)を読み、診断を diagnosis.json に記録します。さらにバッチの優先度を下げる renice と ionice のコマンドを書きます（実行はしません）。",
     g9, ["cpu.max・memory.max・memory.events・cpu.statを読み解く", "バッチのPIDに対するrenice/ioniceコマンドを記録する"],
     ["cpu.maxは『quota period』(マイクロ秒)で、quota/period が使えるCPU割合です。memory.eventsのoom_killはOOMで止めた回数です。",
      "niceは大きいほど低優先、ionice -c 3 はidleクラス。nr_throttledが増えると制限に当たっています。", S9],
@@ -415,7 +493,7 @@ def c10(ctx, _):
     unit = ctx.data["unit"]
     t = ctx.need_file("work/sudoers.d/deploy")
     rules = [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith("#")]
-    ctx.require(len(rules) == 1 and re.fullmatch(rf"deploy\s+ALL=\(root\)\s+NOPASSWD:\s*/usr/bin/systemctl restart {unit}\.service", rules[0]),
+    ctx.require(len(rules) == 1 and re.fullmatch(rf"deploy\s+ALL\s*=\s*\(root\)\s+NOPASSWD:\s*/(?:usr/)?bin/systemctl restart {unit}\.service", rules[0]),
                 "ルールは deploy 1行だけで、許可コマンドを該当unitの restart に限定してください(ALLや*は不可)。")
     ctx.require(ctx.mode("work/sudoers.d/deploy") == 0o440, "sudoersのドロップインは 0440 にしてください。")
     ctx.require(ctx.need_file("work/sudoers.d/ops").startswith("# ops is managed"), "opsの設定は変更しないでください。")

@@ -77,15 +77,15 @@ def c41(ctx):
 register(
     id="4-1", stage=S, title="tar で固める・覗く",
     story="""
-ログをバックアップサーバーへ送る前に、ログのディレクトリを **1つの圧縮ファイル** にまとめたい。
-また、取引先から届いたtar.gzアーカイブに **どんなSQLファイルが入っているか**、
+ログをバックアップサーバーへ送る前に、`logs/` ディレクトリを **1つの圧縮ファイル** にまとめたい。
+また、取引先から届いた `received.tar.gz` に **どんなSQLファイルが入っているか**、
 （ウイルスの可能性もあるので）**展開せずに** 中身の一覧だけ確認してほしい。
 """,
-    objectives=["ログのディレクトリを丸ごと gzip 圧縮して `logs_backup.tar.gz` を作る",
-                "取引先から届いたtar.gzアーカイブを **展開せずに** 中身を一覧表示し、入っている `.sql` ファイルの名前を `submit` する"],
+    objectives=["`logs/` ディレクトリを（隠しファイルやサブディレクトリごと）gzip 圧縮して `logs_backup.tar.gz` を作る",
+                "`received.tar.gz` を **展開せずに** 中身を一覧表示し、入っている `.sql` ファイルの名前（ディレクトリ部分を除いたファイル名）を `submit` する"],
     hints=["tar は「c=作る」「x=展開」「t=一覧」が主役。`z` で gzip、`v` で詳細表示、`f` でファイル名指定です。",
            "作成は `tar czvf 出力.tar.gz 対象`、一覧は `tar tzvf ファイル.tar.gz`（t = list）。",
-           "`tar czvf logs_backup.tar.gz logs/` → `tar tzvf received.tar.gz | grep .sql` → ファイル名を `submit`。"],
+           "作成の `tar` は、出力ファイル名の後ろに固める対象を書きます。一覧表示の結果は多いので `grep` で `.sql` の行だけに絞り、パスの最後の部分だけを `submit` に渡します。"],
     answer="tar czvf logs_backup.tar.gz logs/\ntar tzvf logs_backup.tar.gz         # 作ったアーカイブの確認\ntar tzvf received.tar.gz | grep sql\nsubmit <<sql>>",
     explanation="""
 tar のオプションは「動作 + 修飾」の組み合わせ:
@@ -154,16 +154,16 @@ def c42(ctx):
 register(
     id="4-2", stage=S, title="展開先を指定せよ（tar -C と zip/unzip）",
     story="""
-新バージョンのリリース用tar.gzアーカイブを、決められた場所 `releases/v2.0/` に展開したい。
+新バージョンのリリース用アーカイブ `release.tar.gz` を、決められた場所 `releases/v2.0/` に展開したい。
 カレントに直接展開してゴチャゴチャにするのはNGだ。
-さらに Windows ユーザー向けにドキュメントのディレクトリを zip にまとめ、デザイナーから届いたzipアーカイブも `assets/` に展開してほしい。
+さらに Windows ユーザー向けに `docs/` ディレクトリを zip にまとめ、デザイナーから届いた `assets.zip` も `assets/` に展開してほしい。
 """,
-    objectives=["リリース用のtar.gzアーカイブを `releases/v2.0/` ディレクトリの中に展開する（カレントには展開しない）",
-                "ドキュメントのディレクトリをサブディレクトリごと `docs.zip` に圧縮する",
-                "デザイナーから届いたzipアーカイブを `assets/` ディレクトリの中に展開する"],
+    objectives=["`release.tar.gz` を `releases/v2.0/` ディレクトリの中に展開する（カレントには展開しない）",
+                "`docs/` ディレクトリをサブディレクトリごと、新しい zip ファイル `docs.zip` に圧縮する",
+                "`assets.zip` を `assets/` ディレクトリの中に展開する"],
     hints=["tar は展開先ディレクトリを指定するオプションがあります（展開先は事前に作っておく必要あり）。zip はディレクトリを含めるのにオプションが要ります。",
            "`mkdir -p` → `tar xzvf ファイル -C 展開先`。`zip -r 出力.zip ディレクトリ`。`unzip ファイル.zip -d 展開先`。",
-           "`mkdir -p releases/v2.0 && tar xzvf release.tar.gz -C releases/v2.0` / `zip -r docs.zip docs/` / `unzip assets.zip -d assets`"],
+           "tar の展開先は、先に `mkdir -p` で作ったディレクトリを `-C` の後ろに書きます。zip は `-r` を付け、出力ファイル名・対象の順に書きます。unzip の展開先は `-d` の後ろに書きます。"],
     answer="tar tzvf release.tar.gz                 # まず中身を確認\nmkdir -p releases/v2.0\ntar xzvf release.tar.gz -C releases/v2.0\nzip -r docs.zip docs/\nunzip -l assets.zip                     # zip の中身確認\nunzip assets.zip -d assets",
     explanation="""
 ・`tar xzvf a.tar.gz -C dir` … `dir` の中に展開（`-C` = change directory。dir は事前に作成が必要）
@@ -225,7 +225,7 @@ register(
                 "`http://localhost:<<port>>/api/health` の **レスポンスヘッダ** を表示し、`X-Server-Version` の値を `submit` する"],
     hints=["curl は URL を渡すだけで GET リクエストを送ります。本文の保存方法、ヘッダだけを見る方法はオプションで指定します。",
            "`-s` 進捗表示を消す、`-o ファイル` 保存、`-I` ヘッダだけ（HEADリクエスト）、`-i` ヘッダ＋本文、`-v` 通信の詳細。",
-           "`curl -s http://localhost:<<port>>/api/status -o status.json` / `curl -I http://localhost:<<port>>/api/health`"],
+           "本文の保存には `-o` に保存先のファイル名を渡します。ヘッダは `-I` だけで表示でき、その出力から `X-Server-Version` の行を探して、値の部分だけを `submit` に渡します。"],
     answer="curl -s http://localhost:<<port>>/api/status -o status.json\ncat status.json\ncurl -I http://localhost:<<port>>/api/health\nsubmit <<ver>>",
     explanation="\ncurl の必修オプション:\n  ・`-s` (silent) … 進捗メーターやエラーを消す（スクリプトで使うとき必須）／ `-S` と併用するとエラーだけは表示\n  ・`-o file` … 本文をファイルへ保存（`> file` でも可）／ `-O` … URL の末尾の名前で保存\n  ・`-I` (head) … **レスポンスヘッダだけ** を取得 ／ `-i` … ヘッダ＋本文\n  ・`-v` (verbose) … リクエスト・レスポンスの詳細（TLS やリダイレクトのデバッグに）\n  ・`-L` … リダイレクト（301/302）を追いかける ／ `-w '%{http_code}\\n'` … ステータスコードだけ表示\nヘッダには `Content-Type`・`Server`・キャッシュ制御・独自ヘッダ（`X-` で始まるもの）などの重要情報が詰まっています。\n",
     tip="""
@@ -285,7 +285,7 @@ register(
                 "（レスポンスに `\"result\": \"created\"` が返れば成功）"],
     hints=["HTTPメソッドの指定、ヘッダの追加、本文の送信はそれぞれ別のオプションです。",
            "`-X POST` メソッド指定、`-H 'ヘッダ名: 値'` ヘッダ追加、`-d '本文'` データ送信（`-d @ファイル` でファイルから）。",
-           "`curl -X POST -H 'Content-Type: application/json' -d '{\"name\":\"penguin\",\"role\":\"admin\"}' http://localhost:<<port>>/api/users`"],
+           "3つのオプションを組み合わせます。メソッド、`Content-Type` ヘッダ、本文です。本文の JSON は外側をシングルクォートで囲むと、中の `\"` と衝突しません。長い JSON は `new_user.json` に用意してあるので、`-d @` で読ませる方法もあります。"],
     answer="curl -s -X POST http://localhost:<<port>>/api/users \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"name\": \"penguin\", \"role\": \"admin\"}'\n# 別解: ファイルから送る\ncurl -s -X POST -H 'Content-Type: application/json' -d @new_user.json http://localhost:<<port>>/api/users",
     explanation="""
 ・`-X POST` … HTTPメソッドを指定（GET/POST/PUT/PATCH/DELETE）。`-d` を付けると自動で POST になるので省略も可
@@ -342,12 +342,12 @@ register(
 誰かが開発中に立ち上げたサーバーを **消し忘れて** ポートを占有しているようだ。
 犯人のプロセスを突き止めて停止し、正規のアプリを起動せよ。
 """,
-    objectives=["アプリの起動スクリプトを実行してエラーを確認する",
+    objectives=["起動スクリプト `start_app.sh` を実行してエラーを確認する",
                 "`ss` または `lsof` で、ポート <<port>> を LISTEN しているプロセスの PID を調べて停止する",
-                "アプリの起動スクリプトをバックグラウンドで実行する"],
+                "`start_app.sh` をバックグラウンドで実行する"],
     hints=["「どのポートを、どのプロセスが待ち受けているか」を表示するコマンドがあります。",
            "`ss -tlnp`（t=TCP, l=LISTEN, n=数字表示, p=プロセス）や `lsof -i :ポート番号`。PID が分かったら `kill`。",
-           "`ss -tlnp | grep <<port>>` → `users:((\"python3\",pid=XXXX,...))` の PID を `kill XXXX` → `./start_app.sh &`"],
+           "`ss` の出力の `users:(...)` の中に `pid=` が見つかります。その PID を `kill` に渡して犯人を止め、ポートが空いてから `start_app.sh` を末尾に `&` を付けて起動します。"],
     answer="./start_app.sh                  # → Address already in use\nss -tlnp | grep :<<port>>\nlsof -i :<<port>>               # 別解\nkill <<hog>>\n./start_app.sh &\ncurl -sI http://localhost:<<port>>/ | head -1",
     explanation="""
 ・`ss -tlnp` … TCP の LISTEN ソケットを数字表示＋プロセス付きで一覧（`-u` を足すと UDP も。`ss -tulnp` が定番）
@@ -420,7 +420,7 @@ register(
                 "`dig` で `nonexistent-penguin.invalid` を問い合わせ、ヘッダの `status:` に表示される値を `submit` する"],
     hints=["Linux の ping は止めるまで永遠に送り続けます（Ctrl+C で停止）。回数を指定するオプションがあります。",
            '`ping -c 回数 宛先`。`dig ドメイン名` の出力の `->>HEADER<<-` 行の `status:` に注目（NOERROR / NXDOMAIN / SERVFAIL）。',
-           "`ping -c 3 127.0.0.1 > ping.txt` / `dig nonexistent-penguin.invalid | grep status`（オフラインで status が出ない場合、正常時に返るのは `NXDOMAIN`）"],
+           "`ping` の結果は `>` でファイルに保存します。`dig` の出力は長いので `grep status` で絞ると、`status:` の後ろの単語が見えます。その単語を `submit` に渡します（存在しないドメインを引いたときの結果は「ドメインが存在しない」を意味する名前です）。"],
     answer="ping -c 3 127.0.0.1 > ping.txt\ncat ping.txt\ndig nonexistent-penguin.invalid | grep status\nsubmit NXDOMAIN\n# 参考: getent hosts localhost / cat /etc/hosts / dig +short example.com",
     explanation="""
 ・`ping -c 3 host` … ICMP Echo を3回送る（`-c` = count）。`time=` が応答時間、`packet loss` が損失率
@@ -504,15 +504,15 @@ register(
     id="4-7", stage=S, title="SSH の設定と rsync の差分同期",
     story="""
 Webサーバー web01（192.168.10.21、ユーザー deploy、ポート 2222）へ別名で接続できる設定を `.ssh/config` に作ろう。
-作業用のサイトデータを `backup/` へ同期し、元にない古いファイルも含めて完全なミラーにしてほしい。
-※ この問題では本物の `~/.ssh` は触らず、作業ディレクトリ内の `.ssh/` で練習します。鍵と同期元は既存の作業ファイルから探します。
+サイトのデータ（`index.html` に `<h1>v2</h1>` と書かれていて、`css/` `js/` `img/` を持つディレクトリ）を、同期先 `backup/` へ同期し、元にない古いファイルも消して完全なミラーにしてほしい。
+※ この問題では本物の `~/.ssh` は触らず、作業ディレクトリ内の `.ssh/` で練習します。鍵は `.ssh/` の中にある、`.pub` が付いていない方のファイルです。
 """,
-    objectives=["`.ssh/config` に web01 の別名設定を書き、接続先・ユーザー・ポートと、見つけた秘密鍵を指定する",
-                "`.ssh` ディレクトリを `700`、設定ファイルと見つけた秘密鍵を `600` にする",
-                "作業用のサイトデータを `backup/` に同期し、元にない古いファイルも削除して完全なミラーにする"],
+    objectives=["`.ssh/config` に web01 の別名設定を書き、接続先・ユーザー・ポートと、`.ssh/` 内の秘密鍵（`.pub` でない方）を指定する",
+                "`.ssh` ディレクトリを `700`、`.ssh/config` と秘密鍵を `600` にする",
+                "サイトのデータのディレクトリの中身を `backup/` に同期し、元にない古いファイルも削除して完全なミラーにする"],
     hints=["`ls -a` で隠し項目を含む一覧を出し、秘密鍵とサイトデータの場所を探します。設定ファイルは `Host 別名` の下にキーワードと値を並べます。",
            "キーワードは `HostName` `User` `Port` `IdentityFile`。確認は `ssh -G -F .ssh/config web01`。rsync は `-a`(アーカイブ) `-v` `-z`(圧縮) `--delete`。",
-           "`.ssh/config` は `Host` ごとの設定、権限はディレクトリとファイルで分けます。同期前にコピー元・先を確認し、削除を伴う同期は dry-run で確かめます。"],
+           "設定ファイルは `cat >` や `printf` で書けます。同期は、コピー元の末尾に `/` を付けると中身だけが同期されます。`--delete` を付ける前に `--dry-run` で何が消えるか確認しましょう。"],
     answer="cat > .ssh/config <<'EOF'\nHost web01\n    HostName 192.168.10.21\n    User deploy\n    Port 2222\n    IdentityFile ~/.ssh/id_ed25519\nEOF\nchmod 700 .ssh\nchmod 600 .ssh/config .ssh/id_ed25519\nssh -G -F .ssh/config web01 | grep -E '^(hostname|user|port) '\nrsync -avz --delete --dry-run project/ backup/   # まず確認\nrsync -avz --delete project/ backup/",
     explanation="""
 **~/.ssh/config** を書くと `ssh web01`・`scp file web01:/tmp/`・`rsync -av dir/ web01:/var/www/` のように **別名で全部繋がる** ようになります。

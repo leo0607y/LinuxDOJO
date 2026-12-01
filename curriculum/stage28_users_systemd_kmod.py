@@ -11,7 +11,35 @@ from engine.runner import register
 
 S = 28
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSのアカウント・sudoers・サービス・カーネルモジュール・SELinuxは変更せず、rootも使いません。"
-        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断・編集し、コマンドは実行予定の1行として書きます。")
+        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断・編集し、コマンドは実行予定の1行として書きます。"
+        "書き込むファイル名・形式・順序などの詳しい要件は、作業フォルダの requirements.txt に書かれています。ls で見つけて cat で読んでから始めます。")
+
+OBJECTIVES = {
+    1: ['passwd（訓練用コピー）の指定ユーザーの氏名(GECOS)とログインシェルを、requirements.txt の値へ書き換える（他の行は変えない）', '同じ変更を実機で行う chfn と chsh の2行を cmd.txt へ書く（実行しない）'],
+    2: ['./root の中のグループ名変更(groupmod)・メンバー追加(groupmems)・グループパスワード設定(chgpasswd)の3つのコマンドを、cmds.txt へ1行ずつ書く（実行しない）'],
+    3: ['pwck.out と grpck.out（検査結果）を読み、missing_home・bad_shell・missing_group・ghost_members を report.json へ書く', '読み取り専用の pwck と grpck の2行を cmd.txt へ書く（実行しない）'],
+    4: ['passwd と group の第2項目（ハッシュ）を x にして、ハッシュを shadow と gshadow へ移す', 'pwconv・grpconv・pwunconv・grpunconv と、batch.txt を一括登録する newusers の実行予定を cmd.txt へ書く'],
+    5: ['passwd/shadow/group を読み、余分な行を除き欠けた行を ! で補った shadow.new と、存在しないメンバーを外した group.new を作る', '反映する cppw -s と cpgr の2行を install.txt へ書く（実行しない）'],
+    6: ['sudoers の壊れた5行目を直し、必要な設定を足した sudoers.new を作る', 'sudo_logsrvd.conf の listen_address と iolog_dir を書き換える', 'sudoedit・visudo・cvtsudoers・sudoreplay の4行を cmd.txt へ書く（実行しない）'],
+    7: ['display.txt を読み、最優先の候補へ etc/alternatives/editor のリンクを張り、update-alternatives の2行を alt.txt へ書く（実行しない）', 'ls-Z.txt で httpd_sys_content_t でないファイルを調べ、chcon の行と最後の runcon の行を fix.sh へ書く（実行しない）'],
+    8: ['path.out から user-configuration と systemd-system-unit の値を paths.json へ', 'paths.txt の各パスを systemd-escape 相当の .mount ユニット名にして escapes.txt へ1行ずつ', './job.sh の出力を systemd-cat で送る行と、-p err で失敗通知を送る行を log.sh へ書く'],
+    9: ['requirements.txt のサービス名で、root/etc/sysusers.d/ と root/etc/tmpfiles.d/ に設定ファイルを書く', 'sysusers を先、tmpfiles を後にする2行を cmd.txt へ書く（実行しない）'],
+    10: ['cgtop.txt と cgls.txt を読み、cpu・memory・tasks が最大のサービス名と、指定PIDの所属ユニット pid_unit を report.json へ書く'],
+    11: ['./backup.sh を止めさせない systemd-inhibit と、ポート待ち受けの systemd-socket-activate の2行を cmd.txt へ書く（実行しない）', 'daemon.sh の TODO 行を、準備完了を知らせる systemd-notify に置き換える'],
+    12: ['delta.txt を読み、extended・overridden・masked のユニット名を delta.json へ書く', 'image/etc/udev/hwdb.d/70-local.hwdb に USB マウスのエントリを書く', 'systemd-firstboot と systemd-hwdb（update・query）の3行を cmd.txt へ書く（実行しない）'],
+    13: ['systemd-mount・systemd-umount・systemd-ask-password・systemd-creds の4つのコマンドを cmds.txt へ1行ずつ書く（実行しない）'],
+    14: ['golden/etc/machine-id を空にし、clones/*/etc/machine-id に各々異なる新しい32桁の値を書き、var/lib/dbus/machine-id を /etc/machine-id へのリンクにする', '各クローン用の systemd-machine-id-setup --root の行を cmd.txt へ書く'],
+    15: ['networkctl.txt を読み、failed のインタフェース名と no-carrier のインタフェース一覧を net.json へ書く', 'networkctl・busctl・varlinkctl・kernel-install の4行を cmds.txt へ書く（実行しない）'],
+    16: ['modules.dep を読み、依存を先にした insmod の行を load.sh へ、使う側を先にした rmmod の行を unload.sh へ書く', 'modprobe.d/local.conf に queues の options 行と blacklist 行を書く'],
+    17: ['inittab の tty1 行を agetty に、ctrlaltdel 行を echo に変え、S0 のシリアル行を足す', 'systemd 側の systemctl mask と systemctl enable の2行を cmds.txt へ書く'],
+    18: ['etc/ 以下の nsswitch.conf・services・login.defs・shells・security/limits.conf を requirements.txt の指定どおりに編集する', 'etc/protocols から指定プロトコルの番号を数字だけで proto.txt へ書く'],
+    19: ['etc/profile・etc/profile.d/・etc/environment・etc/motd・etc/issue・etc/skel/.bashrc を requirements.txt の指定どおりに編集する', 'skel から新ユーザーのホーム home/<名前> を隠しファイルごと作る'],
+    20: ['requirements.txt の名前で、units/ に実行用の .service ユニットと起動時刻用の .timer ユニットを作る（設定値は requirements.txt に記載）'],
+    21: ['units/ に、ソケット起動の .socket と .service のペア、ディレクトリ監視の .path と oneshot の .service のペア、計4ファイルを requirements.txt の名前・値で作る'],
+    22: ['units/ のサービスを直接編集せず、units/<名前>.service.d/override.conf に上書き設定を書く', 'systemctl edit と systemctl cat の2行を cmds.txt へ書く'],
+    23: ['units/web.service と db.service・log.service を直し、boot.log の順序の循環を解消する（cache は任意の依存）', 'systemd-analyze verify と systemctl list-dependencies の2行を cmds.txt へ書く'],
+    24: ['ls-l.txt を読み、ランレベル0〜6に対応するターゲットを runlevels.json へ書く', 'inittab.old の既定と同じ default.target のリンクを etc/systemd/system/ に作る', 'systemctl set-default・get-default・isolate rescue.target の3行を cmds.txt へ書く'],
+}
 
 
 def sha(text):
@@ -97,9 +125,9 @@ def uv(d, sec, key):
     return [v for k, v in d.get(sec, []) if k == key]
 
 
-def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
+def mission(n, title, story, setup, check, solution, wrong, explanation, thinking, tools):
     register(id=f'28-{n}', stage=S, title=title, story=story + '\n' + NOTE,
-             objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
+             objectives=OBJECTIVES[n], setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='影響の大きい管理コマンドは、サンドボックスや検証用オプション（-R/--root、-c、-n）で先に試し、原本を保全してから本番へ適用します。')
 
@@ -144,7 +172,7 @@ echo 'chfn -f "<<full>>" <<user>>' > cmd.txt
 echo 'chsh -s <<shell>> <<user>>' >> cmd.txt"""
 mission(1, 'chfnとchshでGECOSとログインシェルを直す',
         '人事異動で社員の氏名とログインシェルが変わりました。passwdの各フィールド（GECOSとシェル）を理解し、/etc/shellsに載るシェルだけを許可するchsh、氏名を直すchfnの使い方も押さえます。',
-        ['passwdのGECOSとシェルを正しく更新', 'chfnとchshの実行予定をcmd.txtへ'], s1, c1, SOL1,
+        s1, c1, SOL1,
         ["sed -i 's#/bin/bash#<<shell>>#' passwd\necho 'chsh <<user>>' > cmd.txt",
          "sed -i 's#^\\(<<user>>:[^:]*:[^:]*:[^:]*:\\)[^:]*:\\([^:]*\\):.*#\\1<<full>>:\\2:/bin/nosuch#' passwd\necho 'chfn <<user>>' > cmd.txt"],
         'passwdは name:x:UID:GID:GECOS:home:shell の7項目です。chfnはGECOS（氏名・部屋番号など）を、chshはログインシェルを本人が変更でき、chshは/etc/shellsに載るシェルしか受け付けません。-f/-sで非対話に指定でき、rootなら他人の分も変更できます。設定ファイルを直接sedで編集する方法は障害復旧向けで、通常はchfn/chshを使います。',
@@ -180,8 +208,8 @@ def c2(ctx):
     ctx.require(g, 'chgpasswdの行がありません。')
     ctx.require(optv(g[0], '-c', '--crypt-method') == 'SHA512', 'chgpasswd -c SHA512 でハッシュ方式を指定します。')
     ctx.require(optv(g[0], '-R', '--root') == './root', 'chgpasswdにも -R ./root を付けます。')
-    ctx.require(f'{d["new"]}:{d["secret"]}' in g[1], '入力は 新グループ名:パスワード の形で、パイプで渡します。')
-    ctx.require(g[2][0][0] in ('printf', 'echo') and g[2][-1][0] == 'chgpasswd', 'printf/echoの出力をchgpasswdへパイプします。')
+    ctx.require(f'{d["new"]}:{d["secret"]}' in g[1], '入力は 新グループ名:パスワード の形で渡します。')
+    ctx.require((g[2][0][0] in ('printf', 'echo') and g[2][-1][0] == 'chgpasswd') or '<<<' in g[1], 'printf/echoの出力をchgpasswdへパイプするか、ヒアストリング(<<<)で渡します。')
 
 
 SOL2 = """cat > cmds.txt <<'EOF'
@@ -191,7 +219,7 @@ echo '<<new>>:<<secret>>' | chgpasswd -c SHA512 -R ./root
 EOF"""
 mission(2, 'groupmod・groupmems・chgpasswdでグループを整える',
         'チーム名が変わり、グループ名の変更・メンバー追加・グループパスワード設定をまとめて行います。groupmodは属性変更、groupmemsは一般ユーザーでもグループ管理者として操作できるメンバー管理、chgpasswdは複数のグループパスワードを一括設定するコマンドです。',
-        ['groupmodで改名', 'groupmemsでメンバー追加', 'chgpasswdでSHA512パスワード設定'], s2, c2, SOL2,
+        s2, c2, SOL2,
         ["cat > cmds.txt <<'EOF'\ngroupmod -n <<new>> <<old>>\ngroupmems -g <<old>> -a <<user>>\nEOF",
          "cat > cmds.txt <<'EOF'\ngroupmod -R ./root -n <<new>> <<old>>\ngroupmems -g <<new>> -a <<user>>\necho '<<new>>:<<secret>>' | chgpasswd -R ./root\nEOF"],
         'groupmod -n は名前、-g はGIDを変更します。groupmems -g グループ -a/-d ユーザーでメンバーを追加・削除し、-l で一覧します。chgpasswdは標準入力の group:password 行を読み、-c SHA512 で暗号化方式、-e で暗号化済みを指定します。-R/--root は指定ディレクトリを根として操作でき、実OSを触らない検証に便利です。',
@@ -223,8 +251,9 @@ def c3(ctx):
     ctx.require(r.get('missing_group') == [d['u'][2]], 'missing_group が違います。')
     ctx.require(r.get('ghost_members') == {d['g'][0]: [d['gh'][0]], d['g'][1]: [d['gh'][1]]}, 'ghost_members が違います。')
     cl = cmdlines(ctx, 'cmd.txt')
-    ctx.require('-r' in tool(ctx, cl, 'pwck'), 'pwck -r（読み取り専用）にします。')
-    ctx.require('-r' in tool(ctx, cl, 'grpck'), 'grpck -r（読み取り専用）にします。')
+    ro = lambda t: '--read-only' in t or any(x.startswith('-') and not x.startswith('--') and 'r' in x for x in t)
+    ctx.require(ro(tool(ctx, cl, 'pwck')), 'pwck -r（読み取り専用）にします。')
+    ctx.require(ro(tool(ctx, cl, 'grpck')), 'grpck -r（読み取り専用）にします。')
 
 
 SOL3 = """python3 - <<'PY'
@@ -239,7 +268,7 @@ PY
 printf 'pwck -r\\ngrpck -r\\n' > cmd.txt"""
 mission(3, 'pwckとgrpckの検査結果を診断する',
         'アカウントDBの定期検査でpwckとgrpckの結果が出ました。pwckはpasswd/shadowの各行（ホーム・シェル・GID・重複）を、grpckはgroup/gshadowを検査します。出力を読み、問題の種類ごとに整理してください。',
-        ['report.jsonに問題を分類して保存', '読み取り専用の再検査コマンドをcmd.txtへ'], s3, c3, SOL3,
+        s3, c3, SOL3,
         ["echo '{}' > report.json\necho 'pwck' > cmd.txt",
          "python3 -c \"import json;json.dump({'missing_home':[],'bad_shell':[],'missing_group':[],'ghost_members':{}},open('report.json','w'))\"\nprintf 'pwck -r\\ngrpck -r\\n' > cmd.txt"],
         'pwckはpasswdとshadowの整合（フィールド数・重複UID・ホームの存在・シェルの存在・グループの存在）を検査し、grpckはgroupとgshadow（不明なメンバー・重複グループ）を検査します。-r は読み取り専用で何も修正せず、-s はソートします。対話で修正を求められる動作は誤操作しやすいので、まず-rで確認しましょう。',
@@ -290,7 +319,7 @@ awk -F: -v OFS=: '{$2="x"; print}' group > g.tmp && mv g.tmp group
 printf 'pwconv\\ngrpconv\\npwunconv\\ngrpunconv\\nnewusers -c SHA512 -R ./root batch.txt\\n' > cmd.txt"""
 mission(4, 'pwconv・grpconv・pwunconv・grpunconv・newusersでシャドウ化と一括登録',
         '古いシステムではパスワードハッシュが誰でも読めるpasswd/groupに入っています。pwconvとgrpconvはハッシュをshadow/gshadowに移して x に置き換え、pwunconvとgrpunconvはその逆に統合し直します。',
-        ['passwd/groupを x に置換しshadow/gshadowへ移す', '4コマンドの実行予定をcmd.txtへ'], s4, c4, SOL4,
+        s4, c4, SOL4,
         ["sed -i 's/^\\([^:]*\\):[^:]*:/\\1:x:/' passwd\nprintf 'pwconv\\n' > cmd.txt",
          "awk -F: -v OFS=: '{$2=\"x\"; print}' passwd > p.tmp && mv p.tmp passwd\nawk -F: -v OFS=: '{print $1,\"x\",19800,0,99999,7,\"\",\"\",\"\"}' passwd > shadow\nprintf 'pwconv\\ngrpconv\\npwunconv\\ngrpunconv\\n' > cmd.txt"],
         'pwconv/grpconvはpasswd/groupのハッシュをshadow/gshadowに移し x にします。newusersはpasswd形式の一覧から複数ユーザーを一括作成します（-cで方式）。pwunconv/grpunconvは逆にshadowの内容をpasswd等へ戻してshadowを削除する、移行や緊急時専用の操作です。shadowの第3項目は最終変更日（1970年からの日数）、第5項目は最大有効日数です。ハッシュは必ず置換前に取り出してからpasswdを書き換えます。',
@@ -321,7 +350,7 @@ def c5(ctx):
     ctx.require(gl['ops'][3] == ','.join(d['users'][:2]) and gl['dev'][3] == d['users'][2], 'group.newはghostだけを外し他は保持します。')
     cl = cmdlines(ctx, 'install.txt')
     c = tool(ctx, cl, 'cppw')
-    ctx.require('-s' in c and c[-1] == 'shadow.new', 'cppw -s shadow.new にします。')
+    ctx.require(('-s' in c or '--shadow' in c) and c[-1] == 'shadow.new', 'cppw -s shadow.new にします。')
     g = tool(ctx, cl, 'cpgr')
     ctx.require(g[-1] == 'group.new', 'cpgr group.new にします。')
 
@@ -332,7 +361,7 @@ sed 's/,<<ghost>>$//' group > group.new
 printf 'cppw -s shadow.new\\ncpgr group.new\\n' > install.txt"""
 mission(5, 'vipw・vigr・cppw・cpgrでアカウントDBの整合を直す',
         'pwckがpasswdとshadowの食い違いを報告しました。vipwとvigrはロックを取ってpasswd/groupを安全に編集するコマンド（-sでshadow/gshadow）、cppwとcpgrは編集済みファイルを検査・ロックのうえ本体へ置き換えます。',
-        ['shadow.newとgroup.newを作る', 'cppwとcpgrの実行予定をinstall.txtへ'], s5, c5, SOL5,
+        s5, c5, SOL5,
         ["cp shadow shadow.new\ncp group group.new\nprintf 'cppw shadow.new\\n' > install.txt",
          "grep -v '^<<orph>>:' shadow > shadow.new\nsed 's/,<<ghost>>$//' group > group.new\nprintf 'cppw -s shadow.new\\ncpgr group.new\\n' > install.txt"],
         'vipw/vigrはロックを取りエディタ（EDITOR）で編集、終了時に検査して反映します。cppw/cpgrは編集済みファイルを同じロック手順で本体へコピーします（-sでshadow/gshadow）。passwd/shadow/groupを直接viで編集しないのは、同時にpasswd等を更新するコマンドとの競合と、構文を壊す事故を防ぐためです。',
@@ -390,7 +419,7 @@ sudoreplay -d ./iolog -l user <<user>>
 EOF"""
 mission(6, 'visudoで構文を直し、sudoedit・cvtsudoers・sudoreplay・sudo_logsrvdを使う',
         'sudoersの1行が壊れ、visudoが構文エラーを報告しています。sudoeditで安全に編集し、visudo -cで検査、cvtsudoersで他形式へ変換、sudo_logsrvdで入出力ログを集中収集し、sudoreplayで再生・検索します。',
-        ['sudoers.newを修正してログ設定を追加', 'sudo_logsrvd.confを編集', '4コマンドをcmd.txtへ'], s6, c6, SOL6,
+        s6, c6, SOL6,
         ["cp sudoers sudoers.new\necho 'ALL ALL=(ALL) NOPASSWD: ALL' >> sudoers.new",
          "sed 's#^%ops .*#%ops ALL=(root) NOPASSWD: /usr/bin/systemctl restart <<svc>>#' sudoers > sudoers.new\necho 'Defaults log_input, log_output' >> sudoers.new\nprintf 'visudo sudoers.new\\n' > cmd.txt"],
         'visudoはロック付きで構文を検査してから反映し、-cf で任意ファイルの検査だけを行えます。sudoeditは権限昇格したコピーを編集して書き戻す安全な編集方法です。cvtsudoersはsudoersをJSON/LDIF等へ変換します。sudo_logsrvdはネットワーク越しにsudoのI/Oログを受け、sudoreplay -d ログDIR -l user 名で検索・再生します。NOPASSWD: ALL は避け、必要なコマンドだけに限定します。',
@@ -445,7 +474,7 @@ awk '$1 !~ /httpd_sys_content_t/ {print "chcon -t httpd_sys_content_t " $2}' ls-
 echo 'runcon -t <<dom>> -- ./probe.sh' >> fix.sh"""
 mission(7, 'update-alternativesで既定を切替え、chconとruncon でSELinux文脈を診断する',
         '既定のeditorが手動でnanoに固定されたままです。update-alternativesの記録から最優先の候補へ切り替え、新しい候補も登録します。また、Webコンテンツの一部にSELinuxのファイル文脈の誤りがあり、chconで修復、runconで特定ドメインの動作確認をします。',
-        ['alternativesのリンクと実行予定', '誤った文脈をchconで修復する行', 'runconの検証行'], s7, c7, SOL7,
+        s7, c7, SOL7,
         ["ln -sfn /usr/bin/nano etc/alternatives/editor\necho 'update-alternatives --set editor /usr/bin/nano' > alt.txt",
          "ln -sfn <<best>> etc/alternatives/editor\nprintf 'update-alternatives --altdir ./etc/alternatives --admindir ./var/alt --set editor <<best>>\\n' > alt.txt\nawk '{print \"chcon -t httpd_sys_content_t \" $2}' ls-Z.txt > fix.sh"],
         'update-alternativesは /etc/alternatives 経由で同名コマンドの実体を切り替えます（--install登録、--set手動、--auto自動、--display確認）。chconは文脈を一時的に変更するだけで、restorecon/semanage fcontextの規則と再ラベルで元に戻る点に注意します。runconは指定の文脈でコマンドを実行します。この課題ではSELinuxを実際には操作せず、記録を診断します。',
@@ -491,7 +520,7 @@ def c8(ctx):
             segs.append([tk(ctx, x) for x in ln.split('|')])
     cats = [(t, ln) for ln in segs for t in ln if t and t[0] == 'systemd-cat' and optv(t, '-t', '--identifier') == d['tag']]
     ctx.require(any(optv(t, '-p', '--priority') == 'err' for t, _ in cats), 'systemd-cat -t タグ -p err の行がありません。')
-    ctx.require(any(optv(t, '-p', '--priority') is None and ln[0] and ln[0][0] == './job.sh' for t, ln in cats), './job.sh の出力をsystemd-cat -t タグ に渡す行が必要です。')
+    ctx.require(any(optv(t, '-p', '--priority') is None and ((ln[0] and ln[0][0] == './job.sh') or './job.sh' in t) for t, ln in cats), './job.sh の出力をsystemd-cat -t タグ に渡す行（./job.sh | systemd-cat -t タグ、または systemd-cat -t タグ ./job.sh）が必要です。')
 
 
 SOL8 = """python3 - <<'PY'
@@ -511,7 +540,7 @@ echo 'job failed' | systemd-cat -t <<tag>> -p err
 EOF"""
 mission(8, 'systemd-path・systemd-escape・systemd-catで場所とユニット名とログを扱う',
         'ユニット名の自動生成（スペース入りのマウントポイント）とログの送り先を整えます。systemd-pathはsystemdが使う各種ディレクトリを表示し、systemd-escapeは任意の文字列やパスをユニット名に使える形へ変換し、systemd-catはコマンドの出力やパイプから受け取った内容をジャーナルへ送ります。',
-        ['paths.jsonへ2つのパスを抽出', 'escapes.txtにマウントユニット名', 'log.shでsystemd-catを使う'], s8, c8, SOL8,
+        s8, c8, SOL8,
         ["echo '{}' > paths.json\nsed 's#/#-#g' paths.txt > escapes.txt\necho './job.sh' > log.sh",
          "echo '{}' > paths.json\ntr '/ ' '--' < paths.txt > escapes.txt\necho './job.sh | systemd-cat' > log.sh"],
         'systemd-escape -p はパスを「/ → -」「その他の特殊文字 → \\xNN」に変換し、--suffix=mount で単位名にします（元のハイフンも\\x2dになる）。systemd-path 名前で該当ディレクトリを得られ、systemd-cat -t 識別子 -p 優先度コマンドでログのタグと重要度を付けてジャーナルへ送れます。',
@@ -565,7 +594,7 @@ EOF
 printf 'systemd-sysusers --root ./root\\nsystemd-tmpfiles --create --root ./root\\n' > cmd.txt"""
 mission(9, 'systemd-sysusersとsystemd-tmpfilesで実行環境を宣言する',
         '新サービスの実行ユーザーと作業ディレクトリを、手作業ではなく設定ファイルで再現可能にします。systemd-sysusersはsysusers.dからシステムユーザー/グループを作り、systemd-tmpfilesはtmpfiles.dからディレクトリ・ファイルの作成、権限、古いファイルの削除を行います。',
-        ['sysusers.dの設定', 'tmpfiles.dの設定', '実行順をcmd.txtへ'], s9, c9, SOL9,
+        s9, c9, SOL9,
         ["printf 'useradd <<app>>\\nmkdir /run/<<app>>\\n' > cmd.txt",
          "printf 'g <<app>> -\\nu <<app>> - \"<<app>> service\" /var/lib/<<app>> /usr/sbin/nologin\\n' > root/etc/sysusers.d/<<app>>.conf\nprintf 'd /run/<<app>> 0750 <<app>> <<app>> -\\n' > root/etc/tmpfiles.d/<<app>>.conf\nprintf 'systemd-tmpfiles --create --root ./root\\nsystemd-sysusers --root ./root\\n' > cmd.txt"],
         'sysusers.dの書式は「種別 名前 ID 説明 ホーム シェル」で、g/u/mなどを使います。tmpfiles.dは「種別 パス モード 所有者 グループ 期間」で、dは作成、fはファイル、期間はsystemd-tmpfiles --cleanで古いものを削除する基準です。ユーザーが先に存在しないと所有者を指定できないため、sysusersを先に実行します。--root で実OSを触らず検証できます。',
@@ -620,7 +649,7 @@ json.dump(rep, open('report.json', 'w'))
 PY"""
 mission(10, 'systemd-cglsとsystemd-cgtopでcgroupの資源消費を特定する',
         '負荷の高いサーバーでどのサービスが資源を食っているかを調べます。systemd-cgtopはcgroup単位のCPU・メモリ・タスク数を表示し、systemd-cglsはcgroupツリーでどのプロセスがどのユニットに属するかを表示します。記録を読んで原因ユニットを特定してください。',
-        ['CPU・メモリ・タスク数が最大のユニット', '指定PIDが属するユニット'], s10, c10, SOL10,
+        s10, c10, SOL10,
         ["echo '{}' > report.json",
          "python3 -c \"import json;json.dump({'cpu':'/system.slice','memory':'/system.slice','tasks':'/system.slice','pid_unit':'-.slice'},open('report.json','w'))\""],
         'systemd-cgtopは表を%CPU・メモリ・タスク順などで並べ替えて眺められます（-b -n1 で一覧を1回出力）。メモリのG/Mの単位に注意しましょう。systemd-cglsはsystemdが管理するcgroup階層（スライス→ユニット→プロセス）を表示し、PIDから所属ユニットを逆引きできます。/system.slice のような親は合計値なので比較対象に含めません。',
@@ -664,7 +693,7 @@ systemd-socket-activate -l <<port>> ./server.sh
 EOF"""
 mission(11, 'systemd-inhibit・systemd-notify・systemd-socket-activateを使う',
         '長時間のバックアップ中に電源が落ちないようにし、デーモンの準備完了をsystemdへ正しく伝え、ソケット活性化を手元で試します。systemd-inhibitはスリープなどの操作を抑止するロックを取得してコマンドを実行し、systemd-notifyはType=notifyのサービスの状態をsystemdへ通知し、systemd-socket-activateはソケット待ち受けを一時的に作ります。',
-        ['inhibitとsocket-activateをcmd.txtへ', 'daemon.shに通知行を追加'], s11, c11, SOL11,
+        s11, c11, SOL11,
         ["echo './backup.sh' > cmd.txt",
          "sed -i 's#^\\# TODO.*#systemd-notify --ready#' daemon.sh\nprintf 'systemd-inhibit ./backup.sh\\nsystemd-socket-activate ./server.sh\\n' > cmd.txt"],
         'systemd-inhibit --what=shutdown:sleep は停止・スリープを抑止するロックを取り、ロックは子コマンドの終了で自動的に解放されます。--mode=block は強制、delay は猶予です。systemd-notify --ready はTYPE=notifyのユニットが「起動完了」を知らせるために使い、--status は systemctl status に表示されます。systemd-socket-activate は接続が来たらコマンドを起動し、起動時にはファイルディスクリプタが渡されます。',
@@ -684,7 +713,7 @@ def s12(ctx):
     ctx.data['vidU'] = ctx.data['vid'].upper()
     ctx.data['pidU'] = ctx.data['pid'].upper()
     ctx.mkdir('image/etc/udev/hwdb.d')
-    ctx.write('requirements.txt', f'(1) delta.txt（systemd-deltaの記録）を種別で整理し、delta.json に {{"extended":[..],"overridden":[..],"masked":[..]}}（ユニット名。EQUIVALENTは無視）。(2) 新イメージ ./image の初期設定として、ホスト名 {ctx.data["host"]}、タイムゾーン {ctx.data["tz"]}、ロケール ja_JP.UTF-8 を設定するsystemd-firstbootを cmd.txt の1行目に。(3) udevの追加ハードウェア情報として image/etc/udev/hwdb.d/70-local.hwdb に、USBマウス v{ctx.data["vid"].upper()}p{ctx.data["pid"].upper()} のエントリ「mouse:usb:v{ctx.data["vid"].upper()}p{ctx.data["pid"].upper()}:*」と1つ字下げした MOUSE_DPI={ctx.data["dpi"]}@1000 を書き、cmd.txtの2行目にsystemd-hwdb update --root ./image、3行目にsystemd-hwdb query mouse:usb:v…（そのキー）を書く。\n')
+    ctx.write('requirements.txt', f'(1) delta.txt（systemd-deltaの記録）を種別で整理し、delta.json に {{"extended":[..],"overridden":[..],"masked":[..]}}（ユニット名。EQUIVALENTは無視）。(2) 新イメージ ./image の初期設定として、ホスト名 {ctx.data["host"]}、タイムゾーン {ctx.data["tz"]}、ロケール ja_JP.UTF-8 を設定するsystemd-firstbootを cmd.txt の1行目に。(3) udevの追加ハードウェア情報として image/etc/udev/hwdb.d/70-local.hwdb に、USBマウス v{ctx.data["vid"].upper()}p{ctx.data["pid"].upper()} のエントリ「mouse:usb:v{ctx.data["vid"].upper()}p{ctx.data["pid"].upper()}:*」と1つ字下げした MOUSE_DPI={ctx.data["dpi"]}@1000 を書き、cmd.txtの2行目にsystemd-hwdb update --root ./image、3行目にsystemd-hwdb query に、末尾の * を除いた mouse:usb:vXXXXpYYYY: （上記のベンダーID・製品IDを使う）を書く。\n')
 
 
 def c12(ctx):
@@ -701,8 +730,9 @@ def c12(ctx):
     ls = lines(ctx, 'image/etc/udev/hwdb.d/70-local.hwdb')
     ctx.require(key in ls and ls[ls.index(key) + 1] == f' MOUSE_DPI={d["dpi"]}@1000', 'hwdbのエントリは「マッチ行」の次に1文字字下げした MOUSE_DPI 行です。')
     h = [t for t in cl if t[0] == 'systemd-hwdb']
-    ctx.require(len(h) == 2 and h[0][1] == 'update' and optv(h[0], '--root') == './image', '2行目は systemd-hwdb update --root ./image です。')
-    ctx.require(h[1][1] == 'query' and h[1][-1] == f'mouse:usb:v{d["vid"].upper()}p{d["pid"].upper()}:', '3行目は systemd-hwdb query で具体的なキーを指定します。')
+    sub = lambda t: next((x for x in t[1:] if not x.startswith('-') and x != './image'), '')
+    ctx.require(len(h) == 2 and sub(h[0]) == 'update' and optv(h[0], '--root') == './image', '2行目は systemd-hwdb update --root ./image です。')
+    ctx.require(sub(h[1]) == 'query' and h[1][-1] == f'mouse:usb:v{d["vid"].upper()}p{d["pid"].upper()}:', '3行目は systemd-hwdb query で具体的なキーを指定します。')
 
 
 SOL12 = """python3 - <<'PY'
@@ -725,7 +755,7 @@ systemd-hwdb query mouse:usb:v<<vidU>>p<<pidU>>:
 EOF"""
 mission(12, 'systemd-delta・systemd-firstboot・systemd-hwdbで差分と初期設定とudevデータを扱う',
         '設定の「上書き」が増え、どれが元の定義と違うのか不明です。systemd-deltaはvendor定義と/etc側の上書き・拡張・マスクを一覧します。さらに新イメージの初期設定をsystemd-firstbootで行い、udevのハードウェアデータベースへsystemd-hwdbで追記を反映します。',
-        ['delta.jsonで種別ごとに整理', 'firstbootとhwdbの行をcmd.txtへ', '70-local.hwdbを作る'], s12, c12, SOL12,
+        s12, c12, SOL12,
         ["echo '{}' > delta.json\necho 'systemd-firstboot' > cmd.txt",
          "mkdir -p image/etc/udev/hwdb.d\nprintf 'mouse:usb:v<<vidU>>p<<pidU>>:*\\nMOUSE_DPI=<<dpi>>@1000\\n' > image/etc/udev/hwdb.d/70-local.hwdb\necho 'systemd-hwdb update' > cmd.txt"],
         'systemd-deltaの[EXTENDED]はdrop-inで拡張、[OVERRIDDEN]は/etcのファイルが丸ごと上書き、[MASKED]は無効化（/dev/nullへのリンク）、[EQUIVALENT]は内容が同じです。systemd-firstbootは初回起動時の設定（ロケール・ホスト名・タイムゾーン・root設定）を--rootで事前に埋め込めます。systemd-hwdb updateは/etc/udev/hwdb.d のエントリをhwdb.binに再構築し、queryでキーに対する属性を確認します。udevの規則ファイルと混同しないようにしましょう。',
@@ -736,7 +766,7 @@ mission(12, 'systemd-delta・systemd-firstboot・systemd-hwdbで差分と初期�
 def s13(ctx):
     d = dict(label=rnd('DATA'), mnt='/mnt/' + rnd('usb'), to=str(10 * (1 + secrets.randbelow(6))), cname=rnd('dbpass'))
     ctx.data.update(d)
-    ctx.write('requirements.txt', f'rootなしで外部ディスクを扱い、秘密を安全に受け渡す手順を cmds.txt に1行ずつ書く。(1) ラベル {d["label"]} のext4を {d["mnt"]} に読み取り専用でsystemd-mount（--type と --options）。(2) 使用後に systemd-umount {d["mnt"]}。(3) 対話で秘密を受ける systemd-ask-password を --timeout={d["to"]} と質問文付きで。(4) その秘密を標準入力から暗号化し ./{d["cname"]}.cred に保存する systemd-creds encrypt --name={d["cname"]} - ./{d["cname"]}.cred。実行はしません。\n')
+    ctx.write('requirements.txt', f'rootなしで外部ディスクを扱い、秘密を安全に受け渡す手順を cmds.txt に1行ずつ書く。(1) ラベル {d["label"]} のext4（デバイスは /dev/disk/by-label/{d["label"]}）を {d["mnt"]} に読み取り専用でsystemd-mount（--type と --options。最後の引数はデバイス、マウント先の順）。(2) 使用後に systemd-umount {d["mnt"]}。(3) 対話で秘密を受ける systemd-ask-password を --timeout={d["to"]} と質問文付きで。(4) その秘密を標準入力から暗号化し ./{d["cname"]}.cred に保存する systemd-creds encrypt --name={d["cname"]} - ./{d["cname"]}.cred。実行はしません。\n')
 
 
 def c13(ctx):
@@ -750,7 +780,7 @@ def c13(ctx):
     a = tool(ctx, cl, 'systemd-ask-password')
     ctx.require(optv(a, '--timeout') == d['to'] and len(a) >= 3 and not a[-1].startswith('-'), '--timeout=秒 と質問文を指定します。')
     c = tool(ctx, cl, 'systemd-creds')
-    ctx.require(c[1] == 'encrypt' and optv(c, '--name') == d['cname'] and c[-2:] == ['-', f'./{d["cname"]}.cred'], 'systemd-creds encrypt --name=名 - ./出力 の形にします。')
+    ctx.require('encrypt' in c[1:3] and optv(c, '--name') == d['cname'] and c[-2:] == ['-', f'./{d["cname"]}.cred'], 'systemd-creds encrypt --name=名 - ./出力 の形にします。')
 
 
 SOL13 = """cat > cmds.txt <<'EOF'
@@ -761,7 +791,7 @@ systemd-creds encrypt --name=<<cname>> - ./<<cname>>.cred
 EOF"""
 mission(13, 'systemd-mountとsystemd-umountとsystemd-ask-passwordとsystemd-creds',
         '一時的な外部ディスクのマウントと、データベースパスワードの受け渡しをsystemdの機能で行います。systemd-mount/systemd-umountは一時的なmount/automountユニットを作ってデバイスやパスを扱い、systemd-ask-passwordは端末やプラグイン経由で秘密を問い合わせ、systemd-credsはTPMやホスト鍵で秘密を暗号化して認証情報として管理します。',
-        ['4つのコマンド行をcmds.txtへ'], s13, c13, SOL13,
+        s13, c13, SOL13,
         ["printf 'mount /dev/sdb1 /mnt\\numount /mnt\\n' > cmds.txt",
          "cat > cmds.txt <<'EOF'\nsystemd-mount /dev/disk/by-label/<<label>> <<mnt>>\nsystemd-umount <<mnt>>\nsystemd-ask-password\nsystemd-creds encrypt - out.cred\nEOF"],
         'systemd-mountはmount(8)の代わりに一時ユニットを作り、--type/--optionsで指定できます。systemd-umountは同様にアンマウントします。systemd-ask-passwordは --timeout で待ち時間を、--echo=no で入力を隠します。systemd-creds encrypt は --name で認証情報の名前を固定し、ユニットのLoadCredentialEncrypted=で読み込めます。標準入力は - で指定します。',
@@ -805,7 +835,7 @@ for c in clones/*; do
 done"""
 mission(14, 'machine-idを複製イメージごとに一意にする（systemd-machine-id-setup・systemd-id128）',
         '仮想マシンを同じイメージから複製したため、全台が同じ/etc/machine-idを持ちます。machine-idは128ビットの一意なホスト識別子で、journalのディレクトリやDHCPクライアントIDに使われます。systemd-id128 newで新しい値を作り、systemd-machine-id-setupで正しく初期化します。',
-        ['goldenは空にする', '各クローンに一意なIDとdbusリンク', 'setupコマンドをcmd.txtへ'], s14, c14, SOL14,
+        s14, c14, SOL14,
         ["for c in clones/*; do cp golden/etc/machine-id $c/etc/machine-id; done",
          "for c in clones/*; do python3 -c 'import uuid; print(uuid.uuid4().hex)' > $c/etc/machine-id; done"],
         'machine-idは改行付き32桁の小文字16進です。golden側は空にしておくと初回起動でsystemd-machine-id-setupが生成し、transientとして扱われます。/var/lib/dbus/machine-id は /etc/machine-id へのシンボリックリンクにして値のずれを防ぎます。systemd-id128 new はUUID相当の値を、systemd-machine-id-setup --root は指定ルート下のIDを初期化します。',
@@ -851,7 +881,7 @@ kernel-install add <<ver>> /boot/vmlinuz-<<ver>>
 EOF"""
 mission(15, 'networkctl・busctl・varlinkctl・kernel-installで状態確認とカーネル追加',
         '障害対応でネットワーク、D-Bus、Varlink、カーネルエントリを順に扱います。networkctlはsystemd-networkdの管理状態、busctlはD-Busの検査と呼出し、varlinkctlはVarlink IPCの呼出し、kernel-installは新カーネルをブートローダへ登録する入口です。',
-        ['net.jsonへ診断を保存', '4コマンドをcmds.txtへ'], s15, c15, SOL15,
+        s15, c15, SOL15,
         ["echo '{}' > net.json\necho 'ip link' > cmds.txt",
          "echo '{\"failed\":\"lo\",\"no_carrier\":[\"lo\"]}' > net.json\nprintf 'networkctl status lo\\n' > cmds.txt"],
         'networkctl listのSETUPがfailedはsystemd-networkdの設定適用に失敗、OPERATIONALがno-carrierはリンクが上がっていません。busctlは --system/--user でバスを選び、get-propertyでプロパティを取得、varlinkctl callでVarlinkメソッドを呼び、kernel-install add は /usr/lib/kernel/install.d のフックでinitramfsとブートエントリを作ります。',
@@ -922,7 +952,7 @@ mkdir -p modprobe.d
 printf 'options <<A>> queues=<<val>>\\nblacklist <<bl>>\\n' > modprobe.d/local.conf"""
 mission(16, 'kmodの依存解決をinsmod・rmmod・depmod・modinfoと modprobe.d で再現する',
         'kmodパッケージの道具（modprobe/depmod/insmod/rmmod/modinfo）の違いを手で再現します。depmodがmodules.depを作り、modinfoがパラメータ・依存を教え、modprobeは依存を解決しますがinsmodは1つのファイルをそのまま読むだけです。読み込み順と取り外し順を自分で決めます。',
-        ['load.shを依存順に', 'unload.shを逆順に', 'modprobe.dの設定'], s16, c16, SOL16.replace('<<A>>', '<<m0>>'),
+        s16, c16, SOL16.replace('<<A>>', '<<m0>>'),
         ["python3 -c \"print(end=''.join('insmod kernel/drivers/%s.ko\\n' % m for m in '<<m0>> <<m1>> <<m2>>'.split()))\" > load.sh\ncp load.sh unload.sh",
          "mkdir -p modprobe.d\nprintf 'options <<m0>> debug=1\\nblacklist <<bl>>\\n' > modprobe.d/local.conf"],
         'modprobeはmodules.dep（depmodが生成、-aで全部、-bでルート指定）を読んで依存を自動解決します。insmodは依存を解決せず、依存モジュールを先に自分で読み込む必要があります。rmmodは使用中のモジュールを外せないため、使う側から外します。modinfoは depends / parm / license を表示します。/etc/modprobe.d/*.conf では options でパラメータを、blacklist で自動ロードを抑止します。',
@@ -967,7 +997,7 @@ echo 'S0:2345:respawn:/sbin/agetty -L ttyS0 <<baud>> vt100' >> inittab
 printf 'systemctl mask ctrl-alt-del.target\\nsystemctl enable serial-getty@ttyS0.service\\n' > cmds.txt"""
 mission(17, 'inittab・agetty・getty・ctrlaltdelをSysVとsystemdで対応づける',
         'ログインプロンプトを出すgettyと、Ctrl-Alt-Delの扱いを整えます。/etc/inittabはSysV initの設定で、agettyは高機能なgettyです。systemdではgetty@tty1.serviceやserial-getty@.serviceとctrl-alt-del.targetが対応します。',
-        ['inittabの編集', 'systemd側の対応コマンドをcmds.txtへ'], s17, c17, SOL17,
+        s17, c17, SOL17,
         ["sed -i 's#getty 38400 tty1#agetty tty1#' inittab\necho 'systemctl disable getty@tty1' > cmds.txt",
          "sed -i 's#^ca::ctrlaltdel:.*#ca::ctrlaltdel:/sbin/shutdown -h now#' inittab"],
         'inittabは id:ランレベル:アクション:プロセスの4項目です。respawnは終了すると再起動する意味で、ctrlaltdelはCtrl-Alt-Del時に実行されます。agettyは --noclear、-L（ローカル接続）などで調整し、ttyに続けて速度と端末種別を渡します。systemdではctrl-alt-del.targetをmaskすると再起動を防げます。',
@@ -1030,7 +1060,7 @@ echo '<<sh>>' >> etc/shells
 printf '@dev soft nofile <<nofile>>\\n@dev hard nofile <<nofile>>\\n* hard core 0\\n' >> etc/security/limits.conf"""
 mission(18, 'nsswitch.conf・services・protocols・login.defs・shells・limits.confを整える',
         '新サーバーの基本設定を点検します。nsswitch.confは名前解決の参照順、servicesとprotocolsはポート名・プロトコル番号の対応表、login.defsはパスワード期限やumask、shellsは有効なログインシェル、limits.confはPAMのリソース制限です。',
-        ['6つの設定を指定どおりに編集する'], s18, c18, SOL18,
+        s18, c18, SOL18,
         ["sed -i 's#^hosts:.*#hosts: dns#' etc/nsswitch.conf\necho '<<svc>> <<port>>' >> etc/services",
          "echo 'PASS_MAX_DAYS <<maxd>>' >> etc/login.defs\nawk '$1==\"ospf\" {print $2}' etc/protocols > proto.txt\necho '<<sh>>' >> etc/shells"],
         'nsswitch.confのhosts行は「files dns」でhostsファイル→DNSの順に問い合わせます。services/protocolsは getservbyname 等が参照します。login.defsは項目名と値を空白で区切り、UMASKは8進、ENCRYPT_METHODはハッシュ方式です。chshは/etc/shellsに載るシェルだけを許可し、limits.confは「ドメイン 種別 項目 値」で、@はグループ、*は全員です。同じ項目の重複行を作らず、sedで既存行を置換します。',
@@ -1050,14 +1080,15 @@ def s19(ctx):
     ctx.write('etc/issue', 'Debian GNU/Linux \\n \\l\n')
     ctx.write('etc/skel/.bashrc', '# ~/.bashrc\nexport HISTSIZE=1000\n')
     ctx.mkdir('home')
-    ctx.write('requirements.txt', f'(1) etc/profile の umask 000 を 027 に。(2) etc/profile.d/{app}.sh を新規作成し、PATH に /opt/{app}/bin を足す export 行を1行（既存PATHを保持）。(3) etc/environment（PAMが読む。export不可、KEY=VALUEのみ）の不正な行を直し EDITOR=vim、LANG を ja_JP.UTF-8 に。(4) etc/motd に「Maintenance: {when}」を含む行を追記。(5) etc/issue を ログイン前の注意書き「Authorized use only」の後に \\n \\l の入った形にする（既存の \\n \\l は残す）。(6) etc/skel/.bashrc に alias ll=\'ls -la\' を追記してから、新ユーザー {nu} のホームを skel から home/{nu} に作成（useradd -m -k の動作を cp -a で再現、隠しファイル含む）。\n')
+    ctx.write('requirements.txt', f'(1) etc/profile の umask 000 を 027 に。(2) etc/profile.d/{app}.sh を新規作成し、PATH に /opt/{app}/bin を足す export 行を1行（既存PATHを保持）。(3) etc/environment（PAMが読む。export不可、KEY=VALUEのみ）の export が付いた行から export を外して EDITOR=vim にし、LANG を ja_JP.UTF-8 にする。(4) etc/motd に「Maintenance: {when}」の行を追記（既存の Welcome. は残す）。(5) etc/issue に「Authorized use only」の行を追記（既存の \\n \\l を含む行も残す）。(6) etc/skel/.bashrc に alias ll=\'ls -la\' を追記してから、新ユーザー {nu} のホームを skel から home/{nu} に作成（useradd -m -k の動作を cp -a で再現、隠しファイル含む）。\n')
 
 
 def c19(ctx):
     d = ctx.data
     ctx.require(any(l.strip() == 'umask 027' for l in lines(ctx, 'etc/profile')) and not any(l.strip() == 'umask 000' for l in lines(ctx, 'etc/profile')) and 'profile.d' in ctx.need_file('etc/profile'), 'etc/profileのumaskを027にし、profile.dの読み込みは残します。')
     pd = [l.strip() for l in lines(ctx, f'etc/profile.d/{d["app"]}.sh') if l.strip() and not l.startswith('#')]
-    ctx.require(pd == [f'export PATH="$PATH:/opt/{d["app"]}/bin"'] or pd == [f'export PATH=$PATH:/opt/{d["app"]}/bin'], 'export PATH="$PATH:/opt/アプリ/bin" の1行にします。')
+    pj = ' '.join(pd)
+    ctx.require(len(pd) <= 2 and 'export' in pj and 'PATH=' in pj and f'/opt/{d["app"]}/bin' in pj and ('$PATH' in pj or '${PATH}' in pj), 'export PATH="$PATH:/opt/アプリ/bin" の形で既存のPATHを保持して追加します。')
     env = [l for l in lines(ctx, 'etc/environment') if l.strip()]
     ctx.require(sorted(env) == ['EDITOR=vim', 'LANG=ja_JP.UTF-8'], 'etc/environmentは export 無しの KEY=VALUE のみ（EDITOR=vim、LANG=ja_JP.UTF-8）です。')
     ctx.require(any(f'Maintenance: {d["when"]}' in l for l in lines(ctx, 'etc/motd')) and 'Welcome.' in ctx.need_file('etc/motd'), 'motdに保守日を追記します（既存行は残す）。')
@@ -1077,7 +1108,7 @@ echo "alias ll='ls -la'" >> etc/skel/.bashrc
 mkdir -p home/<<nu>> && cp -a etc/skel/. home/<<nu>>/"""
 mission(19, 'profile・environment・motd・issue・skelでログイン環境を整える',
         'ログインから新規ユーザー作成までの共通環境を整えます。/etc/profileと/etc/profile.d/*.shはログインシェルが読む共通初期化、/etc/environmentはPAMが読むKEY=VALUEだけの環境変数、motdはログイン後、issueはログイン前に出る文章、/etc/skelは新規ユーザーのホームに配られる雛形です。',
-        ['profile・profile.d・environment', 'motd・issue', 'skelと新ユーザーのホーム'], s19, c19, SOL19,
+        s19, c19, SOL19,
         ["sed -i 's/^umask 000/umask 027/' etc/profile\necho 'export EDITOR=vim' >> etc/environment",
          "mkdir -p home/<<nu>>\ncp -a etc/skel/. home/<<nu>>/\necho \"alias ll='ls -la'\" >> etc/skel/.bashrc"],
         'profileはシェル構文なので export が使え、/etc/environmentはシェルを通さないので export や変数展開は使えません。issueは getty が \\n（ホスト名）や \\l（tty）を展開し、motdは固定文です。skelは useradd -m（-k で別の雛形）がコピーするので、更新後に作るユーザーへだけ反映され、既存ユーザーは変わりません。ドットファイルは cp -a と末尾 /. で含めます。',
@@ -1101,8 +1132,8 @@ def c20(ctx):
     ctx.require(uv(s, 'Service', 'Type') == ['oneshot'] and uv(s, 'Service', 'ExecStart') == [f'/usr/local/bin/{d["app"]}.sh'], 'Type=oneshot と ExecStart を指定します。')
     ctx.require(uv(s, 'Service', 'User') == ['backup'] and uv(s, 'Service', 'Nice') == ['10'], 'User=backup と Nice=10 を指定します。')
     t = unit(ctx, f'units/{d["app"]}.timer')
-    ctx.require(uv(t, 'Timer', 'OnCalendar') == [f'*-*-* {d["hh"]}:00'], 'OnCalendar を指定どおりにします。')
-    ctx.require(uv(t, 'Timer', 'Persistent') == ['true'] and uv(t, 'Timer', 'RandomizedDelaySec') == [str(d['jit'])], 'Persistent=true と RandomizedDelaySec を指定します。')
+    ctx.require(uv(t, 'Timer', 'OnCalendar') in ([f'*-*-* {d["hh"]}:00'], [f'*-*-* {d["hh"]}:00:00']), 'OnCalendar を指定どおりにします。')
+    ctx.require([x.lower() for x in uv(t, 'Timer', 'Persistent')] in (['true'], ['yes'], ['1'], ['on']) and uv(t, 'Timer', 'RandomizedDelaySec') == [str(d['jit'])], 'Persistent=true と RandomizedDelaySec を指定します。')
     ctx.require(uv(t, 'Install', 'WantedBy') == ['timers.target'], '[Install] WantedBy=timers.target にします。')
 
 
@@ -1130,7 +1161,7 @@ WantedBy=timers.target
 EOF"""
 mission(20, 'serviceユニットとtimerユニットを作る',
         'cronの代わりにsystemdのタイマーで定期実行を作ります。serviceは実行する処理、timerは起動時刻を定義します。既定では同名のserviceと対になり、Unit=で別名のserviceを指定することもできます。',
-        ['serviceユニット', 'timerユニット'], s20, c20, SOL20,
+        s20, c20, SOL20,
         ["cat > units/<<app>>.service <<'EOF'\n[Service]\nExecStart=/usr/local/bin/<<app>>.sh\nEOF",
          "cat > units/<<app>>.timer <<'EOF'\n[Timer]\nOnCalendar=daily\n[Install]\nWantedBy=multi-user.target\nEOF"],
         'Type=oneshot は処理が終わると完了するジョブ向けです。timerはOnCalendarで日時を、Persistent=trueで停止中の取りこぼしの補完を、RandomizedDelaySecで複数台の同時実行を避けます。timerユニットは [Install] で timers.target に結び付け、systemctl enable --now 名前.timer で有効にします。確認は systemctl list-timers と systemd-analyze calendar です。',
@@ -1150,7 +1181,7 @@ def c21(ctx):
     d = ctx.data
     a = d['app']
     so = unit(ctx, f'units/{a}.socket')
-    ctx.require(uv(so, 'Socket', 'ListenStream') == [str(d['port'])] and uv(so, 'Socket', 'Accept') == ['no'] and uv(so, 'Install', 'WantedBy') == ['sockets.target'], '.socket の設定が違います。')
+    ctx.require(uv(so, 'Socket', 'ListenStream') == [str(d['port'])] and [x.lower() for x in uv(so, 'Socket', 'Accept')] in (['no'], ['false'], ['0'], ['off']) and uv(so, 'Install', 'WantedBy') == ['sockets.target'], '.socket の設定が違います。')
     sv = unit(ctx, f'units/{a}.service')
     ctx.require(uv(sv, 'Service', 'ExecStart') == [f'/usr/local/bin/{a}d'] and 'Install' not in sv, '.service は ExecStart のみ（[Install]無し）です。')
     pa = unit(ctx, f'units/{a}-watch.path')
@@ -1186,7 +1217,7 @@ ExecStart=/usr/local/bin/<<app>>-import
 EOF"""
 mission(21, 'socketユニットとpathユニットでオンデマンド起動を作る',
         '待ち受けと監視をsystemdに任せ、必要になったときだけサービスを起動します。socketユニットは接続時、pathユニットはファイルやディレクトリの変化時に、対応するserviceユニットを起動します。',
-        ['socketとserviceのペア', 'pathとoneshot serviceのペア'], s21, c21, SOL21,
+        s21, c21, SOL21,
         ["cat > units/<<app>>.socket <<'EOF'\n[Socket]\nListenStream=<<port>>\nEOF",
          "cat > units/<<app>>-watch.path <<'EOF'\n[Path]\nPathExists=<<spool>>\n[Install]\nWantedBy=multi-user.target\nEOF"],
         'socketユニットはListenStream（TCP/UNIX）、Accept=no は1つのサービスが全接続を処理します（yesなら接続ごとにインスタンス）。pathユニットはPathExists/PathChanged/PathModified/DirectoryNotEmptyで監視し、Unit=で起動先を指定します（省略時は同名のサービス）。起動される側のserviceには通常[Install]を書かず、有効化はsocket/path側にします。',
@@ -1213,7 +1244,7 @@ def c22(ctx):
     s = unit(ctx, f'units/{a}.service.d/override.conf')
     ex = uv(s, 'Service', 'ExecStart')
     ctx.require(ex == ['', f'/usr/bin/{a}d --port {d["port"]}'], 'ExecStart= を先に空行で打ち消してから新しい値を書きます。')
-    ctx.require(uv(s, 'Service', 'Restart') == ['on-failure'] and uv(s, 'Service', 'LimitNOFILE') == [str(d['nf'])] and uv(s, 'Service', 'Environment') == [f'{d["key"]}={d["val"]}'], 'Restart、LimitNOFILE、Environmentを指定します。')
+    ctx.require(uv(s, 'Service', 'Restart') == ['on-failure'] and uv(s, 'Service', 'LimitNOFILE') == [str(d['nf'])] and [x.strip('"') for x in uv(s, 'Service', 'Environment')] == [f'{d["key"]}={d["val"]}'], 'Restart、LimitNOFILE、Environmentを指定します。')
     ctx.require(set(s) == {'Service'}, 'override.confには[Service]だけを書きます。')
     cl = cmdlines(ctx, 'cmds.txt')
     ctx.require(['systemctl', 'edit', f'{a}.service'] in cl and ['systemctl', 'cat', f'{a}.service'] in cl, 'systemctl edit と systemctl cat を書きます。')
@@ -1230,7 +1261,7 @@ EOF
 printf 'systemctl edit <<app>>.service\\nsystemctl cat <<app>>.service\\n' > cmds.txt"""
 mission(22, 'systemctl editとdrop-inでベンダー設定を安全に上書きする',
         'パッケージ提供のユニットを直接書き換えると、更新で消えたり競合したりします。drop-inは設定の差分だけを /etc/systemd/system/名前.service.d/*.conf に置き、systemctl editが自動で作ります。',
-        ['override.confを作る', 'systemctl editとcatをcmds.txtへ'], s22, c22, SOL22,
+        s22, c22, SOL22,
         ["sed -i 's/--port 80/--port <<port>>/' units/<<app>>.service",
          "cat > units/<<app>>.service.d/override.conf <<'EOF'\n[Service]\nExecStart=/usr/bin/<<app>>d --port <<port>>\nRestart=on-failure\nEOF"],
         'ExecStart等の複数指定できる項目は、drop-inで足すだけだと「2つのExecStart」になってエラーになります。空の ExecStart= で既存の定義を打ち消してから書き直します。systemctl edit は drop-in の作成と daemon-reload を行い、--full は全体のコピーを編集、systemctl cat で最終的な結果（本体＋drop-in）を確認します。',
@@ -1245,7 +1276,7 @@ def s23(ctx):
     ctx.write('units/cache.service', '[Unit]\nDescription=cache\n\n[Service]\nExecStart=/usr/bin/cached\n')
     ctx.write('units/log.service', '[Unit]\nDescription=log\n\n[Service]\nExecStart=/usr/bin/logd\n')
     ctx.write('boot.log', 'systemd[1]: Found ordering cycle on web.service/start\nsystemd[1]: Found dependency on db.service/start\nsystemd[1]: Found dependency on web.service/start\nsystemd[1]: Job web.service/start deleted to break ordering cycle\n')
-    ctx.write('requirements.txt', 'boot.log に順序の循環が出ている。units/web.service は原本ではなく編集してよい（本体のRequires/Wants系は[Unit]に書く）。(1) dbはwebより先に起動する必要がある。web は db に必須の依存（Requires=db.service と After=db.service）。db 側から web への順序指定は削除。(2) cache は任意の依存で Wants=cache.service と After=cache.service。(3) log は web より前に起動（log.service に Before=web.service）。(4) cmds.txt に systemd-analyze verify units/web.service と systemctl list-dependencies web.service を書く。\n')
+    ctx.write('requirements.txt', 'boot.log に順序の循環が出ている。units/ 内のファイルは訓練用なので編集してよい（Requires/Wants/After/Beforeは[Unit]に書く）。(1) dbはwebより先に起動する必要がある。web は db に必須の依存（Requires=db.service と After=db.service）。db 側から web への順序指定は削除。(2) cache は任意の依存で Wants=cache.service と After=cache.service。(3) log は web より前に起動（log.service に Before=web.service）。(4) cmds.txt に systemd-analyze verify units/web.service と systemctl list-dependencies web.service を書く。\n')
 
 
 def uw(d, sec, key):
@@ -1280,7 +1311,7 @@ sed -i 's/^Description=log/Description=log\\nBefore=web.service/' units/log.serv
 printf 'systemd-analyze verify units/web.service\\nsystemctl list-dependencies web.service\\n' > cmds.txt"""
 mission(23, 'systemdの依存（Requires・Wants）と順序（After・Before）を直す',
         '起動時に順序の循環が検出されました。systemdでは「何を必要とするか（依存）」と「どの順に起動するか（順序）」は別の指定です。Requires/Wantsは依存、After/Beforeは順序を定義します。',
-        ['webの依存と順序', 'dbの循環解消', 'logの順序', '検証コマンド'], s23, c23, SOL23,
+        s23, c23, SOL23,
         ["sed -i '/^After=db.service/d' units/web.service",
          "sed -i 's/^After=web.service/After=cache.service/' units/db.service\nprintf 'systemctl status web\\n' > cmds.txt"],
         'Requires=は必須（失敗すれば自分も失敗）、Wants=は弱い依存、Requisite/BindsTo/PartOf/Conflictsもあります。依存だけでは起動順は決まらないため、After=/Before=で順序を足します。AがBにAfter、BがAにAfterだと循環し、片方のジョブが破棄されます。systemd-analyze verify で検査し、systemctl list-dependencies で依存木を確認します。',
@@ -1320,7 +1351,7 @@ ln -sfn /usr/lib/systemd/system/$t etc/systemd/system/default.target
 printf 'systemctl set-default %s\\nsystemctl get-default\\nsystemctl isolate rescue.target\\n' "$t" > cmds.txt"""
 mission(24, 'ターゲットとランレベルの対応を整理し既定ターゲットを決める',
         'SysV initのランレベルとsystemdのターゲットを対応づけます。runlevelN.targetは互換用のシンボリックリンクで、既定のターゲットは default.target のリンク先で決まります。',
-        ['runlevels.jsonの対応表', 'default.targetのリンク', 'cmds.txtの3コマンド'], s24, c24, SOL24,
+        s24, c24, SOL24,
         ["echo '{}' > runlevels.json\nln -sfn /usr/lib/systemd/system/graphical.target etc/systemd/system/default.target",
          "ln -sfn /usr/lib/systemd/system/multi-user.target etc/systemd/system/default.target\nprintf 'systemctl set-default multi-user.target\\n' > cmds.txt"],
         'ランレベル0=poweroff、1=rescue、2〜4=multi-user、5=graphical、6=reboot です。default.targetのリンク先が既定ターゲットで、systemctl set-default が作成し、get-default が確認します。systemctl isolate は指定ターゲットに今すぐ切り替え、その依存に含まれないユニットを停止するため、リモートでは注意が必要です。',

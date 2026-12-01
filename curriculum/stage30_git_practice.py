@@ -107,7 +107,79 @@ def resolve(ctx, repo, s, what):
     return out
 
 
+# 達成条件の書き直し（番号: 達成条件）
+OVR30 = {
+1: ['bare リポジトリ remote.git を作り、その main に memo.txt（中身は <<tok>> だけ）をcommitして push する',
+    'remote.git を clone した work の上流（追跡先）が origin/main になっている'],
+2: ['repo/app.conf の2か所の変更のうち、requirements.txt が指定した側（timeout か debug）だけを git add -p でステージして1つcommitする',
+    '指定されなかった側の変更は、未ステージのまま作業ツリーに残す'],
+3: ['直前のcommitのメッセージを「fix: <<tok>> message」に直す（誤字 mesage の修正）',
+    'notes.txt を同じcommitに含める（commitの数は増やさない）'],
+4: ['config.ini の誤編集を破棄し、draft.txt はステージだけ取り消す（ファイルは残す）',
+    'wip-typo-<<tok>> を feature/<<tok>> に改名し、merged-<<tok>> だけを削除する（unmerged-<<tok>> は残す）',
+    'タグ v1.0 から hotfix/<<tok>> ブランチを作り、そのブランチに切り替える'],
+5: ['soft・mixed・hard の3つのリポジトリで、それぞれ直前のcommit（c3）を取り消す',
+    'soft は変更がステージに残り、mixed は未ステージで残り、hard は変更ごと消えている状態にする'],
+6: ['commit「add buggy <<tok>>」の変更だけを打ち消す revert commit を、新しく1つ積む（履歴は書き換えない）',
+    '前後のcommitの内容（a.txt・b.txt）は残る'],
+7: ['feature/x を main に merge し、settings.conf の衝突を方針どおりに解消する（timeout は main 側の値 <<a>>、retries=<<r>> と level=debug は取り込む）',
+    '衝突マーカー（<<<<<<< など）が残っていない',
+    'main と feature/x を親に持つ merge commit を完成させる'],
+8: ['feature の3つのcommitを、最新の main の先頭に付け替える（rebase）',
+    'merge commit は作らず、3つのcommitの順序とメッセージは変えない'],
+9: ['feature の4つのcommitを、2番目(oops typo)=fixup、3番目(tmp)=squash、4番目=reword（件名を「docs: update <<tok>> message」に直す）で2つにまとめる',
+    'エディタは開かず、GIT_SEQUENCE_EDITOR と GIT_EDITOR に sed を指定して git rebase -i main を実行する'],
+10: ['dev の「hotfix-<<tok>>: fix crash」だけを release に取り込む（dev の他の変更は入れない）',
+     '取り込み元のcommit IDがメッセージに記録されている（cherry-pick -x）'],
+11: ['wip-<<tok>> という名前で、未追跡ファイルも含めて退避し、hotfix に切り替えてcommitを1つ作る',
+     'main に戻り、wip-<<tok>> は pop で復元（スタックから消す）、old-<<tok>> は apply で notes.txt に適用（スタックに残す）'],
+12: ['main を、reset --hard の前の先頭だった commit「release <<tok>>」の位置へ戻す',
+     '削除した feature/<<tok>> を、先頭だった commit「feature end <<tok>>」で作り直す'],
+13: ['git bisect run で、最初に mode=broken になったcommitのIDを求め、culprit.txt（課題フォルダ直下）に書く',
+     'git bisect reset で探索を終え、main に戻っている'],
+14: ['repo/auth.py の履歴から、MAX_USERS の行を最後に変えたcommit、legacy_<<tok>> を最初に導入したcommit、「retry = <<rv>>」の行を変えたcommit のIDを求める',
+     'answer.json（課題フォルダ直下）に {"blame","pickaxe","regex"} の3キーで書く'],
+15: ['repo の枝分かれ・合流を git log --graph で graph.txt（課題フォルダ直下）に保存する',
+     '未ステージ・ステージ済みの変更ファイル、v1〜v2 の変更ファイルと追加行数、mergeコミット数を answer.json に書く'],
+16: ['commit「release <<tok>>」に注釈付きタグ v<<ver>>（メッセージ「Release <<ver>>」）を付け、軽量タグ tmp-<<tok>> を削除する',
+     'tag-verify.txt を読み、署名検証の結果（good・bad・unverified）と鍵IDを verdict.json に書く'],
+17: ['mine の main に同僚のcommitを取り込み、merge commit を作らずに origin へ push する',
+     'squash した topic を、同僚の更新を踏まない --force-with-lease で origin へ push する',
+     'backup.git を remote「backup」として追加し、main を push する'],
+18: ['repo から ../wt-hotfix に worktree を作り、ブランチ hotfix/<<tok>> でcommitを1つ作る',
+     'repo 本体は sparse-checkout で services/<<svc>> だけを展開する（他の services と docs は外す）'],
+19: ['app に、隣のリポジトリ util を vendor/util として submodule で追加する',
+     'util のタグ v1.0 のcommitに固定し、.gitmodules と vendor/util を含めてcommitする'],
+20: ['donor の feature（main から3commit）を format-patch で課題フォルダ直下の patches/ に出力する',
+     'receiver で git am により、作者情報を保ったまま3commitとして適用する'],
+21: ['.gitignore で dist-<<tok>>/・*.log（keep.log は除く）・.env・node_modules/ を無視し、commit済みの debug.log を追跡から外す（ファイルは残す）',
+     '.gitattributes に、改行・binary・Git LFS の設定を requirements.txt どおりに書く',
+     'lfs-pointer.txt の oid と size を lfs.json に書く'],
+22: ['repo の pre-commit hook: 追加行に DONOTCOMMIT-<<tok>> を含むcommitを拒否する',
+     'repo の commit-msg hook: 1行目が「feat: 」「fix: 」「docs: 」で始まらないメッセージを拒否する',
+     '2つの hook に実行権限を付ける'],
+23: ['home/.gitconfig に alias lg と alias st を登録する',
+     'work/ 配下のリポジトリでだけ home/.gitconfig-work を includeIf（gitdir）で読み込み、personal/ では読み込まない'],
+24: ['config.env の秘密情報を全履歴から消し、refs/original・reflog・到達不能オブジェクトまで片付ける',
+     'リモート origin.git がある場合は、書き換えた履歴を反映する',
+     'rotate.json に、鍵の無効化・強制push・全員のclone作り直しの要否を書く'],
+25: ['team.txt を読み、ブランチ戦略（trunk か gitflow）とPRの宛先 base を strategy.json に書く',
+     'feature/<<tok>> の3つのcommitを base の最新の上に載せ、「feat: …」で始まる1つのcommitにまとめる'],
+26: ['消した tmp ブランチにあった commit「lost work <<tok>>」を git fsck で見つけ、rescued/<<tok>> ブランチとして救出する',
+     '救出したあとに git gc で整理し、fsck がエラーを出さない状態にする'],
+27: ['origin.git から、直近3commitだけを取った浅い clone を shallow に作る',
+     'origin.git から、全commitを取りつつ blob を後で取る partial clone を partial に作る'],
+28: ['git clean -ndx の出力（消える一覧）を preview.txt（課題フォルダ直下）に保存する',
+     'junk-<<tok>>.tmp・scratch-<<tok>>/・build-cache/ を消し、.env だけ残す（-e .env）'],
+}
+THINK30 = {13: 'test.sh は、壊れている状態で失敗（終了コードが0以外）を返します。正常な側の目印はタグ good です。'}
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
+    if 'requirements.txt' not in story:
+        story += '\n具体的な条件（名前・合言葉・ブランチ名など）は requirements.txt に書かれています（cat requirements.txt で読めます）。'
+    objectives = OVR30.get(n, objectives)
+    thinking = THINK30.get(n, thinking)
     register(id=f'30-{n}', stage=S, title=title, story=story + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
@@ -130,7 +202,7 @@ def c1(ctx):
     ctx.require(rc == 0 and out == t, 'remote.git のmainに、中身が指定トークンだけの memo.txt がありません。pushしましたか。')
     need_repo(ctx, 'work')
     url = g(ctx, 'work', 'remote', 'get-url', 'origin')
-    ctx.require(os.path.realpath(ctx.p('remote.git')) == os.path.realpath(os.path.join(str(ctx.p('work')), url)), 'work の origin が remote.git を指していません（clone で作ります）。')
+    ctx.require(os.path.realpath(ctx.p('remote.git')) == os.path.realpath(os.path.join(str(ctx.p('work')), url[7:] if url.startswith('file://') else url)), 'work の origin が remote.git を指していません（clone で作ります）。')
     rc, up = gr(ctx, 'work', 'rev-parse', '--abbrev-ref', '@{u}')
     ctx.require(rc == 0 and up == 'origin/main', '上流が origin/main になっていません（push -u）。')
     ctx.require(g(ctx, 'work', 'status', '--porcelain') == '', 'work に未コミットの変更が残っています。')
@@ -1347,7 +1419,8 @@ def c28(ctx):
     t = d['tok']
     need_repo(ctx, 'repo')
     pv = sorted(x.strip() for x in ctx.need_file('preview.txt').splitlines() if x.strip())
-    ctx.require(pv == d['exp'], 'preview.txt は、掃除前に実行した git clean -ndx の出力（Would remove ...）と同じにします。')
+    ctx.require(pv == d['exp'] or pv == [e for e in d['exp'] if e != 'Would remove .env'],
+                'preview.txt は、掃除前に実行した git clean -ndx の出力（Would remove ...）と同じにします。')
     ctx.require(not ctx.exists(f'repo/junk-{t}.tmp') and not ctx.exists(f'repo/scratch-{t}') and not ctx.exists('repo/build-cache'), '対象のファイルが消えていません（git clean -fdx）。')
     ctx.require(ctx.read('repo/.env') == 'SECRET=keep\n', '.env は残します（-e で除外）。')
     ctx.require(ctx.read('repo/a.txt') == 'a\n' and ctx.isfile('repo/.gitignore'), '追跡中のファイルは変わりません。')

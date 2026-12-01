@@ -140,7 +140,7 @@ register(
                 "最も新しく更新されたファイル名を `submit ファイル名` で提出する"],
     hints=["`ls -l` で更新日時は見えますが、目で比べるのは大変。`ls` には並び替えのオプションがあります。",
            "`-t` (time) を付けると更新日時の新しい順に並びます。`-h` でサイズも読みやすくなります。",
-           "`ls -lht logs/` の一番上の行が答え。ファイル名だけなら `ls -t logs | head -n 1`。"],
+           "`-l` と `-t` を組み合わせた一覧の一番上の行が、最後に更新されたファイルです。そのファイル名を `submit` に渡します。"],
     answer="ls -lht logs/\nsubmit <<newest>>",
     explanation="""
 `ls` の並び替え系オプション:
@@ -191,7 +191,7 @@ register(
                 "空ファイル: `myapp/README.md` `myapp/src/main.py` `myapp/tests/unit/test_main.py`"],
     hints=["普通の `mkdir a/b/c` は、途中の `a` や `a/b` が無いとエラーになります。途中も自動で作るオプションがあります。",
            "`mkdir -p`（parents）で深い階層を一気に作れます。空ファイルの作成は `touch` です。",
-           "`mkdir -p myapp/src/components myapp/src/utils myapp/tests/unit myapp/docs` → `touch myapp/README.md myapp/src/main.py myapp/tests/unit/test_main.py`"],
+           "先に `mkdir -p` へ4つのディレクトリのパスをまとめて渡し、次に `touch` へ3つのファイルのパスをまとめて渡します。パスは `myapp/` から始まる相対パスで書きます。"],
     answer="mkdir -p myapp/src/components myapp/src/utils myapp/tests/unit myapp/docs\ntouch myapp/README.md myapp/src/main.py myapp/tests/unit/test_main.py",
     explanation="""
 `mkdir -p` (parents) は、途中のディレクトリが無ければまとめて作成し、既に存在してもエラーにしません。
@@ -254,7 +254,7 @@ register(
                 "`nginx.conf`を `nginx.conf.bak` という名前でコピーする（元ファイルは残す）"],
     hints=['ファイルのコピーは `cp コピー元 コピー先`。ただしディレクトリをコピーするにはオプションが必要です。',
            "`cp -r`（recursive: 再帰的）でディレクトリを中身ごとコピーできます。",
-           "`cp -r config config_backup` と `cp nginx.conf nginx.conf.bak`。"],
+           "ディレクトリは `cp -r` でコピー元とコピー先の2つを指定します。コピー先の `config_backup` は事前に作らないのがコツです。`nginx.conf` のほうはオプションなしの `cp` で足ります。"],
     answer="cp -r config config_backup\ncp nginx.conf nginx.conf.bak\nls -la config_backup config_backup/db",
     explanation="""
 `cp -r`（または `-R`）はディレクトリを再帰的に、隠しファイルも含めて丸ごとコピーします。
@@ -311,14 +311,14 @@ register(
     id="1-6", stage=S, title="rm -rf は慎重に",
     story="""
 ディスク容量が逼迫している。不要な`tmp_cache/`と、カレントにある一時ファイル `*.tmp` を削除してほしい。
-ただし`important/`と、一時ファイルの名前に .bak が付いたバックアップは保持対象だ。**絶対に消してはいけない。**
+ただし`important/`と、`.bak` で終わるバックアップファイルは保持対象だ。**絶対に消してはいけない。**
 """,
     objectives=["`tmp_cache/`を中身ごと削除する（書き込み禁止ファイル入り）",
                 "カレントディレクトリの `*.tmp` ファイルをすべて削除する",
                 "顧客データと .bak のバックアップは残す"],
     hints=["ディレクトリを消すには再帰オプションが必要。書き込み禁止ファイルがあると確認を求められます。消す前に `ls` で対象を確認！",
            "`rm -r` で再帰削除、`-f` で確認なし強制削除。`*.tmp` のようなワイルドカード（glob）も使えます。",
-           "まず `ls *.tmp` で対象を確認 → `rm -rf tmp_cache` → `rm *.tmp`。"],
+           "まず `ls *.tmp` で、ワイルドカードが何に展開されるかを確認します。そのうえでディレクトリには `rm -rf`、一時ファイルにはパターン付きの `rm` を使います。"],
     answer="ls -la            # まず対象を確認\nls *.tmp          # 消す前にワイルドカードの展開結果を確認\nrm -rf tmp_cache\nrm *.tmp",
     explanation="""
 `rm` のオプション:
@@ -384,7 +384,7 @@ register(
                 "`manual.txt` から「最新パスコード」を探し、`submit 値` で提出する（「旧パスコード」は対象外）。検索方法は自由で、less の / 検索も使えます。"],
     hints=["ファイルの先頭だけ見るコマンド、末尾だけ見るコマンドがあります。画面に出た結果は `>` でファイルに保存できます。",
            "`head -n 行数` と `tail -n 行数`。`less ファイル` の中では `/文字列` で検索、`n` で次の候補、`q` で終了。",
-           "`head -n 3 server.log > header.txt` / `tail -n 5 server.log > last5.txt` / `less manual.txt` → `/パスコード` → `n` で次へ。"],
+           "`head` と `tail` は `-n` の後ろに行数を書き、出力は `>` で保存します。パスコードは `less manual.txt` を開いて `/最新` で検索すると見つかります。見つけた値を `submit` に渡します。"],
     answer="head -n 3 server.log > header.txt\ntail -n 5 server.log > last5.txt\nless manual.txt     # /パスコード で検索、n で次へ、q で終了\nsubmit <<code>>",
     explanation="""
 ・`head -n 3 file` … 先頭3行（`-n` を省略すると10行）
@@ -448,11 +448,11 @@ register(
 秘密情報を含むものだけでなく、環境ごとの設定もまとめて整理してください。セキュリティ監査の前に、これらを1か所のバックアップ階層へ **移動** して整理せよ。
 """,
     objectives=["`backup/secrets/2025/` を作成する",
-                "`messy_project/` 配下の値が設定済みの3ファイル（.env、.env.production、.env.local）を、ファイル名を変えずそこへ **移動** する",
+                "`messy_project/` 配下の、値が設定済みの `.env` 系3ファイル（`.env.example` は除く）を、ファイル名を変えずそこへ **移動** する",
                 "`messy_project/.env.example` はテンプレートとして、内容も場所も変えずに残す"],
     hints=["隠しファイルは `ls -la` で各ディレクトリを確認すれば見つかります。どこにあるか一気に調べる方法もあります。",
            "`mkdir -p` で深い階層を作成、`mv 移動元... 移動先/` で複数ファイルを一度に移動できます。探索は `ls -laR` で隠れたものを含めて一覧し、cat で設定の用途を確かめます。",
-           "`mkdir -p backup/secrets/2025` → `mv messy_project/.env messy_project/api/.env.production messy_project/frontend/.env.local backup/secrets/2025/`"],
+           "`mkdir -p` で保存先を作り、`mv` に見つけた3ファイルのパスをすべて並べ、最後の引数に保存先ディレクトリを書きます。移動後は `ls -la` で保存先を確認しましょう。"],
     answer="find messy_project -name '.env*'     # どこにあるか調べる\nmkdir -p backup/secrets/2025\nmv messy_project/.env messy_project/api/.env.production messy_project/frontend/.env.local backup/secrets/2025/\nls -la backup/secrets/2025",
     explanation="""
 `mv` は「移動」と「名前変更（リネーム）」の両方を担うコマンドです:

@@ -172,7 +172,7 @@ register(
     hints=["スクリプトは「コマンドを並べたテキストファイル」です。1行目の `#!` で実行するプログラムを指定し、`chmod +x` で実行可能にします。",
            "引数の個数は `$#`、全引数は `\"$@\"`（1個ずつ正しく分けてくれる）。`for name in \"$@\"; do ...; done` でループ。"
            "既定値付きの変数展開は `${GREETING:-Hello}`（未設定なら Hello）。",
-           "`vim greet.sh` で次を書いて `chmod +x greet.sh`:\n  #!/bin/bash\n  greeting=\"${GREETING:-Hello}\"\n  echo \"引数の数: $#\"\n  for name in \"$@\"; do echo \"$greeting, $name!\"; done"],
+           "`vim greet.sh` などで、1行目に shebang、続けて「挨拶の変数の設定」「引数の数の表示」「引数ごとのループ」の順に書きます。保存したら `chmod +x greet.sh` を忘れずに。`./greet.sh Tux \"Linux Taro\"` で動作を確かめましょう。"],
     answer="cat > greet.sh <<'EOF'\n" + GREET_SOL + "\nEOF\nchmod +x greet.sh\n./greet.sh Tux \"Linux Taro\"\nGREETING=Hi ./greet.sh Alice",
     explanation="""
 ・**shebang**（`#!/bin/bash`）… 1行目に書く「このファイルは bash で実行してね」という指定。無いと `./greet.sh` で意図しないシェルが使われます
@@ -272,7 +272,7 @@ register(
                 "それ以外 → `OK: ファイル名` を表示して **終了コード 0**（`my report.txt` のような空白入りの名前でも正しく動くこと）"],
     hints=["`if 条件; then ...; elif 条件; then ...; else ...; fi` で分岐、`exit 数字` で終了コードを返します。直前のコマンドの終了コードは `echo $?` で確認できます。",
            "テスト演算子: `[[ $# -ne 1 ]]`（数値が等しくない）、`[[ -e $f ]]`（存在する）、`[[ -s $f ]]`（サイズが0より大きい）、`!` で否定。標準エラーへは `echo ... >&2`。",
-           "if [[ $# -ne 1 ]]; then echo \"Usage: $0 FILE\" >&2; exit 1; fi\n  if [[ ! -e $1 ]]; then echo \"NG: $1\"; exit 2\n  elif [[ ! -s $1 ]]; then echo \"EMPTY: $1\"; exit 3\n  else echo \"OK: $1\"; fi"],
+           "処理の順番は「引数の数を確認、存在確認、空かどうかの確認、それ以外」です。引数が1つでないとき以外は、それぞれのメッセージを標準出力に出してから `exit` します。作ったら `./check_file.sh samples/access.log; echo $?` のように終了コードも確認しましょう。"],
     answer="cat > check_file.sh <<'EOF'\n" + CHECK_SOL + "\nEOF\nchmod +x check_file.sh\n./check_file.sh; echo \"終了コード: $?\"\n./check_file.sh samples/access.log; echo $?\n./check_file.sh samples/empty.log; echo $?",
     explanation="""
 ・**終了コード** … `exit N` で返す。`$?` で直前の値を確認。`0`=成功、`1`〜`255`=失敗（意味はスクリプトごとに決める）
@@ -369,17 +369,17 @@ def c63(ctx):
 register(
     id="6-3", stage=S, title="ループで一括処理: 大量リネームとアカウント作成",
     story="""
-デジカメから取り込んだ写真の拡張子が大文字 `.JPG` で、Web システムが受け付けてくれない。しかも <<jpg_count>> 枚もある！
-さらに人事からは「メンバー一覧のファイルの新メンバー全員分、`accounts/名前/profile.txt` を作って」と頼まれた。
+デジカメから取り込んだ `photos/` の中の写真の拡張子が大文字 `.JPG` で、Web システムが受け付けてくれない。しかも <<jpg_count>> 枚もある！
+さらに人事からは「`members.txt` に書かれた新メンバー全員分、`accounts/名前/profile.txt` を作って」と頼まれた。
 1つずつ手でやるのは時間の無駄。**ループ** で一気に片付けよう。
 """,
-    objectives=["写真のディレクトリの中の `*.JPG` を、名前はそのままで拡張子だけ `.jpg` に変える（空白入りの名前も含む。.bak のバックアップやメモは対象外）",
-                "メンバー一覧のファイル（`名前 ロール` の形式）を1行ずつ読み、メンバーごとに `accounts/名前/profile.txt` を作って `role=ロール` と書く",
+    objectives=["`photos/` の中の `*.JPG` を、名前はそのままで拡張子だけ `.jpg` に変える（空白入りの名前も含む。`.JPG` で終わらない `.bak` のバックアップやメモは対象外）",
+                "`members.txt`（1行が `名前 ロール` の形式）を1行ずつ読み、メンバーごとに `accounts/名前/profile.txt` を作って `role=ロール` と1行だけ書く",
                 "`#` で始まるコメント行と空行は読み飛ばす"],
     hints=["ファイルの一括処理は `for` ループ、ファイルの各行を処理するなら `while read` ループが定番です。",
            "`for f in photos/*.JPG; do mv -- \"$f\" \"${f%.JPG}.jpg\"; done`（`${変数%パターン}` で末尾を削除）。"
            "行の読み込みは `while read -r name role; do ...; done < members.txt`。",
-           "while read -r name role; do\n    [[ -z $name || $name == \\#* ]] && continue\n    mkdir -p \"accounts/$name\" && echo \"role=$role\" > \"accounts/$name/profile.txt\"\n  done < members.txt"],
+           "2つ目のループは、`while read` の中で最初に「空行かコメント行ならスキップ」の判定を入れ、そのあと `mkdir -p` でディレクトリを作って `profile.txt` に書きます。`$name` はダブルクォートで囲みます。"],
     answer="""for f in photos/*.JPG; do
   mv -v -- "$f" "${f%.JPG}.jpg"
 done
@@ -530,7 +530,7 @@ def c64(ctx):
 register(
     id="6-4", stage=S, title="関数と set -euo pipefail で安全なスクリプト",
     story="""
-昨日、掃除用スクリプトのせいで作業中のデータが消える事故が起きた（作業フォルダの事故報告を参照）。
+昨日、掃除用スクリプト `cleanup.sh` のせいで作業中のデータが消える事故が起きた（詳しくは `INCIDENT.txt` に書いてある）。
 原因は「`cd` に失敗したのに、何事もなかったかのように `rm` が実行された」こと。
 bash は **エラーが起きても止まらない** のが標準動作なのだ。スクリプトを「失敗したら即止まる」安全な作りに直そう。
 """,
@@ -540,7 +540,7 @@ bash は **エラーが起きても止まらない** のが標準動作なのだ
                 "スクリプトの引数が **空白入りのディレクトリ** でも正しく掃除できる（変数はダブルクォート）"],
     hints=["`set -e` はコマンドが失敗した時点でスクリプトを終了、`set -u` は未定義変数の参照をエラーに、`set -o pipefail` はパイプの途中の失敗も失敗扱いにします。",
            '関数は `名前() { 処理; }` で定義し、`名前 引数...` で呼びます。関数内の引数も `$1` や `$*`。`cd $target` は `cd "$target"` に。',
-           "#!/bin/bash\n  set -euo pipefail\n  log() { echo \"[INFO] $*\"; }\n  target=$1\n  cd \"$target\"\n  rm -f -- *.tmp\n  log \"cleanup done: $target\""],
+           "元のスクリプトの1行目の直後に `set` の行を足し、`log` 関数を定義します。そして `cd $target` の `$target` をダブルクォートで囲み、最後の `echo` を `log` 呼び出しに置き換えます。確認は `./cleanup.sh; echo $?` のように終了コードも見ます。"],
     answer="vim cleanup.sh     # 以下の内容に修正\n" + CLEANUP_SOL + "\n\n# 動作確認\n./cleanup.sh; echo $?            # unbound variable で止まる\n./cleanup.sh nodir; echo $?      # cd に失敗して止まる\n./cleanup.sh \"work area\"; ls \"work area\"",
     explanation="""
 ・`set -e`（errexit）… 失敗したコマンドがあった時点で終了。`cd` 失敗後の `rm` 暴走を防ぐ
@@ -693,16 +693,14 @@ register(
 ついでにインフラ担当から「監視 API が吐いたサーバー一覧のJSON から、**本番(prod)で停止中(down)** のサーバーを洗い出して」と。
 CSV は awk、JSON は jq ── データ処理の二大ツールの出番だ。
 """,
-    objectives=["`sales_report.sh CSVファイル` で、CSV（`date,store,item,qty,price`）を店舗ごとに集計するスクリプトを作る（shebang + 実行権限）",
+    objectives=["`sales_report.sh CSVファイル` という名前で、CSV（`sales.csv` と同じ `date,store,item,qty,price` の形式）を店舗ごとに集計するスクリプトを作る（shebang + 実行権限）",
                 "各行 `店舗名 売上合計`（売上 = qty × price）を **売上の多い順** に出力し、最後の行に `TOTAL 総売上` を出力する（ヘッダー行は集計しない）",
                 "※ 判定では `sales.csv` とは別のランダムな CSV で実行して確かめます",
-                "サーバー一覧のJSON の `.servers` から `env` が `prod` かつ `status` が `down` のサーバーを `名前 IP` の形で1行ずつ `down_prod.txt` に保存する（クォートなし）"],
+                "`servers.json` の `.servers` から `env` が `prod` かつ `status` が `down` のサーバーを、`name` と `ip` を空白で区切った形で1行ずつ新しいファイル `down_prod.txt` に保存する（クォートなし）"],
     hints=["awk は「列で区切って行ごとに処理し、最後に END でまとめて出力」が得意。jq は JSON を `.キー` や `.[]` でたどり、`select()` で絞り込みます。",
            "`awk -F, 'NR>1 { sum[$2] += $4*$5 } END { for (s in sum) printf \"%s %d\\n\", s, sum[s] }' \"$1\" | sort -k2,2nr`。"
            "jq は `jq -r '.servers[] | select(.env == \"prod\" and .status == \"down\") | \"\\(.name) \\(.ip)\"'`。",
-           "sales_report.sh の中身:\n  #!/bin/bash\n  awk -F, 'NR>1{s[$2]+=$4*$5} END{for(k in s) printf \"%-10s %10d\\n\",k,s[k]}' \"$1\" | sort -k2,2nr\n"
-           "  awk -F, 'NR>1{t+=$4*$5} END{printf \"%-10s %10d\\n\",\"TOTAL\",t}' \"$1\"\n"
-           "jq: `jq -r '.servers[] | select(.env==\"prod\" and .status==\"down\") | \"\\(.name) \\(.ip)\"' servers.json > down_prod.txt`"],
+           "スクリプトは、1つ目の awk で店舗ごとの合計を出して `sort` で並べ、2つ目の awk（または同じ awk の別処理）で全体の合計を `TOTAL` の行として出します。CSV のパスは `$1` で受け取ります。jq は、配列を展開して `select` で条件を絞り、最後に `\"\\(.name) \\(.ip)\"` の形で文字列を作り、`-r` を付けて出力を `>` で保存します。"],
     answer="cat > sales_report.sh <<'EOF'\n" + REPORT_SOL + "\nEOF\nchmod +x sales_report.sh\n./sales_report.sh sales.csv\n\n"
            "jq '.servers[0]' servers.json        # まず構造を確認\n"
            "jq -r '.servers[] | select(.env == \"prod\" and .status == \"down\") | \"\\(.name) \\(.ip)\"' servers.json > down_prod.txt\ncat down_prod.txt",
@@ -931,7 +929,7 @@ register(
                 "スクリプトもログも **絶対パス** で書く（現在地を調べる）。既存のジョブは残すこと"],
     hints=['crontab の1行は「分 時 日 月 曜日 コマンド」。`crontab -l` で表示、`crontab -e` でエディタ編集。cron は最小限の環境で動くので、パスは絶対パスで。',
            "`*` 毎回、`*/5` 5つおき、`9-18` 範囲、`1-5` 月〜金（0/7=日曜）。出力を残すなら `コマンド >> /絶対パス/log 2>&1`。今いる場所の絶対パスは `pwd` で確認。",
-           "`chmod +x scripts/*.sh` → `crontab -e` で末尾に2行追加:\n  <<bk_m>> <<bk_h>> * * * <<work>>/scripts/backup.sh >> <<work>>/logs/backup.log 2>&1\n  */<<hc_k>> 9-18 * * 1-5 <<work>>/scripts/healthcheck.sh >> <<work>>/logs/health.log 2>&1"],
+           "`chmod +x` で権限を付けたら、`crontab -e` で末尾に2行追加します。1行は「5つの時刻指定、スクリプトの絶対パス、`>>` でログの絶対パスへ追記、最後に `2>&1`」の並びです。時刻の5列は、バックアップは `分 時 * * *`、死活監視は分に `*/間隔`、時に `9-18`、曜日に `1-5` になります。"],
     answer="""chmod +x scripts/*.sh
 crontab -l                      # 既存のジョブを確認
 crontab -e                      # vim が開くので末尾に以下の2行を追記して :wq
@@ -1157,12 +1155,11 @@ cron から無人で動くので、**引数ミスや異常は終了コードで�
                 "引数が2〜3個でない → 標準エラーに `Usage: ...`、終了コード **1** ／ KEEP が正の整数でない → 何もせず終了コード **1** ／ バックアップ元が無い → 標準エラーにメッセージ、終了コード **2**",
                 "保存先が無ければ作成し、`保存先/backup_YYYYmmdd_HHMMSS.tar.gz`（現在日時）にバックアップ元の中身を tar.gz で固め、そのファイル名を標準出力に表示する",
                 "保存先の `backup_*.tar.gz` を、今回の分を含めて **新しい順に KEEP 個だけ** 残して削除する（他のファイルには触れない）",
-                "空白入りのパス（`\"site data\"` `\"my backups\"`）でも正しく動くこと。作業フォルダ内のデータと保存先で試せます"],
+                "空白入りのパス（`\"site data\"` `\"my backups\"`）でも正しく動くこと。試すときは作業フォルダの `data/`（バックアップ元）と `backups/`（保存先）が使えます"],
     hints=["これまでの総まとめです。`set -euo pipefail` → 引数チェック（`$#`、`[[ ]]`、`exit`）→ 本処理（`tar`）→ ローテーション（一覧を新しい順に並べて余りを削除）の順に組み立てましょう。",
            "既定値は `keep=${3:-3}`、整数チェックは `[[ $keep =~ ^[1-9][0-9]*$ ]]`。日時は `date +%Y%m%d_%H%M%S`、固めるのは `tar -czf \"$dest/$name\" -C \"$src\" .`。"
            "名前に日時が入っているので、名前の降順 `sort -r` が新しい順。`tail -n +$((keep + 1))` で KEEP+1 個目以降を取り出せます。",
-           "ローテーション部分の例:\n  ls -1 \"$dest\" | grep -E '^backup_[0-9]{8}_[0-9]{6}\\.tar\\.gz$' | sort -r | tail -n +$((keep + 1)) |\n    while read -r f; do rm -f -- \"$dest/$f\"; echo \"removed: $f\"; done\n"
-           "全体は `answer` で確認できます。`./backup.sh data backups 2; ls backups` で動作確認を。"],
+           "ローテーション部分は「`backup_` で始まる `.tar.gz` だけを列挙、新しい順に並べる、先頭から KEEP 個を飛ばした残りを取り出す、1つずつ `rm`」の流れです。確認は `./backup.sh data backups 2; ls backups` で。"],
     answer="cat > backup.sh <<'EOF'\n" + BACKUP_SOL + "\nEOF\nchmod +x backup.sh\n\n./backup.sh; echo $?                 # → Usage, 1\n./backup.sh nodir backups; echo $?   # → 2\n./backup.sh data backups 2 && ls backups",
     explanation="""
 このスクリプトは Stage 6 で学んだ技の集大成です。

@@ -15,7 +15,8 @@ from engine.command_spec import command_equivalent
 
 S = 18
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSのプロセス・サービス・コンテナ・設定は変更せず、rootも使いません。"
-        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断します。")
+        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定例から診断します。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにある requirements.txt に書かれています（ls で見つけて cat で読みます）。")
 
 
 def sha(text):
@@ -91,14 +92,25 @@ def c1(ctx):
     t = toks(ctx, one_line(ctx, 'kill.txt'))
     ctx.require(t[0] == 'pkill', 'kill.txtはpkillコマンドです（killallは名前一致で誤爆しやすい）。')
     ctx.require(not any(x.startswith('-9') or x == '-KILL' or x == '-SIGKILL' for x in t), '最初はSIGTERMで依頼し、-9は避けます。')
-    ctx.require('-u' in t and t[t.index('-u') + 1] == 'trainee', '-u trainee で所有者を絞ります。')
-    ctx.require('-f' in t and any(tag in x for x in t), '-f と一意な--job識別子でコマンドライン全体を絞ります。')
+    shorts = ''.join(x[1:] for x in t[1:] if x.startswith('-') and not x.startswith('--') and not x[1:].isdigit())
+    ctx.require(not re.search(r's *(9|KILL)\b', ' '.join(t)) and '9' not in shorts, '最初はSIGTERMで依頼し、-9は避けます。')
+    owner = None
+    for i, x in enumerate(t):
+        if x in ('-u', '--euid', '-U', '--uid') and i + 1 < len(t):
+            owner = t[i + 1]
+        elif re.fullmatch(r'-[A-Za-z]*u', x) and i + 1 < len(t):
+            owner = t[i + 1]
+        elif x.startswith('--euid=') or x.startswith('--uid='):
+            owner = x.split('=', 1)[1]
+    ctx.require(owner == 'trainee', '-u trainee で所有者を絞ります。')
+    full = any(x in ('-f', '--full') or (re.fullmatch(r'-[A-Za-z]+', x) and 'f' in x[1:]) for x in t[1:])
+    ctx.require(full and any(tag in x for x in t), '-f と一意な--job識別子でコマンドライン全体を絞ります。')
 
 
 SOL1 = """awk 'NR>1 && $2=="trainee" && /--job <<tag>>/ {print $1}' processes.txt | sort -n > pids.txt
 echo "pkill -u trainee -f -- '--job <<tag>>'" > kill.txt"""
 mission(1, 'pkill・killall・pgrepで誤爆せず止める',
-        '同じworker.pyが他のユーザーや別ジョブでも動いています。killall python3 のような名前だけの指定は無関係な処理まで止めます。プロセスの採取記録のps出力を読み、まずpgrep相当で対象を絞り、pkillで止める手順を作ってください。',
+        'processes.txt（ps出力の記録）には、同じ worker.py が他のユーザーや別ジョブでも動いています。killall python3 のような名前だけの指定は無関係な処理まで止めます。プロセスの採取記録のps出力を読み、まずpgrep相当で対象を絞り、pkillで止める手順を作ってください。',
         ['プロセスの採取記録から対象PIDだけをpids.txtへ', 'ユーザーと引数で絞ったpkillをkill.txtへ'], s1, c1, SOL1,
         ["awk 'NR>1 && /worker.py/ {print $1}' processes.txt | sort -n > pids.txt\necho 'killall python3' > kill.txt",
          "awk 'NR>1 && /--job <<tag>>/ {print $1}' processes.txt | sort -n > pids.txt\necho \"pkill -9 -f <<tag>>\" > kill.txt"],
@@ -136,7 +148,7 @@ def c2(ctx):
 
 SOL2 = 'echo "systemd-run --user --scope -p MemoryMax=<<mem>> -p CPUQuota=<<cpu>> -p TasksMax=<<tasks>> ./job.sh" > cmd.txt'
 mission(2, 'systemd-runで制限付きに一時実行する',
-        'バッチ処理が他のサービスのメモリを圧迫しないよう、一時的なユニットとして資源制限を付けて動かします。`requirements.txt`の設定例（ユニットとプロパティ）を読み、systemd-runコマンドを組み立てます。',
+        'バッチ処理が他のサービスのメモリを圧迫しないよう、一時的なユニットとして資源制限を付けて動かします。`requirements.txt`に制限値、`example.txt`にsystemd-runの書き方の例があります。両方を読み、cmd.txtに書くsystemd-runコマンドを組み立てます。',
         ['`requirements.txt`を読む', '指定の制限を全て含むsystemd-runをcmd.txtへ'], s2, c2, SOL2,
         ['echo "./job.sh" > cmd.txt', 'echo "sudo systemd-run -p MemoryMax=<<mem>> ./job.sh" > cmd.txt'],
         'systemd-runはcgroup上に一時ユニットを作って実行します。MemoryMaxは上限、CPUQuotaは使用率の上限、TasksMaxはプロセス数の上限です。--userはユーザーマネージャー配下で実行でき、完了後の確認はsystemctl --user showやsystemd-cgtopで行います。実機では実行中のcgroup制限を検証してください。',
@@ -166,6 +178,7 @@ def s3(ctx):
 def c3(ctx):
     need_ro(ctx)
     t = toks(ctx, one_line(ctx, 'cmd.txt'))
+    t = t[:1] + [x for x in t[1:] if x not in ('--no-pager', '--no-legend', '--no-ask-password')]
     ctx.require(t[:2] == ['loginctl', 'terminate-session'], 'terminate-userではなくterminate-sessionで1セッションだけ終了します。')
     ctx.require(t[2:] == [ctx.data['target']], '対象セッションIDが違います。Remote・State・IdleHintの全部を照合します。')
 
@@ -312,7 +325,8 @@ def c6(ctx):
     a = rj(ctx, 'audit.json')
     n = lambda s: ' '.join(str(s).split())
     ctx.require(a.get('flatpak_app') == d['risky'] and command_equivalent(a.get('flatpak_fix'), f'flatpak override --user --nofilesystem=host {d["risky"]}'), 'host全体にアクセスできるFlatpakと、権限を外す--nofilesystemを確認します。')
-    ctx.require(a.get('snap') == d['snap'] and command_equivalent(a.get('snap_fix'), f'snap disconnect {d["snap"]}:ssh-keys'), 'ssh-keysを手動接続しているsnapと切断コマンドを確認します。')
+    sf = re.sub(r'\s+:ssh-keys\s*$', '', str(a.get('snap_fix', '')).strip())
+    ctx.require(a.get('snap') == d['snap'] and command_equivalent(sf, f'snap disconnect {d["snap"]}:ssh-keys'), 'ssh-keysを手動接続しているsnapと切断コマンドを確認します。')
 
 
 SOL6 = """python3 - <<'PYCODE'
@@ -397,7 +411,7 @@ wc -l < "$f"
 EOF"""
 mission(8, 'evalの危険とインジェクションを避ける',
         'evalは文字列をシェルコードとして再解釈します。入力に;や$(...)があると、意図しないコマンドが実行されます。脆弱なスクリプトを読み、同じ目的の安全なsafe.shを作ってください。',
-        ['脆弱な点を理解する', 'evalなしのsafe.shを作る'], s8, c8, SOL8,
+        ['vulnerable.sh の eval がなぜ危険かを確認する', 'eval を使わず、安全に行数を表示する safe.sh を作る'], s8, c8, SOL8,
         ["cat > safe.sh <<'EOF'\n#!/bin/bash\neval \"wc -l < \\\"$1\\\"\"\nEOF", "cat > safe.sh <<'EOF'\n#!/bin/bash\nwc -l < $1\nEOF"],
         '入力をeval・bash -c・sh -cへ連結するとコードになります。必要ならprintf %qでの引用や、配列と"$@"、case文による許可リストを使います。変数は必ず"$var"と引用し、ファイル名の先頭が-なら--や./を付けます。evalが必要な場面でも入力は信頼できる値だけに限定します。',
         '文字列を再解釈する仕組みが問題です。', '変数を引用符で包んで直接wcへ渡します。')
@@ -460,8 +474,9 @@ def c10(ctx):
     t = toks(ctx, one_line(ctx, 'run.sh'))
     ctx.require(t[:2] == ['podman', 'run'], 'podman runで始めます（dockerではありません）。')
     ctx.require(not {'sudo', '--privileged'} & set(t), 'rootや特権は使いません。')
-    ctx.require('-d' in t and '--name' in t and t[t.index('--name') + 1] == ctx.data['name'], '-dと--nameを指定します。')
-    ps = [x for i, x in enumerate(t) if i and t[i - 1] in ('-p', '--publish')]
+    t = [x for y in t for x in ([y.split('=', 1)[0], y.split('=', 1)[1]] if re.match(r'--(name|publish|volume)=', y) else [y])]
+    ctx.require(('-d' in t or '--detach' in t or any(re.fullmatch(r'-[a-z]*d[a-z]*', x) for x in t)) and '--name' in t and t[t.index('--name') + 1] == ctx.data['name'], '-dと--nameを指定します。')
+    ps = [x for i, x in enumerate(t) if i and (t[i - 1] in ('-p', '--publish') or re.fullmatch(r'-[a-z]*p', t[i - 1]))]
     ctx.require(len(ps) == 1 and re.fullmatch(r'(?:[\d.]+:)?(\d+):80', ps[0]) and int(re.fullmatch(r'(?:[\d.]+:)?(\d+):80', ps[0]).group(1)) >= 1024, '1024以上のホストポートを80へ割り当てます。')
     vs = [x for i, x in enumerate(t) if i and t[i - 1] in ('-v', '--volume')]
     ctx.require(len(vs) == 1 and re.match(r'(\./|\$PWD/|\$\(pwd\)/)?data:/usr/share/nginx/html', vs[0]), '(./data)をコンテナのHTML置き場へ渡します。')
@@ -497,12 +512,15 @@ def c11(ctx):
     d = rj(ctx, 'diagnosis.json')
     ctx.require(d.get('shares_net_with') == [ctx.data['side']], '同じNET番号を持つ他のプロセスを探します（ホストのNETとは別）。')
     t = toks(ctx, str(d.get('command', '')))
+    if t[:1] == ['sudo']:
+        t = t[1:]
     c = str(ctx.data['c'])
     ctx.require(t[:1] == ['nsenter'], 'nsenterを使います。')
     rest = t[1:]
     ok_t = any(rest[i] in ('-t', '--target') and rest[i + 1] == c for i in range(len(rest) - 1)) or f'--target={c}' in rest or f'-t{c}' in rest
-    ctx.require(ok_t, '-t でコンテナのPIDを指定します。')
-    ctx.require(any(x in ('-n', '--net') or x == '--net=' for x in rest) and not any(x in ('-a', '--all', '-m', '--mount', '-p', '--pid') for x in rest), 'ネットワークnamespaceだけに入ります（-n）。')
+    by_file = f'--net=/proc/{c}/ns/net' in rest
+    ctx.require(ok_t or by_file, '-t でコンテナのPIDを指定します。')
+    ctx.require(by_file or any(x in ('-n', '--net') or x == '--net=' for x in rest) and not any(x in ('-a', '--all', '-m', '--mount', '-p', '--pid') for x in rest), 'ネットワークnamespaceだけに入ります（-n）。')
     ctx.require(t[-2:] in (['ip', 'addr'], ['ip', 'a']), '最後にip addrを実行します。')
 
 
@@ -545,7 +563,7 @@ tree=open('newroot-tree.txt').read()
 json.dump(dict(cause='missing-shared-libraries',missing=sorted(x for x in libs if 'newroot'+x not in tree),boundary='filesystem-root-only'),open('diagnosis.json','w'))
 PYCODE"""
 mission(12, 'chrootとunshareの隔離範囲を診断する',
-        'chrootで作った最小環境が起動しません。unshare・nsenterによるnamespace隔離との違いも含めて、記録から原因を読み解きます。',
+        'chroot（見えるルートディレクトリだけを切り替える仕組み）で作った最小環境 newroot が起動しません。ldd.txt・newroot-tree.txt・error.txt の記録から原因を読み取り、原因とchrootが隔離する範囲を diagnosis.json に記録します。unshare・nsenter によるnamespace隔離との違いも確認します。',
         ['lddとファイル一覧を比較', 'diagnosis.jsonに原因と隔離範囲を保存'], s12, c12, SOL12,
         ["echo '{\"cause\":\"permission\"}' > diagnosis.json", "python3 - <<'PYCODE'\nimport json\njson.dump(dict(cause='missing-shared-libraries',missing=[],boundary='filesystem-root-only'),open('diagnosis.json','w'))\nPYCODE"],
         'chrootはルートディレクトリの見え方を変えるだけで、PID・ネットワーク・ユーザーなどは分離しません。それらはunshare --pid --net --user --mount などのnamespaceで行い、コンテナはそれらとcgroupの組み合わせです。No such file or directoryは、実行ファイルだけでなく動的リンカーと共有ライブラリが新しいルートに無い場合にも出ます。',
@@ -567,7 +585,8 @@ def s13(ctx):
 def c13(ctx):
     need_ro(ctx)
     want = re.sub(r'^- hosts: .*$', '- hosts: ' + ctx.data['group'], ctx.data['orig_site'], flags=re.M)
-    ctx.require(ctx.need_file('site.yml') == want, 'hosts行をインベントリのグループ名に合わせます。ほかは変更しません。')
+    got = re.sub(r'^(- hosts: )["\'](.*)["\']\s*$', r'\1\2', ctx.need_file('site.yml'), flags=re.M)
+    ctx.require(got == want, 'hosts行をインベントリのグループ名に合わせます。ほかは変更しません。')
 
 
 SOL13 = "sed -i 's/^- hosts: .*/- hosts: <<group>>/' site.yml"
@@ -595,7 +614,7 @@ def c14(ctx):
     y = ctx.need_file('site.yml')
     ctx.require(re.search(r'ansible\.builtin\.lineinfile:|^\s*lineinfile:', y, re.M), 'lineinfileモジュールを使います。')
     ctx.require(not re.search(r'\b(shell|command|raw):|>>', y), 'shell/command/追記リダイレクトは冪等ではありません。')
-    ctx.require(re.search(r'path:\s*/etc/app\.conf\s*$', y, re.M) and re.search(r'regexp:\s*\S+', y), 'pathとregexp（既存行の識別）を指定します。')
+    ctx.require(re.search(r'(?:path|dest|name):\s*/etc/app\.conf\s*$', y, re.M) and re.search(r'regexp:\s*\S+', y), 'pathとregexp（既存行の識別）を指定します。')
     ctx.require(re.search(r'line:\s*["\']?max_conn=%d["\']?\s*$' % ctx.data['n'], y, re.M), 'line: "max_conn=値" で目的の状態を宣言します。')
 
 

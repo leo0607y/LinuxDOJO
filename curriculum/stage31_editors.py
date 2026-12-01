@@ -76,7 +76,35 @@ def same(ctx, name, lines, what=''):
         ctx.fail(f'{name} の行数が違います（期待 {len(want) - 1} 行 / 実際 {len(got) - 1} 行）。{what}')
 
 
+# 達成条件の書き直し（番号: 達成条件）
+OVR31 = {
+1: ['nav.txt のコピー out.txt に、requirements.txt に書かれた行ごとのモーション操作（D や x など）を適用する', 'nav.txt は変更しない'],
+2: ['edit.txt のコピー out.txt に、1行目の語の置換(ciw)・2行目の引用符内の削除・3行目の括弧ごとのヤンクと貼り付け・5行目の段落の削除を行う', 'edit.txt は変更しない'],
+3: ['todo.txt のコピー out.txt を、1〜4行目が DONE、5行目が TODO の状態にする（手順は requirements.txt）', 'todo.txt は変更しない'],
+4: ['reg.txt のコピー out.txt を、レジスタ操作の手順どおりの4行にする（並びは requirements.txt に書かれている）', 'reg.txt は変更しない'],
+5: ['items.txt の全行を <li>行</li> で囲んだ out.txt を作る', 'items.txt は変更しない'],
+6: ['table.txt のコピー out.txt で、先頭2行のヘッダを削除し、先頭行の1語目を大文字にし、全行を「| … |」で囲む', 'table.txt は変更しない'],
+7: ['log.txt のコピー out.txt で、日付 YYYY-MM-DD を DD/MM/YYYY にし、code= の数字を [数字] で囲む', 'log.txt は変更しない'],
+8: ['clean.log に、app.log から DEBUG 行を除いた内容を書く', 'errors.log に、ERROR を含む行だけを書く', 'app.log は変更しない'],
+9: ['items.txt のコピー out.txt を、行頭の数字の数値順・重複なし・各行末に , 付きにする', 'items.txt は変更しない'],
+10: ['report.txt の末尾に、fruits.txt を重複なしで並べ替えた一覧を追記する', 'report.txt 全体の sha256 を sum.txt に書く'],
+11: ['b.txt・c.txt・d.txt それぞれの1行目の下に、a.txt の1行目をコピーして保存する', 'a.txt は変更しない'],
+12: ['vim で a.txt b.txt c.txt を開いたときの :ls の出力を buffers.txt に保存する', 'b.txt の BEGIN 行から END 行まで（両端を含む）を削除して保存する（a.txt と c.txt は変更しない）'],
+13: ['my.vimrc に、行番号・タブ幅・検索・折り返しの設定を requirements.txt どおりに書き、vim -u my.vimrc で読み込んだ値が合っている状態にする'],
+14: ['tags ファイルを使って、requirements.txt の関数の定義位置を「ファイル:行番号」の形で where.txt に書く', 'src/ のソースと tags は変更しない'],
+15: ['a.conf と b.conf の差分3か所のうち、1か所目と3か所目だけ b.conf の内容にした merged.conf を作る（2か所目は a.conf のまま）', 'a.conf と b.conf は変更しない'],
+16: ['残っている swap ファイルから、保存前の編集を含む内容を復旧し、recovered.txt に保存する', '元の notes.txt は上書きしない'],
+17: ['big.log の ERROR の件数（:%s/ERROR//gn の出力）を count.txt に保存し、FIX_<<tg>> を DONE_<<tg>> に置換する（他は変更しない）', 'view で開いた config.ini が readonly かどうかを mode.txt に書く', '日本語の vimtutor を起動するコマンドを learn.txt に1行で書く'],
+18: ['editor.sh に VISUAL・EDITOR・SUDO_EDITOR を export する行を requirements.txt どおりに書く', 'gitconfig の [core] に、vim で textwidth を設定する editor を書く（既存の [user] は残す）'],
+19: ['sample.nanorc を読み、tabsize・有効な設定・キー操作を nano.json に書く', 'sample.nanorc を指定して app.conf の指定行から nano を開くコマンドを cmd.txt に1行で書く'],
+20: ['emacs.json に、Emacs の基本キーと、キルリング操作後に貼り付けられる語（final_text）を書く', 'config.txt の語を置換して保存する emacs --batch のコマンドを cmd.txt に1行で書く（実行はしない）'],
+}
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
+    if 'requirements.txt' not in story:
+        story += '\n具体的な手順・ファイル名・値は requirements.txt に書かれています（cat requirements.txt で読めます）。'
+    objectives = OVR31.get(n, objectives)
     register(id=f'31-{n}', stage=S, title=title, story=story + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
@@ -434,7 +462,7 @@ def c12(ctx):
     same(ctx, 'b.txt', ['top', 'bottom'])
     t = ctx.need_file('buffers.txt')
     for f in ('a.txt', 'b.txt', 'c.txt'):
-        ctx.require(f in t, 'buffers.txt に :ls の一覧（' + f + '）がありません。')
+        ctx.require(f'"{f}"' in t, 'buffers.txt に :ls の一覧（"' + f + '" の行）がありません。ls ではなく Vim の :ls の出力を保存します。')
 
 
 SOL12 = """cat > mark.vim <<'EOF'
@@ -687,7 +715,7 @@ def c18(ctx):
     else:
         m = re.search(r'^\s*editor\s*=\s*(.*)$', t, re.M)
         v = m.group(1).strip() if m else ''
-    ctx.require(v.startswith('vim') and f'textwidth={d["tw"]}' in v, 'core.editor に vim と textwidth の設定が必要です。')
+    ctx.require(v.startswith('vim') and re.search(rf'\b(?:textwidth|tw)={d["tw"]}\b', v), 'core.editor に vim と textwidth の設定が必要です。')
 
 
 SOL18 = """cat > editor.sh <<'EOF'
@@ -765,9 +793,9 @@ def c20(ctx):
     ctx.require(j.get('final_text') == d['ring'][d['k']], 'final_text が違います。C-y は最新、M-y で1つ古いものへ置き換わります。')
     line = one_line(ctx, 'cmd.txt')
     t = toks(ctx, line)
-    ctx.require(t[0] == 'emacs' and '--batch' in t and 'config.txt' in t, 'emacs --batch config.txt … の形です。')
-    ctx.require(any(x in ('--eval', '--execute', '-f', '--funcall', '-l', '--load') for x in t), '--eval で式を渡します。')
-    ctx.require(d['old'] in line and d['new'] in line and 'save-buffer' in line, '置換する語と save-buffer が必要です。')
+    ctx.require(t[0] == 'emacs' and ('--batch' in t or '-batch' in t) and 'config.txt' in t, 'emacs --batch config.txt … の形です。')
+    ctx.require(any(x in ('--eval', '-eval', '--execute', '-execute', '-f', '--funcall', '-funcall', '-l', '--load', '-load') or x.startswith('--eval=') for x in t), '--eval で式を渡します。')
+    ctx.require(d['old'] in line and d['new'] in line and any(x in line for x in ('save-buffer', 'write-file', 'write-region')), '置換する語と保存の式（save-buffer など）が必要です。')
     ctx.require('replace' in line or 'search-forward' in line, 'search-forward と replace-match などで置換します。')
 
 

@@ -481,9 +481,9 @@ def c8(ctx):
     d = ctx.data
     t = toks(ctx, one_line(ctx, 'copy.txt'))
     ctx.require(t[0] == 'ssh-copy-id', 'copy.txt は ssh-copy-id です。')
-    ctx.require('-i' in t and t[t.index('-i') + 1] == 'keys/id_ci.pub', '-i で公開鍵 keys/id_ci.pub を指定します。')
-    ctx.require('-p' in t and t[t.index('-p') + 1] == str(d['port']), f'-p {d["port"]} でポートを指定します。')
-    ctx.require(t[-1] == f'{d["user"]}@{d["host"]}', '最後に ユーザー@ホスト を置きます。')
+    ctx.require('-i' in t and t[t.index('-i') + 1].removeprefix('./') == 'keys/id_ci.pub', '-i で公開鍵 keys/id_ci.pub を指定します。')
+    ctx.require(('-p' in t and t[t.index('-p') + 1] == str(d['port'])) or f'-p{d["port"]}' in t or f'Port={d["port"]}' in ' '.join(t), f'-p {d["port"]} でポートを指定します。')
+    ctx.require(t[-1] == f'{d["user"]}@{d["host"]}', '最後に ユーザー@ホスト を置きます（ssh-copy-id はオプションの後ろに宛先を書きます）。')
     ls = ctx.need_file('remote_home/.ssh/authorized_keys').splitlines()
     ctx.require(d['existing'] in ls, '既存の鍵を消してはいけません（>> で追記）。')
     ctx.require(ls.count(ctx.read('keys/id_ci.pub').strip()) == 1, 'id_ci の鍵が1回だけ登録されている必要があります。')
@@ -533,7 +533,7 @@ def c9(ctx):
     out = r.stdout
     ctx.require(f'Key ID: "{d["kid"]}"' in out, f'Key ID は {d["kid"]} です（-I）。')
     pr = re.split(r'Principals:\s*\n', out)[-1].split('Critical')[0].split() if 'Principals:' in out else []
-    ctx.require(pr == d['princ'].split(','), f'プリンシパルは {d["princ"]} です（-n）。')
+    ctx.require(sorted(pr) == sorted(d['princ'].split(',')), f'プリンシパルは {d["princ"]} です（-n）。')
     m = re.search(r'Valid: from (\S+) to (\S+)', out)
     ctx.require(m, '有効期間が設定されていません（-V）。')
     f = '%Y-%m-%dT%H:%M:%S'
@@ -639,14 +639,16 @@ def s12(ctx):
 def c12(ctx):
     d = ctx.data
     t = toks(ctx, one_line(ctx, 'copy.txt'))
-    ctx.require(t[0] == 'scp' and '-P' in t and t[t.index('-P') + 1] == str(d['port']), 'scp のポート指定は大文字の -P です。')
-    ctx.require('report.csv' in t and t[-1].startswith(f'{d["user"]}@{d["host"]}:/srv/in'), 'scp report.csv ユーザー@ホスト:/srv/in/ の形にします。')
+    ctx.require(t[0] == 'scp' and (('-P' in t and t[t.index('-P') + 1] == str(d['port'])) or f'-P{d["port"]}' in t or f'Port={d["port"]}' in ' '.join(t)), 'scp のポート指定は大文字の -P です。')
+    ctx.require(any(x.removeprefix('./') == 'report.csv' for x in t) and t[-1].startswith(f'{d["user"]}@{d["host"]}:/srv/in'), 'scp report.csv ユーザー@ホスト:/srv/in/ の形にします。')
     t = toks(ctx, one_line(ctx, 'sync.txt'))
-    ctx.require(t[0] == 'rsync' and any(x.startswith('-a') or x == '-az' for x in t), 'rsync -a を使います。')
-    ctx.require('-e' in t and 'ssh' in t[t.index('-e') + 1] and f'-p {d["port"]}' in t[t.index('-e') + 1], f'-e "ssh -p {d["port"]}" で ssh を指定します（rsync のポートは -e 経由）。')
-    ctx.require('site/' in t and t[-1].startswith(f'{d["user"]}@{d["host"]}:/var/www/site/'), 'site/ を ユーザー@ホスト:/var/www/site/ へ。')
+    ctx.require(t[0] == 'rsync' and any((x.startswith('-') and not x.startswith('--') and 'a' in x) or x == '--archive' for x in t), 'rsync -a を使います。')
+    t = [y for x in t for y in (x.split('=', 1) if x.startswith('--rsh=') else [x])]
+    ei = [i for i, x in enumerate(t) if x in ('-e', '--rsh') and i + 1 < len(t)]
+    ctx.require(bool(ei) and 'ssh' in t[ei[0] + 1] and re.search(rf'-p\s*{d["port"]}\b', t[ei[0] + 1]), f'-e "ssh -p {d["port"]}" で ssh を指定します（rsync のポートは -e 経由）。')
+    ctx.require(any(x.removeprefix('./') == 'site/' for x in t) and t[-1].startswith(f'{d["user"]}@{d["host"]}:/var/www/site/'), 'site/ を ユーザー@ホスト:/var/www/site/ へ。')
     t = toks(ctx, one_line(ctx, 'get.txt'))
-    ctx.require(t[0] == 'sftp' and '-P' in t and t[t.index('-P') + 1] == str(d['port']) and t[-1] == f'{d["user"]}@{d["host"]}', 'sftp -P ポート ユーザー@ホスト です。')
+    ctx.require(t[0] == 'sftp' and (('-P' in t and t[t.index('-P') + 1] == str(d['port'])) or f'-P{d["port"]}' in t or f'Port={d["port"]}' in ' '.join(t)) and t[-1] == f'{d["user"]}@{d["host"]}', 'sftp -P ポート ユーザー@ホスト です。')
     j = rj(ctx, 'plan.json')
     ctx.require(j == {'single_small_file': 'scp', 'large_dir_resume_diff': 'rsync', 'interactive_browse': 'sftp'}, 'plan.json の使い分けが違います（単発=scp、差分・再開=rsync、対話=sftp）。')
 
@@ -685,10 +687,10 @@ def c13(ctx):
     j = rj(ctx, 'mounts.json')
     ctx.require(j.get('sshfs_mounts') == sorted([d['stale'], d['other']]), 'sshfs_mounts は fuse.sshfs の行のマウント先だけ（nfs4 や tmpfs は除く）を昇順で。')
     t = toks(ctx, one_line(ctx, 'umount.txt'))
-    ctx.require(t[0] in ('fusermount', 'fusermount3') and t[1] in ('-u', '-uz', '-zu') and t[-1] == d['stale'], 'fusermount -u 切断されたマウント先 です（他のマウントは外さない）。')
+    ctx.require(t[0] in ('fusermount', 'fusermount3') and any(x in ('-u', '-uz', '-zu', '-uq', '-qu') for x in t[1:-1]) and t[-1].rstrip('/') == d['stale'], 'fusermount -u 切断されたマウント先 です（他のマウントは外さない）。')
     t = toks(ctx, one_line(ctx, 'remount.txt'))
     ctx.require(t[0] == 'sshfs' and d['rs'] in t and d['stale'] in t, f'sshfs {d["rs"]} {d["stale"]} の形で再マウントします。')
-    o = ','.join(t[i + 1] for i, x in enumerate(t) if x == '-o' and i + 1 < len(t))
+    o = ','.join([t[i + 1] for i, x in enumerate(t) if x == '-o' and i + 1 < len(t)] + [x[2:] for x in t if x.startswith('-o') and len(x) > 2])
     ctx.require('reconnect' in o.split(',') and 'ServerAliveInterval=15' in o.split(','), '-o reconnect,ServerAliveInterval=15 を付けます。')
 
 
@@ -714,10 +716,10 @@ def c14(ctx):
     d = ctx.data
     t = toks(ctx, one_line(ctx, 'mosh.txt'))
     ctx.require(t[0] == 'mosh' and t[-1] == f'trainee@{d["host"]}', 'mosh ... trainee@ホスト の形です。')
-    ctx.require(any(x == f'--ssh=ssh -p {d["port"]}' for x in t), f'--ssh="ssh -p {d["port"]}" で ssh のポートを渡します。')
+    ctx.require(any(x == f'--ssh=ssh -p {d["port"]}' for x in t) or any(t[i] == '--ssh' and t[i + 1] == f'ssh -p {d["port"]}' for i in range(len(t) - 1)), f'--ssh="ssh -p {d["port"]}" で ssh のポートを渡します。')
     ctx.require('-p' in t and t[t.index('-p') + 1] == str(d['mp']), f'-p {d["mp"]} でUDPポートを固定します。')
     t = toks(ctx, one_line(ctx, 'autossh.txt'))
-    ctx.require(t[0] == 'autossh' and '-M' in t and t[t.index('-M') + 1] == '0', 'autossh -M 0 にします。')
+    ctx.require(t[0] == 'autossh' and (('-M' in t and t[t.index('-M') + 1] == '0') or '-M0' in t), 'autossh -M 0 にします。')
     s = ' '.join(t)
     ctx.require('ServerAliveInterval=15' in s and 'ServerAliveCountMax=3' in s and '-t' in t, '-o ServerAliveInterval=15 -o ServerAliveCountMax=3 と -t が必要です。')
     ctx.require(f'-p {d["port"]}' in s or f'-p{d["port"]}' in s, f'ssh のポート {d["port"]} を -p で渡します。')
@@ -746,8 +748,10 @@ def c15(ctx):
     h = ctx.data['host']
     t = ctx.need_file('remote.sh')
     ctx.require(re.search(r'tar\s+-?c\w*f\s+-\s+(-C\s+\S+\s+)?\S+\s*\|\s*ssh\s+(-\S+\s+)*' + h + r"\s+['\"]tar\s+-?x\w*f\s+-\s+-C\s+/srv", t), f'tar czf - ... | ssh {h} \'tar xzf - -C /srv\' の形にします。')
-    ctx.require(re.search(r"ssh\s+(-\S+\s+)*" + h + r"\s+'sort'\s*<\s*data\.txt\s*>\s*sorted\.txt", t), f"ssh {h} 'sort' < data.txt > sorted.txt の形にします。")
-    m = re.search(r"ssh\s+-T\s+" + h + r"\s+<<\s*'(\w+)'\s*\n(.*?)\n\1\s*$", t, re.S | re.M)
+    ctx.require(re.search(r"ssh\s+(-\S+\s+)*" + h + r"\s+['\"]?sort['\"]?\s*<\s*data\.txt\s*>\s*sorted\.txt", t), f"ssh {h} 'sort' < data.txt > sorted.txt の形にします。")
+    m = None
+    for hd in (r"<<\s*'(\w+)'", r'<<\s*"(\w+)"', r'<<\s*\\(\w+)'):
+        m = m or re.search(r"ssh\s+(?:-\S+\s+)*-T\s+(?:-\S+\s+)*" + h + r"\s+" + hd + r"\s*\n(.*?)\n\1\s*$", t, re.S | re.M)
     ctx.require(m, f"ssh -T {h} <<'EOF' ... EOF のように区切りを引用符で囲むヒアドキュメントにします（ローカルで先に展開されないため）。")
     ctx.require('$HOSTNAME' in m.group(2), 'ヒアドキュメントの中でリモートの $HOSTNAME を使います。')
 
@@ -826,7 +830,7 @@ def c17(ctx):
     ctx.require(m and re.search(r'(?m)^options\s*=\s*"[^"]*metadata[^"]*"', m.group(1)), 'wsl.conf の [automount] セクションに options = "metadata,..." が必要です。')
     ctx.require('enabled' in m.group(1) and '[boot]' in w, 'wsl.conf の既存設定は残します。')
     g = ctx.need_file('.gitattributes')
-    ctx.require(re.search(r'(?m)^\*\.sh\s+.*eol=lf', g) and re.search(r'(?m)^config\s+.*eol=lf', g), '.gitattributes に "*.sh text eol=lf" と "config text eol=lf" を書きます。')
+    ctx.require(re.search(r'(?m)^\*\.sh\s+.*eol=lf', g) and re.search(r'(?m)^\S*config\s+.*eol=lf', g), '.gitattributes に "*.sh text eol=lf" と "config text eol=lf" を書きます。')
 
 
 SOL17 = """sed -i 's/\\r$//' ssh/config ssh/authorized_keys deploy.sh
@@ -921,10 +925,11 @@ def s19(ctx):
 def c19(ctx):
     s = ctx.data['sess']
     ls = [x.strip() for x in ctx.need_file('remote_build.sh').splitlines() if x.strip() and not x.startswith('#')]
-    pats = [r'^tmux\s+(new|new-session)\s+.*-d\b.*-s\s+' + s + r'\b|^tmux\s+(new|new-session)\s+.*-s\s+' + s + r'\s+.*-d\b',
-            r'^tmux\s+send-keys\s+-t\s+' + s + r"\S*\s+['\"]?\./build\.sh['\"]?\s+(Enter|C-m)$",
-            r'^tmux\s+new-window\s+.*-t\s+' + s + r'\b.*-n\s+logs\b|^tmux\s+new-window\s+.*-n\s+logs\b.*-t\s+' + s + r'\b',
-            r"^tmux\s+send-keys\s+-t\s+" + s + r":logs\S*\s+['\"]tail -f build\.log['\"]\s+(Enter|C-m)$",
+    q = r"['\"]?"
+    pats = [r'^tmux\s+(new|new-session)\s+(-\w+\s+)*-d\w*\s+(-\w+\s+)*-s\s*' + q + s + r'\b|^tmux\s+(new|new-session)\s+(-\w+\s+)*-\w*ds\s+' + q + s + r'\b|^tmux\s+(new|new-session)\s+(-\w+\s+)*-s\s*' + q + s + q + r'\s+(-\w+\s+)*-d\b',
+            r'^tmux\s+send-keys\s+-t\s*' + q + s + r"\S*\s+['\"]?\./build\.sh['\"]?\s+(Enter|C-m)$",
+            r'^tmux\s+new-window\s+.*-t\s*' + q + s + r'\b.*-n\s*' + q + r'logs\b|^tmux\s+new-window\s+.*-n\s*' + q + r'logs\b.*-t\s*' + q + s + r'\b',
+            r"^tmux\s+send-keys\s+-t\s*" + q + s + r":logs\S*\s+['\"]tail -f build\.log['\"]\s+(Enter|C-m)$",
             r'^tmux\s+split-window\s+.*-h\b',
             r'^tmux\s+(attach|attach-session|a)\s+.*-t\s+' + s + r'\b']
     pos = -1
@@ -1114,10 +1119,15 @@ def c23(ctx):
     d = ctx.data
     ctx.require(rj(ctx, 'plan.json') == {d['jn']: 'nohup', d['jt']: 'tmux', d['js']: 'systemd-run'}, 'plan.json: 対話不要=nohup、対話・再接続=tmux、資源制限と管理=systemd-run です。')
     t = toks(ctx, one_line(ctx, 'nohup.txt'))
-    ctx.require(t[0] == 'nohup' and './nightly.sh' in t and '>' in t and t[t.index('>') + 1] == 'nightly.log' and '2>&1' in t and t[-1] == '&', 'nohup ./nightly.sh > nightly.log 2>&1 & の形です。')
+    nl_ = one_line(ctx, 'nohup.txt')
+    ctx.require(t[0] == 'nohup' and './nightly.sh' in t and nl_.endswith('&') and not nl_.endswith('&&')
+                and re.search(r'(1?>>?\s*nightly\.log\s+2>&1|&>>?\s*nightly\.log)\s*&$', nl_), 'nohup ./nightly.sh > nightly.log 2>&1 & の形です。')
     t = toks(ctx, one_line(ctx, 'sdrun.txt'))
-    ctx.require(t[0] == 'systemd-run' and '--user' in t and '--collect' in t and f'--unit={d["un"]}' in t, '--user --collect --unit=名前 を付けます。')
-    ctx.require('-p' in t and t[t.index('-p') + 1] == f'MemoryMax={d["mem"]}' and t[-1] == './heavy.sh', f'-p MemoryMax={d["mem"]} と最後に ./heavy.sh を置きます。')
+    t = [y for x in t for y in (x.split('=', 1) if x.startswith('--') and '=' in x and not x.startswith('--property=MemoryMax') else (['--property', x.split('=', 1)[1]] if x.startswith('--property=') else [x]))]
+    ui = [i for i, x in enumerate(t) if x == '--unit' and i + 1 < len(t)]
+    ctx.require(t[0] == 'systemd-run' and '--user' in t and '--collect' in t and bool(ui) and t[ui[0] + 1] == d['un'], '--user --collect --unit=名前 を付けます。')
+    pi = [t[i + 1] for i, x in enumerate(t) if x in ('-p', '--property') and i + 1 < len(t)]
+    ctx.require(f'MemoryMax={d["mem"]}' in pi and t[-1] == './heavy.sh', f'-p MemoryMax={d["mem"]} と最後に ./heavy.sh を置きます。')
 
 
 SOL23 = """echo '{"<<jn>>": "nohup", "<<jt>>": "tmux", "<<js>>": "systemd-run"}' > plan.json
@@ -1151,9 +1161,9 @@ def c24(ctx):
     ctx.require(j.get('pid') == d['pid'] and j.get('still_running') is d['run'] and j.get('action') == d['act'], 'decision.json: process ID と (STILL RUNNING) の有無から判断します。')
     ls = [x.strip() for x in ctx.need_file('steps.txt').splitlines() if x.strip()]
     if d['run']:
-        ctx.require(len(ls) == 1 and re.fullmatch(r'(vim -R|view|vim -M) app\.conf', ls[0]), '稼働中なら vim -R app.conf（または view）で読み取り専用です。')
+        ctx.require(len(ls) == 1 and re.fullmatch(r'(vim -R|view|vim -M|vim --cmd "set ro"|view -R|vim -R -n|vim -n -R) (\./)?app\.conf', ls[0]), '稼働中なら vim -R app.conf（または view）で読み取り専用です。')
         return
-    pats = [r'^cp -p app\.conf app\.conf\.bak$', r'^vim -r app\.conf$', r'^diff -u app\.conf\.bak app\.conf$', r'^rm (-f )?\.app\.conf\.swp$']
+    pats = [r'^cp (-p|-a|--preserve(=\S+)?) (\./)?app\.conf (\./)?app\.conf\.bak$', r'^vim -r (\./)?app\.conf$', r'^diff -u (\./)?app\.conf\.bak (\./)?app\.conf$', r'^rm (-f )?(\./)?\.app\.conf\.swp$']
     ctx.require(len(ls) == 4 and all(re.search(p, x) for p, x in zip(pats, ls)), '4行: cp -p → vim -r → diff -u → rm .app.conf.swp の順です。')
 
 
@@ -1193,7 +1203,7 @@ def c25(ctx):
     t = toks(ctx, one_line(ctx, 'script.txt'))
     ctx.require(t[0] == 'script' and t[-1] == f'ops_{d["tag"]}.log', f'script ... ops_{d["tag"]}.log の形です。')
     fl = ''.join(x[1:] for x in t[1:-1] if x.startswith('-') and not x.startswith('--'))
-    ctx.require('a' in fl and 'q' in fl, '-a（追記）と -q（静か）を付けます。')
+    ctx.require(('a' in fl or '--append' in t) and ('q' in fl or '--quiet' in t), '-a（追記）と -q（静か）を付けます。')
 
 
 SOL25 = """cat >> bashrc_work <<'EOF'

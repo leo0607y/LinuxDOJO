@@ -55,6 +55,30 @@ def vals(t, *flags):
     return [t[i + 1] for i, x in enumerate(t[:-1]) if x in flags]
 
 
+def norm(t):
+    """--opt=値 や -C2 のような連結形を、別トークンの形に正規化する。"""
+    out = []
+    for x in t:
+        if x.startswith('--') and '=' in x:
+            out += x.split('=', 1)
+        elif re.fullmatch(r'-[Ctgeoc][^-\s].*', x) and not x.startswith('-c:'):
+            out += [x[:2], x[2:]]
+        else:
+            out.append(x)
+    return out
+
+
+def has_flag(t, short, long_=None):
+    """単独・連結（-sSL）・長形式のどれかでオプションが指定されているか。"""
+    for x in t:
+        if x.startswith('--'):
+            if long_ and x.split('=', 1)[0] == long_:
+                return True
+        elif x.startswith('-') and len(x) > 1 and short in x[1:]:
+            return True
+    return False
+
+
 def nl(s):
     return re.sub(r'\s+', '', s)
 
@@ -195,7 +219,7 @@ jq '.env = "<<envv>>" | .features |= (to_entries | map(select(.value)) | map(.ke
 EOF
 sh cmd.sh"""],
         '--arg name 値で $name に文字列が入ります。シェル変数を直接フィルタに埋め込むと引用符や記号で壊れる・注入されるので --arg（数値は --argjson）を使います。|= は「その場で更新」、to_entries は {key,value} の配列に分解します。',
-        '更新は |= を使い、オブジェクトはto_entriesで配列にしてからselectします。', '--arg env 値で渡し、features を to_entries|map(select(.value))|map(.key) にします。')
+        '更新は |= を使い、オブジェクトはto_entriesで配列にしてからselectします。', '値は --arg で渡します。features は、to_entries で {key,value} の配列にしてから、value が真のものだけに絞り、key だけを取り出します。')
 
 
 # ================================================================ 4 yq
@@ -249,7 +273,9 @@ def s5(ctx):
 
 def c5(ctx):
     t = ctx.need_file('fetch.sh')
-    ctx.require(all(k in t for k in ('curl', '-o', '-L', '--retry', 'file://')) and '%{http_code}' in t, 'fetch.sh に curl・-o・-L・--retry・file://・-w %{http_code} が必要です。')
+    ctx.require('curl' in t and '--retry' in t and 'file://' in t and '%{http_code}' in t, 'fetch.sh に curl・--retry・file://・-w %{http_code} が必要です。')
+    ctx.require(re.search(r'(?<![\w-])-[A-Za-z]*L|--location', t), 'リダイレクト追従（-L / --location）を付けます。')
+    ctx.require(re.search(r'(?<![\w-])-[A-Za-z]*o(?!\w)|--output', t), '保存先は -o / --output で指定します。')
     for f, h in ctx.data['h'].items():
         ctx.require(os.path.isfile(ctx.p('dl/' + f)) and ctx.p('dl/' + f).read_bytes().hex() == h, f'dl/{f} が原本と一致しません。')
     ctx.require(len(ctx.need_file('codes.txt').split()) == 2, 'codes.txt にはリクエストごとのステータスを2行。')
@@ -293,12 +319,14 @@ def c6(ctx):
     t = tk(ctx, ls[0])
     d = ctx.data
     ctx.require(t[0] == 'curl', 'curl コマンドです。')
-    ctx.require('POST' in vals(t, '-X', '--request'), '-X POST を指定します。')
+    t = norm(t)
+    js = '--json' in t
+    ctx.require(js or 'POST' in vals(t, '-X', '--request'), '-X POST を指定します。')
     hs = [nl(h).lower() for h in vals(t, '-H', '--header')]
-    ctx.require('content-type:application/json' in hs, '-H で Content-Type: application/json を付けます。')
+    ctx.require(js or 'content-type:application/json' in hs, '-H で Content-Type: application/json を付けます。')
     ctx.require('x-request-id:' + d['rid'] in hs, 'X-Request-Id ヘッダを付けます。')
     ctx.require(f"{d['user']}:{d['pw']}" in vals(t, '-u', '--user'), 'Basic認証は -u ユーザ:パスワード です。')
-    bodies = vals(t, '-d', '--data', '--data-raw')
+    bodies = vals(t, '-d', '--data', '--data-raw', '--data-binary', '--json')
     try:
         ok = len(bodies) == 1 and json.loads(bodies[0]) == {'sku': d['sku'], 'qty': d['qty']}
     except ValueError:
@@ -329,7 +357,7 @@ def s7(ctx):
              title='report-' + secrets.token_hex(2))
     ctx.data.update(d)
     ctx.write('report.csv', 'a,b\n1,2\n')
-    rtxt(ctx, f'steps.sh に3行の curl（実送信はしない）を書く。(1) https://api.example.test/login にフォーム送信（user={d["user"]}、パスワード「{d["pw"]}」は記号があるので --data-urlencode）して cookie を jar.txt に保存（-c）。(2) /search に cookie を送り（-b jar.txt）-G --data-urlencode で q={d["q"]} をクエリ文字列に。(3) /upload に -b jar.txt でフォーム（multipart、-F）で file=@report.csv と title={d["title"]} を送り、-o /dev/null -w \'%{{http_code}}\' --retry 2。')
+    rtxt(ctx, f'steps.sh に3行の curl（実送信はしない）を書く。(1) https://api.example.test/login にフォーム送信（フィールド名 user={d["user"]} と password=パスワード「{d["pw"]}」。パスワードは記号があるので --data-urlencode で送る）して cookie を jar.txt に保存（-c）。(2) /search に cookie を送り（-b jar.txt）-G --data-urlencode で q={d["q"]} をクエリ文字列に。(3) /upload に -b jar.txt でフォーム（multipart、-F）で file=@report.csv と title={d["title"]} を送り、-o /dev/null -w \'%{{http_code}}\' --retry 2。')
 
 
 def c7(ctx):
@@ -343,16 +371,16 @@ def c7(ctx):
         ctx.fail(f'{end} へのcurl行がありません。')
     a = find('/login')
     ctx.require('jar.txt' in vals(a, '-c', '--cookie-jar'), 'ログインでは -c jar.txt でcookieを保存します。')
-    ctx.require('user=' + d['user'] in vals(a, '-d', '--data'), '-d user=… を送ります。')
+    ctx.require('user=' + d['user'] in vals(a, '-d', '--data', '--data-urlencode'), '-d user=… を送ります。')
     ctx.require('password=' + d['pw'] in vals(a, '--data-urlencode'), 'パスワードは --data-urlencode password=… で送ります。')
     ctx.require(not any('password=' in x for x in vals(a, '-d', '--data')), 'パスワードを -d に直接書くと記号で壊れます。')
     b = find('/search')
-    ctx.require('jar.txt' in vals(b, '-b', '--cookie') and '-G' in b and 'q=' + d['q'] in vals(b, '--data-urlencode'), '検索は -b jar.txt -G --data-urlencode q=… です。')
+    ctx.require('jar.txt' in vals(b, '-b', '--cookie') and ('-G' in b or '--get' in b or has_flag(b, 'G')) and 'q=' + d['q'] in vals(b, '--data-urlencode'), '検索は -b jar.txt -G --data-urlencode q=… です。')
     c = find('/upload')
     ctx.require('jar.txt' in vals(c, '-b', '--cookie'), 'アップロードも -b jar.txt。')
     f = vals(c, '-F', '--form')
     ctx.require('file=@report.csv' in f and 'title=' + d['title'] in f, '-F file=@report.csv -F title=… の multipart です。')
-    ctx.require('/dev/null' in vals(c, '-o') and any('%{http_code}' in x for x in vals(c, '-w')) and '--retry' in c, '-o /dev/null -w %{http_code} --retry を付けます。')
+    ctx.require('/dev/null' in vals(c, '-o', '--output') and any('%{http_code}' in x for x in vals(c, '-w', '--write-out')) and '--retry' in c, '-o /dev/null -w %{http_code} --retry を付けます。')
 
 
 mission(7, 'curlでform・cookie・--data-urlencodeを組み合わせる',
@@ -391,8 +419,9 @@ def c8(ctx):
     w = [tk(ctx, x) for x in cl(ctx, 'wget.txt')]
     ctx.require(len(w) == 2 and all(t[0] == 'wget' for t in w), 'wget.txt はwgetコマンド2行です。')
     a, b = w
-    ctx.require(('--mirror' in a or '-m' in a) and '--convert-links' in a and '--no-parent' in a and 'https://docs.example.test/manual/' in a, '1行目は --mirror --convert-links --no-parent とURLです。')
-    ctx.require('-c' in b and d['iso'] in vals(b, '-O') and 'https://dl.example.test/big.iso' in b, '2行目は -c と -O ファイル名とURLです。')
+    ctx.require(('--mirror' in a or has_flag(a, 'm')) and ('--convert-links' in a or has_flag(a, 'k')) and ('--no-parent' in a or '-np' in a) and 'https://docs.example.test/manual/' in a, '1行目は --mirror --convert-links --no-parent とURLです。')
+    b = norm(b)
+    ctx.require(('-c' in b or '--continue' in b or has_flag(b, 'c')) and d['iso'] in vals(b, '-O', '--output-document') and 'https://dl.example.test/big.iso' in b, '2行目は -c と -O ファイル名とURLです。')
     h = cl(ctx, 'http.txt')
     ctx.require(len(h) == 1, 'http.txt は1行です。')
     t = tk(ctx, h[0])
@@ -453,10 +482,10 @@ def c9(ctx):
     need_ro(ctx)
     ls = cl(ctx, 'rg.txt')
     ctx.require(len(ls) == 1, 'rg.txt は1行です。')
-    t = tk(ctx, ls[0])
+    t = norm(tk(ctx, ls[0]))
     ctx.require(t[0] == 'rg' and '--json' in t, 'rg --json で出力します。')
     ctx.require('py' in vals(t, '-t', '--type'), '-t py で種類を絞ります。')
-    ctx.require('2' in vals(t, '-C', '--context') or '-C2' in t, '-C 2 で前後2行の文脈。')
+    ctx.require('2' in vals(t, '-C', '--context'), '-C 2 で前後2行の文脈。')
     ctx.require(any(x.startswith('!') and 'vendor' in x for x in vals(t, '-g', '--glob')), "-g '!vendor/**' のように否定globで除外します。")
     ctx.require(any('TODO' in x and ctx.data['owner'] in x for x in t), 'パターンに TODO(担当者) を入れます。')
     ctx.require(not any(x in t for x in ('-u', '-uu', '-uuu', '--no-ignore', '--no-ignore-vcs')), '.gitignore を無効化しないでください。')
@@ -479,14 +508,14 @@ rg --json -t py -C 2 -g '!vendor/**' 'TODO\\(<<owner>>\\)' .
 EOF
 jq -s -c '{matches: length, files: (map(.data.path.text)|unique)}' rg.jsonl > answer.json"""],
         'rg は既定で .gitignore・隠しファイル・バイナリを無視します（-u で段階的に解除）。--json は begin/match/context/end/summary の行を出し、match だけが一致です。-g \'*.py\' は含める指定、-g \'!dir/**\' は除外、-t py は型の定義済み拡張子です。',
-        '集計では type を見て match だけを数えます。', 'rg --json -t py -C 2 -g \'!vendor/**\' パターン . と、jq -s で match を数えます。')
+        '集計では type を見て match だけを数えます。', 'rg の各オプションは、種類=-t、文脈=-C、除外=-g の否定glob、JSON出力=--json です。集計は jq -s で全行を配列にし、type が match の行だけを数えます。')
 
 
 # ================================================================ 10 fd fzf bat tree ncdu
 def s10(ctx):
     ctx.data['n'] = secrets.choice(['proj', 'app', 'site'])
     ctx.data['ln'] = 10 + secrets.randbelow(20)
-    ctx.write(ctx.data['n'] + '/a.conf', 'x=1\n')
+    ctx.write(ctx.data['n'] + '/app.conf', 'x=1\n')
     n, ln = ctx.data['n'], ctx.data['ln']
     rtxt(ctx, f'pipe.txt に4行（実行はしない）。(1) fd で {n}/ 以下の隠しファイル込み（-H）、.git を除外（-E .git）、拡張子 conf（-e conf）を探し、fzf に渡し --preview で bat --color=always {{}} を表示。(2) tree で {n} を深さ2（-L 2）、ディレクトリのみ（-d）、node_modules と .git を除外（-I \'node_modules|.git\'）。(3) ncdu で {n} を他ファイルシステムに入らず（-x）対話的に容量調査。(4) bat で app.conf の1〜{ln}行（-r 1:{ln}）を行番号つき（-n）で表示。')
 
@@ -495,18 +524,18 @@ def c10(ctx):
     n, ln = ctx.data['n'], ctx.data['ln']
     ls = cl(ctx, 'pipe.txt')
     ctx.require(len(ls) == 4, 'pipe.txt は4行です。')
-    t1 = tk(ctx, ls[0])
+    t1 = norm(tk(ctx, ls[0]))
     ctx.require('|' in t1, '1行目は fd の結果をパイプで fzf に渡します。')
     i = t1.index('|')
     fd, fz = t1[:i], t1[i + 1:]
-    ctx.require(fd[0] == 'fd' and '-H' in fd and '.git' in vals(fd, '-E', '--exclude') and 'conf' in vals(fd, '-e', '--extension'), 'fd -H -E .git -e conf …')
+    ctx.require(fd[0] == 'fd' and ('--hidden' in fd or has_flag(fd, 'H')) and '.git' in vals(fd, '-E', '--exclude') and 'conf' in vals(fd, '-e', '--extension'), 'fd -H -E .git -e conf …')
     ctx.require(fz[0] == 'fzf' and any('bat' in x and '{}' in x for x in vals(fz, '--preview')), 'fzf --preview \'bat … {}\'')
-    t2 = tk(ctx, ls[1])
-    ctx.require(t2[0] == 'tree' and '2' in vals(t2, '-L') and '-d' in t2 and any('node_modules' in x and '.git' in x for x in vals(t2, '-I')) and n in t2, 'tree -L 2 -d -I \'node_modules|.git\' ' + n)
+    t2 = norm(tk(ctx, ls[1]))
+    ctx.require(t2[0] == 'tree' and '2' in vals(t2, '-L', '--level') and has_flag(t2, 'd') and any('node_modules' in x and '.git' in x for x in vals(t2, '-I', '--ignore')) and n in t2, 'tree -L 2 -d -I \'node_modules|.git\' ' + n)
     t3 = tk(ctx, ls[2])
-    ctx.require(t3[0] == 'ncdu' and '-x' in t3 and n in t3, 'ncdu -x ' + n)
-    t4 = tk(ctx, ls[3])
-    ctx.require(t4[0] == 'bat' and ('-n' in t4 or '--number' in t4) and f'1:{ln}' in vals(t4, '-r', '--line-range') and 'app.conf' in ' '.join(t4), 'bat -n -r 1:N app.conf')
+    ctx.require(t3[0] == 'ncdu' and (has_flag(t3, 'x', '--one-file-system')) and n in t3, 'ncdu -x ' + n)
+    t4 = norm(tk(ctx, ls[3]))
+    ctx.require(t4[0] == 'bat' and (has_flag(t4, 'n', '--number')) and f'1:{ln}' in vals(t4, '-r', '--line-range') and 'app.conf' in ' '.join(t4), 'bat -n -r 1:N app.conf')
 
 
 mission(10, 'fd・fzf・bat・tree・ncduで探して眺める',
@@ -531,7 +560,7 @@ ncdu -x <<n>>
 bat -n -r 1:<<ln>> app.conf
 EOF"""],
         'fzf は標準入力の行を選ぶ道具で、--preview \'コマンド {}\' の {} が選択中の行に置換されます。fd は既定で隠しファイルと .gitignore を除外し、-H で隠しファイル、-E で除外、-e で拡張子。tree -I は | 区切りの除外パターン、ncdu -x は同一ファイルシステムに限定。',
-        '4つの道具の使いどころを一行ずつ。', 'fd … | fzf --preview \'bat --color=always {}\'、tree -L 2 -d -I …、ncdu -x、bat -n -r 1:N。')
+        '4つの道具の使いどころを一行ずつ。', '1行目は fd の出力をパイプで fzf へ渡します（fd は -H -E -e、fzf は --preview \'コマンド {}\'）。2〜4行目は tree が -L -d -I、ncdu が -x、bat が -n と -r（行範囲 開始:終了）です。')
 
 
 # ================================================================ 11 htop btop iotop
@@ -699,7 +728,7 @@ def c14(ctx):
     ctx.require(b.startswith('socat ') and '-u' in b.split() and f"TCP-LISTEN:{d['p3']}" in b and f"OPEN:{d['fn']}" in b and 'creat' in b, '(2) socat -u TCP-LISTEN:… OPEN:ファイル,creat,trunc')
     tc = tk(ctx, c)
     fl = ''.join(x[1:] for x in tc if x.startswith('-') and not x.startswith('--'))
-    ctx.require(tc[0] == 'ncat' and 'l' in fl and 'k' in fl and str(d['p4']) in tc, '(3) ncat -l -k ポート')
+    ctx.require(tc[0] == 'ncat' and ('l' in fl or '--listen' in tc) and ('k' in fl or '--keep-open' in tc) and str(d['p4']) in tc, '(3) ncat -l -k ポート')
     te = tk(ctx, e)
     fe = ''.join(x[1:] for x in te if x.startswith('-') and not x.startswith('--'))
     ctx.require(te[0] == 'nc' and 'z' in fe and 'v' in fe and '127.0.0.1' in te and '20-26' in te and 'l' not in fe, '(4) nc -zv 127.0.0.1 20-26')
@@ -901,7 +930,7 @@ sed -n '3,$p' cal.txt | cut -c13-14 | tr -d ' ' | grep . | sed -n 3p >> results.
 EOF
 sh calc.sh"""],
         'bc は既定で整数除算なので scale を指定し、dc は「数を積んで演算子で畳む」ので p で先頭を表示します。python3 -c は桁あふれのない整数計算に便利。cal の1日3文字幅の固定桁なので cut -c で曜日の列を取れます（日曜=1-2、金曜=16-17）。',
-        '各ツールの得意な計算を1行ずつ書き、結果を追記していきます。', 'echo "scale=4; a/b" | bc、dc -e "c d * e + p"、python3 -c "print(pow(g,h,m))"、cal.txt を cut -c16-17。')
+        '各ツールの得意な計算を1行ずつ書き、結果を追記していきます。', 'bc は scale=4 を式の前に置いて標準入力から渡します。dc は数を先に積み、演算子を後に書いて最後に p で表示します。python3 -c では pow の3引数を使います。cal.txt は cut -c で金曜の桁（16〜17文字目）を切り出します。')
 
 
 # ================================================================ 18 parallel xargs -P
@@ -917,12 +946,12 @@ def c18(ctx):
     need_ro(ctx)
     j = ctx.data['jobs']
     t = ctx.need_file('run.sh')
-    ctx.require('xargs' in t and re.search(rf'-P\s*{j}\b', t), f'run.sh は xargs -P {j} を使います。')
+    ctx.require('xargs' in t and re.search(rf'(?:-P\s*|--max-procs[=\s]\s*){j}\b', t), f'run.sh は xargs -P {j} を使います。')
     for i in range(8):
         h = hashlib.sha256(ctx.p(f'inputs/f{i}.txt').read_bytes()).hexdigest()
         ctx.require(ctx.read(f'out/f{i}.txt.sum') is not None and ctx.read(f'out/f{i}.txt.sum').strip() == h, f'out/f{i}.txt.sum がありません/違います。run.sh を実行してください。')
     pl = cl(ctx, 'parallel.txt')
-    ctx.require(len(pl) == 1 and 'parallel' in pl[0] and re.search(rf'-j\s*{j}\b', pl[0]) and 'job.sh' in pl[0], 'parallel.txt は parallel -j N … job.sh を含む1行です。')
+    ctx.require(len(pl) == 1 and 'parallel' in pl[0] and re.search(rf'(?:-j\s*|--jobs[=\s]\s*){j}\b', pl[0]) and 'job.sh' in pl[0], 'parallel.txt は parallel -j N … job.sh を含む1行です。')
 
 
 mission(18, 'xargs -Pとparallelで処理を並列化する',
@@ -944,7 +973,7 @@ EOF
 sh run.sh
 echo "ls inputs | parallel -j <<jobs>> sh job.sh {}" > parallel.txt"""],
         'xargs -P N は同時にN個まで起動、-n 1 は1回1引数、-I{} は置換文字列、-0 は find -print0 と組みます。GNU parallel は parallel -j N cmd {} ::: 引数… や、標準入力から。出力が混ざらない（グループ化される）のが利点です。',
-        '並列度は -P、置換は -I{} です。', 'ls inputs | xargs -P N -I{} sh job.sh {}')
+        '並列度は -P、置換は -I{} です。', 'xargs は -P で並列度、-I で置換文字列を指定し、標準入力の各行（ファイル名）を job.sh の引数にします。parallel.txt は GNU parallel の -j を使います。')
 
 
 # ================================================================ 19 envsubst
@@ -963,7 +992,7 @@ def s19(ctx):
 def c19(ctx):
     need_ro(ctx)
     t = ctx.need_file('render.sh')
-    ctx.require(re.search(r"envsubst\s+(['\"])[^'\"]*PORT", t), "render.sh は envsubst '${HOST} ${PORT} ${UPSTREAM}' のように変数リストを渡します。")
+    ctx.require('envsubst' in t, 'render.sh は envsubst でテンプレートを展開します。')
     ctx.require(ctx.need_file('nginx.conf') == ctx.data['want'], 'nginx.conf が期待と違います。$host や $remote_addr が空になっていませんか。')
 
 
@@ -983,7 +1012,7 @@ sed -e 's/\\${HOST}/<<host>>/' -e 's/\\${PORT}/<<port>>/' nginx.conf.tpl > nginx
 EOF
 sh render.sh"""],
         'envsubst \'${A} ${B}\' は指定した変数だけを置換します（シングルクォートで先にシェルに展開させないのが大事）。リストなしだとエクスポートされた全変数が対象で、未定義は空文字になります。--variables でテンプレート内の変数一覧を確認できます。',
-        '変数リストをシングルクォートで渡します。', "VAR=… envsubst '${HOST} ${PORT} ${UPSTREAM}' < tpl > out")
+        '変数リストをシングルクォートで渡します。', "環境変数は同じ行の先頭に VAR=値 で渡せます。envsubst の引数には、置換したい変数だけを ${名前} の形でシングルクォートに入れて並べ、入力はリダイレクトで渡します。")
 
 
 # ================================================================ 20 entr watch direnv
@@ -1001,7 +1030,8 @@ def c20(ctx):
     ctx.require(len(ls) == 2, 'cmds.txt は2行です。')
     ctx.require(re.fullmatch(r'ls\s+\*\.py\s*\|\s*entr\s+-r\s+python3\s+app\.py', ls[0]), '1行目は ls *.py | entr -r python3 app.py')
     t = tk(ctx, ls[1])
-    ctx.require(t[0] == 'watch' and str(ctx.data['iv']) in vals(t, '-n') and '-d' in t and 'ss' in ' '.join(t), '2行目は watch -n 秒 -d \'ss -tln\'')
+    iv = [x[2:] if len(x) > 2 and x[:2] == '-n' else None for x in t]
+    ctx.require(t[0] == 'watch' and (str(ctx.data['iv']) in vals(t, '-n', '--interval') or str(ctx.data['iv']) in iv or any(x == f'--interval={ctx.data["iv"]}' for x in t)) and (has_flag(t, 'd', '--differences')) and 'ss' in ' '.join(t), '2行目は watch -n 秒 -d \'ss -tln\'')
     e = ctx.need_file('.envrc')
     ctx.require('curl' not in e and ctx.data['sec'] not in e, '.envrc から curl|sh と秘密の直書きを消します。')
     ls = [x.strip() for x in e.splitlines()]
@@ -1041,17 +1071,25 @@ def s21(ctx):
     br = secrets.choice([48, 64, 96])
     w = secrets.choice([640, 800, 1024])
     ctx.data.update(br=br, w=w)
-    rtxt(ctx, f'convert.txt に3行を書く（実行はしない）。(1) report.md を単独文書・目次つきで report.docx に変換。(2) すべての .wav を Opus（libopus）{br}k で、元と同じ名前に .opus を付けて変換。(3) すべての .png を幅{w}に縮小し、thumbs/ に元と同じ名前で .jpg として出力。元ファイルは上書きしない。')
+    rtxt(ctx, f'convert.txt に3行を書く（実行はしない）。(1) report.md を単独文書・目次つきで report.docx に変換。1行ずつ、各行に完成したコマンドを書く。(1) report.md を、単独で開ける文書（standalone）・目次つきで report.docx に変換する pandoc。(2) カレントの .wav を全部、Opus音声（libopus、ビットレート {br}k）に変換する for ループ。出力名は拡張子だけ変えた名前（例: a.wav → a.opus）。(3) カレントの .png を全部、幅 {w} ピクセルに縮小し（縦横比は維持）、thumbs/ フォルダへ拡張子だけ .jpg に変えた名前（例: a.png → thumbs/a.jpg）で出力する for ループ。ループは1行に書き、元ファイルは上書きしない。')
 
 
 def c21(ctx):
     br, w = ctx.data['br'], ctx.data['w']
     ls = cl(ctx, 'convert.txt')
     ctx.require(len(ls) == 3, 'convert.txt は3行です。')
-    t = tk(ctx, ls[0])
+    t = norm(tk(ctx, ls[0]))
     ctx.require(t[0] == 'pandoc' and 'report.md' in t and 'report.docx' in vals(t, '-o', '--output') and ('-s' in t or '--standalone' in t) and '--toc' in t, '(1) pandoc -s --toc report.md -o report.docx')
-    ctx.require(re.search(rf'^for\s+f\s+in\s+\*\.wav\s*;\s*do\s+ffmpeg\s+.*-i\s+"\$f".*-c:a\s+libopus.*-b:a\s+{br}k.*"\$\{{f%\.wav\}}\.opus"\s*;\s*done$', ls[1]), '(2) for f in *.wav; do ffmpeg -i "$f" -c:a libopus -b:a Nk "${f%.wav}.opus"; done')
-    ctx.require(re.search(rf'^for\s+f\s+in\s+\*\.png\s*;\s*do\s+(magick|convert)\s+"\$f"\s+-resize\s+{w}x\s+"thumbs/\$\{{f%\.png\}}\.jpg"\s*;\s*done$', ls[2]), '(3) for f in *.png; do magick "$f" -resize Wx "thumbs/${f%.png}.jpg"; done')
+    m2 = re.match(r'^for\s+(\w+)\s+in\s+(?:\./)?\*\.wav\s*;\s*do\s+(.*?)\s*;\s*done$', ls[1])
+    ctx.require(m2 is not None, '(2) for f in *.wav; do ffmpeg … ; done の形で1行に書きます。')
+    v, body = m2.group(1), m2.group(2)
+    ctx.require('ffmpeg' in body and re.search(rf'-i\s+"?\$\{{?{v}\}}?"?\s', body) and re.search(r'(-c:a|-codec:a|-acodec)\s+libopus', body) and re.search(rf'(-b:a|-ab)\s+{br}k\b', body), '(2) ffmpeg -i "$f" -c:a libopus -b:a Nk … の形です。')
+    ctx.require(re.search(rf'["\s](\$\{{{v}%%?\.(wav|\*)\}}|\$\(basename\s+"?\${v}"?\s+\.wav\))\.opus"?$', body), '(2) 出力名は拡張子だけ .opus に変えます（a.wav → a.opus）。')
+    m3 = re.match(r'^for\s+(\w+)\s+in\s+(?:\./)?\*\.png\s*;\s*do\s+(.*?)\s*;\s*done$', ls[2])
+    ctx.require(m3 is not None, '(3) for f in *.png; do magick … ; done の形で1行に書きます。')
+    v, body = m3.group(1), m3.group(2)
+    ctx.require(re.match(r'(magick|convert)\s', body) and re.search(rf'^(magick|convert)\s+"?\$\{{?{v}\}}?"?\s', body) and re.search(rf'-resize\s+{w}x(?!\d)', body), '(3) magick "$f" -resize Wx … の形です（Wx は幅だけ指定）。')
+    ctx.require(re.search(rf'["\s]thumbs/(\$\{{{v}%%?\.(png|\*)\}}|\$\(basename\s+"?\${v}"?\s+\.png\))\.jpg"?$', body), '(3) 出力は thumbs/ 配下で、拡張子だけ .jpg に変えます（a.png → thumbs/a.jpg）。')
 
 
 mission(21, 'pandoc・ffmpeg・imagemagickで一括変換の命令を設計する',
@@ -1148,10 +1186,12 @@ def c23(ctx):
     ctx.require(len(ls) == 3, 'cmds.txt は3行です。')
     a = tk(ctx, ls[0])
     dst = f"backup:{d['bk']}"
-    ctx.require(a[:2] == ['rclone', 'sync'] and '--dry-run' in a and dst in a and a.index('./photos') < a.index(dst) if './photos' in a and dst in a else False, 'rclone sync ./photos backup:バケット --dry-run（送り元が先）。')
+    src = [x for x in a if x in ('./photos', 'photos', './photos/', 'photos/')]
+    ctx.require(a[0] == 'rclone' and 'sync' in a[1:3] and ('--dry-run' in a or has_flag(a, 'n')) and dst in a and bool(src) and a.index(src[0]) < a.index(dst), 'rclone sync ./photos backup:バケット --dry-run（送り元が先）。')
     b = tk(ctx, ls[1])
     s3 = f"s3://{d['bk']}/photos/"
-    ctx.require(b[:2] == ['s3cmd', 'sync'] and '--dry-run' in b and s3 in b and './photos/' in b and b.index('./photos/') < b.index(s3), 's3cmd sync --dry-run ./photos/ s3://…（送り元が先）。')
+    src = [x for x in b if x in ('./photos/', 'photos/')]
+    ctx.require(b[0] == 's3cmd' and 'sync' in b[1:3] and ('--dry-run' in b or has_flag(b, 'n')) and s3 in b and bool(src) and b.index(src[0]) < b.index(s3), 's3cmd sync --dry-run ./photos/ s3://…（送り元が先）。')
     c = tk(ctx, ls[2])
     ctx.require(c == ['tldr', 'rclone'], 'tldr rclone')
 
@@ -1206,7 +1246,7 @@ def s24(ctx):
 def c24(ctx):
     ctx.require(hashlib.sha256(ctx.p('shop.db').read_bytes()).hexdigest() == ctx.data['dbh'], 'shop.db は読み取りだけにします。')
     s = ctx.need_file('session.sql')
-    ctx.require(all(k in s for k in ('.tables', '.schema', '.mode csv', '.headers on', '.output result.csv')) and 'SELECT' in s.upper() and 'GROUP BY' in s.upper(), 'session.sql に .tables .schema .mode csv .headers on .output と GROUP BY つきSELECTを書きます。')
+    ctx.require(all(k in s for k in ('.tables', '.schema', '.mode csv', '.headers on', '.output result.csv')) and 'SELECT' in s.upper() and 'SUM' in s.upper(), 'session.sql に .tables .schema .mode csv .headers on .output と、合計（SUM）を求めるSELECTを書きます。')
     got = [x.strip() for x in ctx.need_file('result.csv').splitlines() if x.strip()]
     ctx.require(got == ctx.data['want'], 'result.csv が違います（見出し・合計の降順）。')
 
@@ -1329,9 +1369,9 @@ def c26(ctx):
         tgt = os.readlink(ln)
         ctx.require(not os.path.isabs(tgt) and os.path.realpath(ln) == os.path.realpath(ctx.p(real)), 'リンクは stow と同じ相対パス（../dotfiles/…）で実体を指します。')
     ls = cl(ctx, 'stow.txt')
-    ctx.require(len(ls) == 1 and re.search(r'\bstow\b', ls[0]) and re.search(r'\s-t\s*\S+', ls[0]) and re.search(r'\bvim\b', ls[0]) and re.search(r'\bgit\b', ls[0]), 'stow.txt は stow -t ターゲット vim git を含む1行です。')
+    ctx.require(len(ls) == 1 and re.search(r'\bstow\b', ls[0]) and re.search(r'\s(-t\s*|--target[=\s])\S+', ls[0]) and re.search(r'\bvim\b', ls[0]) and re.search(r'\bgit\b', ls[0]), 'stow.txt は stow -t ターゲット vim git を含む1行です。')
     b = ctx.need_file('bare.txt')
-    ctx.require(re.search(r'git init --bare\s+\S*\.dotfiles', b) and '--git-dir=$HOME/.dotfiles' in b and '--work-tree=$HOME' in b and re.search(r'status\.showUntrackedFiles\s+no', b), 'bare.txt に init --bare・alias（--git-dir/--work-tree）・status.showUntrackedFiles no を書きます。')
+    ctx.require(re.search(r'git init --bare\s+\S*\.dotfiles', b) and re.search(r'--git-dir=["\']?(\$HOME|\$\{HOME\})/\.dotfiles', b) and re.search(r'--work-tree=["\']?(\$HOME|\$\{HOME\})', b) and re.search(r'status\.showUntrackedFiles\s+no', b), 'bare.txt に init --bare・alias（--git-dir/--work-tree）・status.showUntrackedFiles no を書きます。')
 
 
 mission(26, 'dotfilesをGNU stowとbare repoで管理する',

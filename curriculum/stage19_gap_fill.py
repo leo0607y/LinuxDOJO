@@ -13,7 +13,8 @@ from engine.command_spec import normalized_words
 
 S = 19
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの設定・サービス・カーネル・ネットワークは変更せず、rootも使いません。"
-        "データは訓練用の偽物で、環境にないかもしれないツールは採取済みの出力から診断します。")
+        "データは訓練用の偽物で、環境にないかもしれないツールは採取済みの出力から診断します。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにある requirements.txt に書かれています（ls で見つけて cat で読みます）。")
 
 
 def sha(x):
@@ -92,7 +93,7 @@ def s1(ctx):
 
 SOL1 = r'''{ echo "ll=$(awk '/^ll is aliased/{print "alias"}' type.txt)"; echo "cd=$(awk '/^cd is a shell builtin/{print "builtin"}' type.txt)"; echo "run=$(awk '/^<<tn>> is \//{print $3; exit}' type.txt)"; echo "man=$(grep -o '[^ ]*\.1\.gz' whereis.txt)"; } > answer.txt'''
 mission(1, 'whereis・which・typeの違いを使い分ける',
-        'whereis、which、type は似ていますが、見ているものが違います。type はシェルが解釈する種類（alias・builtin・ファイル）を、この課題の which はPATH上の実行ファイルを、whereis はバイナリ・man・ソースの場所を答えます。記録を読み、aliasやbuiltinを which が見落とすことと、同名コマンドの優先順位を確かめてください。',
+        'whereis、which、type は似ていますが、見ているものが違います。type はシェルが解釈する種類（alias・builtin・ファイル）を、which はPATH上の実行ファイルの場所を、whereis はバイナリ・man・ソースの場所を答えます。記録を読み、aliasやbuiltinを which が見落とすことと、同名コマンドの優先順位を確かめてください。',
         ['typeの出力からllとcdの種類を答える', '実際に実行されるパスとmanの場所を答える'], s1, check_kv, SOL1,
         [r'''{ echo "ll=alias"; echo "cd=builtin"; echo "run=/usr/bin/<<tn>>"; echo "man=/usr/share/man/man1/<<tn>>.1.gz"; } > answer.txt''',
          r'''{ echo "ll=file"; echo "cd=builtin"; echo "run=/usr/local/bin/<<tn>>"; echo "man=/usr/share/man/man1/<<tn>>.1.gz"; } > answer.txt'''],
@@ -127,7 +128,7 @@ def s2(ctx):
 def c2(ctx):
     need_ro(ctx)
     k = ctx.data['k']
-    secs = sorted(ctx.work.glob('sec-*'))
+    secs = sorted(f for f in ctx.work.glob('sec-*') if f.stat().st_size > 0)
     ctx.require(len(secs) == k, f'見出しごとに{k}個のsec-NNファイルになる必要があります。')
     for f in secs:
         ls = f.read_text().splitlines()
@@ -199,7 +200,7 @@ def c4(ctx):
         ctx.require(got == sorted(['src/notes.txt', 'src/conf/app.ini', 'src/conf']), 'members.txtはblocks行を除く収録名を辞書順で書きます。')
         return
     arc = ctx.p('backup.cpio')
-    ctx.require(arc.exists() and arc.read_bytes()[:6] in (b'070701', b'070707'), 'backup.cpioがcpioアーカイブ形式ではありません。')
+    ctx.require(arc.exists() and (arc.read_bytes()[:6] in (b'070701', b'070707') or arc.read_bytes()[:2] in (b'\xc7q', b'q\xc7')), 'backup.cpioがcpioアーカイブ形式ではありません。')
     for rel in ('src/notes.txt', 'src/conf/app.ini'):
         ctx.require(ctx.p('restore/' + rel).exists() and ctx.p('restore/' + rel).read_bytes() == ctx.p(rel).read_bytes(), f'restore/{rel} が元と一致しません（-d でディレクトリも作ります）。')
 
@@ -359,13 +360,25 @@ def s9(ctx):
     ctx.write('requirements.txt', 'legacy.txt は古いnet-tools/bridge-utilsコマンドです。同じ順にiproute2の等価コマンドをnew.txtへ1行ずつ書く（ifconfigの設定→ip addr add /24 dev、downはip link set、route→ip route、arp→ip neigh、brctl show→bridge link、brctl addif→ip link set master）。さらにtrace.txt（tracepath）とbrctl.txtから answer.txt に pmtu= tool=（root不要でpmtuを出す方）bridge= ports=（カンマ区切り辞書順）を書く。\n')
 
 
+def ip_norm(t):
+    """ip/bridgeコマンドの別名(a/addr/address, n/neigh/neighbour, l/link, r/route)と dev の有無を正規化する。"""
+    t = list(t)
+    if len(t) >= 2 and t[0] == 'ip':
+        t[1] = {'a': 'addr', 'address': 'addr', 'l': 'link', 'r': 'route', 'n': 'neigh', 'neighbour': 'neigh', 'neighbor': 'neigh'}.get(t[1], t[1])
+        if t[1] == 'link' and len(t) > 3 and t[2] == 'set' and t[3] == 'dev':
+            del t[3]
+        if t[1] == 'route' and len(t) > 2 and t[-2] == 'dev':
+            t = t[:-2]
+    return t
+
+
 def c9(ctx):
     need_ro(ctx)
     d = ctx.data
     exp = [['ip', 'addr', 'add', d['ip'] + '/24', 'dev', d['i']], ['ip', 'link', 'set', d['i'], 'down'],
            ['ip', 'route', 'add', 'default', 'via', d['gw']], ['ip', 'neigh'], ['bridge', 'link'],
            ['ip', 'link', 'set', d['port'], 'master', d['br']]]
-    got = [toks(ctx, x) for x in lines(ctx, 'new.txt')]
+    got = [ip_norm(toks(ctx, x)) for x in lines(ctx, 'new.txt')]
     ctx.require(len(got) == 6, 'new.txtは6行（legacy.txtと同順）です。')
     for i, (g, e) in enumerate(zip(got, exp), 1):
         ctx.require(g == e or (e in (['ip', 'neigh'], ['bridge', 'link']) and g == e + ['show']), f'{i}行目の読み替えが正しくありません。')
@@ -403,7 +416,7 @@ def s10(ctx):
 
 def c10(ctx):
     need_ro(ctx)
-    ls = [toks(ctx, x) for x in lines(ctx, 'fix.sh')]
+    ls = [toks(ctx, x) for x in lines(ctx, 'fix.sh') if not x.lstrip().startswith('#')]
     ctx.require(ls and ls[-1] == ['firewall-cmd', '--reload'], '最後の行は firewall-cmd --reload にします。')
     ops = []
     for t in ls[:-1]:
@@ -518,7 +531,7 @@ def c13(ctx):
     need_ro(ctx)
     t = toks(ctx, one(ctx, 'cmd.txt'))
     ctx.require(t[0] == 'ausearch', 'ausearchで始めます。')
-    ctx.require('-m' in t and t[t.index('-m') + 1].lower() == 'avc', '-m AVC でAVCメッセージに絞ります。')
+    ctx.require(any(a in t and t[t.index(a) + 1].lower() == 'avc' for a in ('-m', '--message')), '-m AVC でAVCメッセージに絞ります。')
     ctx.require(any(a in t and t[t.index(a) + 1] == ctx.data['comm'] for a in ('-c', '--comm')), '-c でコマンド名に絞ります。')
     got = kv(ctx)
     for k, v in ctx.data['exp'].items():

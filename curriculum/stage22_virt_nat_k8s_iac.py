@@ -11,7 +11,8 @@ from engine.runner import register
 
 S = 22
 NOTE = ("作業対象はこの課題のフォルダだけです。実OSの仮想マシン・ネットワーク・クラスタ・クラウドは操作せず、rootも使いません。"
-        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定ファイルで扱います。")
+        "データは訓練用の偽物で、実行環境にないツールは採取済みの出力と設定ファイルで扱います。"
+        "具体的な条件・ファイル名・出力形式は、この課題のフォルダにあるrequirements.txtに書かれています（lsで見つけてcatで読みます）。")
 
 
 def sha(text):
@@ -50,7 +51,19 @@ def cmd_lines(ctx, name, count=None):
             ctx.fail(name + ' の引用符が閉じていません。')
         if t and t[0] == 'sudo':
             t = t[1:]
-        out.append(t)
+        alias = {'--namespace': '-n', '--values': '-f', '--proto': '-p'}
+        words = []
+        for w in t:
+            if w.startswith('--') and '=' in w:
+                words.extend(w.split('=', 1))
+            else:
+                words.append(w)
+        words = [alias.get(w, w) for w in words if w != '--domain']
+        if len(words) > 3 and words[0] in ('kubectl', 'helm') and words[1] == '-n':
+            words = [words[0]] + words[3:] + words[1:3]
+        if words[:2] and words[0] == 'virsh' and len(words) > 3 and words[1] in ('-c', '--connect'):
+            words = ['virsh'] + words[3:]
+        out.append(words)
     if count is not None:
         ctx.require(len(out) == count, f'{name} には{count}行のコマンドを書きます。')
     return out
@@ -224,6 +237,13 @@ def _map(L, i, ind):
 
 
 def parse_yaml(text):
+    s = text.strip()
+    if s[:1] in ('{', '['):
+        # YAMLはJSONの上位互換なので、全体をJSONで書いても読めるようにする。
+        try:
+            return json.loads(s)
+        except ValueError:
+            pass
     L = []
     for raw in text.splitlines():
         if not raw.strip() or raw.lstrip().startswith('#'):
@@ -270,8 +290,37 @@ def xml_load(ctx, name):
         ctx.fail(name + ' はXMLとして不正です。タグの閉じ忘れを確認してください。')
 
 
+IO_NOTE = {1: ('dom.xml', 'new.xml, cmds.txt', 'new.xmlの名前・メモリ・vCPU・ディスクが指定どおりでuuidとMACが無く、cmds.txtにvirshの3行がある'),
+ 2: ('なし(すべて新規作成)', 'pool.xml, net.xml, cmds.txt', 'pool.xmlとnet.xmlが仕様どおりで、cmds.txtにdefine→startの順でvirsh手順が並んでいる'),
+ 3: ('info.txt', 'answer.json, cmds.txt', 'answer.jsonにformat・容量・裏打ちファイル・スナップショット一覧が入り、cmds.txtにqemu-imgの3行がある'),
+ 4: ('pubkey.txt', 'user-data, meta-data, seed.txt', 'user-dataとmeta-dataが仕様どおりで、seed.txtにseed ISOを作る1行がある'),
+ 5: ('current.txt', 'nat.sh, 99-forward.conf', 'nat.shにMASQUERADE・DNAT・FORWARD許可・sysctlの行があり、99-forward.confにip_forward=1がある'),
+ 6: ('conntrack.txt, limits.txt', 'answer.json, cmd.txt', 'answer.jsonの6項目が記録の集計に一致し、cmd.txtにconntrack -Lで公開ポートを絞る1行がある'),
+ 7: ('rules.v4', 'nft.nft, cmd.txt', 'nft.nftが元のiptablesルールと同じ意味のルールセットで、cmd.txtにnft -c -fの1行がある'),
+ 8: ('なし(すべて新規作成)', 'verify.sh', 'verify.shの手順が作成→移動→設定→疎通確認→後片付けの順で、対象の名前が指定どおり'),
+ 9: ('Vagrantfile', 'Vagrantfile(直接編集), cmds.txt, compare.json', 'Vagrantfileの設定が要件どおりで、cmds.txtに4行、compare.jsonに3ツールの比較がある'),
+ 10: ('get-pods.txt, describe-*.txt, logs-api.txt, release-notes.txt',
+      'answer.json, cmds.txt',
+      'answer.jsonの診断結果が記録に一致し、cmds.txtにkubectlの3行(ログ確認・describe・イメージ修正)がある'),
+ 11: ('deployment.yaml, service.yaml, ingress.yaml',
+      '3ファイルとも直接編集',
+      'Service・Ingressの名前とポートが一致し、Deploymentにresources(requests/limits)とreadiness/livenessが追加されている'),
+ 12: ('chart/(values.yaml)', 'values-prod.yaml, helm.txt', 'values-prod.yamlに存在するキーだけで要件の値が入り、helm.txtにtemplate・upgrade・rollbackの3行がある'),
+ 13: ('plan.txt', 'answer.json, cmds.txt', 'answer.jsonの件数・置換/削除・driftの項目がplan.txtに一致し、cmds.txtにstate showとapply -refresh-onlyの2行がある'),
+ 14: ('prometheus.yml',
+      'prometheus.yml(直接編集), alert.rules.yml, promql.txt, grafana-datasource.yml, check.txt',
+      '5つのファイルが要件どおりで、既存のjobは残っている'),
+ 15: ('compose.yml, secrets/', 'compose.yml(直接編集), cmd.txt', 'compose.ymlが本番向けの設定になりパスワードの直書きが無く、cmd.txtにdocker compose config -qの1行がある'),
+ 16: ('ci.orig.yml', 'findings.json, ci.yml', 'findings.jsonの3項目が正しく、ci.ymlが安全な定義(トークン直書き無し・バージョン固定・権限最小)になっている')}
+
+
+def io_block(n):
+    a, b, c = IO_NOTE[n]
+    return f'\n\n【使うファイル】{a}\n【作る・直すファイル】{b}\n【クリア条件】{c}'
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
-    register(id=f'22-{n}', stage=S, title=title, story=story + '\n' + NOTE,
+    register(id=f'22-{n}', stage=S, title=title, story=story + io_block(n) + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
              tip='本番に触れる前に定義ファイルと採取済みの出力で結果を予測し、差分と影響範囲を確認してから適用しましょう。')
@@ -418,7 +467,7 @@ def s3(ctx):
     ctx.data.update(virt=v, tagjson=json.dumps(tags), grow=grow, new=new)
     rows = ''.join(f'{i + 1:<10}{t:<22}{(i + 1) * 120:>5} MiB 2026-0{i + 1}-10 09:00:00 00:00:00.000          0\n' for i, t in enumerate(tags))
     put(ctx, 'info.txt', f"$ qemu-img info guest.qcow2\nimage: guest.qcow2\nfile format: qcow2\nvirtual size: {v} GiB ({v * 2 ** 30} bytes)\ndisk size: 3.2 GiB\ncluster_size: 65536\nbacking file: base-os.qcow2\nbacking file format: qcow2\nSnapshot list:\nID        TAG                     VM SIZE                DATE     VM CLOCK     ICOUNT\n{rows}")
-    ctx.write('requirements.txt', f"info.txtはqemu-img infoの出力。answer.jsonに format・virtual_gib（整数）・backing_file・snapshots（TAGの配列、表の順）を書く。cmds.txtに3行（実行はしない）: (1)スナップショット {new} を guest.qcow2 に作る (2)guest.qcow2 を{grow}GiB拡張（縮小ではない相対指定） (3)guest.qcow2 を裏打ち(backing)にqcow2形式の差分イメージ overlay.qcow2 を作る（-F で裏打ちの形式も明示）。\n")
+    ctx.write('requirements.txt', f"info.txtはqemu-img infoの出力。answer.jsonに format・virtual_gib（整数）・backing_file・snapshots（TAGの配列、表の順）を書く。cmds.txtに3行（実行はしない）: (1)スナップショット {new} を guest.qcow2 に作る (2)guest.qcow2 を{grow}GiB拡張（縮小ではない相対指定） (3)guest.qcow2 を親イメージ(backing file)にqcow2形式の差分イメージ overlay.qcow2 を作る（-F で裏打ちの形式も明示）。\n")
 
 
 def c3(ctx):
@@ -436,7 +485,7 @@ def c3(ctx):
 
 
 mission(3, 'qemu-imgでqcow2のスナップショット・resize・差分を扱う',
-        'KVMのディスクイメージにはqcow2形式が使われ、qemu-imgで調べ、スナップショットを取り、resizeで容量を増やし、裏打ちファイルを使った差分イメージも作れます。採取済みのqemu-img info出力を見つけて読み、answer.jsonにまとめ、実行予定のコマンドをcmds.txtに書いてください。',
+        'KVMのディスクイメージにはqcow2形式が使われ、qemu-imgで調べ、スナップショットを取り、resizeで容量を増やし、親イメージを使った差分イメージも作れます。採取済みのqemu-img info出力を見つけて読み、answer.jsonにまとめ、実行予定のコマンドをcmds.txtに書いてください。',
         ['answer.jsonに情報を書く', 'cmds.txtにスナップショット・resize・差分作成を書く'], s3, c3,
         """printf '{"format":"qcow2","virtual_gib":<<virt>>,"backing_file":"base-os.qcow2","snapshots":<<tagjson>>}\\n' > answer.json
 printf '%s\\n' 'qemu-img snapshot -c <<new>> guest.qcow2' 'qemu-img resize guest.qcow2 +<<grow>>G' 'qemu-img create -f qcow2 -b guest.qcow2 -F qcow2 overlay.qcow2' > cmds.txt""",
@@ -521,7 +570,7 @@ def s5(ctx):
 def c5(ctx):
     need_ro(ctx)
     d = ctx.data
-    ls = cmd_lines(ctx, 'nat.sh')
+    ls = [[x[:-3] if x.endswith('/32') else x for x in t] for t in cmd_lines(ctx, 'nat.sh')]
 
     def has(t, *pairs):
         return all(p in t and t[t.index(p) + 1] == v if isinstance(p, str) else False for p, v in pairs)
@@ -706,8 +755,8 @@ def c8(ctx):
     i6 = idx(lambda x: x[0] == 'ns' and x[1] == d['ns'] and x[2][:3] == ['ip', 'addr', 'add'] and f"{d['nip']}/24" in x[2] and d['vn'] in x[2], '名前空間内でアドレスを付けます。')
     i7 = idx(lambda x: x[0] == 'ns' and x[1] == d['ns'] and x[2][:3] == ['ip', 'link', 'set'] and d['vn'] in x[2] and 'up' in x[2], '名前空間内でvethをupにします。')
     i8 = idx(lambda x: x[0] == 'ns' and x[1] == d['ns'] and x[2][:3] == ['ip', 'link', 'set'] and 'lo' in x[2] and 'up' in x[2], '名前空間内のloもupにします。')
-    i9 = idx(lambda x: x[0] == 'ns' and x[1] == d['ns'] and x[2][:1] == ['ping'] and d['hip'] in x[2] and '-c' in x[2], '名前空間内からホスト側へping -c 1 します。')
-    i10 = idx(lambda x: x[0] == 'host' and x[2][:3] == ['ip', 'netns', 'del'] and d['ns'] in x[2], '最後にip netns delで片付けます。')
+    i9 = idx(lambda x: x[0] == 'ns' and x[1] == d['ns'] and x[2][:1] == ['ping'] and d['hip'] in x[2] and any(w.startswith('-c') for w in x[2]), '名前空間内からホスト側へping -c 1 します。')
+    i10 = idx(lambda x: x[0] == 'host' and x[2][:2] == ['ip', 'netns'] and x[2][2:3] in (['del'], ['delete']) and d['ns'] in x[2], '最後にip netns delで片付けます。')
     ctx.require(i1 < i2 < i3 and i3 < i6 and i4 <= i9 and i5 < i9 and i6 < i9 and i7 < i9 and i8 < i9 and i9 < i10, '作成 → 移動 → 設定 → 検証 → 後片付けの順序にします（移動前の名前空間側設定は不可）。')
 
 
@@ -749,9 +798,9 @@ def c9(ctx):
     rx(ctx, v, r'Vagrant\.configure\(["\']2["\']\)\s+do\s+\|config\|', 'Vagrant.configure("2") do |config| を保ちます。')
     rx(ctx, v, r'^\s*config\.vm\.box\s*=\s*["\']%s["\']' % re.escape(d['box']), 'config.vm.box を指定します。')
     rx(ctx, v, r'^\s*config\.vm\.hostname\s*=\s*["\']%s["\']' % d['host'], 'config.vm.hostname を指定します。')
-    rx(ctx, v, r'config\.vm\.network\s+["\']private_network["\']\s*,\s*ip:\s*["\']%s["\']' % re.escape(d['ip']), 'private_networkのipを指定します。')
-    rx(ctx, v, r'config\.vm\.network\s+["\']forwarded_port["\']\s*,\s*(guest:\s*80\s*,\s*host:\s*%d|host:\s*%d\s*,\s*guest:\s*80)\b' % (d['hp'], d['hp']), 'forwarded_portを指定します。')
-    rx(ctx, v, r'config\.vm\.provider\s+["\']virtualbox["\']\s+do\s+\|(\w+)\|', 'config.vm.provider "virtualbox" do |vb| ブロックを書きます。')
+    rx(ctx, v, r'config\.vm\.network\s+(?:["\']private_network["\']|:private_network)\s*,\s*ip:\s*["\']%s["\']' % re.escape(d['ip']), 'private_networkのipを指定します。')
+    rx(ctx, v, r'config\.vm\.network\s+(?:["\']forwarded_port["\']|:forwarded_port)\s*,\s*(guest:\s*80\s*,\s*host:\s*%d|host:\s*%d\s*,\s*guest:\s*80)\b' % (d['hp'], d['hp']), 'forwarded_portを指定します。')
+    rx(ctx, v, r'config\.vm\.provider\s+(?:["\']virtualbox["\']|:virtualbox)\s+do\s+\|(\w+)\|', 'config.vm.provider "virtualbox" do |vb| ブロックを書きます。')
     rx(ctx, v, r'\.memory\s*=\s*["\']?%d["\']?' % d['mem'], 'memoryを指定します。')
     rx(ctx, v, r'\.cpus\s*=\s*%d\b' % d['cpu'], 'cpusを指定します。')
     rx(ctx, v, r'config\.vm\.provision\s+["\']shell["\']\s*,\s*inline:\s*["\'][^"\']*apt-get install -y %s' % d['pkg'], 'shellプロビジョナのinlineでインストールします。')
@@ -759,7 +808,7 @@ def c9(ctx):
     ls = cmd_lines(ctx, 'cmds.txt', 4)
     ctx.require(ls[0][:2] == ['vagrant', 'validate'] and ls[1][:2] == ['vagrant', 'up'], '最初は vagrant validate、次に vagrant up です。')
     ctx.require(ls[2][:2] == ['vagrant', 'ssh'] and '-c' in ls[2], 'vagrant ssh -c "コマンド" で確認します。')
-    ctx.require(ls[3][:2] == ['vagrant', 'destroy'] and '-f' in ls[3], '最後は vagrant destroy -f です。')
+    ctx.require(ls[3][:2] == ['vagrant', 'destroy'] and ('-f' in ls[3] or '--force' in ls[3]), '最後は vagrant destroy -f です。')
     c = rj(ctx, 'compare.json')
     want = {'ansible': (False, 'yaml', 'push'), 'puppet': (True, 'puppet-dsl', 'pull'), 'chef': (True, 'ruby', 'pull')}
     for k, (ag, fm, md) in want.items():
@@ -818,7 +867,7 @@ def c10(ctx):
     ls = cmd_lines(ctx, 'cmds.txt', 3)
     ns = lambda t: d['ns'] in t and ('-n' in t or '--namespace' in t)
     ctx.require(ls[0][:2] == ['kubectl', 'logs'] and d['api'] in ls[0] and ('-p' in ls[0] or '--previous' in ls[0]) and ns(ls[0]), '1行目: kubectl logs POD --previous -n NS')
-    ctx.require(ls[1][:3] == ['kubectl', 'describe', 'pod'] and d['web'] in ls[1] and ns(ls[1]), '2行目: kubectl describe pod POD -n NS')
+    ctx.require(ls[1][:2] == ['kubectl', 'describe'] and ls[1][2:3] in (['pod'], ['pods'], ['po']) and d['web'] in ls[1] and ns(ls[1]), '2行目: kubectl describe pod POD -n NS')
     ctx.require(ls[2][:3] == ['kubectl', 'set', 'image'] and 'deployment/web' in ls[2] and f"web=registry.example.com/shop/web:{d['good']}" in ls[2] and ns(ls[2]), '3行目: kubectl set image deployment/web web=正しいイメージ -n NS')
 
 
@@ -1068,10 +1117,10 @@ def c14(ctx):
     ctx.require(rule.get('alert') == 'LowMemory' and str(rule.get('for')) == '5m' and g(rule, 'labels', 'severity') == 'warning', 'alert/for/labels.severity を指定します。')
     e = re.sub(r'\s+', '', str(rule.get('expr')))
     ctx.require('node_memory_MemAvailable_bytes' in e and 'node_memory_MemTotal_bytes' in e and '/' in e, 'exprにMemAvailableとMemTotalの比を使います。')
-    ctx.require(re.search(r'<%d\b' % d['thr'], e) and (re.search(r'\*100<%d\b' % d['thr'], e) or re.search(r'<0\.%02d\b|<0\.%d\b' % (d['thr'], d['thr'] // 10), e) or '*100<' in e), f'{d["thr"]}%未満の条件にします（比に100を掛けて比較）。')
+    ctx.require(('100' in e and re.search(r'<%d(\.0+)?$' % d['thr'], e)) or re.search(r'<0?\.%s0*$' % ('%02d' % d['thr']).rstrip('0'), e) or re.search(r'<%d/100$' % d['thr'], e), f'{d["thr"]}%未満の条件にします（比に100を掛けて比較するか、0.{d["thr"]:02d}と比べます）。')
     q = re.sub(r'\s+', '', ctx.need_file('promql.txt').strip())
     ctx.require(len(ctx.need_file('promql.txt').strip().splitlines()) == 1, 'PromQLは1行です。')
-    ctx.require('node_cpu_seconds_total{mode="idle"}' in q and 'rate(' in q and '[5m]' in q and re.search(r'avgby\(instance\)', q) and q.startswith('100-'), 'CPU使用率は 100 - avg by (instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100 の形です。')
+    ctx.require('node_cpu_seconds_total{mode="idle"}' in q and 'rate(' in q and '[5m]' in q and re.search(r'avgby\(instance\)', q) and re.match(r'(100-|\(?1-|100\*\(1-|\(?1-)', q), 'CPU使用率は 100 - avg by (instance)(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100 の形です。')
     gf = yload(ctx, 'grafana-datasource.yml')
     ds = g(gf, 'datasources', 0) or {}
     ctx.require(gf.get('apiVersion') == 1 and ds.get('name') == 'Prometheus' and ds.get('type') == 'prometheus' and ds.get('url') == 'http://prometheus:9090' and ds.get('access') == 'proxy' and ds.get('isDefault') is True, 'Grafanaのdatasource設定が不足しています。')
@@ -1153,13 +1202,15 @@ def c15(ctx):
     ctx.require('db_password' in (db.get('secrets') or []) and g(y, 'secrets', 'db_password', 'file') == './secrets/db_password.txt', 'secrets を定義してdbに渡します。')
     ctx.require(db.get('volumes') == ['db-data:/var/lib/postgresql/data'] and 'db-data' in (y.get('volumes') or {}), '名前付きボリューム db-data をトップレベルvolumesに宣言して使います。')
     hc = db.get('healthcheck') or {}
-    ctx.require(hc.get('test') == ['CMD-SHELL', 'pg_isready -U postgres'] and str(hc.get('interval')) == '10s', 'dbにhealthcheckを追加します。')
+    ht = hc.get('test')
+    ht = ' '.join(ht[1:]) if isinstance(ht, list) and ht[:1] in (['CMD'], ['CMD-SHELL']) else str(ht)
+    ctx.require(' '.join(ht.split()) == 'pg_isready -U postgres' and str(hc.get('interval')) == '10s', 'dbにhealthcheckを追加します。')
     ctx.require(g(web, 'depends_on', 'db', 'condition') == 'service_healthy', 'webのdepends_onで condition: service_healthy を指定します。')
     for n, s in (('web', web), ('db', db)):
         ctx.require(s.get('restart') == 'unless-stopped', f'{n} に restart: unless-stopped を指定します。')
         ctx.require(g(s, 'logging', 'driver') == 'json-file' and str(g(s, 'logging', 'options', 'max-size')) == '10m', f'{n} のloggingでログ肥大を防ぎます。')
     ls = cmd_lines(ctx, 'cmd.txt', 1)[0]
-    ctx.require(ls[:3] == ['docker', 'compose', 'config'] and any(x in ls for x in ('-q', '--quiet')), 'docker compose config -q で検査します。')
+    ctx.require((ls[:3] == ['docker', 'compose', 'config'] or ls[:2] == ['docker-compose', 'config']) and any(x in ls for x in ('-q', '--quiet')), 'docker compose config -q で検査します。')
     ctx.require(ctx.need_file('secrets/db_password.txt').strip() == d['pw'], 'secretsファイルは変更しません。')
 
 

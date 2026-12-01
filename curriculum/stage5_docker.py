@@ -52,7 +52,7 @@ register(
                 "`docker ps` で STATUS が `Up` になっていることを確認する"],
     hints=["`docker run` に「バックグラウンド実行」「名前」「ポート公開」の3つのオプションを付けます。",
            "`-d`（detach）でバックグラウンド、`--name 名前`、`-p ホスト側:コンテナ側` でポート公開。",
-           "`docker run -d --name lq-web -p 8080:80 nginx` → `docker ps`"],
+           "オプション3つを `docker run` の後ろ、イメージ名 `nginx` の前に並べます。ポートは「ホスト側:コンテナ側」の順です。起動後は `docker ps` で STATUS を確認します。"],
     answer="docker run -d --name lq-web -p 8080:80 nginx\ndocker ps\ncurl -s http://localhost:8080 | head -5   # 本物の Docker なら Welcome to nginx! が返る",
     explanation="""
 `docker run [オプション] イメージ [コマンド]` は「イメージをダウンロード（無ければ）→ コンテナ作成 → 起動」を一度に行います。
@@ -112,7 +112,7 @@ register(
                 "停止した `lq-api` コンテナを削除する（`lq-cache` は残す）"],
     hints=["`docker ps` は実行中のものだけを表示します。止まったものも見るオプションがあります。",
            "`docker ps -a` で全コンテナ、`docker logs コンテナ名` でログ表示（`--tail 20` で末尾だけ）。削除は `docker rm`。",
-           "`docker ps -a` → `docker logs lq-api | grep FATAL` → `submit E-XXXX` → `docker rm lq-api`"],
+           "ログ全体を読んで FATAL の行を探し、その行の `error_code=` の後ろの値を `submit` に渡します。提出したあとで、`docker rm` に停止コンテナの名前を渡して削除します。"],
     answer="docker ps -a\ndocker logs lq-api\ndocker logs lq-api 2>&1 | grep -i fatal\nsubmit <<code>>\ndocker rm lq-api",
     explanation="""
 ・`docker ps -a` … 停止中も含めた全コンテナ。STATUS の `Exited (1)` の数字は **終了コード**（0 = 正常終了、それ以外 = 異常）
@@ -164,7 +164,7 @@ DBコンテナ `lq-db` の接続パスワードが分からなくなった。ア
                 "（おまけ）`docker inspect lq-db` でコンテナの詳細情報（IPアドレスなど）も眺めてみよう"],
     hints=["実行中のコンテナの中でコマンドを実行する `docker exec` を使います。対話的に操作するにはオプションが必要です。",
            "`-i`（標準入力を開く）＋ `-t`（端末を割り当てる）＝ `-it`。alpine には bash が無いので `sh` を使います。入ったら ls や cat でアプリの設定を探します。",
-           "`docker exec -it lq-db sh` → `ls /etc/app` → `cat /etc/app/secret.conf` → `exit`。1発なら `docker exec lq-db cat /etc/app/secret.conf`。"],
+           "`exec` の後ろにコンテナ名とシェル名を書いて中に入ります。入ったら `ls` で `/etc` 配下を探し、パスワードを含みそうな名前のファイルを `cat` で読みます。中に入らず、`exec` の後ろに直接 `cat` を書く方法もあります。"],
     answer="docker exec -it lq-db sh\n  ls /etc/app\n  cat /etc/app/secret.conf\n  exit\n# 1行で: docker exec lq-db cat /etc/app/secret.conf\nsubmit <<pw>>\ndocker inspect lq-db | grep IPAddress",
     explanation="""
 ・`docker exec -it コンテナ sh` … 実行中のコンテナの中でシェルを起動して潜入（`-i` 入力を受け付ける ＋ `-t` 疑似端末）
@@ -222,11 +222,11 @@ register(
 最後に、OS のバージョン確認だけをする **使い捨てコンテナ** の作法も覚えよう。
 """,
     objectives=["`nginx` で `lq-site` をバックグラウンド起動し、ホスト `8081` → コンテナ `80` を公開する",
-                "作業フォルダ内のHTMLのディレクトリをコンテナの `/usr/share/nginx/html` にマウントし、環境変数 `TZ=Asia/Tokyo` を渡す",
+                "作業フォルダ内の `html/` ディレクトリをコンテナの `/usr/share/nginx/html` にマウントし、環境変数 `TZ=Asia/Tokyo` を渡す",
                 "`docker run --rm alpine cat /etc/os-release` で使い捨てコンテナを実行する（停止コンテナを残さない）"],
     hints=["`docker run` にはホストのディレクトリをコンテナに見せるオプションと、環境変数を渡すオプションがあります。",
            "`-v ホストの絶対パス:コンテナのパス`（`\"$PWD/html\"` が便利）、`-e 変数=値`、終了時自動削除は `--rm`。",
-           "`docker run -d --name lq-site -p 8081:80 -v \"$PWD/html\":/usr/share/nginx/html:ro -e TZ=Asia/Tokyo nginx` / `docker run --rm alpine cat /etc/os-release`"],
+           "起動コマンドに `-p`、`-v`、`-e` を1つずつ追加します。最後の使い捨てコンテナは、`docker run` の直後に `--rm` を付け、イメージ名 `alpine` の後ろに実行するコマンドを書きます。"],
     answer="docker run -d --name lq-site -p 8081:80 \\\n  -v \"$PWD/html\":/usr/share/nginx/html:ro \\\n  -e TZ=Asia/Tokyo nginx\ndocker exec lq-site cat /usr/share/nginx/html/index.html   # ホストのファイルが見える！\ndocker inspect lq-site | grep -A3 Mounts\ndocker run --rm alpine cat /etc/os-release\ndocker ps -a    # alpine の停止コンテナが残っていないこと",
     explanation="""
 ・`-v /ホスト/パス:/コンテナ/パス` … **バインドマウント**。ホストのファイルをコンテナから直接見せる（編集が即反映）
@@ -317,7 +317,7 @@ register(
                 "`docker build -t lq-app:1.0 .` でビルドを成功させる"],
     hints=["まず `docker build -t lq-app:1.0 .` を実行してエラーを読もう。1つ直したら再ビルド、を繰り返すのが基本。",
            "命令のスペル（FROM）と、pip に渡すファイル名をよく見る。依存関係のインストールは、ソース全体のコピーより **前** に。",
-           "完成形: `FROM python:3.12-slim` / `WORKDIR /app` / `COPY requirements.txt .` / `RUN pip install --no-cache-dir -r requirements.txt` / `COPY . .` / `EXPOSE 5000` / `CMD [\"python\", \"app.py\"]`"],
+           "直した後は上から順に、ベースイメージ、作業ディレクトリ、依存関係ファイルだけ COPY、pip install、ソース全体を COPY、の並びになります。変更した Dockerfile は `docker build` で確かめます。"],
     answer="cat > Dockerfile <<'EOF'\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 5000\nCMD [\"python\", \"app.py\"]\nEOF\ndocker build -t lq-app:1.0 .\ndocker images | grep lq-app\n# app.py だけ変更して再ビルドすると pip install の行が CACHED になる！",
     explanation="""
 Dockerfile の各命令は **レイヤー** になり、内容が変わっていない層は前回の結果（キャッシュ）が再利用されます。
@@ -394,7 +394,7 @@ Web（nginx）と DB（PostgreSQL）の2つのコンテナを、毎回 `docker r
                 "web サービスのホスト側ポートを `8088` に変更し、`docker compose up -d` で再適用して両方を Running にする"],
     hints=["compose では `docker compose logs サービス名` でそのサービスのログが見られます。postgres は「ある環境変数」が無いと起動を拒否します。",
            "`environment:` の下に `POSTGRES_PASSWORD: 好きな値` を追加。ports は `- \"8088:80\"`。YAML は **スペースでインデント**（タブ禁止）。",
-           "`sed -i 's/\"8080:80\"/\"8088:80\"/' compose.yaml` と、`POSTGRES_DB: shop` の下に `      POSTGRES_PASSWORD: secret` を追記 → `docker compose up -d` → `docker compose ps`"],
+           "`sed` か エディタで、web の `ports` の行を書き換え、db の `environment` に `POSTGRES_PASSWORD` を同じインデントで1行足します。保存したら `docker compose up -d` で再適用し、`docker compose ps` で両方が Up か確認します。"],
     answer="docker compose up -d\ndocker compose ps -a\ndocker compose logs db        # → POSTGRES_PASSWORD を指定せよ、と言っている\nvim compose.yaml              # (nano でもOK) 以下のように編集\n#   ports:\n#     - \"8088:80\"\n#   environment:\n#     POSTGRES_USER: penguin\n#     POSTGRES_DB: shop\n#     POSTGRES_PASSWORD: secret\ndocker compose up -d          # 変更があったサービスだけ作り直される\ndocker compose ps",
     explanation='\n`compose.yaml`（旧名 `docker-compose.yml`）は、複数コンテナの構成（イメージ・ポート・環境変数・ボリューム・依存関係）を宣言的に書くファイルです。\n  ・`docker compose up -d` … 全サービスを作成・起動（設定が変わったサービスだけ再作成）\n  ・`docker compose ps [-a]` … サービスの状態 ／ `docker compose logs [-f] サービス` … ログ\n  ・`docker compose down` … 全コンテナとネットワークを削除（`-v` でボリュームも削除注意: データ消失）\n  ・`docker compose restart web` / `stop` / `start` … サービス単位の操作\n  ・`docker compose exec db psql -U penguin shop` … サービスのコンテナ内でコマンド実行\n同じ compose ファイル内のサービス同士は **サービス名で通信** できます（web から `db:5432` で接続可能）。\n`depends_on` は起動 **順序** を制御するだけで、DB の準備完了までは待たない点に注意（`healthcheck` + `condition: service_healthy` を使う）。\n',
     tip="""
@@ -464,7 +464,7 @@ register(
                 "壊れた `lq-order` を削除し、正しい環境変数とポートで `lq-order` をバックグラウンド起動する（ホスト側は 9090 のまま）"],
     hints=["コンテナが落ちたらまずログ。直しても繋がらないときは「アプリがコンテナの中で何番ポートで待っているか」を疑おう。",
            "`docker logs lq-order` で足りない環境変数が分かる。`docker image inspect lq/order-api:1.0` の `ExposedPorts` や、直した後のログの `listening on` で待受ポートが分かる。",
-           "`docker rm lq-order` → `docker run -d --name lq-order -e DB_HOST=db.internal -p 9090:8080 lq/order-api:1.0` → `docker logs lq-order`"],
+           "設定は後から変えられないので、まず `docker rm` で壊れたコンテナを消します。そのあと `docker run` に `-e` と、ホスト側 9090 を保ったままコンテナ側だけ直した `-p` を付けて再作成し、`docker logs` でログを確認します。"],
     answer="docker ps -a\ndocker logs lq-order                          # → DB_HOST が無い\ndocker image inspect lq/order-api:1.0 | grep -A2 ExposedPorts   # → 8080/tcp\ndocker rm lq-order\ndocker run -d --name lq-order -e DB_HOST=db.internal -p 9090:8080 lq/order-api:1.0\ndocker logs lq-order                          # → listening on 0.0.0.0:8080\ndocker ps",
     explanation="""
 コンテナが「起動直後に落ちる」ときの調査手順:

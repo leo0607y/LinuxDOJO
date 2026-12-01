@@ -73,7 +73,12 @@ def tk1(ctx, name):
     return toks(ctx, one_line(ctx, name))
 
 
+_ALIAS = {'-A': ('--append',), '-I': ('--insert',), '-j': ('--jump',), '-p': ('--protocol',), '-s': ('--source', '--source-ip'),
+          '--ip-dst': ('--ip-destination',), '--dport': ('--destination-port',), '-t': ('--timeout',)}
+
+
 def opt(t, *flags):
+    flags = tuple(flags) + tuple(a for f in flags for a in _ALIAS.get(f, ()))
     for i, x in enumerate(t):
         for f in flags:
             if x == f and i + 1 < len(t):
@@ -93,7 +98,124 @@ def rip():
     return f'10.{1 + secrets.randbelow(200)}.{secrets.randbelow(250)}.{1 + secrets.randbelow(250)}'
 
 
+# 課題文・達成条件・ヒントの書き直し（番号: (達成条件, 考え方, 道具, 追記)）
+OVR = {
+1: (['requirements.txt を読み、arptables・ebtables・ip6tables のコマンドを1行ずつ（計3行）fw.sh に書く（実行はしない）',
+     'チェーン名・アドレスやポート・動作（DROP/ACCEPT）を requirements.txt の条件どおりにする'],
+    'arptables は ARP、ebtables はブリッジのフレーム、ip6tables は IPv6 用です。requirements.txt の1)〜3)が、それぞれどの道具に当たるかを対応づけます。',
+    '各行は「-A チェーン名 + 条件 + -j 動作」の形です。条件は arptables が -s（送信元）、ebtables が -p IPv4 と --ip-dst（宛先）、ip6tables が -p tcp と --dport（宛先ポート）です。', ''),
+2: (['rules.v4 の sshd 用ルールのポート番号を、requirements.txt の新しい番号に書き換える（他の行は変えない）',
+     'version.txt から iptables の系統（nft か legacy）を判断し、answer.json に {"backend":"..."} の形で書く',
+     'save.txt（現在の規則を保存するコマンド1行）と test.txt（rules.v4 を適用せず構文だけ検査するコマンド1行）に、系統名入りのコマンド名（iptables-nft-save など）で書く'],
+    'version.txt の iptables --version の行末の括弧が (nf_tables) なら nft、(legacy) なら legacy です。',
+    'コマンド名は iptables-nft-save / iptables-legacy-save のように、真ん中に系統名が入ります。ポート番号の置換は sed -i の s コマンドで行えます。', ''),
+3: (['requirements.txt の指示どおり、translate.txt・nft.txt・v6.txt・apply.txt・monitor.txt に各1行のコマンドを書く',
+     'trace.txt から、ポリシーによってDROPされたパケットのIDを answer.json に {"trace_id":"..."} の形で書く'],
+    'translate は規則1つ、restore-translate は保存ファイル全体の変換、apply は時間切れで自動的に元へ戻す適用、monitor は規則の通過の観察に使います。',
+    'trace.txt では policy:DROP を含む TRACE 行の3列目がパケットIDです。grep で行を探し、awk で3列目を取り出せます。', ''),
+4: (['nstat.txt の TcpRetransSegs と ctstat.txt の invalid 列の値を、answer.json に {"retrans":"...","ct_invalid":"..."} の形で書く',
+     'cmds.txt に3行（nf_conntrack 用の lnstat、rt_cache 用の lnstat、neigh.db をダンプ表示する arpd）を書く'],
+    'nstat.txt は「名前 値 …」の行、ctstat.txt は1行目が列名・2行目が値です。invalid が何列目かを確かめてから値を取り出します。',
+    'awk の列番号で値を取り出せます。lnstat の -f にはカーネルの統計名を渡し、arpd の -l はダンプ表示、-b はDBファイルの指定です。', ''),
+5: (['routel.txt から対象ネットワークのゲートウェイとデバイス、genl.txt から対象ファミリのIDを探し、answer.json に書く',
+     'ルーティングの変化を rt.mon に記録する rtmon のコマンド1行を mon.txt に書く'],
+    'routel.txt の列は左から target gateway proto dev です。対象ネットワークの行から gateway と dev を取ります。genl.txt は「ID Name: ファミリ名」の行です。',
+    'grep や awk の $1 で行を絞ります。rtmon は file サブコマンドの後ろに記録先ファイル名を書きます。', ''),
+6: (['requirements.txt を読み、devlink.txt・dcb.txt・rdma.txt・tipc.txt・vdpa.txt から指定された値を探す',
+     '5つの値を answer.json に JSON で書く'],
+    '5つのファイルはそれぞれ別ツールの出力で、requirements.txt が「どの行から何の値を取るか」を指定しています。',
+    '1項目ずつ grep や awk で該当行を絞り、必要な部分（pci/... まで、スラッシュ手前、コロン無しなど）だけ切り出します。最後に5つのキーを answer.json にまとめます。',
+    '各項目の探し方は requirements.txt に書いてあります（cat requirements.txt で読めます）。'),
+7: (['addr.txt のIPv6アドレスの最短表記を short.txt に1行で書く',
+     'ping.txt にIPv6で3回pingするコマンド、route.txt にIPv6ルートを追加するコマンドを1行ずつ書く（どちらも実行はしない）'],
+    '短縮では各グループの先頭の0を省き、最も長い連続ゼロを :: に置き換えます。:: は1回しか使えません。',
+    'ping は -6（または ping6）に -c 3 とアドレスを渡します。ルート追加は ip -6 route add 宛先 via ゲートウェイ dev eth0 です。',
+    '書く内容の詳細は requirements.txt にあります（cat requirements.txt で読めます）。'),
+8: (['requirements.txt の条件どおりの4行（鍵作成・エージェント起動・期限付き登録・一覧表示）を agent.sh に書く（実行はしない）',
+     'ssh-add の登録は -t で秒数を指定した期限付きにする'],
+    'ssh-keygen（鍵作成）→ ssh-agent（鍵の預かり係の起動）→ ssh-add（登録）→ ssh-add -l（確認）の順に書きます。',
+    'ssh-agent は eval で起動結果をシェルに取り込みます。ssh-keygen は -t 種類 -f 出力先 -N パスフレーズ -C コメント、ssh-add は -t 秒数 で期限を付けます。',
+    '条件の詳細は requirements.txt にあります（cat requirements.txt で読めます）。'),
+9: (['keyscan.txt から対象ホストのed25519鍵の1行だけを known_hosts に書く',
+     'ssh-copy-id のコマンドを copy.txt、slogin のコマンドを slogin.txt に1行ずつ書く（実行はしない）'],
+    'keyscan.txt には複数ホスト・複数種類の鍵の行があります。行頭がホスト名、2列目が鍵の種類です。',
+    '対象ホストと ssh-ed25519 の両方に合う行だけを grep か awk で取り出して known_hosts に保存します。ssh-copy-id と slogin は -p でポート、-i で鍵ファイル、user@host で接続先を指定します。', ''),
+10: (['authorized_keys の指定された鍵の行だけに command="rrsync -ro ..." と restrict を付ける（他の行は変えない）',
+      'rsync-ssl のコマンド1行を rsync-ssl.txt に書く（実行はしない）'],
+     'authorized_keys の鍵行は「オプション 空白 鍵 コメント」の形です。対象は末尾のコメントが requirements.txt の名前の行だけです。',
+     'sed の s コマンドで行頭にオプションを挿入し、/対象コメント/ で行を限定します。rsync-ssl は rsync と同じ -a に rsync://ホスト/モジュール/ と送り先 dest/ を指定します。', ''),
+11: (['policy.txt から Installed と Candidate の版を、answer.json に {"installed":"...","candidate":"..."} の形で書く',
+      'apt.conf.d/99local に APT::Default-Release と APT::Install-Recommends の2設定を書く',
+      '設定の確認用コマンド（apt-config dump）を dump.txt に1行で書く'],
+     'policy.txt の「Installed:」「Candidate:」の行から、版を取り出します。',
+     '設定は apt の書式「キー \"値\";」で1行ずつ書き（末尾の ; が必要）、確認には apt-config dump を使います。', ''),
+12: (['dearmor.txt に key.asc をバイナリ鍵へ変換する gpg の1行を書く',
+      'sources.list を signed-by 付きの deb 1行（URLとスイートは維持）に書き換える',
+      'cdrom.txt に apt-cdrom add の1行を書く'],
+     'apt-key は全リポジトリで鍵を信頼してしまうため、鍵ファイルをリポジトリごとに分け、deb 行の [signed-by=鍵ファイル] で結びつけます。',
+     'gpg --dearmor は -o で出力先を指定し、key.asc をバイナリ化します。sources.list の deb 行は URL とスイートを維持したまま [signed-by=...] を足します。', ''),
+13: (['yum.repos.d/ の .repo ファイルを読み、baseurl と enabled の値を確認する',
+      '同じ意味のDebian系設定を sources.list.d/<<name>>.list に作る（enabled=0 なら行頭を # にする）'],
+     'yum の enabled=1 は有効、enabled=0 は無効です。無効のときは deb 行の行頭に # を付けて残します。',
+     'gpgcheck=1 と gpgkey は signed-by=/etc/apt/keyrings/名前.gpg に対応します。deb 行は「deb [signed-by=鍵] URL スイート main」の形です。', ''),
+14: (['pkgroot/DEBIAN/control から .deb のファイル名（Package_Version_Architecture.deb）を決める',
+      'build.txt・info.txt・split.txt・join.txt に、requirements.txt が指定する dpkg-deb / dpkg-split のコマンドを1行ずつ書く'],
+     '.deb のファイル名は control の Package、Version、Architecture を _ でつなぎます。まず pkgroot/DEBIAN/control を cat で読みます。',
+     'ビルドは dpkg-deb --build、フィールド取得は -f、分割は dpkg-split --split の --partsize（KiB単位）、結合は --join と -o です。',
+     '各ファイルに書く内容は requirements.txt にあります（cat requirements.txt で読めます）。'),
+15: (['divert.txt・statover.txt・realpath.txt に、requirements.txt が指定する dpkg コマンドを1行ずつ書く',
+      'diversions.txt を読み、ローカル迂回の数と指定パスを迂回しているパッケージ名を answer.json に書く'],
+     'dpkg-divert --list の出力のうち、末尾にパッケージ名（by …）が付かない行がローカル迂回です。',
+     'divert.txt は --local --rename --divert 新パス --add 対象、statover.txt は --update --add 所有者 グループ モード パス の順に書きます。数は grep -c、パッケージ名は対象パスの行の末尾です。', ''),
+16: (['requirements.txt を読み、triggers（関心を宣言する1行）と postinst.txt（dpkg-trigger の1行）を作る',
+      'maintscript（rm_conffile と mv_conffile の2行）と helper.sh（dpkg-maintscript-helper の呼び出し1行）を作る'],
+     'トリガは「関心を宣言する側（triggers ファイル）」と「更新を通知する側（dpkg-trigger）」の2部品です。',
+     'maintscript は1行1操作の書式で、先に rm_conffile、次に mv_conffile の順に書き、版には ~ を付けます。helper.sh は dpkg-maintscript-helper に同じ引数と -- "$@" を渡す1行です。', ''),
+17: (['whatis.txt から、requirements.txt が指す役割に当たる man のセクション番号を、answer.json に {"section":"..."} の形で書く',
+      'cmds.txt に mandb・apropos・manpath・accessdb・catman の5コマンドを1行ずつ書く'],
+     'man のセクション番号は whatis.txt の括弧の中の数字です（1=一般コマンド、5=ファイル形式、8=管理コマンド）。',
+     'apropos は -s 8 のようにセクションを限定してキーワード検索できます。mandb は -q で静かに実行します。',
+     'man のセクション番号は 1=一般コマンド、5=ファイル形式、8=管理コマンドです。'),
+18: (['lexgrog.txt と whereis.txt から、説明文と実行ファイルのパスを取り出す',
+      '各用途に合う調べ方（--help・man・info・tldr）を選び、すべて answer.json に書く',
+      'recode.txt に EUC-JP の .ja.1 ファイルを UTF-8 へ変換する man-recode の1行を書く'],
+     'lexgrog.txt の引用符内は「名前 - 説明」の形で、説明は " - " の後ろです。whereis.txt の2行目の最初のパスが実行ファイルです。',
+     '調べ方は --help=オプションの概要、man=完全な資料、info=GNUのリンク付きマニュアル、tldr=実例中心のまとめ、から目的に合うものを選びます。man-recode の変換先は -t で指定します。', ''),
+19: (['etc/hosts.allow と etc/hosts.deny に requirements.txt どおりの1行ずつを追記する',
+      'etc/ld.so.conf.d/ に追加用の .conf を作り、reload.txt に ldconfig の1行を書く'],
+     'TCP Wrappers は hosts.allow を先に見て許可し、hosts.deny で残りを全拒否する構成にします。ld.so.conf.d には探索ディレクトリを1行1パスで書きます。',
+     '追記は >> を使います。ldconfig は引数なしで実行するとキャッシュを再構築します。', ''),
+20: (['requirements.txt の4項目どおりに、etc/cron.d/・var/spool/cron/crontabs/trainee・etc/logrotate.d/・etc/xdg/autostart/ の4ファイルを作る',
+      'それぞれの書式を守る（cron.d はユーザー欄あり、利用者別 crontab はユーザー欄なし）'],
+     'cron.d の行は「分 時 日 月 曜 ユーザー コマンド」、利用者別 crontab はユーザー欄がありません。',
+     'logrotate は「パス {」で始め、1行1指示で、「}」で閉じます。.desktop は [Desktop Entry] の下に キー=値 を並べます。printf \'%s\\n\' で行を並べると書きやすいです。', ''),
+21: (['session.tm の待ち時間（第1列）の合計を、answer.json に {"total_sec":"..."} の形で書く',
+      'record.txt・replay.txt・live.txt に script / scriptreplay / scriptlive の1行ずつを書く（実行はしない）'],
+     'session.tm は1列目が待ち時間（秒）、2列目が出力バイト数です。合計するのは1列目だけです。',
+     'awk で1列目を足し、printf で小数1桁にします。script は --log-timing と --log-out、scriptreplay は --timing --typescript --divisor、scriptlive は --timing と記録ファイルを指定します。', ''),
+22: (['rmt.txt に、tar で data/ をリモートへ作成する1行を書く（--rmt-command で rmt-tar を指定）',
+      'cat.txt に、order.txt の順に tarcat で連結して merged.tar へ保存する1行を書く'],
+     'tar のリモート指定は user@host:パス です。複数テープの部品は order.txt に書かれた順に連結します。',
+     'tar の --rmt-command と --rsh-command にそれぞれのプログラムのパスを渡します。tarcat は部品を並べて標準出力に出すので、> で merged.tar に保存します。',
+     '各ファイルに書く内容は requirements.txt にあります（cat requirements.txt で読めます）。'),
+23: (['inventory.txt の8項目を、root/ 以下の正しい FHS の場所に作る（ファイルは空でよい）',
+      '8項目以外の余計なファイルは作らない'],
+     '「誰が管理するか」「再起動で消えてよいか」で置き場所を決めます。',
+     'ディレクトリは mkdir -p、空ファイルは touch で作ります。',
+     '配置する項目の一覧は inventory.txt に書いてあります（cat inventory.txt で読めます）。'),
+24: (['rtc.txt と sysdate.txt から、システム時計とRTCのずれ（秒）とRTCの名前を answer.json に書く',
+      'cmds.txt に rdate 2行と hwclock 2行を書く（実行はしない）'],
+     'ずれ = システム時計 - RTC です。RTC の値は rtc.txt の since_epoch の行、システム時計は sysdate.txt の2行目です。',
+     'rtc.txt の行は「パス:値」の形なので awk -F: で区切れます。引き算は $(( )) です。rdate は -p が表示、-s が設定、hwclock は --systohc がシステム→RTC、--show が読み取りです。',
+     '条件の詳細は requirements.txt にあります（cat requirements.txt で読めます）。'),
+}
+
+
 def mission(n, title, story, objectives, setup, check, solution, wrong, explanation, thinking, tools):
+    if n in OVR:
+        objectives, thinking, tools, extra = OVR[n]
+        if extra:
+            story = story + extra
     register(id=f'29-{n}', stage=S, title=title, story=story + '\n' + NOTE,
              objectives=objectives, setup=setup, check=check, solution=solution, wrong=wrong,
              hints=[thinking, tools, solution], answer=solution, explanation=explanation,
@@ -115,9 +237,9 @@ def c1(ctx):
     ctx.require(len(ls) == 3, '3行ちょうど書きます。')
     d = ctx.data
     a, e, g = first(ctx, ls, 'arptables'), first(ctx, ls, 'ebtables'), first(ctx, ls, 'ip6tables')
-    ctx.require(opt(a, '-A') == 'INPUT' and opt(a, '-s') == d['ip'] and opt(a, '-j') == 'DROP', 'arptablesの指定が違います。')
-    ctx.require(opt(e, '-A') == 'FORWARD' and opt(e, '-p') == 'IPv4' and opt(e, '--ip-dst') == d['ip2'] and opt(e, '-j') == 'DROP', 'ebtablesの指定が違います。')
-    ctx.require(opt(g, '-A') == 'INPUT' and opt(g, '-p') == 'tcp' and opt(g, '--dport') == d['p'] and opt(g, '-j') == 'ACCEPT', 'ip6tablesの指定が違います。')
+    ctx.require((opt(a, '-A') or opt(a, '-I')) == 'INPUT' and opt(a, '-s') == d['ip'] and opt(a, '-j') == 'DROP', 'arptablesの指定が違います。')
+    ctx.require((opt(e, '-A') or opt(e, '-I')) == 'FORWARD' and opt(e, '-p') == 'IPv4' and opt(e, '--ip-dst') == d['ip2'] and opt(e, '-j') == 'DROP', 'ebtablesの指定が違います。')
+    ctx.require((opt(g, '-A') or opt(g, '-I')) == 'INPUT' and opt(g, '-p') == 'tcp' and opt(g, '--dport') == d['p'] and opt(g, '-j') == 'ACCEPT', 'ip6tablesの指定が違います。')
 
 
 mission(1, 'arptables・ebtables・ip6tablesを使い分ける',
@@ -347,7 +469,7 @@ mission(6, 'devlink・dcb・rdma・tipc・vdpaの出力を読解する',
         ["echo '{\"devlink_dev\":\"pci/0000:3b:00.0\",\"pfc_prio\":\"3\",\"rdma_dev\":\"mlx5_0\",\"tipc_down\":\"1.1.1\",\"vdpa_dev\":\"vdpa0\"}' > answer.json",
          "echo '{}' > answer.json"],
         'これらはiproute2の補助コマンドで、devlinkはNICのポート/ファームウェア、dcbはPFCなどのQoS、rdmaはRDMAデバイスとnetdevの対応、tipcはクラスタノードの状態、vdpaは仮想デバイスの管理を表示します。出力は「キーワード 値」の並びなので、grepとawkで安全に抜き出せます。',
-        '各ファイルの形式は「キー 値」の並びです。', 'grep/awk/cutで1つずつ取り出します。')
+        '各ファイルは1行1項目の一覧です。条件に合う行を絞ってから、必要な列だけ取り出します。', 'grep/awk/cutで1つずつ取り出します。')
 
 
 # ---------------------------------------------------------------- 7
@@ -369,8 +491,14 @@ def c7(ctx):
     ctx.require(one_line(ctx, 'short.txt').lower() == d['v6'], 'short.txtは先頭ゼロを省き、最長のゼロ連続を::にします。')
     t = tk1(ctx, 'ping.txt')
     ctx.require(t[0] == 'ping6' or (t[0] == 'ping' and '-6' in t), 'ping6 か ping -6 を使います。')
-    ctx.require(opt(t, '-c') == '3', '-c 3 を付けます。')
-    ctx.require(any(x == d['v6'] for x in t), 'アドレスを指定します。')
+    ctx.require(opt(t, '-c') == '3' or '-c3' in t, '-c 3 を付けます。')
+
+    def same_v6(x):
+        try:
+            return ipaddress.ip_address(x) == ipaddress.ip_address(d['v6'])
+        except ValueError:
+            return False
+    ctx.require(any(same_v6(x) for x in t), 'アドレスを指定します。')
     r = tk1(ctx, 'route.txt')
     ctx.require(r[:4] == ['ip', '-6', 'route', 'add'] and r[4] == d['pfx'] and opt(r, 'via') == d['gw'] and opt(r, 'dev') == 'eth0', 'ip -6 route add 宛先 via ゲートウェイ dev eth0 の形です。')
 
@@ -403,8 +531,8 @@ def c8(ctx):
     ctx.require(re.match(r'^eval\s+["\']?\$\(ssh-agent\s+-s\)["\']?$', ls[1]), '2行目は eval "$(ssh-agent -s)" です。')
     adds = [toks(ctx, x) for x in ls if x.startswith('ssh-add')]
     ctx.require(len(adds) == 2, 'ssh-addは2回(登録と一覧)です。')
-    reg = [t for t in adds if '-l' not in t]
-    ctx.require(len(reg) == 1 and opt(reg[0], '-t') == d['sec'] and reg[0][-1] == 'keys/id_ed25519', 'ssh-add -t 秒 keys/id_ed25519 です。')
+    reg = [t for t in adds if '-l' not in t and '-L' not in t]
+    ctx.require(len(reg) == 1 and opt(reg[0], '-t') == d['sec'] and 'keys/id_ed25519' in reg[0], 'ssh-add -t 秒 keys/id_ed25519 です。')
     ctx.require(ls.index(next(x for x in ls if x.startswith('ssh-keygen'))) < ls.index(next(x for x in ls if x.startswith('ssh-add'))), 'ssh-keygen → ssh-agent → ssh-add の順です。')
 
 
@@ -441,9 +569,9 @@ def c9(ctx):
     d = ctx.data
     ctx.require(ctx.need_file('known_hosts').splitlines() == [d['kh']], 'known_hostsは対象ホストのed25519の1行だけです。')
     c = tk1(ctx, 'copy.txt')
-    ctx.require(c[0] == 'ssh-copy-id' and opt(c, '-i') == 'keys/id_ed25519.pub' and opt(c, '-p') == d['port'] and c[-1] == f'{d["user"]}@{d["host"]}', 'ssh-copy-id -i 公開鍵 -p ポート user@host です。')
+    ctx.require(c[0] == 'ssh-copy-id' and opt(c, '-i') == 'keys/id_ed25519.pub' and opt(c, '-p') == d['port'] and f'{d["user"]}@{d["host"]}' in c, 'ssh-copy-id -i 公開鍵 -p ポート user@host です。')
     s = tk1(ctx, 'slogin.txt')
-    ctx.require(s[0] == 'slogin' and opt(s, '-i') == 'keys/id_ed25519' and opt(s, '-p') == d['port'] and s[-1] == f'{d["user"]}@{d["host"]}', 'slogin -i 秘密鍵 -p ポート user@host です。')
+    ctx.require(s[0] == 'slogin' and opt(s, '-i') == 'keys/id_ed25519' and opt(s, '-p') == d['port'] and f'{d["user"]}@{d["host"]}' in s, 'slogin -i 秘密鍵 -p ポート user@host です。')
 
 
 mission(9, 'ssh-keyscan・ssh-copy-id・sloginで接続を準備する',
@@ -478,7 +606,7 @@ def c10(ctx):
     ln = ls[1]
     ctx.require(ln.endswith(' ' + d['key']) and f'command="rrsync -ro {d["dir"]}"' in ln and 'restrict' in ln[:-len(d['key'])], 'command="rrsync -ro ディレクトリ",restrict を鍵の前に付けます。')
     t = tk1(ctx, 'rsync-ssl.txt')
-    ctx.require(t[0] == 'rsync-ssl' and any(x.startswith('-') and not x.startswith('--') and 'a' in x for x in t) and t[-1].rstrip('/') == 'dest' and any(x.startswith(f'rsync://{d["host"]}/{d["mod"]}') for x in t), 'rsync-ssl -a rsync://host/module/ dest/ の形です。')
+    ctx.require(t[0] == 'rsync-ssl' and any((x.startswith('-') and not x.startswith('--') and 'a' in x) or x == '--archive' for x in t) and t[-1].rstrip('/') == 'dest' and any(x.startswith(f'rsync://{d["host"]}/{d["mod"]}') for x in t), 'rsync-ssl -a rsync://host/module/ dest/ の形です。')
 
 
 mission(10, 'rrsync・rsync-sslで同期の権限を絞る',
@@ -547,7 +675,8 @@ def c12(ctx):
     d = ctx.data
     kp = f'/etc/apt/keyrings/{d["name"]}.gpg'
     g = tk1(ctx, 'dearmor.txt')
-    ctx.require(g[0] == 'gpg' and '--dearmor' in g and opt(g, '-o', '--output') == kp and 'key.asc' in g, f'gpg --dearmor -o {kp} key.asc の形です。')
+    out = opt(g, '-o', '--output') or (g[g.index('>') + 1] if '>' in g[:-1] else None)
+    ctx.require(g[0] == 'gpg' and '--dearmor' in g and out == kp and 'key.asc' in g, f'gpg --dearmor -o {kp} key.asc の形です。')
     ls = cl(ctx, 'sources.list')
     ctx.require(len(ls) == 1 and ls[0] == f'deb [signed-by={kp}] {d["url"]} {d["suite"]} main', 'deb [signed-by=鍵] URL スイート main の1行にします。')
     c = tk1(ctx, 'cdrom.txt')
@@ -617,7 +746,7 @@ def c14(ctx):
     d = ctx.data
     deb = f'{d["pkg"]}_{d["ver"]}_all.deb'
     b = tk1(ctx, 'build.txt')
-    ctx.require(b[0] == 'dpkg-deb' and ('--build' in b or '-b' in b) and '--root-owner-group' in b and 'pkgroot' in b and b[-1] == deb, f'dpkg-deb --build --root-owner-group pkgroot {deb} です。')
+    ctx.require(b[0] == 'dpkg-deb' and ('--build' in b or '-b' in b) and '--root-owner-group' in b and 'pkgroot' in b and deb in b, f'dpkg-deb --build --root-owner-group pkgroot {deb} です。')
     i = tk1(ctx, 'info.txt')
     ctx.require(i[0] == 'dpkg-deb' and ('-f' in i or '--field' in i) and deb in i and i[-1] == 'Depends', 'dpkg-deb -f ファイル Depends です。')
     s = tk1(ctx, 'split.txt')
@@ -663,7 +792,7 @@ def c15(ctx):
     t = tk1(ctx, 'divert.txt')
     ctx.require(t[0] == 'dpkg-divert' and '--add' in t and '--local' in t and '--rename' in t and opt(t, '--divert') == p + '.orig' and t[-1] == p, 'dpkg-divert --local --rename --divert パス.orig --add パス です。')
     s = tk1(ctx, 'statover.txt')
-    ctx.require(s[0] == 'dpkg-statoverride' and '--update' in s and '--add' in s and s[s.index('--add') + 1:s.index('--add') + 5] == [d['usr'], d['usr'], d['mode'], p], 'dpkg-statoverride --update --add 所有者 グループ モード パス です。')
+    ctx.require(s[0] == 'dpkg-statoverride' and '--update' in s and '--add' in s and [x for x in s[1:] if not x.startswith('-')] == [d['usr'], d['usr'], d['mode'], p], 'dpkg-statoverride --update --add 所有者 グループ モード パス です。')
     r = tk1(ctx, 'realpath.txt')
     ctx.require(r[0] == 'dpkg-realpath' and r[-1] == f'/bin/{d["tool"]}', 'dpkg-realpath /bin/名前 です。')
     jcheck(ctx, {'local_count': 'lc', 'owner': 'own'})
@@ -697,7 +826,7 @@ def c16(ctx):
     d = ctx.data
     ctx.require(cl(ctx, 'triggers') == [f'interest-noawait {d["wp"]}'], 'triggers は interest-noawait パス の1行です。')
     t = tk1(ctx, 'postinst.txt')
-    ctx.require(t[0] == 'dpkg-trigger' and '--no-await' in t and t[-1] == d['np'], 'dpkg-trigger --no-await パス です。')
+    ctx.require(t[0] == 'dpkg-trigger' and '--no-await' in t and d['np'] in t, 'dpkg-trigger --no-await パス です。')
     ms = [x.split() for x in cl(ctx, 'maintscript')]
     a = d['app']
     ctx.require(ms == [['rm_conffile', f'/etc/{a}/old.conf', d['ver'] + '~'], ['mv_conffile', f'/etc/{a}/a.conf', f'/etc/{a}/b.conf', d['ver'] + '~']], 'maintscriptの2行が違います(rm_conffile → mv_conffile の順)。')
@@ -739,7 +868,7 @@ def c17(ctx):
     m = first(ctx, ls, 'mandb')
     ctx.require('-q' in m or '--quiet' in m, 'mandb -q です。')
     a = first(ctx, ls, 'apropos')
-    ctx.require(opt(a, '-s', '--sections') == '8' and ctx.data['kw'] in a, f'apropos -s 8 {ctx.data["kw"]} です。')
+    ctx.require((opt(a, '-s', '--sections') == '8' or '-s8' in a) and ctx.data['kw'] in a, f'apropos -s 8 {ctx.data["kw"]} です。')
     for c in ('manpath', 'accessdb', 'catman'):
         first(ctx, ls, c)
 
@@ -911,7 +1040,7 @@ def c21(ctx):
     jcheck(ctx, {'total_sec': 'tot'})
     r = tk1(ctx, 'record.txt')
     ctx.require(r[0] == 'script' and ('-q' in r or '--quiet' in r) and opt(r, '-T', '--log-timing') == 'session.tm' and opt(r, '-O', '--log-out') == 'session.log', 'script -q --log-timing session.tm --log-out session.log です。')
-    p = tk1(ctx, 'replay.txt')
+    p = [y for z in tk1(ctx, 'replay.txt') for y in (z.split('=', 1) if z.startswith('--') and '=' in z else [z])]
     ctx.require(p[0] == 'scriptreplay' and opt(p, '-t', '--timing', '-T', '--log-timing') == 'session.tm' and 'session.log' in p and opt(p, '-d', '--divisor') == ctx.data['div'], 'scriptreplay --timing session.tm --typescript session.log --divisor 倍率 です。')
     v = tk1(ctx, 'live.txt')
     ctx.require(v[0] == 'scriptlive' and 'session.tm' in v and 'session.log' in v, 'scriptlive --timing session.tm session.log を指定します。')
@@ -945,11 +1074,14 @@ def s22(ctx):
 def c22(ctx):
     need_ro(ctx)
     d = ctx.data
-    t = tk1(ctx, 'rmt.txt')
+    t = []
+    for x in tk1(ctx, 'rmt.txt'):
+        t += x.split('=', 1) if x.startswith('--') and '=' in x else [x]
     remote = f'{d["user"]}@{d["host"]}:{d["rpath"]}'
-    cf = any(x.startswith('-') and not x.startswith('--') and 'c' in x and 'f' in x for x in t) or ('--create' in t and ('-f' in t or '--file' in t))
+    short = [x[1:] for x in t if x.startswith('-') and not x.startswith('--')]
+    cf = (any('c' in x for x in short) or '--create' in t) and (any('f' in x for x in short) or '--file' in t)
     ctx.require(t[0] == 'tar' and cf and remote in t and 'data' in [x.rstrip('/') for x in t] and opt(t, '--rmt-command') == '/usr/sbin/rmt-tar' and opt(t, '--rsh-command') == '/usr/bin/ssh', 'tar --rmt-command=/usr/sbin/rmt-tar --rsh-command=/usr/bin/ssh -cf user@host:path data です。')
-    c = tk1(ctx, 'cat.txt')
+    c = [y for x in tk1(ctx, 'cat.txt') for y in (['>', x[1:]] if x.startswith('>') and len(x) > 1 else [x])]
     ctx.require(c[0] == 'tarcat' and c[-2:] == ['>', 'merged.tar'] and c[1:-2] == d['parts'].split(), 'tarcat 部品(order.txtの順) > merged.tar です。')
 
 
@@ -1041,7 +1173,7 @@ def c24(ctx):
     hw = [t for t in ts if t[0] == 'hwclock']
     ctx.require(len(hw) == 2, 'hwclockは2行です。')
     ctx.require(any(('--systohc' in t or '-w' in t) and ('--utc' in t or '-u' in t) for t in hw), 'hwclock --systohc --utc です。')
-    ctx.require(any(('--show' in t or '-r' in t) and opt(t, '--rtc') == '/dev/rtc0' for t in hw), 'hwclock --show --rtc=/dev/rtc0 です。')
+    ctx.require(any(('--show' in t or '-r' in t) and (opt(t, '--rtc', '-f') or '') == '/dev/rtc0' for t in hw), 'hwclock --show --rtc=/dev/rtc0 です。')
 
 
 mission(24, 'hwclock・rtc・rdateで時刻のずれを診断する',

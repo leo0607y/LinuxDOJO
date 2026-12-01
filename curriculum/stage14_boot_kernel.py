@@ -11,7 +11,8 @@ from engine.runner import register
 S = 14
 NOTE = ("作業対象はこの課題のフォルダだけです。実機のGRUB・カーネル・udev・fstabは変更しません。"
         "設定例とサンプル出力（lspci・dmesgなど）を読み、grep/awk/sed/python3で編集・抽出します。"
-        "実際の再起動やrescue起動はVM実習で確認します。")
+        "実際の再起動やrescue起動はVM実習で確認します。"
+        "具体的な依頼内容・ファイル名・出力形式は、この課題のフォルダにある ticket.txt に書かれています（ls で見つけて cat で読みます）。")
 
 
 def sha(text):
@@ -77,7 +78,7 @@ def c1(ctx):
 
 
 mission(1, 'GRUBの設定とカーネル引数の追加',
-        'チケットのカーネル引数を次回起動から有効にします。/etc/default/grub相当の元設定を直し、grub.cfgを再生成します。',
+        'ticket.txt に書かれたカーネル引数を、次回の起動から有効にします。設定の元ファイル（/etc/default/grub に相当する default_grub）を直し、そこからgrub.cfgを作り直します。',
         ['GRUBの元設定のGRUB_CMDLINE_LINUX_DEFAULTへ引数を追加する', '教材の設定生成スクリプトでgrub.cfgを再生成する'], s1, c1,
         """P=$(grep -o 'dojo.tag=[0-9a-f]*' ticket.txt)
 sed -i "s/^\\(GRUB_CMDLINE_LINUX_DEFAULT=\\"[^\\"]*\\)\\"/\\1 $P\\"/" default_grub
@@ -110,8 +111,8 @@ def c2(ctx):
     ctx.require(got == ctx.data['order'], '各ユニットのAfter=を辿り、先に起動するものから順に書きます。')
 
 
-mission(2, 'systemdの起動順を読み解く', 'After=が連鎖した4つのサービスの起動順を確認します。',
-        ['unitsのAfter=を読む', 'start_order.txtに起動順で書く'], s2, c2,
+mission(2, 'systemdの起動順を読み解く', 'units/ フォルダの4つのサービス定義は、After= で「どのユニットの後に起動するか」がつながっています。この連鎖をたどり、先に起動するものから順に start_order.txt へ1行ずつ書きます（network-online.target は書きません）。',
+        ['units/ の各ファイルの After= を読む', 'start_order.txt にサービス名を起動順で書く'], s2, c2,
         """python3 - <<'PYCODE'
 import glob,re,os
 after={}
@@ -158,8 +159,8 @@ def c3(ctx):
     ctx.require(h == exp, 'ハッシュがチケットのパスワードと一致しません。')
 
 
-mission(3, 'emergencyモードでfstabとパスワードを直す', 'emergencyモードで起動しました。fstabの誤記とロックされたrootを修復します。',
-        ['blkidの採取記録から正しいUUIDを取りfstabを直す', 'shadowのrootへ新しいハッシュを設定する'], s3, c3,
+mission(3, 'emergencyモードでfstabとパスワードを直す', 'emergencyモード（修復用の最小起動）で起動しました。原因は2つです。(1) fstab の /data 行のUUIDが間違っている。(2) shadow の root アカウントがロックされている。blkid.txt に記録された /data 用の正しいUUIDで fstab を直し、ticket.txt のパスワードから作ったハッシュを shadow の root 行に設定します。',
+        ['blkid.txt の LABEL="data" の行のUUIDで、fstab の /data 行だけを直す', 'shadow の root 行のパスワード欄を、ticket.txt のパスワードの $6$ ハッシュ（salt は dojosalt）にする'], s3, c3,
         """U=$(awk '/LABEL="data"/{for(i=1;i<=NF;i++) if($i ~ /^UUID=/){gsub(/UUID=|"/,"",$i); print $i}}' blkid.txt)
 sed -i "s|^UUID=[^ ]* /data|UUID=$U /data|" fstab
 PW=$(sed -n 's/^password: //p' ticket.txt)
@@ -168,7 +169,7 @@ sed -i "s|^root:[^:]*:|root:$H:|" shadow""",
         ['sed -i "s|^root:[^:]*:|root::|" shadow', 'sed -i "s|/data|/dat|" fstab',
          'U=$(grep -o "UUID=\\"[^\\"]*" blkid.txt | head -1 | cut -d\\" -f2); sed -i "s|^UUID=[^ ]* /data|UUID=$U /data|" fstab'],
         'fstabの誤りで起動が止まったら、rescue/emergencyでrootをrw再マウントして直します(mount -o remount,rw /)。パスワードはpasswd rootが基本で、ここでは仕組みを学ぶためハッシュを直接扱いました。空パスワードは危険です。',
-        'UUIDはlabelではなくデバイスごとに固有です。', 'blkid出力からLABEL="data"の行を選び、openssl passwd -6でハッシュを作ります。')
+        '/data に対応するのは blkid.txt の LABEL="data" の行です。UUIDはラベルではなく、デバイスごとに固有の値です。', 'ハッシュは openssl passwd -6 -salt dojosalt パスワード で作れます。shadow は「ユーザー名:ハッシュ:…」の形で、2列目がハッシュです。')
 
 
 # ---------------------------------------------------------------- 14-4 modules
@@ -197,8 +198,8 @@ def c4(ctx):
     ctx.require(ls == ['# ローカル設定', 'blacklist ' + ctx.data['target']], 'local.confへ指定のblacklist行を1行追記します(既存コメントは維持)。')
 
 
-mission(4, 'カーネルモジュールの無効化設定を読む', 'blacklistされているはずのモジュールが動いています。設定とlsmodを突き合わせ、追加の無効化も入れます。',
-        ['modprobe.dとlsmodを突き合わせる', 'local.confへblacklistを追記する'], s4, c4,
+mission(4, 'カーネルモジュールの無効化設定を読む', '無効化したはずのカーネルモジュールが、まだ動いています。modprobe.d の設定（blacklist 行と、install モジュール名 /bin/true 行）で無効化されているモジュールのうち、lsmod.txt に載っている（現在ロード中の）ものを loaded_blacklisted.txt に書きます。あわせて ticket.txt に指定された blacklist 行を modprobe.d/local.conf に追記します。',
+        ['modprobe.d の設定とlsmod.txtを突き合わせ、ロード中の無効化対象を loaded_blacklisted.txt に昇順で書く', 'ticket.txt の blacklist 行を modprobe.d/local.conf へ追記する'], s4, c4,
         """cat modprobe.d/*.conf | awk '$1=="blacklist"{print $2} $1=="install"&&$3=="/bin/true"{print $2}' | sort -u > bl.tmp
 awk 'NR>1{print $1}' lsmod.txt | sort -u | comm -12 - bl.tmp > loaded_blacklisted.txt
 rm bl.tmp
@@ -207,7 +208,7 @@ echo "blacklist $T" >> modprobe.d/local.conf""",
         ["awk 'NR>1{print $1}' lsmod.txt | sort > loaded_blacklisted.txt",
          "grep -h blacklist modprobe.d/*.conf | awk '{print $2}' | sort > loaded_blacklisted.txt"],
         'blacklistは自動ロードを防ぐだけで、既にロード済みや他モジュールの依存では動き続けます。install X /bin/trueは手動modprobeも封じます。変更後はinitramfsの更新(update-initramfs -u)も必要な場合があります。',
-        'lsmodの1列目がモジュール名です。', 'awkで抽出して、sortしたものをcommで共通部分を取ります。')
+        'lsmod.txt は1行目が見出しで、1列目がモジュール名です。設定側は blacklist と install の行から、モジュール名（2列目）を集めます。', '両方の名前一覧を sort し、comm -12 で共通部分を取ると、両方に載っているものだけが残ります。')
 
 
 # ---------------------------------------------------------------- 14-5 sysctl
@@ -237,7 +238,7 @@ def c5(ctx):
     ctx.require(ent.get('net.ipv4.tcp_syncookies') == '1' and '# 恒久設定' in lines, '既存の他の設定は維持します。')
 
 
-mission(5, 'sysctlの恒久設定と一時設定', 'sysctl -wで調整した値は再起動で戻ります。必要なものだけを恒久設定へ移します。',
+mission(5, 'sysctlの恒久設定と一時設定', 'sysctl -w で一時的に変えた値は、再起動すると元に戻ります。ticket.txt に書かれた2項目だけを、runtime.txt にある現在の値で sysctl.conf（恒久設定）に反映します。ip_forward など他の項目は反映しません。',
         ['一時設定値の記録の現在値を確認する', 'sysctl.confへ対象項目だけを重複なしで反映する'], s5, c5,
         """for k in $(sed -n 's/^.*維持したい: //p' ticket.txt | tr -d ',' ); do
   sed -i "/^$k[ =]/d" sysctl.conf
@@ -269,7 +270,7 @@ def c6(ctx):
     ctx.require(kv(ctx, 'report.txt') == ctx.data['expect'], 'cpusは論理プロセッサ数(processor行)、メモリはMemTotalのkB値です。')
 
 
-mission(6, '/procと/sysから情報を読む', '/proc と /sys はカーネルが見せる情報です。採取済みコピーから必要な値を集めます。',
+mission(6, '/procと/sysから情報を読む', '/proc と /sys はカーネルが見せる情報（仮想ファイル）です。採取済みコピー proc/ と sys/ から、CPU数・メモリ総量・1分間の負荷・eth0のMACアドレスを読み取り、report.txt に key=value で4行書きます（キー名は ticket.txt にあります）。',
         ['cpuinfo/meminfo/loadavg/sysを読む', 'report.txtにkey=valueで書く'], s6, c6,
         """{ echo cpus=$(grep -c '^processor' proc/cpuinfo)
   echo mem_total_kb=$(awk '/^MemTotal/{print $2}' proc/meminfo)
@@ -301,7 +302,7 @@ def c7(ctx):
     ctx.require(kv(ctx, 'hw.txt') == ctx.data['expect'], 'Ethernet行のスロット、DataTravelerのID、System Information節のシリアルと製品名を確認します。')
 
 
-mission(7, 'lspci・lsusb・dmidecodeの読み解き', '資産台帳のため、ハードウェア採取結果から必要な値を抜き出します。',
+mission(7, 'lspci・lsusb・dmidecodeの読み解き', '資産台帳に載せるため、lspci.txt・lsusb.txt・dmidecode.txt（各コマンドの出力記録）から、Ethernetのスロット、USBメモリ(DataTraveler)のID、サーバー本体のシリアル番号と製品名を抜き出し、hw.txt に key=value で書きます（キー名は ticket.txt にあります）。',
         ['lspci/lsusb/dmidecodeを読む', 'hw.txtへ書く'], s7, c7,
         """{ echo nic_slot=$(awk '/Ethernet controller/{print $1}' lspci.txt)
   echo usb_id=$(awk '/DataTraveler/{print $6}' lsusb.txt)
@@ -311,7 +312,7 @@ mission(7, 'lspci・lsusb・dmidecodeの読み解き', '資産台帳のため、
         ["{ echo nic_slot=00:00.0; echo usb_id=1d6b:0002; echo serial=x; echo product=y; } > hw.txt",
          "{ echo nic_slot=$(awk '/Ethernet/{print $1}' lspci.txt); echo usb_id=$(awk '/DataTraveler/{print $6}' lsusb.txt); echo serial=$(awk -F': ' '/Serial Number/{print $2}' dmidecode.txt | tail -1); echo product=$(awk -F': ' '/Product Name/{print $2}' dmidecode.txt | head -1); } > hw.txt"],
         'lspciはPCI、lsusbはUSB、dmidecodeはBIOSのDMI表を表示します(dmidecodeは通常root権限)。dmidecodeは節(System/Base Board)ごとに同名項目があるので節を絞ります。',
-        'dmidecodeは同じ項目名が複数あります。', 'sed -n \'/開始/,/^$/p\' で節を切り出してからawkします。')
+        'dmidecode.txt には「System Information」と「Base Board Information」の両方に Serial Number と Product Name があります。ticket.txt が求めるのは System Information 側です。', 'sed -n \'/見出しの文字/,/^$/p\' で、見出し行から次の空行までの節だけを切り出し、その出力から awk で値を取ります。')
 
 
 # ---------------------------------------------------------------- 14-8 dmesg
@@ -343,7 +344,7 @@ def c8(ctx):
     ctx.require(kv(ctx, 'diagnosis.txt') == ctx.data['expect'], '"I/O error, dev X,"の行をデバイスごとに数え、最多のものを選びます(Buffer I/O errorは別メッセージ)。')
 
 
-mission(8, 'dmesgからディスク障害を推定', 'カーネルログに複数のエラーがあります。エラーが集中しているデバイスを特定し、追加調査の対象を絞ります。エラー件数だけで物理故障とは断定しません。',
+mission(8, 'dmesgからディスク障害を推定', 'カーネルログ dmesg.txt に複数のディスクのエラーが混ざっています。"I/O error, dev ○○," の行が最も多いディスクを見つけ、そのデバイス名と件数を diagnosis.txt に key=value で書きます（キーは ticket.txt にあります）。エラー件数が多いだけで物理故障とは断定せず、追加調査の対象を絞るための作業です。',
         ['デバイスごとのI/Oエラーを集計する', 'diagnosis.txtに記録する'], s8, c8,
         """D=$(grep -o 'I/O error, dev sd[a-z]' dmesg.txt | awk '{print $4}' | sort | uniq -c | sort -rn | head -1 | awk '{print $2}')
 N=$(grep -c "I/O error, dev $D," dmesg.txt)
@@ -376,7 +377,7 @@ def c9(ctx):
     ctx.require(got == sorted(got, key=lambda x: int(x.split('-')[3])), 'バージョン順(数値)で並べます。')
 
 
-mission(9, 'unameと古いカーネルの整理', 'uname -rの結果とインストール済みカーネル一覧から、削除してよい古いカーネルを選びます。',
+mission(9, 'unameと古いカーネルの整理', 'uname.txt（実行中のカーネル）と installed.txt（インストール済みカーネルの一覧）から、削除してよい古いカーネルのパッケージ名を選び、removable.txt に1行ずつ、バージョンの小さい順で書きます。実行中のカーネルと最新のカーネルは残します。',
         ['実行中カーネルを特定する', 'removable.txtを作る'], s9, c9,
         """R=$(awk '{print $3}' uname.txt)
 PK=$(awk '{print $2}' installed.txt | sort -V)
@@ -407,7 +408,7 @@ def c10(ctx):
     ctx.require(ctx.need_file('cause.txt').strip() == 'wrong-root-uuid', 'initramfsにはext4があるので、原因はファイルシステムモジュール不足ではありません。')
 
 
-mission(10, 'initramfsの起動失敗を診断する', '起動中に(initramfs)プロンプトへ落ちました。ログと情報から原因を特定し修正します。',
+mission(10, 'initramfsの起動失敗を診断する', '起動の途中で止まり、(initramfs) というプロンプトが出ました。boot.log のエラーを読み、原因を判断します。cmdline.txt（カーネル引数の控え）の root=UUID= を blkid.txt の正しい値に直し、原因を cause.txt に wrong-root-uuid または missing-fs-module のどちらかで書きます。',
         ['起動ログとblkid・モジュール一覧を比較する', 'カーネル引数の控えとcause.txtを修正する'], s10, c10,
         """U=$(sed -n 's/.*LABEL="root" UUID="\\([^"]*\\)".*/\\1/p' blkid.txt)
 sed -i "s/root=UUID=[^ ]*/root=UUID=$U/" cmdline.txt
@@ -437,11 +438,15 @@ def c11(ctx):
     new = [l for l in t[len(d['rules0']):].splitlines() if l.strip()]
     ctx.require(len(new) == 1, '追記する規則は1行です。')
     l = new[0]
-    for frag in ['SUBSYSTEM=="usb"', f'ATTR{{idVendor}}=="{d["vid"]}"', f'ATTR{{idProduct}}=="{d["pid"]}"', f'SYMLINK+="{d["name"]}"', 'MODE="0660"']:
-        ctx.require(frag in l, f'規則に {frag} が必要です(照合は==、代入は=や+=)。')
+    compact = re.sub(r'\s*(==|\+=|=)\s*', r'\1', l)
+    for frag in ['SUBSYSTEM=="usb"', f'{{idVendor}}=="{d["vid"]}"', f'{{idProduct}}=="{d["pid"]}"', 'MODE="0660"']:
+        ctx.require(frag in compact, f'規則に {frag} が必要です(照合は==、代入は=や+=)。')
+    ctx.require(re.search(r'ATTRS?\{idVendor\}', compact) and re.search(r'ATTRS?\{idProduct\}', compact),
+                'idVendor/idProductはATTR{...}またはATTRS{...}で照合します。')
+    ctx.require(f'SYMLINK+="{d["name"]}"' in compact or f'SYMLINK="{d["name"]}"' in compact, f'SYMLINK+="{d["name"]}" でシンボリックリンク名を付けます。')
 
 
-mission(11, 'udevルールでデバイス名を固定する', 'USBメモリに常に同じ名前と権限を与えるudevルールを書きます。',
+mission(11, 'udevルールでデバイス名を固定する', 'USBメモリ(DataTraveler)を差したとき、いつも同じ名前（シンボリックリンク）と権限 0660 になるよう、udevルールを1行書いて rules.d/70-local.rules の末尾に追記します。USBメモリのID（ベンダー:製品）は lsusb.txt から、リンク名は ticket.txt から読みます。',
         ['lsusbからidVendor/idProductを得る', 'rules.dへ規則を追記する'], s11, c11,
         """ID=$(awk '/DataTraveler/{print $6}' lsusb.txt)
 V=${ID%:*}; P=${ID#*:}
@@ -452,7 +457,7 @@ EOF""",
         ["echo 'SUBSYSTEM==\"usb\", ATTR{idVendor}==\"8087\", ATTR{idProduct}==\"0024\", SYMLINK+=\"x\", MODE=\"0660\"' >> rules.d/70-local.rules",
          "ID=$(awk '/DataTraveler/{print $6}' lsusb.txt); echo \"SUBSYSTEM=\\\"usb\\\", ATTR{idVendor}=\\\"${ID%:*}\\\", SYMLINK=\\\"x\\\"\" >> rules.d/70-local.rules"],
         'udevルールは「条件(==)」と「動作(=, +=)」をカンマで並べます。変更後は udevadm control --reload と udevadm trigger で反映・検証(udevadm test)します。条件を絞らないと他のデバイスにも適用されます。',
-        '条件に使うのはlsusbのID(ベンダー:製品)です。', '$6のID vid:pid を ${ID%:*} と ${ID#*:} に分けます。')
+        'lsusb.txt の DataTraveler の行にある ID は「ベンダー:製品」の形で、ルールの idVendor と idProduct に対応します。', 'awk で6列目のIDを取り出し、シェルの ${ID%:*}（: の前）と ${ID#*:}（: の後）に分けると使いやすくなります。')
 
 
 # ---------------------------------------------------------------- 14-12 target
@@ -477,7 +482,7 @@ def c12(ctx):
     ctx.require(tgt == ctx.p(f"lib/systemd/system/{ctx.data['want']}.target").resolve(), 'ランレベルに対応するtargetを指します(1=rescue, 3=multi-user, 5=graphical)。')
 
 
-mission(12, 'ランレベルとtargetの切り替え', '旧ランレベルの指示を、systemdのdefault.targetへ翻訳して切り替えます。',
+mission(12, 'ランレベルとtargetの切り替え', 'ticket.txt に旧式の「ランレベル」で標準の起動モードが指定されています。これを systemd の target（1=rescue、3=multi-user、5=graphical）に読み替え、etc/systemd/system/default.target のシンボリックリンクを、対応する lib/systemd/system/○○.target へ向け直します。',
         ['ランレベルをtargetに対応づける', 'default.targetのリンクを差し替える'], s12, c12,
         """K=$(sed -n 's/^runlevel: //p' ticket.txt)
 case $K in 1) T=rescue;; 3) T=multi-user;; 5) T=graphical;; esac

@@ -13,7 +13,7 @@ from engine.command_spec import acl_entries
 
 S = 12
 NOTICE = ("このステージは保存済みの観測データを調べる演習です。表示値はホストPCの測定結果ではありません。"
-          "変更は作業フォルダ内だけで行い、実際の負荷測定・ACL操作はVM実習で確認します。")
+          "編集する設定や報告書は作業フォルダ内だけに保存します。実ホストへの適用や実測が必要な操作は、対応する使い捨てVM実習で確認します。")
 
 
 def prepare(files, expected):
@@ -55,6 +55,18 @@ PYCODE
 """ + extra
 
 
+HINT3 = {
+    1: "2つの記録とも、最初の数値の行は起動以来の平均なので、判断には2行目以降を使います。`requirements.txt` の `cpu_evidence` と `io_evidence` は、どの列の値が根拠になるかを列名の配列で書きます。",
+    2: "`free.txt` の平常時は `available` が十分あります。障害時の `incident-vmstat.txt` では `si` と `so` が大きく、`kernel.log` に `Killed process` が出ています。`killed_process` にはプロセス名だけを書き、`evidence` は障害時の資料2つを書きます。",
+    3: "`iostat.txt` で `r_await`・`w_await`・`aqu-sz` が突出している行のデバイス名を見つけ、`mounts.txt` で同じデバイスのマウント先を探します。`%util` だけでは物理故障を断定できないので、`physical_failure_confirmed` は false です。",
+    4: "`worker.strace` の失敗した行から、システムコール名とエラー名を読みます。`inventory.txt` に実際のファイル名があるので、`work/worker.conf` の `input=` の値だけを直し、`workers=2` の行はそのまま残します。",
+    5: "`ubuntu-os-release` と `fedora-os-release` の `ID` からパッケージ管理ツールを判断します。`work/app.conf` は `app.conf.before` に退避してから、`workers` の値だけを `app.conf.rpmnew` に合わせて書き換えます。`listen` と `port` は変えません。",
+    6: "`policy.txt` に条件がすべて書いてあります。`work/alerts.json` には閾値・連続回数・解除条件・通知先の4項目、`work/logrotate.conf` にはログのパスのブロックと6つの指示を書きます。",
+    7: "`recorded-getfacl.txt` の `#effective:` と `mask::` を見ると、`analyst` に許可があっても mask が `---` で打ち消されています。2つの ACL ファイルは、`requirements.txt` に書かれた権限を1行ずつ `getfacl` 形式で書きます。既定ACLの行は `default:` で始めます。",
+    8: "`recorded-audit.log` の `DENIED` の行に、拒否した仕組みの種類・プロファイル名・対象パスが書かれています。`local-profile.rules` には対象パスのパターンと許可する操作だけを1行で、`service-security.json` には `requirements.txt` の4項目を書きます。",
+}
+
+
 def add(n, title, story, files, expected, objectives, thinking, tools, explanation, extra_check=None, extra_solution="", wrong=None):
     def check(ctx):
         report(ctx)
@@ -62,8 +74,8 @@ def add(n, title, story, files, expected, objectives, thinking, tools, explanati
             extra_check(ctx)
     sol = solution(expected, extra_solution)
     register(id=f"12-{n}", stage=S, title=title, story=story + "\n\n" + NOTICE,
-             objectives=objectives + ["`case.json` の caseを含むdiagnosis.jsonを作り、元の観測資料は維持する"],
-             hints=[thinking, tools, "資料の数値・対象・時刻を区別してJSONに記録します。具体例はanswerで確認できます。"],
+             objectives=objectives + ["`requirements.txt` の項目に従って新しいファイル `diagnosis.json` を作る（`case.json` の `case` の値を `case` キーにも入れる）。元の観測資料は変更しない"],
+             hints=[thinking, tools, HINT3[n]],
              answer=sol, explanation=explanation,
              tip="平均値だけで結論を決めず、観測期間と別の指標を照合します。VM実習では実測と変更後の確認も行います。",
              setup=prepare(files, expected), check=check, solution=sol,
@@ -75,7 +87,7 @@ add(1, "CPU待ちとI/O待ちを分ける", "2台の観測記録から、どち�
      "io-vmstat.txt": "# 2 vCPU; vmstat 1 3\nr b swpd free buff cache si so bi bo in cs us sy id wa st\n1 0 0 900000 30000 400000 0 0 3 2 80 160 10 2 88 0 0\n1 5 0 900000 30000 400000 0 0 25000 10000 800 1800 5 4 20 71 0\n1 6 0 900000 30000 400000 0 0 27000 11000 900 1900 4 5 19 72 0\n",
      "requirements.txt": "diagnosis.json: cpu_host/io_hostをcpu-saturation・io-wait-suspectedから選ぶ。cpu_evidenceは[r,us,id]または[b,wa]、io_evidenceも同じ候補から選ぶ。first_sampleはsince-boot-averageまたはinstantaneous。next_checkはper-device-latencyまたはkill-all-workers。\n"},
     {"cpu_host": "cpu-saturation", "io_host": "io-wait-suspected", "cpu_evidence": ["r", "us", "id"], "io_evidence": ["b", "wa"], "first_sample": "since-boot-average", "next_check": "per-device-latency"},
-    ["CPU負荷時とI/O負荷時のvmstat記録を比較し、CPUとI/O待ちを区別する", "`requirements.txt`のJSON項目を記録する"],
+    ["CPU負荷時の記録 `cpu-vmstat.txt` とI/O負荷時の記録 `io-vmstat.txt`（どちらも vmstat の出力）を比較し、CPUの飽和とI/O待ちを区別する", "どちらのホストが何を示すかを、`requirements.txt` の選択肢から選んで記録する"],
     "r・bと、CPU時間の内訳を組み合わせます。起動以来の平均を現在値と取り違えないでください。", "catやcolumnで資料を読み、us・id・waと待機列を比較します。",
     "rがvCPU数より継続的に多く、usが高くidが小さい記録はCPU飽和を示唆します。bとwaの高い記録ではI/Oを追加調査します。wa単独では故障デバイスや根本原因を断定できません。参考: https://man7.org/linux/man-pages/man8/vmstat.8.html")
 
@@ -85,7 +97,7 @@ add(2, "空きメモリとOOMの証拠", "freeの小ささだけでメモリ不�
      "kernel.log": "2026-11-21T01:02:00Z kernel: Out of memory: Killed process 3188 (report-worker) total-vm:2097152kB anon-rss:1843200kB\n",
      "requirements.txt": "diagnosis.json: healthy_snapshotはavailable-memory-remainsまたはout-of-memory。incidentはmemory-pressure-with-oomまたはnormal-cache-use。killed_processはログから読む。evidenceは根拠になる資料名の配列。immediate_actionはlimit-worker-concurrencyまたはdisable-oom-killer、avoidは避ける方を選ぶ。\n"},
     {"healthy_snapshot": "available-memory-remains", "incident": "memory-pressure-with-oom", "killed_process": "report-worker", "evidence": ["incident-vmstat.txt", "kernel.log"], "immediate_action": "limit-worker-concurrency", "avoid": "disable-oom-killer"},
-    ["平常時のavailableと障害時のsi/so・OOM記録を分けて説明する", "停止されたプロセスと負荷を減らす初動を記録する"],
+    ["平常時の `free.txt` の available と、障害時の `incident-vmstat.txt`・`kernel.log` の si/so・OOM記録を分けて診断する", "停止されたプロセス名と、負荷を減らす初動・避けるべき対処を記録する"],
     "キャッシュがあることと、必要な割り当てができないことは同じではありません。異なる時点の記録を混ぜずに読みます。", "freeのavailable、vmstatのsi/so、kernel.logのKilled processを比較します。",
     "平常スナップショットには利用可能メモリが残っています。障害記録はスワップの出入りとOOMによる停止を示します。OOM killerを無効化して隠すのではなく並列数・使用量・制限を調べます。スワップを増やすだけで性能問題が解決するとは限りません。")
 
@@ -94,7 +106,7 @@ add(3, "I/Oの遅延をデバイスへ絞る", "アプリが遅いという報�
      "mounts.txt": "/dev/vda1 / ext4 rw 0 0\n/dev/vdb1 /srv/reports ext4 rw 0 0\n",
      "requirements.txt": "diagnosis.json: investigate_deviceとaffected_mountは資料から読む。evidenceは[await,queue-depth]または[device-name-only]。conclusionはlatency-and-queue-observedまたはphysical-failure-proven。next_checkはper-process-io-and-baselineまたはreplace-all-disks。physical_failure_confirmedは根拠があればtrue、なければfalse。\n"},
     {"investigate_device": "vdb", "affected_mount": "/srv/reports", "evidence": ["await", "queue-depth"], "conclusion": "latency-and-queue-observed", "next_check": "per-process-io-and-baseline", "physical_failure_confirmed": False},
-    ["遅延とキューが大きいデバイスを特定し、マウント先を対応付ける", "%utilだけから物理故障と断定しない"],
+    ["`iostat.txt` から遅延とキューが大きいデバイスを特定し、`mounts.txt` でマウント先を対応付ける", "%utilだけから物理故障と断定しない"],
     "利用率に加えて応答時間と待ち列、何がそのデバイスを使うかを確認します。", "iostat.txtのawait・aqu-szとmounts.txtを照合します。",
     "この区間ではvdbの遅延とキューが目立ちます。%utilは装置の並列性などにも依存するので、100%付近というだけで物理故障や限界を断定しません。平常値と処理単位のI/Oも調べます。")
 
@@ -108,7 +120,7 @@ add(4, "straceから設定の参照先を追う", "プロセスは起動直後�
      "work/worker.conf": "input=/srv/data/job.csv\nworkers=2\n",
      "requirements.txt": "diagnosis.json: syscall/errnoを記録から読む。causeはwrong-config-pathまたはunix-permissions。corrected_pathはinventory.txtから選ぶ。work/worker.confのinputだけを修正する。\n"},
     {"syscall": "openat", "errno": "ENOENT", "cause": "wrong-config-path", "corrected_path": "/srv/data/jobs.csv"},
-    ["失敗した呼び出し・エラー名・正しいパスを記録する", "ワーカーの設定控えを修正しworkers=2は維持する"],
+    ["`worker.strace` から失敗したシステムコールとエラー名を読み、`inventory.txt` から正しいパスを選んで記録する", "ワーカーの設定控え `work/worker.conf` の `input=` を正しいパスに直し、`workers=2` は維持する"],
     "ENOENTとEACCESは別の原因です。設定と存在するファイル名を比較します。", "保存済みstraceのopenat行を読み、sedなどで設定の誤字だけを修正します。",
     "この記録はENOENTなので、chmod 777を試す根拠にはなりません。実測では対象プロセスと機密情報の扱いに注意してstraceを使い、修正後に正常動作も再確認します。", check_config,
     "sed -i 's@/srv/data/job.csv@/srv/data/jobs.csv@' work/worker.conf",
@@ -124,7 +136,7 @@ add(5, "ディストリビューションと更新差分", "UbuntuとFedoraの2�
      "work/app.conf": "listen=127.0.0.1\nport=8080\nworkers=2\n", "app.conf.rpmnew": "listen=0.0.0.0\nport=8000\nworkers=4\n",
      "requirements.txt": "診断: ubuntu_manager/fedora_managerはapt・dnfから選ぶ。pending_fileは更新時の設定候補ファイル名。actionはreview-and-mergeまたはoverwrite-all。work/app.confを退避しworkersだけ4へ変更。listenとportは維持。ホストの更新コマンドは実行しない。\n"},
     {"ubuntu_manager": "apt", "fedora_manager": "dnf", "pending_file": "app.conf.rpmnew", "action": "review-and-merge"},
-    ["os-releaseを使いパッケージ管理方法を対応付ける", "設定候補を丸ごと上書きせず、退避してworkersだけを統合する"],
+    ["`ubuntu-os-release` と `fedora-os-release` から、各ホストのパッケージ管理ツールを判断して記録する", "`work/app.conf` を `work/app.conf.before` に退避し、`app.conf.rpmnew`（更新時の設定候補）から `workers` だけを取り込んで `work/app.conf` を更新する"],
     "パッケージ管理ツールと、更新後に残された設定差分は別々に確認します。", "os-releaseとdiffを読み、cpで退避してから必要な差分を編集します。",
     ".rpmnewは更新時に提供された設定候補として扱います。保存方法はパッケージの設定ファイル指定にも依存します。差分を無条件に採用せず、合意した公開範囲とポートを保ちます。参考: https://fedoraproject.org/wiki/DNF_system_upgrade", check_update,
     "cp work/app.conf work/app.conf.before\nsed -i 's/workers=2/workers=4/' work/app.conf")
@@ -148,7 +160,7 @@ add(6, "監視の通知とログ保存を設計する", "一瞬の値で通知�
     {"policy.txt": "disk used >=85% が3回連続したらon-callへ通知し、80%未満で解除。ログはdaily、7世代、圧縮、空/欠損は無視、新規0640 dojo-app:adm。\n",
      "requirements.txt": "diagnosis: alert=duration-with-hysteresis, log_retention=daily-seven-generations。work/alerts.jsonとwork/logrotate.confを作成。設定の保存判定であり実際の通知やlogrotate実行はVM側で別途確認。\n"},
     {"alert": "duration-with-hysteresis", "log_retention": "daily-seven-generations"},
-    ["承認済みの方針資料に沿って監視条件とログ保存設定を作成する", "設定の保存と実際の通知・ローテーションの確認を区別する"],
+    ["方針資料 `policy.txt` に沿って、監視条件 `work/alerts.json` とログ保存設定 `work/logrotate.conf` を新しく作る", "設定の保存と実際の通知・ローテーションの確認を区別する"],
     "警告になる条件と解除する条件を同じ値にすると通知が揺れやすくなります。", "JSONに閾値と連続回数を記録し、ログの保存世代と新規作成時の権限を記述します。",
     "監視は閾値だけでなく継続時間・通知先・解除の設計が必要です。この課題は設定作成までで、実環境のlogrotateや通知を実行した証明ではありません。", check_monitor,
     r"""mkdir -p work
@@ -169,7 +181,7 @@ add(7, "ACLの実効権限と継承", "名前付きユーザーにはr--（読�
     {"recorded-getfacl.txt": "# file: reports/report.txt\nuser::rw-\nuser:analyst:r-- #effective:---\ngroup::---\nmask::---\nother::---\n",
      "requirements.txt": "診断: denied_byはacl-maskまたはowner-mode。named_userは資料から読む。effective_afterはr--・rw-・---から選ぶ。future_filesはdefault-aclまたはcurrent-file-acl。work/report.aclとwork/reports.default.aclに課題で指定したACLを記述。現在のファイル: 所有者rw-, analyst r--, group/other---, mask r--。将来用: 所有者rwx, analyst r-x, group/other---, mask r-x。これはACLテキストの演習で、適用はVM permissions実習。\n"},
     {"denied_by": "acl-mask", "named_user": "analyst", "effective_after": "r--", "future_files": "default-acl"},
-    ["名前付きユーザーの許可とmaskの共通部分が実際に使える権限になることを説明する", "現在のファイルのACLと、ディレクトリ内に新しく作るファイルへ引き継ぐ既定ACLを別々に作る"],
+    ["`recorded-getfacl.txt` を読み、名前付きユーザーの許可とmaskの共通部分が実際に使える権限になることを診断する", "現在のファイルのACL `work/report.acl` と、新しく作るファイルへ引き継ぐ既定ACL `work/reports.default.acl` を別々に新しく作る"],
     "名前付きユーザーの許可だけを見ず、effectiveとmaskを読みます。将来の作成物には別の既定設定が必要です。", "getfacl形式の資料を読みます。実環境での適用と確認にはsetfacl/getfaclを使います。",
     "ACL maskは名前付きユーザー・グループなどの許可を制限します。既定ACLはディレクトリ内に新規作成するオブジェクトへの継承であり、既存ファイルのACLを後から変更するものではありません。参考: https://man7.org/linux/man-pages/man5/acl.5.html", check_acl,
     """mkdir -p work
@@ -188,7 +200,7 @@ add(8, "通常の権限と追加アクセス制御・プロセス特権を分け
      "recorded-audit.log": 'apparmor="DENIED" operation="open" profile="dojo-web" name="/srv/dojo/reports/daily.txt" requested_mask="r" denied_mask="r"\n',
      "requirements.txt": "診断: layerはmandatory-access-controlまたはunix-mode。evidenceは根拠になる資料名。unix_mode_change_neededはtrue/false。特権ポートを非rootでbindするためのrequired_capabilityはCAP_NET_BIND_SERVICEまたはCAP_DAC_OVERRIDEから選ぶ。work/local-profile.rulesにreports以下だけの読み取り規則を1行、work/service-security.jsonにUser=dojo-web、AmbientCapabilities=[CAP_NET_BIND_SERVICE]、NoNewPrivileges=true、mac_mode=enforce。実際のAppArmor/systemdへは適用しない。\n"},
     {"layer": "mandatory-access-control", "evidence": "recorded-audit.log", "unix_mode_change_needed": False, "required_capability": "CAP_NET_BIND_SERVICE"},
-    ["通常の所有者・権限設定と追加アクセス制御による拒否の証拠を分ける", "必要なパスだけの読み取り規則と、必要なcapability（限定特権）だけを記述する"],
+    ["`recorded-ls.txt`（通常の権限）と `recorded-audit.log`（拒否の記録）から、拒否の原因が通常の権限かMACかを分けて診断する", "必要なパスだけの読み取り規則 `work/local-profile.rules` と、必要なcapability（限定特権）だけのサービス方針 `work/service-security.json` を新しく作る"],
     "権限が足りないと見えたら、どの制御が拒否したかを確かめます。全体の保護を無効にする必要はありません。", "audit記録のDENIED・profile・requested_maskを読み、限定した規則とサービス方針を作ります。",
     "通常のDAC、ACL、capabilities、MACは別の制御です。AppArmorの拒否には対象プロファイルと必要なパスを確認します。CAP_NET_BIND_SERVICEは特権ポートへのbindに関する能力で、任意のファイル読み取り権限ではありません。参考: https://man7.org/linux/man-pages/man7/capabilities.7.html", check_mac,
     """mkdir -p work
