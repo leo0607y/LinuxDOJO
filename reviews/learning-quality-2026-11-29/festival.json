@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-12-01T00:05:17.153548+00:00",
+  "updated_at": "2026-12-01T00:07:46.035325+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -41224,6 +41224,10 @@
         "status": "reviewed",
         "note": "複数整理の順序と各対象/例外/記録ファイルを番号で明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "ルートファイルシステムの行を取る指示に対し、標準解と別解が/dev/sda1や90%に依存していた。マウント先が / の行を抽出する解へ変更。残すバックアップ、削除対象、一覧記録も具体的。"
       }
     },
     "fes-system-22": {
@@ -41802,6 +41806,10 @@
         "status": "reviewed",
         "note": "新規環境の一括セットアップ、パッケージ/環境/PATH/出力ファイルを明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "vim/tree導入、2変数のexport、既存PATH保持、4つの記録ファイルの中身と順序まで指定され、初期状態と解が整合。"
       }
     },
     "fes-system-23": {
@@ -42218,6 +42226,10 @@
         "status": "reviewed",
         "note": "停止前PID記録後に対象2プロセス停止、同僚/システムプロセス保護。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "停止対象2つのPIDを先に別ファイルへ記録し、その後TERM・状態確認・必要時KILL。保持対象も具体的。"
       }
     },
     "fes-system-24": {
@@ -43021,6 +43033,10 @@
         "status": "reviewed",
         "note": "4つのクリーンアップ/導入に保持対象と最終容量確認を指定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "対象ポートのサーバーだけ停止し、環境変数・dumpを片付け、jq導入と3行以上の作業記録、最後の空き確認を列挙。"
       }
     },
     "fes-sample_ops-01": {
@@ -43312,6 +43328,10 @@
         "status": "reviewed",
         "note": "バックアップ、対象値、他行保持、vim導入条件を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "変更前コピーを残しport値だけ変更する要件。Vim未導入時の準備と他行保持が明確。"
       }
     },
     "fes-sample_ops-02": {
@@ -43552,6 +43572,10 @@
         "status": "reviewed",
         "note": "CPU高負荷対象の停止とrsync/cron保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "CPUを使い切る対象を探して停止し、稼働中rsyncとcronを保持する条件が具体的。"
       }
     },
     "fes-sample_ops-03": {
@@ -43789,6 +43813,10 @@
         "status": "reviewed",
         "note": "ディスク確認、古いログのみ削除、使用中ログ保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ディスク確認を先に行い、使用中でない古いログだけを削除する。初期ログ名と別解が意図に合う。"
       }
     },
     "fes-incident-01": {
@@ -44141,6 +44169,10 @@
         "status": "reviewed",
         "note": "指紋の比較、接続先/ユーザー、必要IDのみ保存、最後に手元へ戻る順序。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "別経路の指紋とSSH表示を照合して接続し、掲示からMT番号だけをローカルへ控えて戻る。場所・成果が明確。"
       }
     },
     "fes-incident-02": {
@@ -44406,6 +44438,10 @@
         "status": "reviewed",
         "note": "ポート/ユーザー/ホスト、指紋照合、接続先名、最後に手元名確認まで明示。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "接続ユーザー・ポート・指紋確認・リモートとローカル双方のhostname確認・帰還を順に指定。"
       }
     },
     "fes-incident-03": {
@@ -44780,6 +44816,10 @@
         "status": "reviewed",
         "note": "訓練鍵、権限、鍵指定、接続先、指紋確認、ローカル復帰、鍵内容不変。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "訓練用鍵の内容を変えず600へ整え、指紋確認後に鍵指定で接続しローカルへ戻る要件が明瞭。"
       }
     },
     "fes-incident-04": {
@@ -45124,6 +45164,10 @@
         "status": "reviewed",
         "note": "接続先からログ探索、手元へ同名コピー、指紋確認、転送と終了は手元で行う順。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "リモートでログを特定してからローカルへ戻り、incomingへ同名コピーする。ホスト照合と最終位置も明記。"
       }
     },
     "fes-incident-05": {
@@ -45395,6 +45439,10 @@
         "status": "reviewed",
         "note": "再作成サーバーの指紋が未確認なら接続中止、記録する値と保存先。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "再作成後に未通知の指紋しかない状況を明記し、照合不能なら拒否して表示値だけを保存する。期待値も一意。"
       }
     },
     "fes-incident-06": {
@@ -45706,6 +45754,10 @@
         "status": "reviewed",
         "note": "手元新設定からリモートへ送る方向、対象名、指紋照合、手元復帰。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ローカルのレビュー済み設定をリモートへ送る方向と名前が明確。旧設定で新しいローカル版を上書きしない注意もある。"
       }
     },
     "fes-incident-07": {
@@ -45940,6 +45992,10 @@
         "status": "reviewed",
         "note": "ERRORの大小文字条件、行番号、保存先、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "大文字ERRORだけを行番号つきで別ファイルへ保存し、小文字errorと原本保持を指定。"
       }
     },
     "fes-incident-08": {
@@ -46340,6 +46396,10 @@
         "status": "reviewed",
         "note": "既存見出し保持と追記3行の内容/順序。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "既存見出しを保持し、指定3行を指定順で追記する。内容と順序が完全に定まる。"
       }
     },
     "fes-incident-09": {
@@ -46816,6 +46876,10 @@
         "status": "reviewed",
         "note": "接続詳細、鍵権限/指紋、リモート記録の2項目/行、手元への出力名。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "鍵・ポート・指紋照合後、リモートでhostnameとpwdを順に記録しローカルへ持ち帰る。最終位置も明記。"
       }
     },
     "fes-incident-10": {
@@ -47156,6 +47220,10 @@
         "status": "reviewed",
         "note": "昨日のローカルコピーと最新リモートログの区別、件数のみ保存、指紋/帰還。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "比較用ローカル旧ログを残し、最新リモートログのERROR行数を数字だけローカルへ保存する手順が明確。"
       }
     },
     "fes-incident-11": {
@@ -47382,6 +47450,10 @@
         "status": "reviewed",
         "note": "IP集計、降順上位3、uniq -cの形式を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "先頭IPを集計し、多い順上位3件をuniq -c形式で保存する。初期件数に順位の同数問題はない。"
       }
     },
     "fes-incident-12": {
@@ -47706,6 +47778,10 @@
         "status": "reviewed",
         "note": "ホスト確認とログ転送後、日付+時別ERRORランキング1位のみ保存。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "指紋・SSH接続、ログのローカル取得、日付と時でのERROR件数ランキングを指定。uniq -c表示の出力形式も明確。"
       }
     },
     "fes-incident-13": {
@@ -48011,6 +48087,10 @@
         "status": "reviewed",
         "note": "対象www-dataのmail-worker、TERM先行、必要時kill、web pool等保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "mail-workerだけを通常停止し、残った場合のみ強制終了する。web pool、sshd、cronの保持対象が明示される。"
       }
     },
     "fes-incident-14": {
@@ -76906,6 +76986,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 140,
-  "semantic_coherence_next": "festival system-21〜24, then next pack"
+  "semantic_coherence_completed": 160,
+  "semantic_coherence_next": "festival incident-14〜24, then next pack"
 }
