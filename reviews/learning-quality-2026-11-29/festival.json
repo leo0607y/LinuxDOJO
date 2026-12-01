@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-12-01T00:15:28.994624+00:00",
+  "updated_at": "2026-12-01T00:16:24.716747+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -62607,6 +62607,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "3つの.confだけを664から644へ変更する。権限の差と対象範囲が明確。"
       }
     },
     "fes-scenarios-31": {
@@ -62881,6 +62885,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "backup.shを700、report.txtを444にする。権限の意味を説明し、用途との対応が明確。"
       }
     },
     "fes-scenarios-32": {
@@ -63186,6 +63194,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "必要な階層、3つの空ファイル、設定ファイル1行の成果をそれぞれ指定。"
       }
     },
     "fes-scenarios-33": {
@@ -63552,6 +63564,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "APP_ENVとDB_HOSTだけでは「秘密を含む」と断定できないため、課題の内容と権限理由を「他ユーザーに読まれない設定」に修正。"
       }
     },
     "fes-scenarios-34": {
@@ -63912,6 +63928,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ツールの配置先、755、既存PATHを保った末尾追加を明確に指定。"
       }
     },
     "fes-scenarios-35": {
@@ -64169,6 +64189,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "DEBUG/HTTP_PROXYだけを削除し、stagingのAPP_ENVは保持する対象が明記。"
       }
     },
     "fes-scenarios-36": {
@@ -64452,6 +64476,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "tree/jqを導入してproject構成を表示する。元データを変えない条件も明記。"
       }
     },
     "fes-scenarios-37": {
@@ -64730,6 +64758,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "CPU使用率から対象プロセスを特定して停止後も確認し、Web/cronを保持する。"
       }
     },
     "fes-scenarios-38": {
@@ -65031,6 +65063,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "--fullだけ停止しロックを削除、--incremental/cronとスクリプト内容を保つ条件が具体的。"
       }
     },
     "fes-scenarios-39": {
@@ -65282,6 +65318,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "削除前に容量確認し、work直下の.tmpだけ削除。似たファイル名とCSVを保持する。"
       }
     },
     "fes-scenarios-40": {
@@ -65548,6 +65588,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "10月分をarchiveへ移し内容を維持、11月分を元に残す。対象ファイル名が初期状態で一意。"
       }
     },
     "fes-backup_ops-01": {
@@ -65760,6 +65804,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "config以下2設定のみを相対パス保持でgzipアーカイブ化し、メモを除外、原本と一覧を残す。"
       }
     },
     "fes-backup_ops-02": {
@@ -65990,6 +66038,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "一覧確認後に新規restoreへ展開し、指定ファイルを別記録へ保存。現行設定・アーカイブを保持。"
       }
     },
     "fes-backup_ops-03": {
@@ -66210,6 +66262,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "全体を先に保存後、通常ファイルかつ0バイトかつ.tmp末尾だけを削除。残す4種類を具体的に列挙。"
       }
     },
     "fes-network_ops-01": {
@@ -66434,6 +66490,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "IP・経路を表示し、IPv4 DNS回答とHTTP本文を個別保存して読み返す。導入済みソフトも明記。"
       }
     },
     "fes-network_ops-02": {
@@ -66690,6 +66750,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "受信既定拒否、SSH全許可、8080は指定IPのみ許可し、SSH許可後に有効化する順序が明確。"
       }
     },
     "fes-network_ops-03": {
@@ -66894,6 +66958,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "公開8080ルールだけを限定し、22全許可と既定拒否を維持する。期待状態と合致。"
       }
     },
     "fes-network_ops-04": {
@@ -67105,6 +67173,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "nginxを今すぐ起動・自動起動設定し、SSHの両状態を維持。状態確認を要求。"
       }
     },
     "fes-network_ops-05": {
@@ -67286,6 +67358,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "既存の単一cron設定を毎日03時から02:15へ変更し、5欄・実行先・登録確認を指定。"
       }
     },
     "fes-network_ops-06": {
@@ -67496,6 +67572,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "失敗サービスの状態を確認し、err以上のjournalだけを保存・再読込する。再起動しない目的も明示。"
       }
     },
     "fes-operations-01": {
@@ -77146,6 +77226,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 200,
-  "semantic_coherence_next": "festival scenarios-30〜40, backup_ops-01〜03, network_ops-01〜06"
+  "semantic_coherence_completed": 220,
+  "semantic_coherence_next": "festival operations-01〜06, scripting-01〜02, desktop_hw-01〜12"
 }

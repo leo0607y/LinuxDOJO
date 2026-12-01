@@ -611,7 +611,7 @@ SCENARIOS = [
     {
         "id": "fes-scenarios-33", "level": 3, "title": "秘密を入れた .env を安全に作る",
         "brief": "アプリ用の設定ファイル .env を作ってください。1行目は APP_ENV=development、2行目は DB_HOST=db.example.test にします。"
-                 "このファイルは秘密を含むので、持ち主だけが読み書きできる権限にしてください。",
+                 "他のユーザーに内容を読まれないよう、持ち主だけが読み書きできる権限にしてください。",
         "solution": ["echo APP_ENV=development > .env", "echo DB_HOST=db.example.test >> .env", "chmod 600 .env"],
         "alt_solutions": [["echo APP_ENV=development > .env", "echo DB_HOST=db.example.test >> .env", "chmod u=rw,go= .env", "ls -l"],
                           ["touch .env", "chmod 600 .env", "echo APP_ENV=development >> .env", "echo DB_HOST=db.example.test >> .env"]],
