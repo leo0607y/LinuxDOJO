@@ -15329,7 +15329,21 @@
     "native_only_modules": 3
   },
   "publication": {
-    "status": "pending",
+    "status": "deployed_and_verified",
+    "deployed_commit": "527c529",
+    "verification": "curl GET / and SHA-256 of /python-source.json; production browser interaction not repeated",
+    "results": [
+      {
+        "url": "https://eb6ff0a7.danganlog.pages.dev/",
+        "http_status": 200,
+        "bundle_sha256": "7c8f57f6c263a165f3ea0cb3c1c21f60c30a00955aaa667856781a88cc530708"
+      },
+      {
+        "url": "https://danganlog.com/",
+        "http_status": 200,
+        "bundle_sha256": "7c8f57f6c263a165f3ea0cb3c1c21f60c30a00955aaa667856781a88cc530708"
+      }
+    ],
     "bundle_sha256": "7c8f57f6c263a165f3ea0cb3c1c21f60c30a00955aaa667856781a88cc530708"
   }
 }
