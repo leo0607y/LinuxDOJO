@@ -34,7 +34,7 @@ OBJECTIVES = {
     12: ['展開せずに a.log.xz と b.log.xz から ERROR 行だけを（ファイル名なしで）xzgrep し errors.txt へ、両者の差を xzdiff で diff.txt へ', 'a.log.xz の行数を xzcat で数えて lines.txt へ。site.cfg.xz は元の .xz を残したまま unxz で展開する'],
     13: ['展開せずに a.gz と b.gz から WARN 行だけを（ファイル名なしで）zgrep し warns.txt へ、zdiff の差を diff.txt へ、zcat した a.gz の先頭1行を first.txt へ', 'a.gz と requirements.txt に書かれたもう一方の .gz を zcmp で比べ、同じなら same、違えば differ を verdict.txt へ'],
     14: ['blobs/ 内の拡張子なしの gzip ファイルを zforce で .gz 付きの名前にする', 'app.sh を gzexe で自己展開型に圧縮する（バックアップ app.sh~ は残る。圧縮後も ./app.sh が動くこと）', '旧形式 legacy.Z を .gz に変換しつつ原本を残す znew のコマンド1行（実行はしない）を znew.txt へ'],
-    15: ['img_*.jpeg を rename.ul で img_*.jpg に一括変更する', 'bind.src に、requirements.txt のキーで1画面進む(forw-screen)#command の設定を書き、lesskey -o で bind.out を生成する', 'less_env.sh に export LESSOPEN="|lesspipe %s" を書く'],
+    15: ['img_*.jpeg を rename.ul で img_*.jpg に一括変更する', 'bind.src に、requirements.txt のキーで1画面進むよう、#command セクションに forw-screen の設定を書き、lesskey -o で bind.out を生成する', 'less_env.sh に export LESSOPEN="|lesspipe %s" を書く'],
     16: ['dircolors -p の既定設定に requirements.txt の「.log 色」の行を足して my.dircolors を作る', 'mcookie の出力（32桁の16進）を cookie.txt へ', 'host_report.txt の hostid と license.txt の bound_hostid を比べ、一致なら match、違えば mismatch を verdict.txt へ'],
     17: ['dev_listing.txt（ls -l /dev の採取）で欠けているデバイスを調べ、diag.json に missing・type・major・minor を書く（対応表は ref.txt）', 'mknod で所有者のみ読み書き(600)の FIFO jobs.fifo を作る'],
     18: ['サブフォルダを含め、名前が「test_」で始まらない .py ファイル（隠しファイルは除く）を、printf とシェルの展開(glob)で列挙し、昇順に files.txt へ。shopt で globstar と extglob を有効にして使う'],
@@ -562,7 +562,7 @@ def s15(ctx):
         ctx.write(f'img_{c}.jpeg', 'x\n')
     k = secrets.choice('mnoyz')
     ctx.data['key'] = k
-    ctx.write('requirements.txt', f'rename.ulでimg_*.jpegを.jpgに一括変更。lesskey用のbind.srcに、キー「{k}」で1画面進む(forw-screen)#commandの設定を書き、lesskey -oでbind.outを生成。less_env.shにLESSOPENを「|lesspipe %s」でexport。lessechoで文字列を展開しても安全に渡せる使い方も試す。\n')
+    ctx.write('requirements.txt', f'rename.ulでimg_*.jpegを.jpgに一括変更。lesskey用のbind.srcに、キー「{k}」で1画面進むよう、#commandセクションにforw-screenの設定を書き、lesskey -oでbind.outを生成。less_env.shにLESSOPENを「|lesspipe %s」でexport。lessechoで文字列を展開しても安全に渡せる使い方も試す。\n')
 
 
 def c15(ctx):

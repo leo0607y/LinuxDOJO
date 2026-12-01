@@ -292,7 +292,7 @@ LESSONS = [
            "ログや一時ファイル、秘密情報などは、履歴に入れたくありません。リポジトリ直下の .gitignore というファイルに無視するパターンを1行ずつ書くと、"
            "git はそれらを未追跡一覧にも出さず、add からも守ります。\n"
            "拡張子で一括指定するには「*」（任意の文字列）を使います。",
-           '拡張子が .log のファイルすべてを無視する設定ファイルを作りましょう。', 'echo "*.log" > .gitignore',
+           '現在のリポジトリの直下に .gitignore を作り、拡張子が .log の未追跡ファイルをすべて無視する設定を書きましょう。', 'echo "*.log" > .gitignore',
            ".gitignore ができ、*.log にあてはまるファイルは git から見えなくなります。.gitignore 自体は、履歴に入れて共有します。",
            accept=["echo '*.log' > .gitignore"], cwd="proj",
            git=G({"init": True}, {"write": {"app.log": "start\n", "debug.log": "debug\n", "main.py": "print('hi')\n"}}),

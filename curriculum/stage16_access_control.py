@@ -301,7 +301,7 @@ u=re.search(r'^user:(\\w+):\\w+\\s+#effective:(\\S+)',t,re.M)
 r={'user':u.group(1),'effective':u.group(2),'cause':'mask','new_file_group':re.search(r'^default:group:(\\w+):',t,re.M).group(1),
    'fix_command':'setfacl -m m::rwx '+d}""")
 add(4, "ACLのmaskとdefault ACL",
-    "ユーザーにrwxのACL（個別のアクセス権）を付けたのに書き込めません。getfacl.txt（getfacl の出力記録）の #effective（実際に効く権限）とmaskを読み、原因と、maskだけを直すコマンドを diagnosis.json に記録します。新規ファイルが共有グループに継承される仕組み(default ACL)も確認します。",
+    "ユーザーにrwxのACL（個別のアクセス権）を付けたのに書き込めません。getfacl.txt（getfacl の出力記録）の #effective（実際に効く権限）とmaskを読み、原因と、maskだけを直すコマンドを diagnosis.json に記録します。共有グループへのアクセス権を新規ファイルへ引き継ぐ仕組み（default ACL）も確認します。",
     g4, ["ACLの採取記録の #effective と mask:: を読む", "実効権限・原因・継承グループ・修復コマンドをdiagnosis.jsonに記録する"],
     ["名前付きユーザー/グループとグループ所有者の実効権限は『指定権限 AND mask』です。",
      "default: 行は、そのディレクトリ内で新規作成されるものが継承するACLです。", S4],

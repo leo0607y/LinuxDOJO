@@ -15,7 +15,7 @@ SCENARIOS = [
     {
         "id": "fes-sample_ops-01",
         "level": 2,
-        "title": "vim を入れてポート番号を直す",
+        "title": "変更前の控えを残してポート番号を直す",
         "brief": '「app.conf」の port=8080 を port=80 に直してください。直す前に、元の内容を app.conf.bak に残します。編集方法は問いません。vimを使う場合は先にインストールしてください。ほかの行は変えません。',
         "files": {"app.conf": APP_CONF},
         "solution": ["sudo apt update", "sudo apt install vim", "cp app.conf app.conf.bak", "vim app.conf",
@@ -54,7 +54,7 @@ SCENARIOS = [
         "id": "fes-sample_ops-03",
         "level": 1,
         "title": "古いログを片付けて容量を空ける",
-        "brief": 'ディスクが逼迫しています。「logs」を探し、古いログだけを削除してください。使用中のログは残します。作業の前にディスク全体の空き容量を確認してください。',
+        "brief": 'ディスクが逼迫しています。logs ディレクトリ内の old- で始まり .log で終わるファイルだけを削除してください。使用中のログは残します。作業の前にディスク全体の空き容量を確認してください。',
         "files": dict(_LOGS),
         "solution": ["df -h", "du -sh logs", "rm logs/old-*.log"],
         "alt_solutions": [["df -h", "rm logs/old-2024-01.log logs/old-2024-02.log"], ["df -h", "cd logs", "rm old-*", "cd .."]],

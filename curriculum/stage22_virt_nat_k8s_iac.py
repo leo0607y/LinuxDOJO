@@ -695,7 +695,7 @@ def c7(ctx):
 
 
 mission(7, 'iptablesルールをnftablesへ書き換える',
-        '新しいサーバではiptablesではなくnftが標準です。iptables-save形式で保存された既存ルールを見つけて読み、同じ意味のnftルールセットを書いてください。iptables-translateのような変換ツールが使えても、出力は必ず自分で読み直します。適用はせず、nft -c で検査します。',
+        '新しいサーバではiptablesではなくnftが標準です。iptables-save形式で保存された既存ルールを見つけて読み、同じ意味のnftルールセットを書いてください。iptables-translateのような変換ツールが使えても、出力は必ず自分で読み直します。適用はせず、nft -c で検査するためのコマンドを cmd.txt に記録します。',
         ['nft.nftを書く', '検査コマンドをcmd.txtへ'], s7, c7,
         """cat > nft.nft <<'EOF'
 table inet filter {
@@ -761,7 +761,7 @@ def c8(ctx):
 
 
 mission(8, 'ip netnsとvethで検証用ネットワークを組み立てる',
-        'ファイアウォールやNATの検証は、本番を壊さないよう ip netns のネットワーク名前空間（隔離されたネットワーク環境）と veth（仮想Ethernetケーブルの両端）で行います。要件の手順を verify.sh に並べてください。実行はしませんが、順序と対象を間違えると本物のNICを壊します。',
+        'ファイアウォールやNATの検証は、本番を壊さないよう ip netns のネットワーク名前空間（隔離されたネットワーク環境）と veth（仮想Ethernetケーブルの両端）で行います。要件の手順を verify.sh に並べてください。この課題では手順を実行しません。実機で試す場合は、対象の名前空間とインターフェースを確認し、既存の通信設定を変更しないようにします。',
         ['verify.shに手順を順序どおり書く'], s8, c8,
         """cat > verify.sh <<'EOF'
 ip netns add <<ns>>
@@ -1129,7 +1129,7 @@ def c14(ctx):
 
 
 mission(14, 'Prometheusのscrape・alert rule・PromQLとGrafanaを設定する',
-        'Prometheusは設定ファイルprometheus.ymlでscrape対象を決めます。サーバの指標を出すnode_exporterを収集し、アラート条件（alert rule）を書き、PromQLでCPU使用率を求め、Grafanaから見られるようにしてください。設定の検査はpromtoolで行います。',
+        'Prometheusは設定ファイルprometheus.ymlでscrape対象を決めます。サーバの指標を出すnode_exporterを収集し、アラート条件（alert rule）を書き、PromQLでCPU使用率を求め、Grafanaから見られるようにしてください。promtoolで設定を検査するためのコマンドを check.txt に記録します。',
         ['prometheus.ymlを編集', 'alert.rules.ymlとpromql.txtを書く', 'Grafanaのdatasourceとpromtool手順'], s14, c14,
         """cat > prometheus.yml <<'EOF'
 global:

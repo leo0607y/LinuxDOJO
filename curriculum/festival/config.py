@@ -244,7 +244,7 @@ SCENARIOS = [
         "id": "fes-config-06",
         "level": 1,
         "title": "秘密の設定を自分だけのものにする",
-        "brief": '「.env」と、以前に作られたその控えには、パスワード（訓練用のダミー）が入っています。どちらも所有者だけが読み書きできる600にしてください。中身は変えません。最後に一覧で権限を確かめます。',
+        "brief": '「.env」と、その控えの「.env.bak」には、パスワード（訓練用のダミー）が入っています。どちらも所有者だけが読み書きできる600にしてください。中身は変えません。最後に一覧で権限を確かめます。',
         "files": {".env": _ENV_06, ".env.bak": _ENV_06},
         "solution": ["chmod 600 .env", "chmod 600 .env.bak", "ls -la"],
         "alt_solutions": [["ls -la", "chmod 600 .env.bak", "chmod 600 .env", "ls -al"],
@@ -475,7 +475,7 @@ SCENARIOS = [
         "id": "fes-config-16",
         "level": 2,
         "title": "見本から本番用の .env を作る",
-        "brief": "隠し項目も含めて設定の見本を探し、そこから .env を作ってください。.env では APP_ENV を production に、API_KEY を "
+        "brief": "隠しファイル .env.example が設定の見本です。内容を確認し、そのコピーとして .env を作ってください。.env では APP_ENV を production に、API_KEY を "
                  + _DUMMY + "（訓練用のダミー）に、LOG_LEVEL を warn に変えます。1行目のコメントは残します。"
                  "見本は変えずに残し、.env は所有者だけが読み書きできる権限にします。",
         "initial_packages": _VIM,

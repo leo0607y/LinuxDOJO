@@ -355,7 +355,7 @@ ADVANCED = [
                   "ps aux や pgrep runaway で番号を調べ、kill に渡します。シグナルは指定しなくて構いません。",
                   "入力例: kill 4321"],
            unit=_PROC, processes=[_RUNAWAY], accept=["kill -15 4321", "kill -TERM 4321", "kill -s TERM 4321"]),
-    lesson("adv-33", "止まったか確かめる",
+    lesson("adv-33", "終了要求の後も動いているか確かめる",
            "kill は合図を送るだけです。プログラムによっては合図を無視することがあります。\n"
            "もう一度、対象がまだ動いているか確かめましょう。",
            'プロセス一覧から、runaway を実行している行を探して表示しましょう。この課題の初期状態ではrunawayが動作しています。', "ps aux | grep runaway",
