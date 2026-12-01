@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T23:58:16.588663+00:00",
+  "updated_at": "2026-11-30T23:59:40.061536+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -25027,6 +25027,10 @@
         "status": "reviewed",
         "note": "コメント/空行除外、順序維持、保存先、原本維持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "行頭コメントと空行を取り除き、設定行の順序を保つ指示。入力のコメント配置と期待結果が一致。"
       }
     },
     "fes-config-06": {
@@ -25350,6 +25354,10 @@
         "status": "reviewed",
         "note": "訓練用ダミーと対象2ファイル、600の意味、内容保持、確認を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "訓練用の値を持つ2ファイルを内容変更なしで600にし、一覧表示で確認する。対象と権限の意味が明確。"
       }
     },
     "fes-config-07": {
@@ -25686,6 +25694,10 @@
         "status": "reviewed",
         "note": "3ファイルごとの権限値と意味、内容不変を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "スクリプト2本を755、説明書を644に設定し、内容を保持する。権限ビットの意味も説明済み。"
       }
     },
     "fes-config-08": {
@@ -26070,6 +26082,10 @@
         "status": "reviewed",
         "note": "挿入場所の前後の目印と行順、他行保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "挿入位置を設定行の直後とコメントより前の両方で特定し、他行の保持も指定。"
       }
     },
     "fes-config-09": {
@@ -26360,6 +26376,10 @@
         "status": "reviewed",
         "note": "削除対象の完全な設定行、他行内容/順序を保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "debug_sql=trueの1行だけを削除し、残りの内容と順序を保つ要件が明確。"
       }
     },
     "fes-config-10": {
@@ -26824,6 +26844,10 @@
         "status": "reviewed",
         "note": "バックアップ、対象置換、保護する別行、方法自由、vim導入状況を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "バックアップを先に作ってlistenポートのみを置換する。proxy_pass等の保持条件、Vim未導入の注意が明示。"
       }
     },
     "fes-config-11": {
@@ -27221,6 +27245,10 @@
         "status": "reviewed",
         "note": "挿入対象行、直後位置、追加行と2個の空白、既存保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "web02直後にIP・ホスト名・2つの半角空白を指定して追加し、既存行保持を明記。"
       }
     },
     "fes-config-12": {
@@ -27704,6 +27732,10 @@
         "status": "reviewed",
         "note": "新規ファイル、3行の正確な値、ダミーtoken、権限を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "新規.envの3行と順番、訓練用値、600相当の権限を具体的に指定。"
       }
     },
     "fes-config-13": {
@@ -28101,6 +28133,10 @@
         "status": "reviewed",
         "note": "変更前バックアップ、対象cron行だけ無効化、削除せずコメント化を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "毎時のcleanup行だけを無効化し、行自体は残す。バックアップとコメント接頭辞も指定。"
       }
     },
     "fes-config-14": {
@@ -28519,6 +28555,10 @@
         "status": "reviewed",
         "note": "壊れた設定の退避、バックアップから復元後のportのみ変更、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "壊れた設定をapp.conf.brokenにコピーする指示に対し標準解はmvで一度原本を消していた。cpで控えを作ってからバックアップから復元する解に修正。"
       }
     },
     "fes-config-15": {
@@ -28730,6 +28770,10 @@
         "status": "reviewed",
         "note": "コメント除外、値true限定、元行番号、原本不変を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "コメント以外のtrue設定行を元ファイル上の行番号つきで報告し、入力を変更しない要件が明確。"
       }
     },
     "fes-config-16": {
@@ -29341,6 +29385,10 @@
         "status": "reviewed",
         "note": "隠し見本から生成、3設定値、コメント保持、見本原本、600権限。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "見本のコメントを保った複製から3値だけを変更し、見本保持と600を求める。"
       }
     },
     "fes-config-17": {
@@ -29726,6 +29774,10 @@
         "status": "reviewed",
         "note": "同一設定の複数セクションのうちproductionだけ変更。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "同じport名のうちproductionセクションだけを変更する指定で、staging保持も明示。"
       }
     },
     "fes-config-18": {
@@ -30261,6 +30313,10 @@
         "status": "reviewed",
         "note": "元shebang保持、挿入文、所有者だけ実行権追加、他権限保持、最後に確認。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "shebangを保持して指定の2行目を加え、所有者の実行ビットだけを追加。既存権限保持と確認も指定。"
       }
     },
     "fes-config-19": {
@@ -30783,6 +30839,10 @@
         "status": "reviewed",
         "note": "移動対象行と行順保持、事前バックアップを明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "先頭のincludeだけ末尾へ動かし、残る2行の順序と変更前バックアップを維持する指示。"
       }
     },
     "fes-config-20": {
@@ -31737,6 +31797,10 @@
         "status": "reviewed",
         "note": "バックアップ、値変更、追記、2権限変更/確認、他内容不変を番号で列挙。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "バックアップ、2値変更、末尾追記、2ファイルの権限設定と確認を列挙し、その他の内容保持を明記。"
       }
     },
     "fes-config-21": {
@@ -32352,6 +32416,10 @@
         "status": "reviewed",
         "note": "変更前コピー、2ファイルのlog_level変更、変更後行番号付き抽出。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "2ファイルの変更前バックアップ、log_levelだけ変更、ファイル名・行番号つき報告まで成果が具体的。"
       }
     },
     "fes-config-22": {
@@ -33729,6 +33797,10 @@
         "status": "reviewed",
         "note": "複数の作業を順に記し、バックアップ/設定/新規スクリプト/権限/ログ追記を明示。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "定期ジョブの無効化、2フラグ変更、実行可能スクリプト作成、ログ追記を手順別に指定。"
       }
     },
     "fes-config-23": {
@@ -34646,6 +34718,10 @@
         "status": "reviewed",
         "note": "機密行の移動、事前控え、各ファイルの権限、最終確認、他行保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "shared.confの秘密行を同じ内容のまま移す課題。標準解が値を手入力していたため、grepで行を追記してから元行を除く解へ変更。"
       }
     },
     "fes-config-24": {
@@ -35377,6 +35453,10 @@
         "status": "reviewed",
         "note": "バックアップ、行挿入位置/空白、値置換、除外行、順序、方法自由を指定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "バックアップ、upstream行の書式・位置、server_name変更、コメント行と空行除去後の保存を具体的に指定。"
       }
     },
     "fes-system-01": {
@@ -76746,6 +76826,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 100,
-  "semantic_coherence_next": "festival config-05〜12, then next pack"
+  "semantic_coherence_completed": 120,
+  "semantic_coherence_next": "festival system-01〜08, then next pack"
 }
