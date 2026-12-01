@@ -56,7 +56,8 @@ export default function SupportRail() {
     <aside className="support-rail" aria-label="広告とサイトの支援">
       {coffeeUrl ? <section className="rail-section" aria-labelledby="rail-support">
         <h2 id="rail-support" className="rail-title">サイトを支える</h2>
-        <a className="coffee-link" href={coffeeUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+        <a className="coffee-link" href={coffeeUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer"
+          aria-label="Buy Me a Coffeeで作者を支援（新しいタブ）" title="Buy Me a Coffeeで作者を支援">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9Z" />
             <path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M4 21h15M8 5c1-1 1-2 0-3m5 3c1-1 1-2 0-3" />

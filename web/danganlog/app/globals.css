@@ -92,6 +92,41 @@ html.app-lock, html.app-lock body { height: 100%; overflow: hidden; overscroll-b
   .coffee-link:hover .coffee-text small, .coffee-link:focus-visible .coffee-text small { color: var(--bg); }
 }
 
+/* 広い右レールが使えない画面では、Coffeeを右下にコンパクトに固定する。 */
+@media not all and (min-width: 1280px) and (min-height: 600px) {
+  .support-rail:has(.coffee-link) {
+    position: fixed;
+    z-index: 30;
+    right: max(.75rem, env(safe-area-inset-right));
+    bottom: calc(2.25rem + env(safe-area-inset-bottom));
+    display: block;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    color: var(--dim);
+  }
+  .support-rail .ad-unit, .support-rail .rail-title { display: none; }
+  .support-rail .rail-section { width: auto; }
+  .support-rail .coffee-link {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    padding: .45rem;
+    border: 1px solid var(--user);
+    background: var(--bg);
+    color: var(--user);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 24%);
+  }
+  .support-rail .coffee-link svg { width: 1.7rem; height: 1.7rem; }
+  .support-rail .coffee-text, .support-rail .coffee-arrow { display: none; }
+  .support-rail .coffee-link:hover, .support-rail .coffee-link:focus-visible {
+    background: var(--user);
+    color: var(--bg);
+  }
+}
+
 /* 説明 (レッスンの題と本文) */
 .motd { min-width: 0; overflow: visible; padding: .5rem var(--gutter) 0; border: 0; background: transparent; }
 .motd:focus-visible { outline-offset: -3px; }
