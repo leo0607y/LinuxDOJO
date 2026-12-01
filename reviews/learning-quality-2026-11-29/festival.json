@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-11-30T23:59:40.061536+00:00",
+  "updated_at": "2026-12-01T00:05:17.153548+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -35676,6 +35676,10 @@
         "status": "reviewed",
         "note": "調査したい問いをnginxプロセス行だけの保存に変換し、他行除外。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "ps | grepはgrep自身の行も拾うため、標準解と別解でgrep行を除外。保存結果にはnginxのmaster/workerだけが残る。"
       }
     },
     "fes-system-02": {
@@ -35872,6 +35876,10 @@
         "status": "reviewed",
         "note": "dfのルート行だけ、保存先、他行/見出し除外を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "本文の条件はデバイス名ではなくマウント先がルートの行。sda1固定をやめ、行末が / の行を抽出する解に修正。"
       }
     },
     "fes-system-03": {
@@ -36084,6 +36092,10 @@
         "status": "reviewed",
         "note": "Mem行のみを保存しSwapを除外。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "free出力のMem行だけを保存しSwapを除く要件と、grep対象・期待出力が一致。"
       }
     },
     "fes-system-04": {
@@ -36329,6 +36341,10 @@
         "status": "reviewed",
         "note": "変数名/値、子プロセスへの継承、確認まで明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "APP_ENVをstagingに設定し子プロセスへ継承可能にする要件が明瞭。設定値の確認も指示。"
       }
     },
     "fes-system-05": {
@@ -36573,6 +36589,10 @@
         "status": "reviewed",
         "note": "HOME/PATH各値を別ファイルに一行で保存する。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "HOMEとPATHの値をそれぞれ別ファイルに1行で保存し、値以外を含めない成果が具体的。"
       }
     },
     "fes-system-06": {
@@ -36797,6 +36817,10 @@
         "status": "reviewed",
         "note": "残ったsleepだけSIGTERM、notebook.py保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "残存するsleepだけを通常終了要求で止め、作業中のnotebook.pyを保持。初期PIDと対象が対応。killの既定動作はSIGTERM。"
       }
     },
     "fes-system-07": {
@@ -37031,6 +37055,10 @@
         "status": "reviewed",
         "note": "tree利用可能化後、導入場所を確認する二段階。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "未導入treeを追加し、whichで導入先を確認する2段階の要件が明確。"
       }
     },
     "fes-system-08": {
@@ -37314,6 +37342,10 @@
         "status": "reviewed",
         "note": "ホーム直下各ディレクトリ容量を比較し、最大名だけ保存、原本不変。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ホーム直下のディレクトリサイズを比較し最大の名前を1行で保存。初期サイズはcacheが最大で一意。"
       }
     },
     "fes-system-09": {
@@ -37517,6 +37549,10 @@
         "status": "reviewed",
         "note": "aptでバージョンを調べ、該当行だけ保存、インストールしない条件。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "未導入jqのapt情報からVersion行だけを保存し、インストールしないという範囲が明確。"
       }
     },
     "fes-system-10": {
@@ -37798,6 +37834,10 @@
         "status": "reviewed",
         "note": "同一名プロセスのqueue属性で対象を特定し、通常終了後必要なら強制終了。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "同名workerをqueue値で区別しreportだけ停止。通常終了後に状態を見て残るときだけ強制終了する流れが明示。"
       }
     },
     "fes-system-11": {
@@ -38052,6 +38092,10 @@
         "status": "reviewed",
         "note": "www-dataのlegacy poolだけ止め、main pool/nginxを保護。承認済みの背景。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "承認済みチケットとwww-dataのlegacyプールを明記し、mainプール/nginx保持を指定。sudoが必要な対象設定に合う。"
       }
     },
     "fes-system-12": {
@@ -38313,6 +38357,10 @@
         "status": "reviewed",
         "note": "自ユーザーtail -f 3つを停止し、rootのsyslog tail保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "旧別解がroot所有のsyslog tailへkillを試み、明確な保持指示に反していた。app.logの自分の3プロセスだけを対象にする別解へ修正。"
       }
     },
     "fes-system-13": {
@@ -38592,6 +38640,10 @@
         "status": "reviewed",
         "note": "停止前の個数保存後、対象スクリプト全停止の順序。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "ps | grepで件数を取る別解はgrep自身も数える恐れがあった。grep行除外を入れ、停止後は残存確認を行う標準解に修正。"
       }
     },
     "fes-system-14": {
@@ -38858,6 +38910,10 @@
         "status": "reviewed",
         "note": "削除前の使用量確認、2024 .tmpのみ削除、2025/cache/lock保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "使用量確認を削除前に行い、2024の.tmpだけを消す。2025キャッシュとlock保持が具体的。"
       }
     },
     "fes-system-15": {
@@ -39119,6 +39175,10 @@
         "status": "reviewed",
         "note": "2つのフォルダ内の圧縮済みログのみ、使用中/最新世代保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "logs直下とnginx内の.gzのみ削除し、現在ログと直近世代を保つ対象が初期状態・判定と一致。"
       }
     },
     "fes-system-16": {
@@ -39377,6 +39437,10 @@
         "status": "reviewed",
         "note": "PATH既存値を維持して末尾追加し、変更後を記録。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "既存PATHを残して末尾にbinを追加し、変更後の値を記録する指示と解が一致。"
       }
     },
     "fes-system-17": {
@@ -39661,6 +39725,10 @@
         "status": "reviewed",
         "note": "2環境変数のexport、値参照によるhost:port出力。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "DB_HOST/DB_PORTをexportし、値を環境変数から取得してホスト:ポート形式で保存。手入力を禁じる目的が明確。"
       }
     },
     "fes-system-18": {
@@ -39932,6 +40000,10 @@
         "status": "reviewed",
         "note": "2変数をunset、APP_ENV保持、最後に確認。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "DEBUG_MODE/TMP_TOKENのunsetとAPP_ENV保持を区別し、確認する成果も指定。空文字との違いを説明。"
       }
     },
     "fes-system-19": {
@@ -40237,6 +40309,10 @@
         "status": "reviewed",
         "note": "curl/jq導入、各絶対パスを指定順に記録、自動yes。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "curl・jqを確認なしで導入し、指定順でフルパスを保存する内容。"
       }
     },
     "fes-system-20": {
@@ -40656,6 +40732,10 @@
         "status": "reviewed",
         "note": "証拠採取2件の後に対象停止、postgres/indexer保護。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "ps出力をファイルへ保存する解がgrep自身の行まで記録する可能性を修正。全解でgrep行を除き、別解もreport_genのみの記録に統一。"
       }
     },
     "fes-system-21": {
@@ -76826,6 +76906,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 120,
-  "semantic_coherence_next": "festival system-01〜08, then next pack"
+  "semantic_coherence_completed": 140,
+  "semantic_coherence_next": "festival system-21〜24, then next pack"
 }
