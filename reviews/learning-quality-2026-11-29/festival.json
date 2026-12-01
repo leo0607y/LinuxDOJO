@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-12-01T00:10:51.489675+00:00",
+  "updated_at": "2026-12-01T00:15:28.994624+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -57602,6 +57602,10 @@
         "status": "reviewed",
         "note": "rootとパスワード認証失敗を限定、順序維持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "rootのFailed passwordだけを元順で抽出。root成功と他ユーザー失敗を除く条件は入力ログと一致。"
       }
     },
     "fes-scenarios-11": {
@@ -57782,6 +57786,10 @@
         "status": "reviewed",
         "note": "DEBUG除外、出力先、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "DEBUG行だけを除く条件に対し、単語DEBUGの単純検索では他の値中の一致まで消す恐れ。行頭のDEBUGレベルだけを除く解へ変更。"
       }
     },
     "fes-scenarios-12": {
@@ -57962,6 +57970,10 @@
         "status": "reviewed",
         "note": "末尾4行を直近の出来事と説明。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "末尾4行を順番のまま切り出す要件とtail解が一致。"
       }
     },
     "fes-scenarios-13": {
@@ -58142,6 +58154,10 @@
         "status": "reviewed",
         "note": "入力形式、ERROR列条件、メッセージ列、重複排除、昇順を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "エラーのレベルがERRORの行だけを対象とするため、行頭のERROR:に限定してからメッセージを分割する解に変更。"
       }
     },
     "fes-scenarios-14": {
@@ -58404,6 +58420,10 @@
         "status": "reviewed",
         "note": "入力2ファイルの連結順、各順序維持、ファイル名/行番号なし。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "web側の一致行を先に、db側を後に連結し、行番号・ファイル名を付けない指定が解と一致。"
       }
     },
     "fes-scenarios-15": {
@@ -58584,6 +58604,10 @@
         "status": "reviewed",
         "note": "日付と時間帯の両条件、ERRORだけ、誤一致の数字除外。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "指定日は2026-11-21だが、標準解は時刻だけで絞っていた。日付と10時台の両方を行頭で限定する解に変更。"
       }
     },
     "fes-scenarios-16": {
@@ -58849,6 +58873,10 @@
         "status": "reviewed",
         "note": "コピー先新規、対象2ファイル、notes除外、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "新規の階層へ指定2ファイルを同名コピーし、notesと原本を保持する内容が具体的。"
       }
     },
     "fes-scenarios-17": {
@@ -59092,6 +59120,10 @@
         "status": "reviewed",
         "note": "mode755の主体別意味、helper保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "初期644からdeploy.shを755へ変更しhelper.shを保持。追加実行ビットの別解も初期値と合う。"
       }
     },
     "fes-scenarios-18": {
@@ -59375,6 +59407,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "APP_ENV/APP_PORTのexportとDEBUGのunsetを明確に区別し、子プロセスへの継承も指定。"
       }
     },
     "fes-scenarios-19": {
@@ -59652,6 +59688,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "未導入curl/jqを利用可能にし、jqの場所を確認する。必要なパッケージと成果が明瞭。"
       }
     },
     "fes-scenarios-20": {
@@ -59998,6 +60038,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "ディスクとメモリの確認後にreadyだけを書く順序が要件化され、出力も一致。"
       }
     },
     "fes-scenarios-21": {
@@ -60304,6 +60348,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "templateを複製して末尾だけ追記し、template保持を明記。"
       }
     },
     "fes-scenarios-22": {
@@ -60573,6 +60621,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "変更後の設定をbroken名で保持してgood版を復元。元バックアップの保持条件も明確。"
       }
     },
     "fes-scenarios-23": {
@@ -60759,6 +60811,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "release内の全.confを現行位置へ同名コピーし、原本を保持する指定が具体的。"
       }
     },
     "fes-scenarios-24": {
@@ -61003,6 +61059,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "debug=trueの1行だけを除く課題に対し部分一致で除外していた。行全体が完全一致する場合だけ除く解と別解に修正。"
       }
     },
     "fes-scenarios-25": {
@@ -61262,6 +61322,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "timeout設定だけ直す課題で部分文字列timeoutを含む他設定まで除外する恐れ。行頭のtimeout=設定だけを置換対象にする解へ変更。"
       }
     },
     "fes-scenarios-26": {
@@ -61530,6 +61594,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "指定バックアップから復元後に内容を表示し、バックアップを保持する手順が明確。"
       }
     },
     "fes-scenarios-27": {
@@ -61772,6 +61840,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "秘密鍵だけ600にし公開鍵の権限・両ファイルの内容を保持する。権限説明も十分。"
       }
     },
     "fes-scenarios-28": {
@@ -62014,6 +62086,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "対象2ファイルのみ644にしreadmeを維持。初期権限から別解の差分指定も一致。"
       }
     },
     "fes-scenarios-29": {
@@ -62323,6 +62399,10 @@
       "japanese_clarity_reaudit": {
         "status": "clear",
         "note": "課題文を個別に通読。対象・操作・順序・保持条件・完了状態が具体的で、自然な日本語で実行目標を理解できる。"
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "先に一覧を見てから3対象を指定権限にする順序と権限の定義が明瞭。"
       }
     },
     "fes-scenarios-30": {
@@ -77066,6 +77146,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 180,
-  "semantic_coherence_next": "festival scenarios-10〜29"
+  "semantic_coherence_completed": 200,
+  "semantic_coherence_next": "festival scenarios-30〜40, backup_ops-01〜03, network_ops-01〜06"
 }
