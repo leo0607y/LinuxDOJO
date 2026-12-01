@@ -55,5 +55,12 @@
     "total": 1142,
     "last_checkpoint": "guided382 + festival259 + practice501。practiceの追加500問はA-Fの20問checkpoint記録をpractice.jsonへ統合。実ツール環境制約は各課題の検証記録に明記。",
     "next": "なし。全1142問の本文・ヒント・成果条件・判定を再精査済み。"
+  },
+  "japanese_language_reaudit_2026_12_02": {
+    "completed": 1142,
+    "total": 1142,
+    "corrected_questions": 26,
+    "status": "complete",
+    "checkpoint_file": "japanese-language-2026-12-02.json"
   }
 }
