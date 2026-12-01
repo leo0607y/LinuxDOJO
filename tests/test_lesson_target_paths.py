@@ -47,6 +47,13 @@ class LessonTargetPathsTests(unittest.TestCase):
         self.assertFalse(self.attempt('ex-users-20', ['mkdir inspect', 'cd inspect',
                               'echo wrong > secrets.txt', 'chmod 600 secrets.txt']))
 
+    def test_file_metadata_answer_can_include_additional_files(self):
+        self.assertTrue(self.attempt('basic-14', ['stat archive.txt']))
+        self.assertTrue(self.attempt('basic-14', ['ls -l archive.txt .']))
+        self.assertTrue(self.attempt('ex-users-16', ['stat report.txt notes.txt']))
+        self.assertTrue(self.attempt('ex-users-16', ['stat notes.txt report.txt']))
+        self.assertFalse(self.attempt('ex-users-16', ['stat notes.txt']))
+
     def test_identical_listing_text_from_another_directory_does_not_confirm_target(self):
         self.assertFalse(self.attempt('basic-19', ['mkdir wrong',
                               'cp notes/memo.txt wrong/memo.txt', 'ls wrong']))

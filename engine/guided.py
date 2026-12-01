@@ -1636,6 +1636,34 @@ def equivalent_output(line, result, step, terminal):
     try:
         if not result.output:
             return False
+        # These tasks ask for file metadata. `stat` can display several files
+        # at once; additional file blocks must not make the requested file's
+        # complete metadata count as a wrong answer.
+        metadata_targets = {"basic-14": "archive.txt", "ex-users-16": "report.txt"}
+        metadata_target = metadata_targets.get(step.get("id"))
+        if metadata_target and read_only(line):
+            queried_report = any(
+                words and words[0] == "stat" and
+                any(w.removeprefix("./") == metadata_target or w in ("*", "*.txt")
+                    for w in words[1:] if not w.startswith("-"))
+                for words in (shell_words(part) for part in split_pipes(line))
+            )
+            if queried_report and result.code == expected_code(step):
+                blocks = re.split(r"(?m)^  File: ", result.output)
+                for block in blocks[1:]:
+                    name, _, details = block.partition("\n")
+                    if name.removeprefix("./") != metadata_target:
+                        continue
+                    has_permissions_owner = bool(re.search(
+                        r"(?m)^Access: \([0-7]{4}/[-rwx]{10}\)\s+Uid:.*Gid:", details))
+                    has_size = bool(re.search(r"(?m)^  Size: \d+", details))
+                    has_timestamps = (
+                        re.search(r"(?m)^Access: \d{4}-\d{2}-\d{2} .+", details)
+                        and re.search(r"(?m)^Modify: \d{4}-\d{2}-\d{2} .+", details)
+                        and re.search(r"(?m)^Change: \d{4}-\d{2}-\d{2} .+", details))
+                    if has_permissions_owner and has_size and (
+                            step.get("id") != "ex-users-16" or has_timestamps):
+                        return True
         # basic-17 asks whether script.sh actually has the owner's execute bit.
         # Accept any safe inspection command whose output shows that fact, even
         # when it is not the lesson's example `ls -l script.sh`.
