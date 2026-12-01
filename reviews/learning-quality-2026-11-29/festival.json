@@ -1,7 +1,7 @@
 {
   "group": "festival",
   "total": 259,
-  "updated_at": "2026-12-01T00:07:46.035325+00:00",
+  "updated_at": "2026-12-01T00:10:51.489675+00:00",
   "checkpoint_interval": 20,
   "completed_count": 259,
   "records": {
@@ -48385,6 +48385,10 @@
         "status": "reviewed",
         "note": "容量確認、古い世代のみ削除、書込中/直近世代保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "全体空き確認後、現在ログと直近世代を残して、それより古い世代のみ削除。対象世代が具体的。"
       }
     },
     "fes-incident-15": {
@@ -48815,6 +48819,10 @@
         "status": "reviewed",
         "note": "バックアップ、対象行削除、log_level変更、他行と順序保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "変更前バックアップを先に作り、debug_dump行だけ削除してlog_levelをwarnへ変更。他の行・順序を保持する。"
       }
     },
     "fes-incident-16": {
@@ -49253,6 +49261,10 @@
         "status": "reviewed",
         "note": "指紋/接続、設定を手元取得、退避、値変更後にサーバーへ返す方向、他行保持、手元帰還。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "SSH指紋照合後、設定をローカルへ取得し.origを残してmax_clientsだけ変更、同じサーバー上の場所へ返す。timeout保持も明確。"
       }
     },
     "fes-incident-17": {
@@ -49564,6 +49576,10 @@
         "status": "reviewed",
         "note": "メモリ消費対象を特定、停止前証拠採取、停止後確認、api-server保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "対象プロセスの行だけを停止前に保存し、その後終了・不在確認する。api-serverを保持する制約が明示。"
       }
     },
     "fes-incident-18": {
@@ -49889,6 +49905,10 @@
         "status": "reviewed",
         "note": "空き/各フォルダ容量の前後確認、原因先の.tmpのみ削除、他データ保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "空き容量と各フォルダのサイズを見て原因を判断し、そのフォルダの.tmpだけを消す。索引と他フォルダの保持を指定。"
       }
     },
     "fes-incident-19": {
@@ -50465,6 +50485,10 @@
         "status": "reviewed",
         "note": "ログ抽出/ランキング、対象プロセス停止と保護対象、報告追記の順序。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "エラー行番号、種類の頻度表、対象プロセスの段階的停止、3行以上の追記報告を順に指定。Webアプリとrsyncの保持も明確。"
       }
     },
     "fes-incident-20": {
@@ -51246,6 +51270,10 @@
         "status": "reviewed",
         "note": "ログ世代削除、設定バックアップと単一変更、報告追記を順序付きで明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "古いログのみ削除、変更前設定の退避、log_levelだけ変更、3行以上の追記報告が一貫。"
       }
     },
     "fes-incident-21": {
@@ -51974,6 +52002,10 @@
         "status": "reviewed",
         "note": "接続/鍵/指紋、リモートログ持帰り、分類ランキング、報告追記、ローカル復帰を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "指紋・鍵・ポート、リモートログの抽出とローカル持ち帰り、種類別集計、報告追記、帰還まで手順が明確。line number付き行の3列目は種類に当たる形式。"
       }
     },
     "fes-incident-22": {
@@ -52785,6 +52817,10 @@
         "status": "reviewed",
         "note": "壊れた設定退避/バックアップ復元、cache保持、リモート送信、指紋確認、報告、手元復帰を順序付きで明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "壊れた設定を別名で保持し、正しいバックアップを復元してcache=onを再適用、リモートへ配布する。"
       }
     },
     "fes-incident-23": {
@@ -53434,6 +53470,10 @@
         "status": "reviewed",
         "note": "401限定のIP別順位、遮断設定の正確な形式、転送/指紋、利用者保護、報告、復帰。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "401抽出の別解がコード文字列全体のgrepで、URL内の401も拾う恐れ。ステータス欄を空白で囲む条件にそろえた。最多IPと対象外ユーザーも明瞭。"
       }
     },
     "fes-incident-24": {
@@ -55177,6 +55217,10 @@
         "status": "reviewed",
         "note": "接続準備、ログ持帰りと集計、rootプロセス停止、古いログ削除、設定控えと変更、報告を段階化。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "鍵・指紋・ポート、ログ持ち帰り集計、rootプロセスの段階停止、旧ログ整理、設定バックアップと変更、5行以上の報告を指定。"
       }
     },
     "fes-scenarios-01": {
@@ -55520,6 +55564,10 @@
         "status": "reviewed",
         "note": "modeの変更前後とバックアップ、ほか2行保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "標準解と期待結果がmode行を末尾へ移動していたが、依頼は値の変更で他行を保持するもの。課題文に行順保持を明示し、置換で行位置を保つ解・期待結果に修正。"
       }
     },
     "fes-scenarios-02": {
@@ -55804,6 +55852,10 @@
         "status": "reviewed",
         "note": "3世代の繰下げ順、破棄可能な最古、今日のdump保持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "世代の意味と移動順、最古世代の破棄可、今日のdump保持を指定。後ろの世代から動かす解で上書き事故を防げる。"
       }
     },
     "fes-scenarios-03": {
@@ -56037,6 +56089,10 @@
         "status": "reviewed",
         "note": "5日範囲、残す最新2日、削除する古い3日を特定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "5日分のうち最新2日を残し古い3日だけ削除。日付範囲が具体的で別解のパターンも対象3日だけに一致。"
       }
     },
     "fes-scenarios-04": {
@@ -56313,6 +56369,10 @@
         "status": "reviewed",
         "note": "コピー元/先名、backup新規、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "新しいbackupを作り、元CSVを残して指定の年月日付き名でコピーする。"
       }
     },
     "fes-scenarios-05": {
@@ -56558,6 +56618,10 @@
         "status": "reviewed",
         "note": "拡張子限定、コピー先新規、notes除外、原本保持。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "conf内の.confだけを同名コピーし、notes.txtを除外、原本保持する。"
       }
     },
     "fes-scenarios-06": {
@@ -56770,6 +56834,10 @@
         "status": "reviewed",
         "note": "復元元と対象を分け、バックアップ維持を明記。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "指定バックアップで復元し、バックアップ自体は保持。単一対象で成果が明快。"
       }
     },
     "fes-scenarios-07": {
@@ -56975,6 +57043,10 @@
         "status": "reviewed",
         "note": "ERRORレベルと単語errorの誤一致を区別。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "revised",
+        "note": "本文の対象はレベルがERRORの行。単語が行中にあるだけの誤一致を避けるため、標準解を行頭がERRORの行に限定。"
       }
     },
     "fes-scenarios-08": {
@@ -57155,6 +57227,10 @@
         "status": "reviewed",
         "note": "列定義、ステータス列、件数だけ、パス誤一致を除外。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "CSVの第2欄が502と一致する行数だけを数え、パス内部分一致を除外する区切り条件が明確。"
       }
     },
     "fes-scenarios-09": {
@@ -57342,6 +57418,10 @@
         "status": "reviewed",
         "note": "IPごとの件数、上位3、降順、出力形式を指定。",
         "changed_files": []
+      },
+      "semantic_coherence_audit": {
+        "status": "clear",
+        "note": "IPごとの行数ランキングでありデータ行数を数える。件数順の上位3件と出力形式を指定。初期件数に境界同数なし。"
       }
     },
     "fes-scenarios-10": {
@@ -76986,6 +77066,6 @@
   "japanese_clarity_completed": 259,
   "japanese_clarity_updated_at": "2026-11-30T16:18:30.894157+00:00",
   "japanese_clarity_next": "festival文面完了。実践501問の再監査へ",
-  "semantic_coherence_completed": 160,
-  "semantic_coherence_next": "festival incident-14〜24, then next pack"
+  "semantic_coherence_completed": 180,
+  "semantic_coherence_next": "festival scenarios-10〜29"
 }

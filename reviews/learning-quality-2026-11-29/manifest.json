@@ -38,7 +38,7 @@
     "全件確認・関連テスト・ブラウザ検証が済むまで全体完了としない。公開は既存Cloudflare Pages設定で行う"
   ],
   "shared_engine_checkpoint": "engine.json",
-  "updated_at": "2026-12-01T00:07:46.091708+00:00",
+  "updated_at": "2026-12-01T00:10:51.528039+00:00",
   "japanese_reaudit": {
     "scope": "1142問の課題文を学習者目線で再監査",
     "checkpoint_interval": 20,
@@ -51,9 +51,9 @@
     "scope": "全1142問の自然な日本語・課題としての成立性（状況、指示、成果条件、判定の一致）",
     "status": "in_progress",
     "checkpoint_interval": 20,
-    "completed": 542,
+    "completed": 562,
     "total": 1142,
-    "last_checkpoint": "guided382 + festival ready8/drills40/files24/logs24/config24/system24/sample_ops3/incident13。計542。system-01/02/12/13/20/21でプロセス検索・ルート行の選び方を是正。",
-    "next": "festival incident-14〜24, then next pack"
+    "last_checkpoint": "guided382 + festival ready8/drills40/files24/logs24/config24/system24/sample_ops3/incident24/scenarios9。計562。system-21 root抽出、incident-23 status欄抽出、scenarios-01行順保持/07レベル一致を修正。",
+    "next": "festival scenarios-10〜29"
   }
 }

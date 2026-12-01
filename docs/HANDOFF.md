@@ -39,8 +39,8 @@
 
 利用者依頼: 用語だけでなく、日本語として自然に意味が通るか、状況・指示・求める成果・実際の判定が噛み合い課題として成立するかを全1,142問で監査する。20問ごとにレビュー記録とこの引き継ぎ書を保存する。
 
-- 進捗: guided382/382 + festival ready08/drills40/files24/logs24/config24/system24/sample_ops03/incident13、計542/1,142。system-01/02/12/13/20/21の解を検索自己行・対象プロセス・root mountpointに合わせて修正。
-- 次: festival incident-14〜24、続いて次のfestival pack。
+- 進捗: guided382/382 + festival ready08/drills40/files24/logs24/config24/system24/sample_ops03/incident24/scenarios09、計562/1,142。incident-23とscenarios-01/07の条件・解答ずれを修正。
+- 次: festival scenarios-10〜29。
 - 記録: 各問題の`semantic_coherence_audit`、総数と次の範囲は`reviews/learning-quality-2026-11-29/manifest.json`。
 
 ## 2026-11-27 全課題の動作監査（過去の記録）
